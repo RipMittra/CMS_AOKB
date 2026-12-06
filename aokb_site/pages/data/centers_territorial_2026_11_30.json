@@ -1,0 +1,23 @@
+{
+  "batch": "centers-territorial-2026-11-30",
+  "source_note": "Сведения получены из доступных версий официального сайта 30.11.2026; веб-источники могут быть кешированными. Сокращённое изложение требует редакционной сверки перед публикацией. Сотрудники, контакты и фотографии не переносились.",
+  "centers": [{
+    "slug": "territorialnyy-tsentr-meditsiny-katastrof",
+    "title": "Территориальный центр медицины катастроф",
+    "summary": "Центр организует экстренную консультативную медицинскую помощь и медицинскую эвакуацию, в том числе с использованием санитарной авиации, и участвует в медицинском обеспечении при чрезвычайных ситуациях.",
+    "source_url": "https://aokb28.su/hospital/centers/territorialnyy-tsentr-meditsiny-katastrof/",
+    "departments": [{
+      "slug": "operativno-dispetcherskiy-otdel",
+      "title": "Оперативно-диспетчерский отдел",
+      "summary": "",
+      "hours": "",
+      "source_url": "https://aokb28.su/hospital/centers/territorialnyy-tsentr-meditsiny-katastrof/operativno-dispetcherskiy-otdel/"
+    }, {
+      "slug": "otdelenie-ekstrennoy-konsultativnoy-meditsinskoy-pomoshchi-i-meditsinskoy-evakuatsii",
+      "title": "Отделение экстренной консультативной медицинской помощи и медицинской эвакуации",
+      "summary": "",
+      "hours": "",
+      "source_url": "https://aokb28.su/hospital/centers/territorialnyy-tsentr-meditsiny-katastrof/otdelenie-ekstrennoy-konsultativnoy-meditsinskoy-pomoshchi-i-meditsinskoy-evakuatsii/"
+    }]
+  }]
+}

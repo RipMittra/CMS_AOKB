@@ -1,0 +1,96 @@
+from django.urls import path
+from . import views
+from .builder_api import BuilderPageList, BuilderPageDetail, DatabaseHealth
+from .media_api import MediaListCreate
+from .cms_api import CmsContactDirectory, CmsSetHome, CmsLinkOptions
+from .cms_api import CmsPages, CmsPage, CmsPublish, CmsUnpublish, PublicResolve, PublicLegacyPages, CmsAllowedParents
+from .medical_units_api import MedicalCenters, MedicalUnit, MedicalDepartmentDetail, MedicalCenterDepartments
+from .medical_units_api import MedicalUnitPublish, MedicalDepartmentPublish
+from .medical_units_api import MedicalPublishedUnit, MedicalPublishedDepartment
+from .medical_units_api import MedicalDirectoryReadiness
+from .services_api import Services, ServiceDetail, ServiceCategories
+from .public_services_api import PublicServices
+from .service_readiness import ServiceReadiness, ServiceLinkOptions
+from .employee_directory import EmployeeDirectory
+from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
+from .service_publication import ServicePublish, ServiceUnpublish
+from .news_api import CmsNewsDirectory, PublicNewsDirectory
+
+urlpatterns = [
+    path('api/cms/contact-directory/', CmsContactDirectory.as_view(), name='cms-contact-directory'),
+    path('api/cms/news/', CmsNewsDirectory.as_view(), name='cms-news'),
+    path('api/public/news/', PublicNewsDirectory.as_view(), name='public-news'),
+    path('api/cms/services/<uuid:pk>/publish/',ServicePublish.as_view(),name='cms-service-publish'),
+    path('api/cms/services/<uuid:pk>/unpublish/',ServiceUnpublish.as_view(),name='cms-service-unpublish'),
+    path('api/cms/price-revisions/',PriceRevisions.as_view(),name='cms-price-revisions'),
+    path('api/cms/price-revisions/<uuid:pk>/',PriceRevisionDetail.as_view(),name='cms-price-revision-detail'),
+    path('api/cms/price-revisions/<uuid:pk>/confirm/',PriceConfirm.as_view(),name='cms-price-confirm'),
+    path('api/cms/services/<uuid:pk>/readiness/',ServiceReadiness.as_view(),name='cms-service-readiness'),
+    path('api/cms/service-link-options/',ServiceLinkOptions.as_view(),name='cms-service-link-options'),
+    path('api/cms/employee-directory/', EmployeeDirectory.as_view(), name='cms-employee-directory'),
+    path('api/public/services/', PublicServices.as_view(), name='public-services'),
+    path('api/cms/services/', Services.as_view(), name='cms-services'),
+    path('api/cms/services/<uuid:pk>/', ServiceDetail.as_view(), name='cms-service-detail'),
+    path('api/cms/service-categories/', ServiceCategories.as_view(), name='cms-service-categories'),
+    path('api/cms/medical-directory/readiness/',MedicalDirectoryReadiness.as_view(),name='cms-medical-directory-readiness'),
+    path('api/cms/medical-centers/<uuid:pk>/published/',MedicalPublishedUnit.as_view(),name='cms-medical-center-published'),
+    path('api/cms/medical-departments/<uuid:pk>/published/',MedicalPublishedDepartment.as_view(),name='cms-medical-department-published'),
+    path('api/cms/medical-centers/<uuid:pk>/publish/',MedicalUnitPublish.as_view(),name='cms-medical-center-publish'),
+    path('api/cms/medical-departments/<uuid:pk>/publish/',MedicalDepartmentPublish.as_view(),name='cms-medical-department-publish'),
+    path('api/cms/medical-centers/',MedicalCenters.as_view(),name='cms-medical-centers'),
+    path('api/cms/medical-centers/<uuid:pk>/departments/',MedicalCenterDepartments.as_view(),name='cms-center-departments'),
+    path('api/cms/medical-centers/<uuid:pk>/',MedicalUnit.as_view(),name='cms-medical-center'),
+    path('api/cms/medical-departments/<uuid:pk>/',MedicalDepartmentDetail.as_view(),name='cms-medical-department'),
+    path('api/cms/link-options/', CmsLinkOptions.as_view(), name='cms-link-options'),
+    path('api/cms/pages/<int:pk>/set-home/',CmsSetHome.as_view(),name='cms-set-home'),
+    path('api/cms/pages/', CmsPages.as_view(), name='cms-pages'),
+    path('api/cms/allowed-parents/', CmsAllowedParents.as_view(), name='cms-allowed-parents'),
+    path('api/cms/pages/<int:pk>/', CmsPage.as_view(), name='cms-page'),
+    path('api/cms/pages/<int:pk>/publish/', CmsPublish.as_view(), name='cms-publish'),
+    path('api/cms/pages/<int:pk>/unpublish/', CmsUnpublish.as_view(), name='cms-unpublish'),
+    path('api/public/pages/resolve/', PublicResolve.as_view(), name='public-page-resolve'),
+    path('api/media/', MediaListCreate.as_view(), name='builder-media'),
+    path('api/pages/', BuilderPageList.as_view(), name='builder-pages'),
+    path('api/pages/<int:pk>/', BuilderPageDetail.as_view(), name='builder-page'),
+    path('api/database-health/', DatabaseHealth.as_view(), name='database-health'),
+    # Главная страница Django
+    path('', views.home, name='home'),
+
+    # Проверка доступности API
+    path('api/health/', views.api_health, name='api_health'),
+
+    # Авторизация
+    path('api/auth/csrf/', views.csrf_token, name='auth-csrf'),
+    path('api/auth/login/', views.auth_login, name='auth-login'),
+    path('api/auth/logout/', views.auth_logout, name='auth-logout'),
+    path('api/auth/me/', views.auth_me, name='auth-me'),
+
+    # Публичный API
+    path(
+        'api/public/pages/',
+        PublicLegacyPages.as_view(),
+        name='public-page-list'
+    ),
+    path(
+        'api/public/pages/<slug:slug>/',
+        PublicLegacyPages.as_view(),
+        name='public-page-detail'
+    ),
+
+    # Административный API
+    path(
+        'api/admin/pages/',
+        views.AdminPageListCreateAPIView.as_view(),
+        name='admin-page-list'
+    ),
+    path(
+        'api/admin/pages/<int:pk>/',
+        views.AdminPageDetailAPIView.as_view(),
+        name='admin-page-detail'
+    ),
+    path(
+        'api/admin/pages/<int:pk>/publish/',
+        views.PagePublishAPIView.as_view(),
+        name='page-publish'
+    ),
+]

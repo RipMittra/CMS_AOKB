@@ -1,0 +1,14 @@
+import {createServer} from 'node:http'
+import {readFile} from 'node:fs/promises'
+createServer(async(req,res)=>{
+  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return}
+  try{
+    if(req.url==='/__qa-centers.html'){
+      res.setHeader('Content-Type','text/html; charset=utf-8')
+      res.end(await readFile(new URL('../.output/public/__qa-centers.html',import.meta.url)));return
+    }
+    const upstream=await fetch('http://127.0.0.1:3009'+req.url,{redirect:'manual'})
+    res.writeHead(upstream.status,{'Content-Type':upstream.headers.get('content-type') || 'application/octet-stream'})
+    res.end(Buffer.from(await upstream.arrayBuffer()))
+  }catch{res.writeHead(502);res.end('Preview unavailable')}
+}).listen(3011,'127.0.0.1',()=>console.log('Read-only centers preview: http://127.0.0.1:3011/__qa-centers.html'))

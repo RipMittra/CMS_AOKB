@@ -1,0 +1,19 @@
+/* UI 1.8 — общая визуальная система панели настроек АОКБ.
+   Подключается только из BlockSettings.vue. */
+
+.builder-page .settings {
+  --aokb-ink: var(--editor-ink, #323e4a);
+  --aokb-accent: var(--editor-accent, #f36b0a);
+  --aokb-line: var(--editor-border, #d9dce2);
+  --aokb-muted: var(--editor-ink-soft, #64717c);
+  --aokb-soft: var(--editor-canvas, #f6f7f9);
+  /* UI 1.9.4: previously undefined tokens caused invalid border/radius declarations. */
+  --aokb-control-border: var(--editor-border, #d9dce2);
+  --aokb-field-radius: var(--editor-radius-sm, 6px);
+  --aokb-card-radius: var(--editor-radius-md, 9px);
+  --aokb-accent-soft: var(--editor-selected, #fff4e9);
+  --aokb-danger: var(--editor-danger, #a82b26);
+  --aokb-danger-line: #e4b8b4;
+  min-width: 0;
+  max-width: 100%;
+}

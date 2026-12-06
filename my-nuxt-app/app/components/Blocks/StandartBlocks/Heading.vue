@@ -1,0 +1,52 @@
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  settings: {
+    type: Object,
+    default: () => ({}),
+  },
+})
+
+const headingLevel = computed(() =>
+  ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(props.settings?.level)
+    ? props.settings.level
+    : 'h2',
+)
+// Сохраняем допустимые размеры старых блоков; новые используют шкалу сайта.
+const headingText = computed(() => typeof props.settings.text === 'string' ? props.settings.text.trim() : '')
+const headingFontSize = computed(() => {
+  const size = props.settings.fontSize
+  return typeof size === 'number' && Number.isFinite(size) && size >= 12 && size <= 120
+    ? `${size}px` : undefined
+})
+const headingAlign = computed(() => ['left', 'center', 'right', 'justify'].includes(props.settings.align) ? props.settings.align : 'left')
+</script>
+
+<template>
+  <component
+    v-if="headingText"
+    :is="headingLevel"
+    class="custom-heading"
+    :style="{ textAlign: headingAlign, fontSize: headingFontSize }"
+  >
+    {{ headingText }}
+  </component>
+</template>
+
+<style scoped>
+.custom-heading {
+  margin: 0 0 18px;
+  color: inherit;
+  line-height: 1.2;
+  font-weight:700;
+  letter-spacing:-.025em;
+  overflow-wrap: anywhere;
+}
+.custom-heading:is(h1) { font-size: clamp(30px, 5vw, 40px); }
+.custom-heading:is(h2) { font-size: clamp(26px, 4vw, 32px); }
+.custom-heading:is(h3) { font-size: clamp(23px, 3vw, 28px); }
+.custom-heading:is(h4) { font-size: clamp(21px, 2.5vw, 24px); }
+.custom-heading:is(h5) { font-size: 20px; }
+.custom-heading:is(h6) { font-size: 16px; }
+</style>

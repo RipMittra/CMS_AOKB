@@ -1,0 +1,28 @@
+{
+  "batch": "centers-pilot-2026-11-26",
+  "source_note": "Сокращённое изложение открытого официального источника. Требуется редакционная сверка перед публикацией; весь состав подразделений не переносился.",
+  "centers": [
+    {
+      "slug": "perinatalnyy-centr",
+      "title": "Перинатальный центр",
+      "summary": "Центр оказывает специализированную помощь женщинам во время беременности, родов и после родов, а также новорождённым, включая недоношенных детей.",
+      "source_url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/",
+      "departments": [
+        {
+          "slug": "akusherskoe-otdelenie",
+          "title": "Акушерское отделение",
+          "summary": "В отделении обследуют беременных женщин, поступающих по показаниям из Благовещенска и Амурской области, и определяют дальнейшую тактику помощи.",
+          "hours": "Круглосуточно",
+          "source_url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-otdelenie/"
+        },
+        {
+          "slug": "rodovoe-otdelenie",
+          "title": "Родовое отделение",
+          "summary": "Отделение оказывает помощь при родах, в том числе при осложнённой и многоплодной беременности, преждевременных родах и после ЭКО.",
+          "hours": "Круглосуточно",
+          "source_url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/rodilnoe-otdelenie/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+
+<script setup>
+import { effectiveSettings, extraStyles, gridLayoutForDevice } from '../../shared/blockStyles.js'
+import { LAYOUTS } from '../../shared/blocks/layouts.js'
+import ContentTabs from '../Blocks/ContentTabs.vue'
+import NavigationCatalog from '../Blocks/NavigationCatalog.vue'
+import { STYLE_KEYS } from '../../shared/pageDocument.js'
+import {
+  getBlockDefinition,
+  getBlockProps
+} from './blockRegistry.js'
+
+defineOptions({ name: 'RecursiveBlockNode' })
+
+const props = defineProps({
+  block: { type: Object, required: true },
+  depth: { type: Number, default: 0 },
+  device: { type: String, default: 'desktop' },
+  editorMode: Boolean, selectedId: String,
+  siteTheme: Boolean, catalogView:Object,
+})
+
+provide('siteContentTheme', computed(() => props.siteTheme || props.block.type === 'catalog'))
+
+const sectionId = computed(() => {
+  const ids = {
+    hero: 'about',
+    services: 'services',
+    departments: 'departments',
+    news: 'news',
+    contacts: 'contacts'
+  }
+
+  return props.depth === 0
+    ? (ids[props.block.type] ?? `section-${props.block.id}`)
+    : `section-${props.block.id}`
+})
+
+const isContainer = computed(
+  () => Boolean(LAYOUTS[props.block.type])
+)
+
+const children = computed(
+  () => Array.isArray(props.block.children)
+    ? props.block.children
+    : []
+)
+
+const settings = computed(
+  () => props.siteTheme ? Object.fromEntries(Object.entries(props.block.settings ?? {}).filter(([key]) => !STYLE_KEYS.includes(key) && key !== 'responsive')) : effectiveSettings(props.block.settings, props.device)
+)
+
+const containerStyle = computed(() => {
+  const { columns, narrowColumns, gap } = gridLayoutForDevice(props.block.type, props.siteTheme ? {} : props.block.settings, props.device)
+
+  return {
+    '--nested-columns': String(columns),
+    '--nested-narrow-columns': String(narrowColumns),
+    '--nested-gap': `${gap}px`
+  }
+})
+
+function getBlockStyle(block) {
+  if (props.siteTheme || block.type === 'catalog') return {}
+  const s = settings.value
+
+  const hasMargin = [
+    'marginTop',
+    'marginRight',
+    'marginBottom',
+    'marginLeft'
+  ].some(k => s[k] !== undefined)
+
+  return {
+    ...extraStyles(s),
+    '--block-text-color': s.textColor || undefined,
+
+    fontSize: s.fontSize !== undefined ? `${s.fontSize}px` : undefined,
+
+    backgroundColor: s.backgroundColor || undefined,
+
+    borderRadius: s.borderRadius !== undefined
+      ? `${s.borderRadius}px`
+      : undefined,
+
+    margin: hasMargin
+      ? `${s.marginTop ?? 0}px ${s.marginRight ?? 0}px ${s.marginBottom ?? 0}px ${s.marginLeft ?? 0}px`
+      : undefined,
+  }
+}
+
+function getContentStyle(block) {
+  if (props.siteTheme || block.type === 'catalog') return {}
+  const s = settings.value
+
+  const hasPadding = [
+    'paddingTop',
+    'paddingRight',
+    'paddingBottom',
+    'paddingLeft'
+  ].some(k => s[k] !== undefined)
+
+  if (!hasPadding && s.padding === undefined) {
+    return {}
+  }
+
+  return {
+    padding: `${s.paddingTop ?? s.padding ?? 0}px ${s.paddingRight ?? s.padding ?? 0}px ${s.paddingBottom ?? s.padding ?? 0}px ${s.paddingLeft ?? s.padding ?? 0}px`
+  }
+}
+</script>
+
+<template>
+  <section
+    v-if="!block.hidden"
+    :id="sectionId"
+    :data-render-block="block.id" :data-block-label="block.name || block.type"
+    class="content-section"
+    :class="{
+      'editor-node':editorMode, 'editor-selected':editorMode && selectedId === block.id,
+      'basic-section':['heading','text','image','list','button','divider','table','tabs','contactDirectory','contactMap'].includes(block.type),
+      'hero-section': block.type === 'hero',
+      'services-section': block.type === 'services',
+      'news-section': block.type === 'news',
+      'nested-section': depth > 0
+    }"
+    :style="getBlockStyle(block)"
+  >
+    <div
+      class="container"
+      :style="getContentStyle(block)"
+    >
+      <NavigationCatalog v-if="block.type === 'catalog'" :block="block" :selected-id="selectedId" :editor-mode="editorMode" :editor-view="catalogView">
+        <template #default="{ blocks }">
+          <RecursiveBlockNode v-for="child in blocks" :key="child.id" :block="child" :depth="depth + 2" :device="device" :editor-mode="editorMode" :selected-id="selectedId" :catalog-view="catalogView" site-theme />
+        </template>
+      </NavigationCatalog>
+      <ContentTabs v-else-if="block.type === 'tabs'" :panels="children" :block-id="block.id" :editor-mode="editorMode" :selected-id="selectedId">
+        <template #default="{ panel }">
+          <RecursiveBlockNode
+            :block="panel"
+            :depth="depth + 1"
+            :device="device"
+            :editor-mode="editorMode"
+            :selected-id="selectedId"
+            :site-theme="siteTheme" :catalog-view="catalogView"
+          />
+        </template>
+      </ContentTabs>
+      <div
+        v-else-if="isContainer"
+        class="nested-grid"
+        :style="containerStyle"
+      >
+        <RecursiveBlockNode
+          v-for="child in children"
+          :key="child.id"
+          :block="child"
+          :depth="depth + 1"
+          :device="device" :editor-mode="editorMode" :selected-id="selectedId"
+          :site-theme="siteTheme" :catalog-view="catalogView"
+        />
+      </div>
+
+      <component
+        v-else-if="getBlockDefinition(block.type)"
+        :is="getBlockDefinition(block.type).component"
+        v-bind="getBlockProps({ ...block, settings })"
+      />
+
+      <section
+        v-else
+        class="unknown-block"
+      >
+        <h2>
+          {{ block.settings?.title || block.name || 'Блок' }}
+        </h2>
+
+        <p
+          v-if="block.settings?.description"
+          class="section-description"
+        >
+          {{ block.settings.description }}
+        </p>
+
+        <p class="unknown-block-note">
+          Для типа «{{ block.type }}»
+          ещё не назначен компонент отображения.
+        </p>
+      </section>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.container {
+  box-sizing: border-box;
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.content-section {
+  padding: 24px 0;
+  position:relative;
+  color: var(--block-text-color, inherit);
+  overflow: visible;
+}
+
+.hero-section {
+  background: linear-gradient(110deg, #eaf5fb, #f7fbfd);
+}
+
+.services-section {
+  background: white;
+}
+
+.news-section {
+  background: #eff5f8;
+}
+
+.nested-section {
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.nested-section > .container {
+  width: 100%;
+}
+
+.nested-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--nested-columns),
+    minmax(0, 1fr)
+  );
+  gap: var(--nested-gap);
+  min-width: 0;
+}
+
+ .content-section :deep(h1),
+ .content-section :deep(h2),
+ .content-section :deep(h3),
+ .content-section :deep(p),
+ .content-section :deep(li) { 
+  color:var(--block-text-color,inherit); 
+}
+.basic-section {
+  padding:12px 0;
+}
+.editor-node:hover {
+  outline:1px dashed var(--editor-selected-border);
+  outline-offset:-1px;
+  cursor:pointer;
+}
+.editor-selected {
+  outline:2px solid var(--editor-selected-border);
+  outline-offset:-2px;
+}
+.editor-node::before {
+  content:attr(data-block-label);
+  position:absolute;
+  z-index:20;
+  left:0;top:0;
+  transform:translateY(-100%);
+  background:var(--editor-ink);
+  color:#fff;
+  font:600 10px/1.5 system-ui;
+  padding:3px 8px;
+  border-radius:4px 4px 0 0;
+  opacity:0;
+  pointer-events:none;
+}
+.editor-node:hover::before,.editor-selected::before {
+  opacity:1;
+}
+.unknown-block-note {
+
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .nested-grid {
+    grid-template-columns: repeat(var(--nested-narrow-columns, 1), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .content-section {
+    padding: 28px 0;
+  }
+
+  .basic-section {padding:10px 0;}
+  .nested-section {
+    padding: 0;
+  }
+}
+</style>

@@ -1,0 +1,12 @@
+node_modules
+.output
+.nuxt
+.data
+*.log
+.nuxt-*
+.env
+.env.*
+.git
+*.pem
+*.key
+tests

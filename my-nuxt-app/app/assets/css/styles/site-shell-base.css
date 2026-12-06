@@ -1,0 +1,524 @@
+/* =====================================
+   Общий контейнер
+   ===================================== */
+
+:where(.site-shell) .container {
+  width: min(
+    var(--container-width),
+    calc(100% - 48px)
+  );
+  margin-inline: auto;
+}
+
+/* =====================================
+   Верхняя информационная полоса
+   ===================================== */
+
+:where(.site-shell) .top-bar {
+  background: var(--brand-graphite-dark);
+  color: var(--brand-white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+:where(.site-shell) .top-bar-content {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+:where(.site-shell) .official-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:where(.site-shell) .status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--brand-green);
+}
+
+/* =====================================
+   Шапка сайта
+   ===================================== */
+
+:where(.site-shell) .site-header {
+  position: relative;
+  z-index: 2;
+  background: var(--brand-white);
+}
+
+:where(.site-shell) .header-content {
+  display: flex;
+  min-height: 132px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+:where(.site-shell) .brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+:where(.site-shell) .brand-logo {
+  display: flex;
+  width: 260px;
+  height: 80px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+:where(.site-shell) .brand-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Контактная информация */
+
+:where(.site-shell) .header-contact {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 24px;
+  min-width: 0;
+}
+
+:where(.site-shell) .contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+:where(.site-shell) .contact-label {
+  color: var(--brand-graphite);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+:where(.site-shell) .phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--brand-graphite);
+  font-size: 13px;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+:where(.site-shell) .phone:hover {
+  color: var(--brand-orange-dark);
+}
+
+:where(.site-shell) .phone-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff0e5;
+  color: var(--brand-orange-dark);
+  font-size: 16px;
+}
+
+/* =====================================
+   Основная навигация
+   ===================================== */
+
+:where(.site-shell) .main-nav {
+  position: relative;
+  z-index: 1;
+  background: var(--brand-graphite);
+  color: var(--brand-white);
+}
+
+:where(.site-shell) .nav-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+}
+
+:where(.site-shell) .nav-link {
+  position: relative;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  padding: 0 18px;
+  color: rgb(255 255 255 / 88%);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+:where(.site-shell) .nav-link::after {
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  left: 18px;
+  height: 3px;
+  background: var(--brand-orange);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+:where(.site-shell) .nav-link:hover,
+:where(.site-shell) .nav-link.router-link-exact-active {
+  background: rgb(255 255 255 / 5%);
+  color: var(--brand-white);
+}
+
+:where(.site-shell) .nav-link:hover::after,
+:where(.site-shell) .nav-link.router-link-exact-active::after {
+  transform: scaleX(1);
+}
+
+/* =====================================
+   Основная область страницы
+   ===================================== */
+
+:where(.site-shell) main {
+  min-height: 420px;
+}
+
+/* =====================================
+   Подвал сайта
+   ===================================== */
+
+:where(.site-shell) .site-footer {
+  margin-top: 34px;
+  padding: 30px 0 18px;
+  background: var(--brand-graphite-dark);
+  color: var(--brand-white);
+}
+
+:where(.site-shell) .footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+:where(.site-shell) .footer-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Контактная информация */
+
+:where(.site-shell) .footer-info {
+  min-width: 0;
+}
+
+:where(.site-shell) .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+:where(.site-shell) .footer-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+:where(.site-shell) .footer-brand strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+:where(.site-shell) .footer-brand p {
+  margin: 5px 0 0;
+  color: #c2c7ce;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+:where(.site-shell) .footer-contact {
+  margin-top: 15px;
+}
+
+:where(.site-shell) .footer-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--brand-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:where(.site-shell) .footer-contact p,
+:where(.site-shell) .footer-contact a {
+  margin: 0;
+  color: #c2c7ce;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+:where(.site-shell) .footer-contact a:hover,
+:where(.site-shell) .footer-navigation a:hover,
+:where(.site-shell) .footer-map-link:hover,
+:where(.site-shell) .footer-bottom a:hover {
+  color: var(--brand-orange);
+}
+
+/* Дополнительная ссылка */
+
+:where(.site-shell) .footer-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--brand-orange);
+  background: rgb(255 255 255 / 5%);
+  color: var(--brand-white);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Карта */
+
+:where(.site-shell) .footer-map-section h2,
+:where(.site-shell) .footer-navigation h2 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+:where(.site-shell) .footer-map {
+  width: 100%;
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 4px;
+  background: #e1e4e9;
+}
+
+:where(.site-shell) .footer-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+:where(.site-shell) .footer-map-link {
+  display: inline-block;
+  margin-top: 9px;
+  color: #c2c7ce;
+  font-size: 10px;
+}
+
+/* Навигация в подвале */
+
+:where(.site-shell) .footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+:where(.site-shell) .footer-navigation a {
+  color: #c2c7ce;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Нижняя строка */
+
+:where(.site-shell) .footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+:where(.site-shell) .footer-accent {
+  width: 24px;
+  height: 3px;
+  flex-shrink: 0;
+  background: var(--brand-orange);
+}
+
+:where(.site-shell) .footer-bottom p {
+  flex: 1;
+  margin: 0;
+  color: #c2c7ce;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+:where(.site-shell) .footer-bottom a {
+  color: #c2c7ce;
+  font-size: 10px;
+}
+
+/* =====================================
+   Адаптивность: планшеты
+   ===================================== */
+
+@media (max-width: 1000px) {
+  :where(.site-shell) .header-content {
+    gap: 20px;
+  }
+  :where(.site-shell) .brand-logo {
+    width: 190px;
+    height: 70px;
+  }
+  :where(.site-shell) .header-contact {
+    gap: 14px;
+  }
+  :where(.site-shell) .contact-label,
+  :where(.site-shell) .phone {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Шапка */
+  :where(.site-shell) .header-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  :where(.site-shell) .brand-logo {
+    width: 190px;
+    height: 65px;
+  }
+  :where(.site-shell) .header-contact {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  :where(.site-shell) .contact-label,
+  :where(.site-shell) .phone {
+    font-size: 12px;
+  }
+  /* Навигация */
+  :where(.site-shell) .nav-link {
+    min-height: 50px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+  :where(.site-shell) .nav-link::after {
+    right: 13px;
+    left: 13px;
+  }
+  /* Подвал */
+  :where(.site-shell) .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+  :where(.site-shell) .footer-navigation {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =====================================
+   Адаптивность: телефоны
+   ===================================== */
+
+@media (max-width: 600px) {
+  /* Контейнер */
+  :where(.site-shell) .container {
+    width: calc(100% - 32px);
+  }
+  /* Верхняя полоса */
+  :where(.site-shell) .top-bar-content {
+    min-height: 42px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  /* Шапка */
+  :where(.site-shell) .header-content {
+    gap: 16px;
+  }
+  :where(.site-shell) .brand-logo {
+    width: 170px;
+    height: 58px;
+  }
+  :where(.site-shell) .header-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  :where(.site-shell) .contact-item {
+    gap: 3px;
+  }
+  :where(.site-shell) .contact-label {
+    font-size: 11px;
+  }
+  :where(.site-shell) .phone {
+    font-size: 13px;
+  }
+  /* Навигация */
+  :where(.site-shell) .nav-content {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+  :where(.site-shell) .nav-link {
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  :where(.site-shell) .nav-link::after {
+    right: 12px;
+    left: 12px;
+  }
+  /* Подвал */
+  :where(.site-shell) .footer-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  :where(.site-shell) .footer-navigation {
+    grid-column: auto;
+  }
+  :where(.site-shell) .footer-map {
+    height: 260px;
+  }
+  :where(.site-shell) .footer-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  :where(.site-shell) .footer-bottom p {
+    flex-basis: calc(100% - 36px);
+  }
+}

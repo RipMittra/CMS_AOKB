@@ -1,0 +1,71 @@
+
+/* =====================================
+   Фирменные токены Tailwind CSS 4
+   ===================================== */
+
+@theme {
+  --color-brand-orange: #ff6f15;
+  --color-brand-orange-dark: #d95b00;
+
+  --color-brand-graphite: #313b48;
+  --color-brand-graphite-dark: #252d37;
+
+  --color-brand-green: #0cb433;
+
+  --color-brand-gray: #dbe0e8;
+  --color-brand-gray-light: #f4f5f7;
+  --color-brand-white: #ffffff;
+
+  --font-sans: 'Montserrat', Arial, sans-serif;
+}
+
+/* =====================================
+   CSS-переменные для существующих компонентов
+   ===================================== */
+
+:root {
+  --brand-orange: #ff6f15;
+  --brand-orange-dark: #d95b00;
+
+  --brand-graphite: #313b48;
+  --brand-graphite-dark: #252d37;
+
+  --brand-green: #0cb433;
+
+  --brand-gray: #dbe0e8;
+  --brand-gray-light: #f4f5f7;
+  --brand-white: #ffffff;
+
+  --text-main: #313b48;
+  --text-muted: #737b86;
+  --border-color: #e1e4e9;
+
+  --container-width: 1180px;
+}
+
+/* UI 1.3 — семантические токены редактора АОКБ.
+   Палитра согласована с брендбуком (стр. 6–7); числовые HEX для веба
+   сохраняют ранее принятые значения проекта до сверки с оригиналами. */
+:root {
+  --editor-accent: var(--brand-orange);
+  --editor-accent-hover: var(--brand-orange-dark);
+  --editor-ink: var(--brand-graphite);
+  --editor-ink-soft: #5f6b79;
+  --editor-surface: #ffffff;
+  --editor-canvas: var(--brand-gray-light);
+  --editor-border: var(--brand-gray);
+  --editor-focus: #ff6f15;
+  --editor-selected: #fff4e9;
+  --editor-selected-border: var(--brand-orange);
+  --editor-danger: #a82b26;
+  --editor-radius-sm: 6px;
+  --editor-radius-md: 9px;
+  --editor-radius-lg: 12px;
+  --editor-space-1: 4px;
+  --editor-space-2: 8px;
+  --editor-space-3: 12px;
+  --editor-space-4: 16px;
+  --editor-space-5: 20px;
+  --editor-shadow-menu: 0 10px 28px rgba(37,45,55,.14);
+}
+

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Проверка миграции локального черновика</title>
+<style>body{font:16px system-ui;max-width:900px;margin:32px auto;padding:16px}button,input{margin:12px 0;padding:8px}pre{white-space:pre-wrap}</style>
+<h1>Проверка миграции локального черновика</h1>
+<p>Используется на отдельном тестовом origin. Сначала загрузите JSON главной, затем откройте редактор.</p>
+<label>Исходный JSON <input id="source" type="file" accept=".json"></label>
+<button id="seed">Подготовить старый черновик</button>
+<a href="/builder">Открыть редактор</a>
+<button id="inspect">Проверить хранилище</button>
+<button id="conflict">Проверить конфликт записи</button>
+<button id="damage">Повредить тестовый текущий документ</button>
+<button id="restore">Восстановить тестовый текущий документ</button>
+<pre id="result" role="status"></pre>
+<script type="module">
+import { openDraftDatabase, createDraftDatabase, unpackDraftMedia } from './qa-local-database.js'
+const result = document.querySelector('#result')
+document.querySelector('#conflict').onclick = async () => {
+  const database = createDraftDatabase(await openDraftDatabase())
+  try {
+    const before = await database.read()
+    let code
+    try { await database.save(unpackDraftMedia(before.current.pages, before.assets), before.current.revision - 1) }
+    catch (error) { code = error.code }
+    const after = await database.read()
+    result.textContent = JSON.stringify({ code, unchanged: JSON.stringify(before.current) === JSON.stringify(after.current) })
+  } finally { database.close() }
+}
+async function changeCurrent(transform) {
+  const database = await openDraftDatabase()
+  const transaction = database.transaction('documents', 'readwrite')
+  const store = transaction.objectStore('documents')
+  store.get('current').onsuccess = event => store.put(transform(event.target.result), 'current')
+  transaction.oncomplete = () => { result.textContent = 'Тестовый документ изменён'; database.close() }
+}
+document.querySelector('#damage').onclick = () => changeCurrent(current => {
+  sessionStorage.setItem('qa-current-before-damage', JSON.stringify(current))
+  return { ...current, pages: [{ broken: true }] }
+})
+document.querySelector('#restore').onclick = () => {
+  const saved = sessionStorage.getItem('qa-current-before-damage')
+  if (!saved) { result.textContent = 'Нет тестового снимка для восстановления'; return }
+  changeCurrent(() => JSON.parse(saved))
+}
+document.querySelector('#seed').onclick = async () => {
+  try {
+    const input = document.querySelector('#source').files[0]
+    if (!input) throw new Error('Выберите JSON')
+    const documentData = JSON.parse(await input.text())
+    function legacy(block) {
+      const { data, style, responsive, children, ...rest } = block
+      return { ...rest, settings: { ...data, ...style, responsive: responsive ?? {} },
+        ...(children ? { children: children.map(legacy) } : {}) }
+    }
+    const pages = [{ id: 'home', title: 'Главная', blocks: documentData.blocks.map(legacy) }]
+    localStorage.setItem('aokb-pages-v1', JSON.stringify(pages))
+    localStorage.setItem('aokb-current-page', 'home')
+    result.textContent = `Старый черновик подготовлен. Блоков: ${pages[0].blocks.length}`
+  } catch (error) { result.textContent = error.message }
+}
+document.querySelector('#inspect').onclick = () => {
+  const request = indexedDB.open('aokb-builder-drafts', 1)
+  request.onsuccess = () => {
+    const database = request.result
+    if (!database.objectStoreNames.contains('documents')) {
+      result.textContent = 'Хранилище ещё не создано редактором'
+      database.close()
+      return
+    }
+    const transaction = database.transaction(['documents', 'media'], 'readonly')
+    const docs = transaction.objectStore('documents').getAll()
+    const keys = transaction.objectStore('documents').getAllKeys()
+    const media = transaction.objectStore('media').getAll()
+    transaction.oncomplete = () => {
+      result.textContent = JSON.stringify({
+        legacyCharacters: localStorage.getItem('aokb-pages-v1')?.length,
+        legacyBackupExists: localStorage.getItem('aokb-pages-v1-backup-before-v2') !== null,
+        documents: keys.result.map((key, index) => ({ key, revision: docs.result[index].revision,
+          characters: JSON.stringify(docs.result[index]).length, pages: docs.result[index].pages.length })),
+        mediaCount: media.result.length,
+        mediaCharacters: media.result.map(asset => asset.length),
+      }, null, 2)
+      database.close()
+    }
+  }
+  request.onerror = () => { result.textContent = request.error.message }
+}
+</script>
+</html>

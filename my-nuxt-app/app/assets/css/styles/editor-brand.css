@@ -1,0 +1,278 @@
+.builder-page {
+  --editor-control-height: 36px;
+  --editor-control-font: 12px;
+  font-family: Montserrat, system-ui, sans-serif;
+  color: var(--editor-ink);
+}
+
+.builder-page :is(button, input, select, textarea) { font-family: inherit; }
+.builder-page :focus-visible {
+  outline: 2px solid var(--editor-focus);
+  outline-offset: 2px;
+}
+
+/* Keep scrollbars quiet until the scroll area is used. */
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+) {
+  scrollbar-width:thin;
+  scrollbar-color:transparent transparent;
+  scrollbar-gutter:stable;
+}
+
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+):hover,
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+):focus-within {
+  scrollbar-color:var(--editor-accent) transparent;
+}
+
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+)::-webkit-scrollbar { width:8px; height:8px; }
+
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+)::-webkit-scrollbar-track { background:transparent; }
+
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+)::-webkit-scrollbar-thumb { border-radius:999px; background:transparent; }
+
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+):hover::-webkit-scrollbar-thumb,
+:where(
+  .builder-page .sidebar,
+  .builder-page .navigator-content,
+  .builder-page .page-canvas-scroll,
+  .builder-page .selection-path,
+  .builder-page .insert-results,
+  .builder-page .media-grid,
+  .builder-page .comparison pre,
+  .builder-page dialog,
+  .site-shell .nav-content,
+  .site-shell .footer-phone-list,
+  .site-shell .news-carousel,
+  .site-shell .catalog-menu ul,
+  .site-shell .table-scroll,
+  :is(html:has(.builder-page), html:has(.site-shell))
+):focus-within::-webkit-scrollbar-thumb { background:var(--editor-accent); }
+
+@media (pointer:coarse) {
+  :where(
+    .builder-page .sidebar,
+    .builder-page .navigator-content,
+    .builder-page .page-canvas-scroll,
+    .builder-page .selection-path,
+    .builder-page .insert-results,
+    .builder-page .media-grid,
+    .builder-page .comparison pre,
+    .builder-page dialog,
+    .site-shell .nav-content,
+    .site-shell .footer-phone-list,
+    .site-shell .news-carousel,
+    .site-shell .catalog-menu ul,
+    .site-shell .table-scroll,
+    :is(html:has(.builder-page), html:has(.site-shell))
+  ) { scrollbar-color:var(--editor-accent) transparent; }
+  :where(
+    .builder-page .sidebar,
+    .builder-page .navigator-content,
+    .builder-page .page-canvas-scroll,
+    .builder-page .selection-path,
+    .builder-page .insert-results,
+    .builder-page .media-grid,
+    .builder-page .comparison pre,
+    .builder-page dialog,
+    .site-shell .nav-content,
+    .site-shell .footer-phone-list,
+    .site-shell .news-carousel,
+    .site-shell .catalog-menu ul,
+    .site-shell .table-scroll,
+    :is(html:has(.builder-page), html:has(.site-shell))
+  )::-webkit-scrollbar-thumb { background:var(--editor-accent); }
+}
+
+/* The editor keeps neutral scrollbars; the public site uses the brand accent above. */
+:where(.builder-page) :is(
+  .sidebar,
+  .navigator-content,
+  .page-canvas-scroll,
+  .selection-path,
+  .insert-results,
+  .media-grid,
+  .comparison pre,
+  dialog
+):is(:hover, :focus-within) { scrollbar-color:var(--editor-border) transparent; }
+
+:where(.builder-page) :is(
+  .sidebar,
+  .navigator-content,
+  .page-canvas-scroll,
+  .selection-path,
+  .insert-results,
+  .media-grid,
+  .comparison pre,
+  dialog
+):is(:hover, :focus-within)::-webkit-scrollbar-thumb { background:var(--editor-border); }
+
+html:has(.builder-page):is(:hover, :focus-within) { scrollbar-color:var(--editor-border) transparent; }
+html:has(.builder-page):is(:hover, :focus-within)::-webkit-scrollbar-thumb { background:var(--editor-border); }
+
+@media (pointer:coarse) {
+  :where(.builder-page) :is(
+    .sidebar,
+    .navigator-content,
+    .page-canvas-scroll,
+    .selection-path,
+    .insert-results,
+    .media-grid,
+    .comparison pre,
+    dialog
+  ) { scrollbar-color:var(--editor-border) transparent; }
+  :where(.builder-page) :is(
+    .sidebar,
+    .navigator-content,
+    .page-canvas-scroll,
+    .selection-path,
+    .insert-results,
+    .media-grid,
+    .comparison pre,
+    dialog
+  )::-webkit-scrollbar-thumb { background:var(--editor-border); }
+  html:has(.builder-page) { scrollbar-color:var(--editor-border) transparent; }
+  html:has(.builder-page)::-webkit-scrollbar-thumb { background:var(--editor-border); }
+}
+
+.builder-page .editor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--editor-space-1);
+  min-height: var(--editor-control-height);
+  padding: 6px var(--editor-space-2);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--editor-radius-sm);
+  background: var(--editor-surface);
+  color: var(--editor-ink);
+  font-size: var(--editor-control-font);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.builder-page .editor-button:hover:not(:disabled) { background: var(--editor-canvas); }
+.builder-page .editor-button[aria-pressed="true"],
+.builder-page .editor-button[aria-current="true"] {
+  background: var(--editor-selected);
+  border-color: var(--editor-selected-border);
+}
+.builder-page .editor-button:disabled { opacity: .5; cursor: not-allowed; }
+.builder-page .editor-button--primary { background: var(--editor-accent); border-color: var(--editor-accent); color: #252d37; }
+.builder-page .editor-button--primary:hover:not(:disabled) { background: #ff984f; }
+.builder-page .editor-button--quiet { background: transparent; border-color: transparent; }
+.builder-page .editor-button--danger { color: var(--editor-danger); }
+.builder-page .editor-button--compact { min-height: 28px; padding: 3px 6px; }
+.builder-page .editor-button--icon { min-width: 28px; }
+.builder-page .editor-button svg { flex-shrink: 0; }
+.builder-page .editor-file-action:focus-within { outline: 2px solid var(--editor-focus); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+  .builder-page .editor-button { min-height: 36px; }
+  .builder-page .editor-button--icon { min-width: 36px; }
+}

@@ -1,0 +1,479 @@
+/* Public shell adapted from aokb_frontend.zip. All rules stay outside the editor. */
+
+.site-shell .skip-link {
+  position: absolute;
+  top: -90px;
+  left: 20px;
+  padding: 14px;
+  background: #fff;
+  color: #313b48;
+  z-index: 100;
+  border: 2px solid #ff6f15;
+  border-radius: 6px
+}
+
+.site-shell .skip-link:focus {
+  top: 12px
+}
+
+.site-shell :is(a,button):focus-visible {
+  outline: 3px solid #ff6f15;
+  outline-offset: 4px
+}
+
+.site-shell address {
+  font-style: normal
+}
+
+.site-shell .accessibility-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  background: none;
+  border: 0;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  text-align: left
+}
+
+.site-shell .accessibility-toggle span {
+  font-size: 17px;
+  font-weight: 700
+}
+
+.site-shell .accessibility-toggle:hover {
+  color: #ffb586
+}
+
+.site-shell .contact-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6b79
+}
+
+.site-shell .phone {
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none
+}
+
+.site-shell .phone:hover {
+  color: #ff6f15
+}
+
+.site-shell .navigation-inner {
+  position: relative
+}
+
+.site-shell .nav-content {
+  gap: 0;
+  flex-wrap: nowrap;
+  justify-content: space-between
+}
+
+.site-shell .nav-link {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 0 14px;
+  text-decoration: none;
+  cursor: pointer;
+  color: #fff;
+  gap: 9px
+}
+
+.site-shell .nav-link:hover,.site-shell .nav-link[aria-expanded=true] {
+  background: #424d5b
+}
+
+.site-shell .nav-link[aria-expanded=true]::after {
+  transform: scaleX(1)
+}
+
+.site-shell .paid-services {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 8px 12px;
+  padding: 10px 16px;
+  border-radius: 5px;
+  background: #ff6f15;
+  color: #252d37;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap
+}
+
+.site-shell .paid-services:hover {
+  background: #ff984f
+}
+
+.site-shell .mobile-menu-toggle {
+  display: none
+}
+
+.site-shell .navigation-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  color: #313b48;
+  border: 1px solid #dbe0e8;
+  border-top: 3px solid #ff6f15;
+  box-shadow: 0 16px 32px #252d3726;
+  border-radius: 0 0 12px 12px;
+  padding: 24px
+}
+
+.site-shell .navigation-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px
+}
+
+.site-shell .navigation-panel h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700
+}
+
+.site-shell .navigation-close {
+  border: 1px solid #dbe0e8;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+  background: #f4f5f7;
+  cursor: pointer
+}
+
+.site-shell .navigation-panel-body {
+  display: grid;
+  grid-template-columns: minmax(190px,1fr) 2fr;
+  gap: 28px
+}
+
+.site-shell .navigation-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid #dbe0e8;
+  padding-right: 24px
+}
+
+.site-shell .navigation-categories button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  background: #f4f5f7;
+  padding: 15px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer
+}
+
+.site-shell .navigation-categories button[aria-pressed=true] {
+  background: #fff0e5;
+  color: #313b48;
+  font-weight: 700
+}
+
+.site-shell .navigation-destinations {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px
+}
+
+.site-shell .navigation-destinations h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #5f6b79;
+  margin: 0 0 8px
+}
+
+.site-shell .navigation-destinations a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #313b48;
+  font-size: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f3;
+  text-decoration: none
+}
+
+.site-shell .navigation-destinations a:hover,.site-shell .navigation-overview:hover {
+  color: #a74400
+}
+
+.site-shell .navigation-overview {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #313b48
+}
+
+.site-shell .footer-main {
+  grid-template-columns: 1.1fr .7fr 1.2fr;
+  gap: 40px
+}
+
+.site-shell .site-footer {
+  padding-top: 40px
+}
+
+.site-shell .footer-brand strong {
+  font-size: 17px;
+  line-height: 1.5
+}
+
+.site-shell .footer-brand p,.site-shell .footer-contact p,.site-shell .footer-contact a,.site-shell .footer-navigation a {
+  font-size: 13px
+}
+
+.site-shell .footer-label {
+  font-size: 12px;
+  color: #fff
+}
+
+.site-shell .footer-navigation h2,.site-shell .footer-map-section h2 {
+  font-size: 16px;
+  margin-bottom: 14px
+}
+
+.site-shell .footer-map {
+  height: 260px;
+  border-radius: 8px
+}
+
+.site-shell .footer-map-link,.site-shell .footer-bottom :is(p,a) {
+  font-size: 12px
+}
+
+.site-shell.accessible-mode {
+  --brand-graphite: #000;
+  --brand-graphite-dark: #000;
+  --text-main: #000;
+  --text-muted: #222;
+  font-size: 20px;
+  line-height: 1.8
+}
+
+.site-shell.accessible-mode #site-content :is(p,li,a,td,th,label) {
+  font-size: 20px!important;
+  line-height: 1.8!important;
+  color: #000!important;
+  background-color: #fff!important
+}
+
+.site-shell.accessible-mode #site-content :is(h1,h2,h3,h4,h5,h6) {
+  color: #000!important;
+  background-color: #fff!important;
+  line-height: 1.5!important
+}
+
+.site-shell.accessible-mode :is(.nav-link,.phone,.contact-label,.footer-contact p,.footer-contact a,.footer-label,.footer-navigation a,.footer-bottom p,.footer-bottom a,.accessibility-toggle) {
+  font-size: 18px;
+  white-space: normal
+}
+
+.site-shell.accessible-mode .header-contact,.site-shell.accessible-mode .header-content,.site-shell.accessible-mode .nav-content {
+  flex-wrap: wrap
+}
+
+@media(max-width:1100px) {
+  .site-shell .header-content {
+    gap: 20px
+  }
+  .site-shell .brand-logo {
+    width: 210px
+  }
+  .site-shell .header-contact {
+    gap: 16px
+  }
+  .site-shell .phone {
+    font-size: 12px
+  }
+  .site-shell .contact-label {
+    font-size: 11px
+  }
+  .site-shell .nav-link {
+    padding: 0 9px;
+    font-size: 12px
+  }
+  .site-shell .paid-services {
+    font-size: 12px;
+    padding: 10px
+  }
+  .site-shell .footer-main {
+    gap: 24px
+  }
+}
+
+@media(max-width:800px) {
+  .site-shell .header-contact {
+    justify-content: space-between;
+    flex-wrap: wrap
+  }
+  .site-shell .phone {
+    font-size: 14px
+  }
+  .site-shell .contact-label {
+    font-size: 12px
+  }
+  .site-shell .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer
+  }
+  .site-shell .nav-content {
+    display: none;
+    flex-direction: column;
+    padding-bottom: 14px
+  }
+  .site-shell .nav-content.is-open {
+    display: flex
+  }
+  .site-shell .nav-link {
+    font-size: 15px;
+    justify-content: space-between;
+    min-height: 48px
+  }
+  .site-shell .paid-services {
+    margin: 8px 0 0;
+    min-height: 44px;
+    font-size: 14px
+  }
+  .site-shell .navigation-panel {
+    position: relative;
+    padding: 18px;
+    margin-bottom: 18px
+  }
+  .site-shell .footer-main {
+    grid-template-columns: 1fr 1fr
+  }
+  .site-shell .footer-navigation {
+    grid-column: auto
+  }
+  .site-shell .footer-map-section {
+    grid-column: 1/-1
+  }
+  .site-shell .footer-map {
+    height: 230px
+  }
+}
+
+@media(max-width:500px) {
+  .site-shell .top-bar-content {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px
+  }
+  .site-shell .official-label {
+    font-size: 10px
+  }
+  .site-shell .accessibility-toggle {
+    font-size: 10px;
+    gap: 5px
+  }
+  .site-shell .accessibility-toggle span {
+    font-size: 14px
+  }
+  .site-shell .header-content {
+    padding: 18px 0;
+    gap: 16px
+  }
+  .site-shell .brand-logo {
+    width: 215px;
+    height: 65px
+  }
+  .site-shell .header-contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px
+  }
+  .site-shell .contact-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%
+  }
+  .site-shell .contact-label {
+    font-size: 11px
+  }
+  .site-shell .phone {
+    font-size: 12px
+  }
+  .site-shell .phone-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 14px
+  }
+  .site-shell .navigation-panel-body {
+    grid-template-columns: 1fr;
+    gap: 18px
+  }
+  .site-shell .navigation-categories {
+    border-right: 0;
+    padding-right: 0;
+    flex-direction: row;
+    flex-wrap: wrap
+  }
+  .site-shell .navigation-categories button {
+    padding: 10px;
+    font-size: 12px
+  }
+  .site-shell .navigation-panel h2 {
+    font-size: 20px
+  }
+  .site-shell .navigation-destinations a {
+    font-size: 13px
+  }
+  .site-shell .footer-main {
+    grid-template-columns: 1fr;
+    gap: 30px
+  }
+  .site-shell .footer-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+  .site-shell .footer-navigation h2 {
+    grid-column: 1/-1
+  }
+  .site-shell .footer-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap
+  }
+  .site-shell .footer-bottom p {
+    flex-basis: 80%
+  }
+  .site-shell .footer-bottom a {
+    margin-left: 36px
+  }
+}

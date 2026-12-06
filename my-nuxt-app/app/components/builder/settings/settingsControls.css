@@ -1,0 +1,160 @@
+:where(.builder-page) .settings h2,:where(.builder-page) .settings h3,:where(.builder-page) .settings h4,:where(.builder-page) .settings strong {
+  color: var(--aokb-ink);
+}
+
+:where(.builder-page) .settings .settings-tab-panel {
+  min-width: 0;
+}
+
+:where(.builder-page) .settings .settings-tab-panel:focus {
+  outline: none;
+}
+
+:where(.builder-page) .settings .settings-tab-panel:focus-visible {
+  outline: 2px solid var(--aokb-accent);
+  outline-offset: 2px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--aokb-line);
+  border-radius: 7px;
+  color: var(--aokb-ink);
+  background: #fff;
+  font-family: inherit;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(input,textarea,select):focus-visible {
+  outline: 2px solid var(--aokb-accent);
+  outline-offset: 1px;
+  border-color: var(--aokb-accent);
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(input,textarea,select):disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+:where(.builder-page) .settings .settings-tab-panel label {
+  color: var(--aokb-ink);
+  line-height: 1.4;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(p,small) {
+  overflow-wrap: anywhere;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(button) {
+  font-family: inherit;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(button):focus-visible {
+  outline: 2px solid var(--aokb-accent);
+  outline-offset: 2px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(button):disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.tile-editor,.stat-editor) {
+  border-color: var(--aokb-line);
+  border-radius: 9px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.add,.add-button,.add-item) {
+  color: var(--aokb-ink);
+  border-color: var(--aokb-accent);
+  background: var(--editor-selected,#fff4e9);
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.remove-button,.remove-item) {
+  color: #a52b22;
+}
+
+:where(.builder-page) .settings .settings-tab-panel input[type=color] {
+  min-height: 36px;
+  cursor: pointer;
+}
+
+:where(.builder-page) .settings .settings-tab-panel input[type=checkbox] {
+  accent-color: var(--aokb-accent);
+}
+
+:where(.builder-page) .settings .settings-tab-panel textarea {
+  resize: vertical;
+}
+
+/* UI 1.9: формы и карточки используют общие токены; не затрагиваем публичный сайт. */
+
+:where(.builder-page) .settings .settings-tab-panel :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {
+  min-height: 36px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel textarea {
+  min-height: 72px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.tile-editor,.stat-editor) {
+  background: var(--editor-surface,#fff);
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.add,.add-button,.add-item):hover:not(:disabled) {
+  background: var(--editor-selected,#fff4e9);
+}
+
+/* Shared settings controls; scoped to builder only, never the public page. */
+
+:where(.builder-page) .settings .settings-tab-panel :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  width: 100%;
+  min-height: 36px;
+  padding: 9px 10px;
+  border-color: var(--aokb-control-border);
+  border-radius: var(--aokb-field-radius);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+:where(.builder-page) .settings .settings-tab-panel input[type="color"] {
+  width: 48px;
+  min-width: 44px;
+  padding: 3px;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(label) {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.add-item, .add, .add-button) {
+  border: 1px solid var(--aokb-accent);
+  border-radius: var(--aokb-field-radius);
+  background: var(--aokb-accent-soft);
+  color: var(--aokb-ink);
+  font-weight: 600;
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.remove-item, .remove-button) {
+  border: 1px solid var(--aokb-danger-line);
+  border-radius: var(--aokb-field-radius);
+  background: #fff;
+  color: var(--aokb-danger);
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.add-item, .add, .add-button, .remove-item, .remove-button):hover:not(:disabled) {
+  filter: brightness(.97);
+}
+
+:where(.builder-page) .settings .settings-tab-panel :is(.employee-editor-heading) {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  :where(.builder-page) .settings .settings-tab-panel .colors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

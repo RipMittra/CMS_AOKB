@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинская организация</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #233746;
+            background: #f4f8fa;
+        }
+
+        header {
+            padding: 24px 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #dce7ec;
+        }
+
+        .logo {
+            color: #167c80;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: #233746;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #167c80;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            padding: 48px;
+            background: #ffffff;
+            border-radius: 16px;
+        }
+
+        .hero h1 {
+            max-width: 700px;
+            color: #12696e;
+            font-size: 36px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .card {
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #dce7ec;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            color: #167c80;
+            font-size: 20px;
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            color: #647985;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 28px 22px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Медицинская организация</div>
+
+        <nav aria-label="Основная навигация">
+            <a href="/">Главная</a>
+            <a href="#about">О нас</a>
+            <a href="#doctors">Врачи</a>
+            <a href="#news">Новости</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <h1>Здоровье и забота о каждом пациенте</h1>
+            <p>
+                Добро пожаловать на сайт медицинской организации.
+                Здесь вы сможете узнать о наших специалистах,
+                подразделениях, новостях и режиме работы.
+            </p>
+        </section>
+
+        <section class="sections" aria-label="Разделы сайта">
+            <article class="card" id="doctors">
+                <h2>Наши специалисты</h2>
+                <p>Информация о врачах, их квалификации и направлениях работы.</p>
+            </article>
+
+            <article class="card" id="news">
+                <h2>Новости</h2>
+                <p>Актуальные события и объявления медицинской организации.</p>
+            </article>
+
+            <article class="card" id="contacts">
+                <h2>Контакты</h2>
+                <p>Адрес, телефоны и информация для посетителей.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        © Медицинская организация
+    </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* UI 1.9.4 — overflow, focus and reduced-motion hardening. */
+
+.builder-page .settings,
+.builder-page .settings .settings-tab-panel,
+.builder-page .settings .settings-tab-panel > * {
+  min-width: 0;
+}
+
+.builder-page .settings .settings-tab-panel :is(.aokb-item-group,.aokb-item-body) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.builder-page .settings .settings-tab-panel :is(input,textarea,select) {
+  max-width: 100%;
+}
+
+.builder-page .settings .settings-tab-panel :is(input[type="checkbox"],input[type="radio"]) {
+  width: auto;
+  min-height: auto;
+  padding: 0;
+}
+
+.builder-page .settings .settings-tab-panel :is(input[type="color"]) {
+  width: 48px;
+  min-width: 44px;
+}
+
+.builder-page .settings .settings-tab-panel :is(button,summary) {
+  touch-action: manipulation;
+}
+
+.builder-page .settings .settings-tab-panel :is(.aokb-item-summary,.aokb-settings-group-title) {
+  overflow-wrap: break-word;
+}
+
+.builder-page .settings .settings-tab-panel :is(.aokb-item-summary,button):focus-visible {
+  outline: 2px solid var(--aokb-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-page .settings *, .builder-page .settings *::before, .builder-page .settings *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

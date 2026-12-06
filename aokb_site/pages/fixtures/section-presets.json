@@ -1,0 +1,3264 @@
+[
+  {
+    "id": "centers",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "centers-1",
+          "type": "heading",
+          "name": "Центры",
+          "data": {
+            "text": "Центры",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "centers-2",
+          "type": "catalog",
+          "name": "Центры",
+          "data": {
+            "title": "Центры",
+            "descriptionLabel": "О центре",
+            "collectionLabel": "Отделения и подразделения",
+            "preset": "centers",
+            "source": "inline",
+            "formatVersion": 1,
+            "searchable": true
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "centers-3",
+              "type": "catalogEntry",
+              "name": "Перинатальный центр",
+              "data": {
+                "title": "Перинатальный центр",
+                "unitSummary": "Специализированная помощь женщинам при беременности, в родах и после родов, а также новорождённым и недоношенным детям."
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "centers-4",
+                  "type": "text",
+                  "name": "О центре",
+                  "data": {
+                    "title": "О центре",
+                    "description": "Центр оказывает помощь женщинам с высоким перинатальным риском, в том числе с сердечно-сосудистой патологией, и детям с низкой и экстремально низкой массой тела. На его базе работают кафедры акушерства и гинекологии, неонатологии АГМА."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "centers-5",
+                  "type": "text",
+                  "name": "Направления работы",
+                  "data": {
+                    "title": "Направления работы",
+                    "description": "В акушерстве применяются технологии наблюдения за матерью и плодом, подходы к родам с участием семьи и регионарное обезболивание. В неонатологии используются технологии выхаживания недоношенных детей."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "centers-6",
+                  "type": "text",
+                  "name": "Руководитель",
+                  "data": {
+                    "title": "Руководитель",
+                    "description": "На странице центра указана Николаева Елена Владимировна, заместитель главного врача АОКБ по акушерско-гинекологической помощи."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "centers-7",
+                  "type": "button",
+                  "name": "Информация на официальном сайте",
+                  "data": {
+                    "text": "Информация на официальном сайте",
+                    "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "centers-8",
+                  "type": "catalogDetail",
+                  "name": "Акушерское отделение",
+                  "data": {
+                    "title": "Акушерское отделение",
+                    "unitSummary": "Обследование беременных по показаниям и помощь женщинам в послеродовом и послеоперационном периодах.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-9",
+                      "type": "text",
+                      "name": "Направления работы",
+                      "data": {
+                        "title": "Направления работы",
+                        "description": "Отделение принимает женщин из Амурской области и Благовещенска по показаниям. При обследовании беременных уточняют предварительный диагноз и определяют дальнейшую тактику. Оказывается стационарная помощь по акушерству и гинекологии, проводится обследование после родов и операций, при гинекологических заболеваниях и доброкачественных диффузных изменениях молочных желёз."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-10",
+                      "type": "text",
+                      "name": "Задачи и функции",
+                      "data": {
+                        "title": "Задачи и функции",
+                        "description": "В работе используются современные технологии родов, семейно ориентированный подход и регионарное обезболивание. Внедряются методы диагностики и лечения послеродовых заболеваний и профильные клинические рекомендации. Матерей консультируют по грудному вскармливанию, восстановлению после родов и профилактике осложнений после выписки."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-11",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указана Кондратенко Алла Александровна, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-12",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-13",
+                            "name": "Кондратенко Алла Александровна",
+                            "position": "Заведующий акушерским отделением - врач - акушер - гинеколог",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/ba5b713b5590c173f6bd.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kondratenko-alla-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-14",
+                            "name": "Кушнарёв Артур Владимирович",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0a473d618f8092ad85b9.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kushnaryev-artur-vladimirovich/"
+                          },
+                          {
+                            "id": "centers-15",
+                            "name": "Лушникова Анастасия Павловна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b86e52bb8f7f256ebdda.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/lushnikova-anastasiya-pavlovna/"
+                          },
+                          {
+                            "id": "centers-16",
+                            "name": "Голубцова Оксана Владимировна",
+                            "position": "Старшая акушерка",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/9adb5cce491136c77864.png",
+                            "linkUrl": "https://aokb28.su/specialists/golubtsova-oksana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-17",
+                            "name": "Васина Оксана Юрьевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/cc0cd4ddd1214196c9c5.png",
+                            "linkUrl": "https://aokb28.su/specialists/vasina-oksana-yurevna/"
+                          },
+                          {
+                            "id": "centers-18",
+                            "name": "Казак Татьяна Владимировна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2838cbb4ea7ac5bd7ff7.png",
+                            "linkUrl": "https://aokb28.su/specialists/kazak-tatyana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-19",
+                            "name": "Рябухина Светлана Александровна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/1ba061b92b20fef4a2bc.png",
+                            "linkUrl": "https://aokb28.su/specialists/ryabukhina-svetlana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-20",
+                            "name": "Саливон Олеся Николаевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/54694f8c88d432eb4504.png",
+                            "linkUrl": "https://aokb28.su/specialists/salivon-olesya-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-21",
+                            "name": "Владыкина Анна Борисовна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/ff9fe5a0732359dac151.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/vladykina-anna-borisovna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-22",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-otdelenie/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-23",
+                  "type": "catalogDetail",
+                  "name": "Акушерский дистанционный консультативный центр",
+                  "data": {
+                    "title": "Акушерский дистанционный консультативный центр",
+                    "unitSummary": "На официальной странице опубликованы режим работы, сведения о руководителе и сотрудниках.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-24",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указан Филатов Сергей Алексеевич, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-25",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-26",
+                            "name": "Филатов Сергей Алексеевич",
+                            "position": "Заведующий акушерским дистанционным консультативным центром-врач - акушер - гинеколог",
+                            "department": "Акушерский дистанционный консультативный центр",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/cc49d355206a832ce123.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/filatov-sergey-alekseevich/"
+                          },
+                          {
+                            "id": "centers-27",
+                            "name": "Менгилева Ольга Сергеевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерский дистанционный консультативный центр",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/mengileva-olga-sergeevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-28",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskiy-distantsionnyy-konsultativnyy-tsentr/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-29",
+                  "type": "catalogDetail",
+                  "name": "Акушерское отделение патологии беременности",
+                  "data": {
+                    "title": "Акушерское отделение патологии беременности",
+                    "unitSummary": "Консультативная, диагностическая и лечебная помощь при осложнённой беременности и нарушениях репродуктивной функции.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-30",
+                      "type": "text",
+                      "name": "История",
+                      "data": {
+                        "title": "История",
+                        "description": "Отделение создано при областном роддоме в 1967 году на 25 коек под руководством заслуженного врача РСФСР Королевой М.С. В 1972 году расширено до 45 коек со специализацией на сердечно-сосудистой патологии беременных. Внедрялись исследования кетостероидов, эстрогенов и плацентарных гормонов."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-31",
+                      "type": "text",
+                      "name": "Помощь пациенткам",
+                      "data": {
+                        "title": "Помощь пациенткам",
+                        "description": "Проводятся врачебные консилиумы при осложнениях беременности, экстрагенитальных заболеваниях, хромосомной и генетической патологии, пороках развития плода. Выполняются подготовка к естественным родам, кесарево сечение по показаниям и лечение угрожающих преждевременных родов."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-32",
+                      "type": "text",
+                      "name": "Задачи и функции",
+                      "data": {
+                        "title": "Задачи и функции",
+                        "description": "Отделение обеспечивает наблюдение и своевременную помощь, оценку качества лечения, экспертизу временной нетрудоспособности и выдачу листков по беременности и родам. Ведутся статистика, регистры и отчётность, анализ использования коек и выполнения государственного задания. Организуются повышение квалификации персонала и противоэпидемические мероприятия. На источнике приведены приказ №1130н и клинические рекомендации."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-33",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указана Фёдорова Ольга Владимировна, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-34",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-35",
+                            "name": "Кора Валентина Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/4013407a712f62d1d341.png",
+                            "linkUrl": "https://aokb28.su/specialists/kora-valentina-sergeevna/"
+                          },
+                          {
+                            "id": "centers-36",
+                            "name": "Роговченко Дарья Андреевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/rogovchenko-darya-andreevna/"
+                          },
+                          {
+                            "id": "centers-37",
+                            "name": "Кутько Яна Сергеевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2df92d8503aa2f17ff04.png",
+                            "linkUrl": "https://aokb28.su/specialists/kutko-yana-sergeevna/"
+                          },
+                          {
+                            "id": "centers-38",
+                            "name": "Рыжова Анастасия Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/aa424b318a126e3b5e70.png",
+                            "linkUrl": "https://aokb28.su/specialists/ryzhova-anastasiya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-39",
+                            "name": "Лебедева Кристина Евгеньевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2a2a3090000f0e168e45.png",
+                            "linkUrl": "https://aokb28.su/specialists/lebedeva-kristina-evgenevna/"
+                          },
+                          {
+                            "id": "centers-40",
+                            "name": "Кузнецова Яна Александровна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/4aaf791483693fca8ca2.png",
+                            "linkUrl": "https://aokb28.su/specialists/kuznetsova-yana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-41",
+                            "name": "Шапкарина Сусанна Гагиковна",
+                            "position": "Медицинская сестра процедурной",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/a37b76a6ea4eb88966b8.png",
+                            "linkUrl": "https://aokb28.su/specialists/shapkarina-susanna-gagikovna/"
+                          },
+                          {
+                            "id": "centers-42",
+                            "name": "Хелемендик Диана Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/khelemendik-diana-sergeevna/"
+                          },
+                          {
+                            "id": "centers-43",
+                            "name": "Перевалова Кристина Робертовна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/9baf09a88da13784a1e3.png",
+                            "linkUrl": "https://aokb28.su/specialists/perevalova-kristina-robertovna/"
+                          },
+                          {
+                            "id": "centers-44",
+                            "name": "Пиралиева Карина Магамедовна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/164359d7f40a341e14ad.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/piralieva-karina-magamedovna/"
+                          },
+                          {
+                            "id": "centers-45",
+                            "name": "Сенаторова Анна Ивановна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/senatorova-anna-ivanovna/"
+                          },
+                          {
+                            "id": "centers-46",
+                            "name": "Свириденко Валерия Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/cad02232a9e1f84df1ba.png",
+                            "linkUrl": "https://aokb28.su/specialists/sviridenko-valeriya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-47",
+                            "name": "Крючкова Жанна Александровна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/21513bae683595f2148d.png",
+                            "linkUrl": "https://aokb28.su/specialists/kryuchkova-zhanna-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-48",
+                            "name": "Книга Алина Николаевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/a056761f5482de457edd.png",
+                            "linkUrl": "https://aokb28.su/specialists/kniga-alina-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-49",
+                            "name": "Ежова Екатерина Константиновна",
+                            "position": "Акушерка",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/ezhova-ekaterina-konstantinovna/"
+                          },
+                          {
+                            "id": "centers-50",
+                            "name": "Бородулина Мария Петровна",
+                            "position": "Старшая акушерка акушерского отделения патологии беременности акушерского стационара",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/912f8c103b8e859861c9.png",
+                            "linkUrl": "https://aokb28.su/specialists/borodulina-mariya-petrovna/"
+                          },
+                          {
+                            "id": "centers-51",
+                            "name": "Фёдорова Ольга Владимировна",
+                            "position": "Заведующий отделением патологии беременности - врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/de8e522e257297391d42.png",
+                            "linkUrl": "https://aokb28.su/specialists/fyedorova-olga-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-52",
+                            "name": "Пестерева Екатерина Валерьевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/pestereva-ekaterina-valerevna/"
+                          },
+                          {
+                            "id": "centers-53",
+                            "name": "Овсянкина Татьяна Валерьевна",
+                            "position": "Врач - терапевт",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2c75dfffaa2299a10155.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/ovsyankina-tatyana-valerevna/"
+                          },
+                          {
+                            "id": "centers-54",
+                            "name": "Молодянова Анастасия Сергеевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/9f52ef486b3a4a1a8a0a.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/molodyanova-anastasiya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-55",
+                            "name": "Маляр Светлана Александровна",
+                            "position": "Врач - терапевт",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/463132c4cd3287593e28.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/malyar-svetlana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-56",
+                            "name": "Малкова Ольга Витальевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/3c2ea95f84648f31e86c.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/malkova-olga-vitalevna/"
+                          },
+                          {
+                            "id": "centers-57",
+                            "name": "Аникина Виктория Васильевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское отделение патологии беременности",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/20e349aa3cfc0a3af512.png",
+                            "linkUrl": "https://aokb28.su/specialists/anikina-viktoriya-vasilevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-58",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-otdelenie-patologii-beremennosti/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-59",
+                  "type": "catalogDetail",
+                  "name": "Родовое отделение",
+                  "data": {
+                    "title": "Родовое отделение",
+                    "unitSummary": "Родоразрешение при осложнениях беременности, многоплодной беременности, экстрагенитальной патологии и преждевременных родах.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-60",
+                      "type": "text",
+                      "name": "История",
+                      "data": {
+                        "title": "История",
+                        "description": "Первое родильное отделение организовано в 1967 году под руководством Порханюк Т.Н. Среди первых врачей названы Калленкова Г.Г. и Терещенко А.С.; позднее подразделением руководили Манакова Н.С. и Оленчук Л.К. В 1990 году родильный блок стал самостоятельным подразделением под руководством Мирлас М.Ф."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-61",
+                      "type": "text",
+                      "name": "Направления работы и оснащение",
+                      "data": {
+                        "title": "Направления работы и оснащение",
+                        "description": "В отделении принимают роды у женщин с осложнениями беременности, многоплодием, экстрагенитальными заболеваниями, при преждевременных родах, пороках развития плода и после ЭКО. Оснащение предназначено для родоразрешения, наблюдения за женщиной и плодом и оказания реанимационной помощи."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-62",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указан Билько Александр Васильевич, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-63",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-64",
+                            "name": "Шенберг Ольга Андреевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/610df768276b0ee72f4e.png",
+                            "linkUrl": "https://aokb28.su/specialists/shenberg-olga-andreevna/"
+                          },
+                          {
+                            "id": "centers-65",
+                            "name": "Яворская Виктория Владимировна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/yavorskaya-viktoriya-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-66",
+                            "name": "Иванова Анастасия Дмитриевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/ivanova-anastasiya-dmitrievna/"
+                          },
+                          {
+                            "id": "centers-67",
+                            "name": "Терская Алина Валерьевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d7b1498a9b769c74a892.png",
+                            "linkUrl": "https://aokb28.su/specialists/terskaya-alina-valerevna/"
+                          },
+                          {
+                            "id": "centers-68",
+                            "name": "Алзаманова Сабина Гасан кызы",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/05fe9b1ddedfbf013bc0.png",
+                            "linkUrl": "https://aokb28.su/specialists/alzamanova-sabina-gasan-kyzy/"
+                          },
+                          {
+                            "id": "centers-69",
+                            "name": "Колодеева Нина Андреевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/cbde08db6458adbc33d5.png",
+                            "linkUrl": "https://aokb28.su/specialists/kolodeeva-nina-andreevna/"
+                          },
+                          {
+                            "id": "centers-70",
+                            "name": "Баранова Нелли Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b5232dda1f4346b115b3.png",
+                            "linkUrl": "https://aokb28.su/specialists/kositsyna-nelli-sergeevna/"
+                          },
+                          {
+                            "id": "centers-71",
+                            "name": "Козлова Юлия Владимировна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/7097f3cfcb7bf57714cb.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kozlova-yuliya-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-72",
+                            "name": "Юст Лариса Александровна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/a5691ef299ed10439687.png",
+                            "linkUrl": "https://aokb28.su/specialists/yust-larisa-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-73",
+                            "name": "Берёза Кристина Владимировна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/cdf84207e9230957c393.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/beryeza-kristina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-74",
+                            "name": "Сурова Лидия Викторовна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/7df762c98dc96c46f2cf.png",
+                            "linkUrl": "https://aokb28.su/specialists/surova-lidiya-viktorovna/"
+                          },
+                          {
+                            "id": "centers-75",
+                            "name": "Лазарева Светлана Владимировна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/885e8ff13563f041bc57.png",
+                            "linkUrl": "https://aokb28.su/specialists/lazareva-svetlana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-76",
+                            "name": "Катанаева Татьяна Анатольевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/3cea541afe2ab7318833.png",
+                            "linkUrl": "https://aokb28.su/specialists/katanaeva-tatyana-anatolevna/"
+                          },
+                          {
+                            "id": "centers-77",
+                            "name": "Дубовая Виталина Алексеевна",
+                            "position": "Акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b95cb0d8c926324ae9a9.png",
+                            "linkUrl": "https://aokb28.su/specialists/dubovaya-vitalina-alekseevna/"
+                          },
+                          {
+                            "id": "centers-78",
+                            "name": "Ковалевская Ольга Анатольевна",
+                            "position": "Старшая акушерка",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d82c39f74157003bd25b.png",
+                            "linkUrl": "https://aokb28.su/specialists/kovalevskaya-olga-anatolevna/"
+                          },
+                          {
+                            "id": "centers-79",
+                            "name": "Сычугова Оксана Александровна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e864e697d9f434b95e95.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/sychugova-oksana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-80",
+                            "name": "Билько Александр Васильевич",
+                            "position": "Заведующий родильным отделением",
+                            "department": "Родовое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/f5dd3f6e1735e48de5a3.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/bilko-aleksandr-vasilevich/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-81",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/rodilnoe-otdelenie/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-82",
+                  "type": "catalogDetail",
+                  "name": "Операционный блок",
+                  "data": {
+                    "title": "Операционный блок",
+                    "unitSummary": "На официальной странице опубликованы режим работы и список сотрудников операционного блока.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-83",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-84",
+                            "name": "Казакова Татьяна Валерьевна",
+                            "position": "Операционная медицинская сестра",
+                            "department": "Операционный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kazakova-tatyana-valerevna/"
+                          },
+                          {
+                            "id": "centers-85",
+                            "name": "Пономарева Елена Викторовна",
+                            "position": "Операционная медицинская сестра",
+                            "department": "Операционный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/ponomareva-elena-viktorovna/"
+                          },
+                          {
+                            "id": "centers-86",
+                            "name": "Шуляк Эльвира Юрьевна",
+                            "position": "Операционная медицинская сестра",
+                            "department": "Операционный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/shulyak-elvira-yurevna/"
+                          },
+                          {
+                            "id": "centers-87",
+                            "name": "Щербина Анастасия Эдуардовна",
+                            "position": "Операционная медицинская сестра",
+                            "department": "Операционный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/501ceba704cc51c0aea7.png",
+                            "linkUrl": "https://aokb28.su/specialists/shcherbina-anastasiya-eduardovna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-88",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/operatsionnyy-blok/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-89",
+                  "type": "catalogDetail",
+                  "name": "Отделение ультразвуковой диагностики областного перинатального центра",
+                  "data": {
+                    "title": "Отделение ультразвуковой диагностики областного перинатального центра",
+                    "unitSummary": "Ультразвуковые исследования беременных, женщин до и после родов и новорождённых; пренатальная диагностика.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-90",
+                      "type": "text",
+                      "name": "Диагностическая работа",
+                      "data": {
+                        "title": "Диагностическая работа",
+                        "description": "Отделение проводит ультразвуковые исследования для амбулаторных беременных области и Благовещенска, дородовых и послеродовых пациенток и новорождённых. Пренатальная диагностика выполняется также в женской консультации центра. Применяются акушерско-гинекологические, пренатальные, неонатальные и терапевтические методики."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-91",
+                      "type": "text",
+                      "name": "Основные функции",
+                      "data": {
+                        "title": "Основные функции",
+                        "description": "Специалисты участвуют в малоинвазивных акушерских вмешательствах и взятии биопсий под контролем УЗИ. Заключения выдаются в день обследования. Обследование согласуется с другими диагностическими методами и подразделениями больницы."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-92",
+                      "type": "text",
+                      "name": "Организация работы",
+                      "data": {
+                        "title": "Организация работы",
+                        "description": "Ведутся разработка и внедрение методик, освоение аппаратуры, обучение врачей и среднего персонала, методическая помощь по направлениям на УЗИ. Анализируются показатели качества и расхождения с другими исследованиями и диагнозами, включая аутопсийный материал. Предусмотрены отчётность, технический уход за аппаратурой, рациональное использование инструментов, гигиена труда и безопасность."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-93",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-94",
+                            "name": "Крутель Александра Алексеевна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/9ba331cd5b0f56f61887.png",
+                            "linkUrl": "https://aokb28.su/specialists/krutel-aleksandra-alekseevna/"
+                          },
+                          {
+                            "id": "centers-95",
+                            "name": "Авдеева Наталья Сергеевна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/67f7f093ea4e4ec388b4.png",
+                            "linkUrl": "https://aokb28.su/specialists/avdeeva-natalya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-96",
+                            "name": "Гридина Анастасия Борисовна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c00925dd111eaf8268dc.png",
+                            "linkUrl": "https://aokb28.su/specialists/gridina-anastasiya-borisovna/"
+                          },
+                          {
+                            "id": "centers-97",
+                            "name": "Жилкина Валентина Владимировна",
+                            "position": "Старшая медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e922361b14b56e53c9ad.png",
+                            "linkUrl": "https://aokb28.su/specialists/zhilkina-valentina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-98",
+                            "name": "Новикова Наталья Викторовна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/novikova-natalya-viktorovna/"
+                          },
+                          {
+                            "id": "centers-99",
+                            "name": "Савченко Оксана Петровна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2a6d9b8dc37e7e1120a9.png",
+                            "linkUrl": "https://aokb28.su/specialists/savchenko-oksana-petrovna/"
+                          },
+                          {
+                            "id": "centers-100",
+                            "name": "Харлап Анастасия Игоревна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c4ce87b0f329b37cccc0.png",
+                            "linkUrl": "https://aokb28.su/specialists/kharlap-anastasiya-igorevna/"
+                          },
+                          {
+                            "id": "centers-101",
+                            "name": "Широкалова Алёна Андреевна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0633f412d0867b3942c2.png",
+                            "linkUrl": "https://aokb28.su/specialists/shirokalova-alyena-andreevna/"
+                          },
+                          {
+                            "id": "centers-102",
+                            "name": "Буйнова Оксана Викторовна",
+                            "position": "Заведующий отделением ультразвуковой диагностики - врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/6f6982680c6ac89f0cab.png",
+                            "linkUrl": "https://aokb28.su/specialists/buynova-oksana-viktorovna/"
+                          },
+                          {
+                            "id": "centers-103",
+                            "name": "Жарикова Светлана Михайловна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/71fdbe6fee26136e5b38.png",
+                            "linkUrl": "https://aokb28.su/specialists/zharikova-svetlana-mikhaylovna/"
+                          },
+                          {
+                            "id": "centers-104",
+                            "name": "Зенина Ирина Петровна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/834d106cccaa2c545a6e.png",
+                            "linkUrl": "https://aokb28.su/specialists/zenina-irina-petrovna/"
+                          },
+                          {
+                            "id": "centers-105",
+                            "name": "Иванова Валентина Геннадьевна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0227279eaaf86e5f5cc0.png",
+                            "linkUrl": "https://aokb28.su/specialists/ivanova-valentina-gennadevna/"
+                          },
+                          {
+                            "id": "centers-106",
+                            "name": "Лопарева Валерия Сергеевна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/a9e949dab16124041c1e.png",
+                            "linkUrl": "https://aokb28.su/specialists/lopareva-valeriya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-107",
+                            "name": "Малышко Александра Сергеевна",
+                            "position": "Врач ультразвуковой диагностики",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/efd485fa06fd23e0e32b.png",
+                            "linkUrl": "https://aokb28.su/specialists/malyshko-aleksandra-sergeevna/"
+                          },
+                          {
+                            "id": "centers-108",
+                            "name": "Редько Яна Сергеевна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/f12417422629805813a3.png",
+                            "linkUrl": "https://aokb28.su/specialists/redko-yana-sergeevna/"
+                          },
+                          {
+                            "id": "centers-109",
+                            "name": "Грицких Дарья Павловна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение ультразвуковой диагностики областного перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/135a45f8fb27ecefc43e.png",
+                            "linkUrl": "https://aokb28.su/specialists/gritskikh-darya-pavlovna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-110",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-ultrazvukovoy-diagnostiki-oblastnogo-perinatalnogo-tsentra/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-111",
+                  "type": "catalogDetail",
+                  "name": "Акушерское физиологическое отделение",
+                  "data": {
+                    "title": "Акушерское физиологическое отделение",
+                    "unitSummary": "Обследование, лечение и восстановление женщин после физиологических и оперативных родов; поддержка грудного вскармливания.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-112",
+                      "type": "text",
+                      "name": "История",
+                      "data": {
+                        "title": "История",
+                        "description": "В описании начало развития областной службы отнесено к 1948 году, становление специализированной помощи — к 1950 году. В 1969 году областной роддом вошёл в состав больницы под руководством М.Л. Орловой."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-113",
+                      "type": "text",
+                      "name": "Помощь пациенткам",
+                      "data": {
+                        "title": "Помощь пациенткам",
+                        "description": "Проводятся обследование и лечение после родов, реабилитация после физиологического и оперативного родоразрешения. Используются методы ранней диагностики эндометрита и профилактики гнойно-септических осложнений. Источник сообщает о 97% совместного пребывания матери и ребёнка; период показателя не указан. Совместно с неонатологами организуются становление лактации и консультации по грудному вскармливанию."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-114",
+                      "type": "text",
+                      "name": "Задачи и функции",
+                      "data": {
+                        "title": "Задачи и функции",
+                        "description": "Внедряются современные технологии родов, семейно ориентированный подход, регионарное обезболивание, методы лечения послеродовых заболеваний и клинические рекомендации. Матерей обучают восстановлению и профилактике осложнений после выписки. Оказывается стационарная акушерско-гинекологическая помощь, в том числе при гинекологических заболеваниях и доброкачественных изменениях молочных желёз."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-115",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указана Елизова Светлана Николаевна, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-116",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-117",
+                            "name": "Педа Кристина Игоревна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c540f875ab9173e96e69.png",
+                            "linkUrl": "https://aokb28.su/specialists/peda-kristina-igorevna/"
+                          },
+                          {
+                            "id": "centers-118",
+                            "name": "Лянг Ольга Иосифовна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/lyang-olga-iosifovna/"
+                          },
+                          {
+                            "id": "centers-119",
+                            "name": "Ходжаева Елена Леонидовна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/khodzhaeva-elena-leonidovna/"
+                          },
+                          {
+                            "id": "centers-120",
+                            "name": "Сафонова Елена Александровна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/7fea7737070aa81c4a0d.png",
+                            "linkUrl": "https://aokb28.su/specialists/safonova-elena-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-121",
+                            "name": "Мухутдинова Дарья Александровна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b7854c897dc233a43f2d.png",
+                            "linkUrl": "https://aokb28.su/specialists/mukhutdinova-darya-aleksandrovna-/"
+                          },
+                          {
+                            "id": "centers-122",
+                            "name": "Школа Анастасия Викторовна",
+                            "position": "Врач - акушер гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/6b100d5d5b47717fcfc4.png",
+                            "linkUrl": "https://aokb28.su/specialists/shkola-anastasiya-viktorovna/"
+                          },
+                          {
+                            "id": "centers-123",
+                            "name": "Ходарченко Юлия Викторовна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e5919322771399100882.png",
+                            "linkUrl": "https://aokb28.su/specialists/khodarchenko-yuliya-viktorovna/"
+                          },
+                          {
+                            "id": "centers-124",
+                            "name": "Стоянова Елена Павловна",
+                            "position": "Старшая акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/fc480e508d57e25e47a4.png",
+                            "linkUrl": "https://aokb28.su/specialists/stoyanova-elena-pavlovna/"
+                          },
+                          {
+                            "id": "centers-125",
+                            "name": "Полеваева Татьяна Васильевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/bf2963134332ef607dcc.png",
+                            "linkUrl": "https://aokb28.su/specialists/polevaeva-tatyana-vasilevna/"
+                          },
+                          {
+                            "id": "centers-126",
+                            "name": "Волкова Елена Алексеевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/8db7707ba6f0f7f53e97.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/volkova-elena-alekseevna/"
+                          },
+                          {
+                            "id": "centers-127",
+                            "name": "Кубышкина Диана Александровна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kubyshkina-diana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-128",
+                            "name": "Зинабадинова Ирина Александровна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0229b5b1e7ad89bc4b75.png",
+                            "linkUrl": "https://aokb28.su/specialists/zinabadinova-irina-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-129",
+                            "name": "Грехнева Ольга Юрьевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/74cb34d5a6336bcde554.png",
+                            "linkUrl": "https://aokb28.su/specialists/grekhneva-olga-yurevna/"
+                          },
+                          {
+                            "id": "centers-130",
+                            "name": "Волобуева Виктория Евгеньевна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/bed3d7432dba0f007534.png",
+                            "linkUrl": "https://aokb28.su/specialists/volobueva-viktoriya-evgenevna/"
+                          },
+                          {
+                            "id": "centers-131",
+                            "name": "Аверьянова Елена Владимировна",
+                            "position": "Акушерка",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/798f6a752f59ea5115cb.png",
+                            "linkUrl": "https://aokb28.su/specialists/averyanova-elena-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-132",
+                            "name": "Махноносова Ольга Валерьевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c8515cd5a5d30838cea9.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/makhnonosova-olga-valerevna/"
+                          },
+                          {
+                            "id": "centers-133",
+                            "name": "Куриловская Елена Александровна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kurilovskaya-elena-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-134",
+                            "name": "Елизова Светлана Николаевна",
+                            "position": "Заведующий акушерским обсервационным отделением - врач - акушер - гинеколог",
+                            "department": "Акушерское физиологическое отделение",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/64f6e9474e709de670b7.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/elizova-svetlana-nikolaevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-135",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-observatsionnoe-otdelenie/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-136",
+                  "type": "catalogDetail",
+                  "name": "Отделение новорожденных",
+                  "data": {
+                    "title": "Отделение новорожденных",
+                    "unitSummary": "Уход за новорождёнными, совместное пребывание с матерью, поддержка вскармливания, профилактика и обследования.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-137",
+                      "type": "text",
+                      "name": "История и руководство",
+                      "data": {
+                        "title": "История и руководство",
+                        "description": "Неонатальная служба областного роддома официально создана в 1981 году. Её возглавляла заслуженный врач РФ Тарараева Мария Семёновна. В описании нынешним руководителем отделения названа Беседина Татьяна Юрьевна."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-138",
+                      "type": "text",
+                      "name": "Основные задачи",
+                      "data": {
+                        "title": "Основные задачи",
+                        "description": "Оказывается помощь здоровым детям и новорождённым с патологическими состояниями, кроме требующих реанимации и интенсивной терапии. При отсутствии противопоказаний обеспечивается совместное пребывание с матерью. Организуются поддержка грудного и, когда оно невозможно, искусственного вскармливания, обучение родственников уходу и профилактике заболеваний, противоэпидемический режим и повышение квалификации персонала."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-139",
+                      "type": "text",
+                      "name": "Обследования и лечение",
+                      "data": {
+                        "title": "Обследования и лечение",
+                        "description": "Проводятся вакцинация против гепатита B и туберкулёза, аудиологический скрининг и забор крови для генетического скрининга. По показаниям выполняются пульсоксиметрия, мониторинг жизненных функций, анализы крови и мочи, нейросонография, УЗИ, ЭхоКГ, рентгенография. Применяются зондовое вскармливание недоношенных, фототерапия, обогрев, кислород, лекарственная и инфузионная терапия, иммунопрофилактика и иммунотерапия."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-140",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-141",
+                            "name": "Костромина Нина Олеговна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/5c1d2d842d5765140e87.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kostromina-nina-olegovna/"
+                          },
+                          {
+                            "id": "centers-142",
+                            "name": "Шевцова Наталья Леонидовна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/shevtsova-natalya-leonidovna/"
+                          },
+                          {
+                            "id": "centers-143",
+                            "name": "Джумаева Нигора Фахриддиновна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/dzhumaeva-nigora-fakhriddinovna/"
+                          },
+                          {
+                            "id": "centers-144",
+                            "name": "Дружинина Александра Евгеньевна",
+                            "position": "Врач – стажёр",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/druzhinina-aleksandra-evgenevna/"
+                          },
+                          {
+                            "id": "centers-145",
+                            "name": "Ерофеева Алина Николаевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/erofeeva-alina-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-146",
+                            "name": "Шенберг Юлия Борисовна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/601fed9676450062576c.png",
+                            "linkUrl": "https://aokb28.su/specialists/shenberg-yuliya-borisovna/"
+                          },
+                          {
+                            "id": "centers-147",
+                            "name": "Ушакова Софья Александровна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e869cd56cbcf626a721a.png",
+                            "linkUrl": "https://aokb28.su/specialists/ushakova-sofya-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-148",
+                            "name": "Кузнецов Илья Сергеевич",
+                            "position": "Медицинский брат палатный (постовой)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kuznetsov-ilya-sergeevich/"
+                          },
+                          {
+                            "id": "centers-149",
+                            "name": "Пищулина Татьяна Владимировна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/a26a12b19c7464c3d283.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/pishchulina-tatyana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-150",
+                            "name": "Латюк Наталья Георгиевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/latyuk-natalya-georgievna/"
+                          },
+                          {
+                            "id": "centers-151",
+                            "name": "Беседина Татьяна Юрьевна",
+                            "position": "Заведующий отделением новорожденных",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/6e23b0687118e5d603e1.png",
+                            "linkUrl": "https://aokb28.su/specialists/besedina-tatyana-yurevna/"
+                          },
+                          {
+                            "id": "centers-152",
+                            "name": "Ядыкина Наталья Александровна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c2c17703b662af033b7c.png",
+                            "linkUrl": "https://aokb28.su/specialists/yadykina-natalya-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-153",
+                            "name": "Субочева Татьяна Алексеевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b890ce32b845a6504d0e.png",
+                            "linkUrl": "https://aokb28.su/specialists/subocheva-tatyana-alekseevna/"
+                          },
+                          {
+                            "id": "centers-154",
+                            "name": "Подлесная Наталья Анатольевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/214819cae417c9756a3c.png",
+                            "linkUrl": "https://aokb28.su/specialists/podlesnaya-natalya-anatolevna/"
+                          },
+                          {
+                            "id": "centers-155",
+                            "name": "Носова Татьяна Ивановна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/nosova-tatyana-ivanovna/"
+                          },
+                          {
+                            "id": "centers-156",
+                            "name": "Мирошник Елена Викторовна",
+                            "position": "Старшая медицинская сестра",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/bef04b0f7031f92ddd1a.png",
+                            "linkUrl": "https://aokb28.su/specialists/miroshnik-elena-viktorovna/"
+                          },
+                          {
+                            "id": "centers-157",
+                            "name": "Гавриленко Наталья Ивановна",
+                            "position": "Медицинская сестра палатная отделения новорожденных педиатрического стационара",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d0b9b5b63de9ff31ad26.png",
+                            "linkUrl": "https://aokb28.su/specialists/gavrilenko-natalya-ivanovna/"
+                          },
+                          {
+                            "id": "centers-158",
+                            "name": "Безродная Юлия Ивановна",
+                            "position": "Медицинская сестра процедурной",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c886df0168660ab41c8c.png",
+                            "linkUrl": "https://aokb28.su/specialists/bezrodnaya-yuliya-ivanovna/"
+                          },
+                          {
+                            "id": "centers-159",
+                            "name": "Аксенова Людмила Анатольевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение новорожденных",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/799ad5e0c36d577d6556.png",
+                            "linkUrl": "https://aokb28.su/specialists/aksenova-lyudmila-anatolevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-160",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-novorozhdennykh/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-161",
+                  "type": "catalogDetail",
+                  "name": "Отделение патологии новорожденных и недоношенных детей",
+                  "data": {
+                    "title": "Отделение патологии новорожденных и недоношенных детей",
+                    "unitSummary": "Лечение и ранняя реабилитация больных новорождённых и недоношенных детей, включая послеоперационное выхаживание.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-162",
+                      "type": "text",
+                      "name": "История и руководство",
+                      "data": {
+                        "title": "История и руководство",
+                        "description": "Отделение открыто 10 октября 2011 года. В описании руководителем с момента создания названа Коломиец Оксана Евгеньевна."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-163",
+                      "type": "text",
+                      "name": "Лечение и оснащение",
+                      "data": {
+                        "title": "Лечение и оснащение",
+                        "description": "Применяются непрерывный мониторинг жизненных функций, длительная инфузионная терапия и парентеральное питание, фототерапия и высокопоточная респираторная поддержка. При стабильном состоянии ребёнка лечение возможно совместно с матерью; приветствуется помощь отца. После операций выхаживаются дети с ретинопатией, некротизирующим энтероколитом и постгеморрагической гидроцефалией; подбирается питание при синдроме короткой кишки с профилактикой остеопении."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-164",
+                      "type": "text",
+                      "name": "Основные функции",
+                      "data": {
+                        "title": "Основные функции",
+                        "description": "Принимаются дети центра и других учреждений области. Организуются диагностика, консультации невролога, кардиолога и офтальмолога, аудиоскрининг, вакцинация и пассивная иммунизация, ранняя реабилитация, поддержка вскармливания и семьи. Соблюдается противоэпидемический режим, ведутся отчётность и регистры. По показаниям готовятся документы на ВМП или перевод в профильный стационар. После выписки предусмотрено наблюдение педиатра и специалистов; в указанных источником случаях — направление в специализированный дом ребёнка."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-165",
+                      "type": "text",
+                      "name": "Показатели за 2024 год",
+                      "data": {
+                        "title": "Показатели за 2024 год",
+                        "description": "Источник приводит выживаемость 96,7% для детей массой 1000–1500 г и 80% — менее 1000 г. Это исторические показатели за 2024 год."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-166",
+                      "type": "button",
+                      "name": "Перечень видов ВМП, включенных в базовую программу ОМС",
+                      "data": {
+                        "text": "Перечень видов ВМП, включенных в базовую программу ОМС",
+                        "url": "/images/perinatal/a65304ced4dd3695cd8b.pdf"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-167",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-168",
+                            "name": "Писаренко Елена Геннадьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/3d3eaeb1c309df646216.png",
+                            "linkUrl": "https://aokb28.su/specialists/pisarenko-elena-gennadevna/"
+                          },
+                          {
+                            "id": "centers-169",
+                            "name": "Снегирева Анастасия Сергеевна",
+                            "position": "Акушерка",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/snegireva-anastasiya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-170",
+                            "name": "Шулькевич Наталья Сергеевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/be56424ef2e079a11d51.png",
+                            "linkUrl": "https://aokb28.su/specialists/shulkevich-natalya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-171",
+                            "name": "Намаконова Вероника Сергеевна",
+                            "position": "Врач - офтальмолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/namakonova-veronika-sergeevna/"
+                          },
+                          {
+                            "id": "centers-172",
+                            "name": "Гайдай Ольга Юрьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/f4fd57dfd4dc852ac1e9.png",
+                            "linkUrl": "https://aokb28.su/specialists/gayday-olga-yurevna/"
+                          },
+                          {
+                            "id": "centers-173",
+                            "name": "Падерина Наталья Сергеевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/paderina-natalya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-174",
+                            "name": "Оноприенко Яна Викторовна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/bb10efd2e8817bba6367.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/onoprienko-yana-viktorovna/"
+                          },
+                          {
+                            "id": "centers-175",
+                            "name": "Можарова Юлия Андреевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/fe76269c43ce779407ce.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/mozharova-yuliya-andreevna/"
+                          },
+                          {
+                            "id": "centers-176",
+                            "name": "Худякова Ирина Валерьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/08320dd5f354a6167390.png",
+                            "linkUrl": "https://aokb28.su/specialists/khudyakova-irina-valerevna/"
+                          },
+                          {
+                            "id": "centers-177",
+                            "name": "Храменкова Наталья Геннадьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d3d32575e9142d43e61a.png",
+                            "linkUrl": "https://aokb28.su/specialists/khramenkova-natalya-gennadevna/"
+                          },
+                          {
+                            "id": "centers-178",
+                            "name": "Тимошенко Анастасия Сергеевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d0dbc8f35a152aa2f567.png",
+                            "linkUrl": "https://aokb28.su/specialists/timoshenko-anastasiya-sergeevna/"
+                          },
+                          {
+                            "id": "centers-179",
+                            "name": "Сазонова Ирина Владимировна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/31b3038717b9c7d97b18.png",
+                            "linkUrl": "https://aokb28.su/specialists/sazonova-irina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-180",
+                            "name": "Прядко Ольга Николаевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c3346244ac9a73387676.png",
+                            "linkUrl": "https://aokb28.su/specialists/pryadko-olga-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-181",
+                            "name": "Попова Зоя Николаевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/2054e697a3ad2df5d7a9.png",
+                            "linkUrl": "https://aokb28.su/specialists/popova-zoya-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-182",
+                            "name": "Коломиец Оксана Евгеньевна",
+                            "position": "Заведующий отделением патологии новорожденных детей",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/de46606f219e942df101.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kolomiets-oksana-evgenevna/"
+                          },
+                          {
+                            "id": "centers-183",
+                            "name": "Мансурова Алина Григорьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/66ea8bd7ca2666d71e06.png",
+                            "linkUrl": "https://aokb28.su/specialists/mansurova-alina-grigorevna/"
+                          },
+                          {
+                            "id": "centers-184",
+                            "name": "Мамаева Ольга Анатольевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0a2c2319592da53d580a.png",
+                            "linkUrl": "https://aokb28.su/specialists/mamaeva-olga-anatolevna/"
+                          },
+                          {
+                            "id": "centers-185",
+                            "name": "Малахова Елена Алексеевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/malakhova-elena-alekseevna/"
+                          },
+                          {
+                            "id": "centers-186",
+                            "name": "Кудряшёва Ксения Владимировна",
+                            "position": "Медицинская сестра процедурной",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/446589c49299512b343f.png",
+                            "linkUrl": "https://aokb28.su/specialists/kudryashyeva-kseniya-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-187",
+                            "name": "Колюшева Евгения Геннадьевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/c741b4d7edafa7812002.png",
+                            "linkUrl": "https://aokb28.su/specialists/kolyusheva-evgeniya-gennadevna/"
+                          },
+                          {
+                            "id": "centers-188",
+                            "name": "Кантатовская Светлана Александровна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0aee7cfae8c11d0a1a9a.png",
+                            "linkUrl": "https://aokb28.su/specialists/kantatovskaya-svetlana-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-189",
+                            "name": "Дьяченко Татьяна Николаевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0534082b021a7957ae82.png",
+                            "linkUrl": "https://aokb28.su/specialists/dyachenko-tatyana-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-190",
+                            "name": "Дорошенко Оксана Викторовна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/9bb1bd6fa7ec99155859.png",
+                            "linkUrl": "https://aokb28.su/specialists/doroshenko-oksana-viktorovna/"
+                          },
+                          {
+                            "id": "centers-191",
+                            "name": "Буханова Татьяна Игоревна",
+                            "position": "Старшая медицинская сестра",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/3f94f4e622353f0fd167.png",
+                            "linkUrl": "https://aokb28.su/specialists/bukhanova-tatyana-igorevna/"
+                          },
+                          {
+                            "id": "centers-192",
+                            "name": "Абакумова Оксана Сергеевна",
+                            "position": "Медицинская сестра палатная (постовая)",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/097f7c7343fc0f9c145b.png",
+                            "linkUrl": "https://aokb28.su/specialists/abakumova-oksana-sergeevna/"
+                          },
+                          {
+                            "id": "centers-193",
+                            "name": "Козлова Татьяна Владимировна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/28e2c9c83975c2c9d335.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/kozlova-tatyana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-194",
+                            "name": "Жаркова Лилия Николаевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/5d5b90685807a31848b9.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/zharkova-liliya-nikolaevna/"
+                          },
+                          {
+                            "id": "centers-195",
+                            "name": "Бобро Елена Валерьевна",
+                            "position": "Врач - неонатолог",
+                            "department": "Отделение патологии новорожденных и недоношенных детей",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e9790c383873d1e60e2c.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/bobro-elena-valerevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-196",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-patologii-novorozhdennykh-i-nedonoshennykh-detey/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-197",
+                  "type": "catalogDetail",
+                  "name": "Централизованный молочный блок",
+                  "data": {
+                    "title": "Централизованный молочный блок",
+                    "unitSummary": "На официальной странице опубликованы режим работы и сотрудники централизованного молочного блока.",
+                    "unitHours": "Круглосуточно"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-198",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-199",
+                            "name": "Сультани Юлия Юрьевна",
+                            "position": "Медицинская сестра",
+                            "department": "Централизованный молочный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/05929298fdecaf340373.png",
+                            "linkUrl": "https://aokb28.su/specialists/sultani-yuliya-yurevna/"
+                          },
+                          {
+                            "id": "centers-200",
+                            "name": "Воронович Ольга Викторовна",
+                            "position": "Медицинская сестра централизованного молочного блока педиатрического стационара",
+                            "department": "Централизованный молочный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/ca07f08534ddf55668a5.png",
+                            "linkUrl": "https://aokb28.su/specialists/voronovich-olga-viktorovna/"
+                          },
+                          {
+                            "id": "centers-201",
+                            "name": "Драгомерецкая Ольга Александровна",
+                            "position": "Медицинская сестра",
+                            "department": "Централизованный молочный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/df9af791f3e5d39e1916.png",
+                            "linkUrl": "https://aokb28.su/specialists/dragomeretskaya-olga-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-202",
+                            "name": "Калугина Ангелина Дмитриевна",
+                            "position": "Медицинская сестра",
+                            "department": "Централизованный молочный блок",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kalugina-angelina-dmitrievna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-203",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/tsentralizovannyy-molochnyy-blok/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-204",
+                  "type": "catalogDetail",
+                  "name": "Женская консультация",
+                  "data": {
+                    "title": "Женская консультация",
+                    "unitSummary": "Приём врачей-специалистов по предварительной записи через электронную регистратуру.",
+                    "unitHours": "Пн-пт 8:00 - 15:40"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-205",
+                      "type": "text",
+                      "name": "Руководитель",
+                      "data": {
+                        "title": "Руководитель",
+                        "description": "В описании указана Лаптева Ирина Александровна, врач акушер-гинеколог высшей категории."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-206",
+                      "type": "text",
+                      "name": "Порядок обращения",
+                      "data": {
+                        "title": "Порядок обращения",
+                        "description": "На официальной странице указан приём по предварительной записи электронной регистратуры. Расписание ниже воспроизводит опубликованные сведения. Общий режим указан до 15:40, а в расписании ряда врачей — до 15:48; время конкретного приёма необходимо уточнить при записи."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-207",
+                      "type": "table",
+                      "name": "table",
+                      "data": {
+                        "caption": "График приёма врачей-специалистов — по официальной странице",
+                        "header": true,
+                        "rows": [
+                          [
+                            "№",
+                            "ФИО",
+                            "Должность",
+                            "Кабинет",
+                            "Время приема"
+                          ],
+                          [
+                            "1.",
+                            "Лаптева И.А.",
+                            "заведующий женской консультацией, врач акушер-гинеколог",
+                            "каб. 1020",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "2.",
+                            "Патрушева О.В.",
+                            "врач акушер-гинеколог",
+                            "каб. 1021",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "3.",
+                            "Второв М.О.",
+                            "врач аллерголог-иммунолог",
+                            "каб. 1047",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "4.",
+                            "Журавлева А.В.",
+                            "врач акушер-гинеколог",
+                            "каб. 1030",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "5.",
+                            "Зендель И.В.",
+                            "врач акушер-гинеколог",
+                            "каб. 1032",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "6.",
+                            "Жоров Н.Е.",
+                            "врач уролог-андролог",
+                            "каб. 1011",
+                            "Понедельник, среда, пятница 8.00-10.00"
+                          ],
+                          [
+                            "7.",
+                            "Зверева С.Г.",
+                            "врач акушер-гинеколог",
+                            "каб.1043",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "8.",
+                            "Акулич Т.В.",
+                            "врач акушер-гинеколог",
+                            "каб.1035",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "9.",
+                            "Клюка О.М.",
+                            "врач психотерапевт",
+                            "каб. 1031",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "10.",
+                            "Мересина А.В.",
+                            "психолог",
+                            "каб. Здоровья молодой семьи",
+                            "8.00 - 15.48"
+                          ],
+                          [
+                            "11.",
+                            "Ковтун А.В.",
+                            "врач терапевт",
+                            "каб. 1033",
+                            "Понедельник, среда 8.00- 15.48 пятница 8.00-11.48"
+                          ]
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-208",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-209",
+                            "name": "Лаптева Ирина Александровна",
+                            "position": "Заведующий женской консультацией - врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/4ac35ae4e020c9b5634e.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/lapteva-irina-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-210",
+                            "name": "Анохина Ирина Алексеевна",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/71bf52cd98f811b4adc1.png",
+                            "linkUrl": "https://aokb28.su/specialists/anokhina-irina-alekseevna/"
+                          },
+                          {
+                            "id": "centers-211",
+                            "name": "Фирсова Светлана Владимировна",
+                            "position": "Медицинская сестра процедурной",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/firsova-svetlana-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-212",
+                            "name": "Мересина Анастасия Владимировна",
+                            "position": "Психолог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/88edf5ee530bec444615.png",
+                            "linkUrl": "https://aokb28.su/specialists/meresina-anastasiya-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-213",
+                            "name": "Ковтун Алина Владимировна",
+                            "position": "Врач - терапевт",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/kovtun-alina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-214",
+                            "name": "Шуклина Наталья Анатольевна",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b0e525c5c53fef7c8af7.png",
+                            "linkUrl": "https://aokb28.su/specialists/shuklina-natalya-anatolevna/"
+                          },
+                          {
+                            "id": "centers-215",
+                            "name": "Сердюк Гульнара Гаджиали кызы",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0960b9785e04f6c646b6.png",
+                            "linkUrl": "https://aokb28.su/specialists/serdyuk-gulnara-gadzhiali-kyzy/"
+                          },
+                          {
+                            "id": "centers-216",
+                            "name": "Кузнецова Ирина Васильевна",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/74c4caabea9e000de295.png",
+                            "linkUrl": "https://aokb28.su/specialists/kuznetsova-irina-vasilevna/"
+                          },
+                          {
+                            "id": "centers-217",
+                            "name": "Киридон Лариса Евгеньевна",
+                            "position": "Медицинская сестра",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/d545d8c0999457a82a99.png",
+                            "linkUrl": "https://aokb28.su/specialists/kiridon-larisa-evgenevna/"
+                          },
+                          {
+                            "id": "centers-218",
+                            "name": "Бабкина Галина Владимировна",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/7441c988ffaa39be0e01.png",
+                            "linkUrl": "https://aokb28.su/specialists/babkina-galina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-219",
+                            "name": "Зверева Светлана Геннадьевна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/1368d640eb49af52afea.png",
+                            "linkUrl": "https://aokb28.su/specialists/zvereva-svetlana-gennadevna/"
+                          },
+                          {
+                            "id": "centers-220",
+                            "name": "Акулич Татьяна Викторовна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "",
+                            "linkUrl": "https://aokb28.su/specialists/akulich-tatyana-viktorovna/"
+                          },
+                          {
+                            "id": "centers-221",
+                            "name": "Кахидзе Рада Автандиловна",
+                            "position": "Акушерка",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/666735a9a0f2165e07b7.png",
+                            "linkUrl": "https://aokb28.su/specialists/kakhidze-rada-avtandilovna/"
+                          },
+                          {
+                            "id": "centers-222",
+                            "name": "Клюка Ольга Михайловна",
+                            "position": "Врач - психотерапевт",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/42768b4d97d78809d2e0.png",
+                            "linkUrl": "https://aokb28.su/specialists/klyuka-olga-mikhaylovna/"
+                          },
+                          {
+                            "id": "centers-223",
+                            "name": "Второв Михаил Олегович",
+                            "position": "Врач - аллерголог - иммунолог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/b8f2464a0ac351073967.png",
+                            "linkUrl": "https://aokb28.su/specialists/vtorov-mikhail-olegovich/"
+                          },
+                          {
+                            "id": "centers-224",
+                            "name": "Журавлева Анна Владимировна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e5a8342d0794ce2a6ce2.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/zhuravleva-anna-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-225",
+                            "name": "Зендель Ирина Владимировна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/e9bada0064d37140942b.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/zendel-irina-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-226",
+                            "name": "Патрушева Ольга Владимировна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Женская консультация",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/1f779bc5d6df2aa4f9b2.png",
+                            "linkUrl": "https://aokb28.su/specialists/patrusheva-olga-vladimirovna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-227",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/zhenskaya-konsultatsiya-per/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-228",
+                  "type": "catalogDetail",
+                  "name": "Отделение вспомогательных репродуктивных технологий",
+                  "data": {
+                    "title": "Отделение вспомогательных репродуктивных технологий",
+                    "unitSummary": "Лечение бесплодия с применением вспомогательных репродуктивных технологий.",
+                    "unitHours": "Пн-пт 8:00 - 15:00"
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-229",
+                      "type": "text",
+                      "name": "История и руководство",
+                      "data": {
+                        "title": "История и руководство",
+                        "description": "Отделение работает с 2012 года. До 2025 года им руководила Бадретдинова Наталья Михайловна, врач высшей категории, кандидат медицинских наук. В текущем описании указана Каленкович Елена Юрьевна, врач акушер-гинеколог."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-230",
+                      "type": "text",
+                      "name": "Направления работы",
+                      "data": {
+                        "title": "Направления работы",
+                        "description": "Отделение оказывает акушерско-гинекологическую помощь при различных формах бесплодия. На странице перечислены ЭКО, ИКСИ, получение сперматозоидов пункцией придатка яичка, ПГТ, программы с донорскими клетками, внутриматочная инсеминация и PRP-терапия."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-231",
+                      "type": "text",
+                      "name": "Оснащение и деятельность",
+                      "data": {
+                        "title": "Оснащение и деятельность",
+                        "description": "Используются инкубаторы для оплодотворения и культивирования, микроскопы, ультразвуковое оборудование и среды для развития эмбрионов. По сведениям страницы, помощь ежегодно получают 1000 пациентов, а за время работы родилось более 1000 детей; дата этих показателей не указана. Врачи участвуют в российских и международных профессиональных мероприятиях."
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-232",
+                      "type": "button",
+                      "name": "Перечень услуг ОВРТ",
+                      "data": {
+                        "text": "Перечень услуг ОВРТ",
+                        "url": "/images/perinatal/bcfe2b41b7dd54137ae0.jpg"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-233",
+                      "type": "button",
+                      "name": "Рекомендуемое обследования перед применением ВРТ",
+                      "data": {
+                        "text": "Рекомендуемое обследования перед применением ВРТ",
+                        "url": "/images/perinatal/9b18694f86550bc22eda.jpg"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-234",
+                      "type": "contactDirectory",
+                      "name": "Место и запись — по памятке отделения",
+                      "data": {
+                        "title": "Место и запись — по памятке отделения",
+                        "siteContacts": false,
+                        "searchable": false,
+                        "entries": [
+                          {
+                            "id": "perinatal-vrt-contact",
+                            "name": "Отделение вспомогательных репродуктивных технологий",
+                            "address": "г. Благовещенск, ул. Воронкова, 30, Областной перинатальный центр, подъезд №9, 5 этаж",
+                            "hours": "",
+                            "phone": "222-888",
+                            "email": "",
+                            "inHeader": false,
+                            "inFooter": false
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-235",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-236",
+                            "name": "Родькина Юлия Олеговна",
+                            "position": "Врач клинической лабораторной диагностики",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/55fd6e9fe4912f60ed73.png",
+                            "linkUrl": "https://aokb28.su/specialists/rodkina-yuliya-olegovna/"
+                          },
+                          {
+                            "id": "centers-237",
+                            "name": "Каленкович Елена Юрьевна",
+                            "position": "Заведующий отделением вспомогательных репродуктивных технологий - врач - акушер - гинеколог",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/878145b86f7e482b066d.png",
+                            "linkUrl": "https://aokb28.su/specialists/kalenkovich-elena-yurevna/"
+                          },
+                          {
+                            "id": "centers-238",
+                            "name": "Саяпина Ольга Александровна",
+                            "position": "Старшая медицинская сестра",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/39ec6aa89cb2c51cdc3a.png",
+                            "linkUrl": "https://aokb28.su/specialists/sayapina-olga-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-239",
+                            "name": "Емельянова Наталья Александровна",
+                            "position": "Медицинская сестра",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/8904707e086946f19fce.png",
+                            "linkUrl": "https://aokb28.su/specialists/emelyanova-natalya-aleksandrovna/"
+                          },
+                          {
+                            "id": "centers-240",
+                            "name": "Божок Елена Евгеньевна",
+                            "position": "Эмбриолог",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/4d19f0a1ce188ab566ad.png",
+                            "linkUrl": "https://aokb28.su/specialists/bozhok-elena-evgenevna/"
+                          },
+                          {
+                            "id": "centers-241",
+                            "name": "Копытова Олеся Борисовна",
+                            "position": "Врач - акушер - гинеколог",
+                            "department": "Отделение вспомогательных репродуктивных технологий",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/765a834e9211c093987a.png",
+                            "linkUrl": "https://aokb28.su/specialists/kopytova-olesya-borisovna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-242",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-vspomogatelnykh-reproduktivnykh-tekhnologiy/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "centers-243",
+                  "type": "catalogDetail",
+                  "name": "Общебольничный персонал перинатального центра",
+                  "data": {
+                    "title": "Общебольничный персонал перинатального центра",
+                    "unitSummary": "На официальной странице представлен список общебольничного персонала перинатального центра."
+                  },
+                  "style": {},
+                  "responsive": {},
+                  "children": [
+                    {
+                      "id": "centers-244",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "data": {
+                        "title": "Сотрудники",
+                        "items": [
+                          {
+                            "id": "centers-245",
+                            "name": "Гайдарова Ольга Владимировна",
+                            "position": "Заведующий областным перинатальным центром - врач - акушер - гинеколог",
+                            "department": "Общебольничный персонал перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/ff17ab87109557ce07e5.jpg",
+                            "linkUrl": "https://aokb28.su/specialists/gaydarova-olga-vladimirovna/"
+                          },
+                          {
+                            "id": "centers-246",
+                            "name": "Румак Виктория Николаевна",
+                            "position": "Старшая акушерка",
+                            "department": "Общебольничный персонал перинатального центра",
+                            "experience": "",
+                            "description": "",
+                            "imageUrl": "/images/perinatal/0d342a6286cb4d47e6c5.png",
+                            "linkUrl": "https://aokb28.su/specialists/rumak-viktoriya-nikolaevna/"
+                          }
+                        ]
+                      },
+                      "style": {},
+                      "responsive": {}
+                    },
+                    {
+                      "id": "centers-247",
+                      "type": "button",
+                      "name": "Информация на официальном сайте",
+                      "data": {
+                        "text": "Информация на официальном сайте",
+                        "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/obshchebolnichnyy-personal-perinatalnogo-tsentra/"
+                      },
+                      "style": {},
+                      "responsive": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "departments",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "departments-1",
+          "type": "heading",
+          "name": "Заголовок раздела",
+          "data": {
+            "text": "Подразделения",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "departments-2",
+          "type": "text",
+          "name": "О разделе",
+          "data": {
+            "title": "О разделе",
+            "description": "Требует заполнения: добавьте согласованное введение о структуре организации."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "departments-3",
+          "type": "infoTiles",
+          "name": "Каталог подразделений",
+          "data": {
+            "title": "Подразделения организации",
+            "tileSize": "normal",
+            "searchable": true,
+            "filterable": true,
+            "items": [
+              {
+                "title": "Требует заполнения: официальное название",
+                "category": "",
+                "description": "Требует заполнения: краткое описание и ссылка на страницу подразделения.",
+                "visualType": "none",
+                "actionType": "none",
+                "actionUrl": "",
+                "id": "departments-4"
+              }
+            ]
+          },
+          "style": {
+            "columns": 3
+          },
+          "responsive": {}
+        },
+        {
+          "id": "departments-5",
+          "type": "text",
+          "name": "Порядок обращения",
+          "data": {
+            "title": "Порядок обращения",
+            "description": "Требует заполнения: укажите согласованный порядок обращения и источник информации."
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "department",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "department-1",
+          "type": "heading",
+          "name": "Название подразделения",
+          "data": {
+            "text": "Требует заполнения: официальное название подразделения",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "department-2",
+          "type": "text",
+          "name": "О подразделении",
+          "data": {
+            "title": "О подразделении",
+            "description": "Требует заполнения: согласованное описание, источник и дата проверки."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "department-3",
+          "type": "list",
+          "name": "Направления работы",
+          "data": {
+            "title": "Направления работы",
+            "listType": "bullet",
+            "items": [
+              "Требует заполнения: добавьте подтверждённые направления работы."
+            ]
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "department-4",
+          "type": "text",
+          "name": "Порядок обращения",
+          "data": {
+            "title": "Порядок обращения",
+            "description": "Требует заполнения: порядок обращения, необходимые документы и способ уточнения информации."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "department-5",
+          "type": "text",
+          "name": "Связанные контакты",
+          "data": {
+            "title": "Связанные контакты",
+            "description": "Требует заполнения: добавьте ссылки на проверенные записи общего справочника контактов."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "department-6",
+          "type": "text",
+          "name": "Дополнительные документы",
+          "data": {
+            "title": "Дополнительные документы",
+            "description": "Требует заполнения: добавьте актуальные документы и ссылки на файлы либо удалите этот блок."
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "contacts",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "contacts-1",
+          "type": "heading",
+          "name": "Заголовок раздела",
+          "data": {
+            "text": "Контакты",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "contacts-2",
+          "type": "contactDirectory",
+          "name": "Основные контакты",
+          "data": {
+            "title": "Основные контакты",
+            "address": "",
+            "hours": "",
+            "entries": [
+              {
+                "name": "",
+                "address": "",
+                "hours": "",
+                "phone": "",
+                "email": "",
+                "inHeader": false,
+                "id": "contacts-3"
+              }
+            ],
+            "siteContacts": false,
+            "searchable": false
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "contacts-4",
+          "type": "tabs",
+          "name": "Разделы контактов",
+          "data": {},
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "contacts-5",
+              "type": "section",
+              "name": "Контакты подразделений",
+              "data": {
+                "title": "Контакты подразделений"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "contacts-6",
+                  "type": "contactDirectory",
+                  "name": "Справочник подразделений",
+                  "data": {
+                    "title": "",
+                    "entries": [
+                      {
+                        "name": "",
+                        "address": "",
+                        "hours": "",
+                        "phone": "",
+                        "email": "",
+                        "inHeader": false,
+                        "id": "contacts-7"
+                      }
+                    ],
+                    "siteContacts": false,
+                    "searchable": true
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "contacts-8",
+              "type": "section",
+              "name": "Как добраться",
+              "data": {
+                "title": "Как добраться"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "contacts-9",
+                  "type": "text",
+                  "name": "Инструкция проезда",
+                  "data": {
+                    "title": "Инструкция проезда",
+                    "description": "Требует заполнения: укажите проверенный адрес, вход, транспорт, источник и дату проверки."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "contacts-10",
+                  "type": "contactMap",
+                  "name": "Карта проезда",
+                  "data": {
+                    "title": "Место посещения",
+                    "address": "",
+                    "mapUrl": "",
+                    "routeUrl": ""
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "contacts-11",
+              "type": "section",
+              "name": "Платные услуги",
+              "data": {
+                "title": "Платные услуги"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "contacts-12",
+                  "type": "contactDirectory",
+                  "name": "Контакты платных услуг",
+                  "data": {
+                    "title": "",
+                    "entries": [
+                      {
+                        "name": "",
+                        "address": "",
+                        "hours": "",
+                        "phone": "",
+                        "email": "",
+                        "inHeader": false,
+                        "id": "contacts-13"
+                      }
+                    ],
+                    "siteContacts": false,
+                    "searchable": false
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "contacts-14",
+              "type": "section",
+              "name": "Реквизиты",
+              "data": {
+                "title": "Реквизиты"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "contacts-15",
+                  "type": "text",
+                  "name": "Реквизиты организации",
+                  "data": {
+                    "title": "Реквизиты организации",
+                    "description": "Требует заполнения: добавьте согласованные реквизиты и источник информации."
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "servicesOverview",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "servicesOverview-1",
+          "type": "heading",
+          "name": "Заголовок страницы",
+          "data": {
+            "text": "Услуги",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicesOverview-2",
+          "type": "text",
+          "name": "О разделе",
+          "data": {
+            "title": "О разделе",
+            "description": "Требует заполнения: объясните, какую помощь можно найти в разделе и как уточнить условия обращения."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicesOverview-3",
+          "type": "serviceCatalog",
+          "name": "Каталог услуг из справочника",
+          "data": {
+            "title": "Найти услугу",
+            "source": "published_services",
+            "searchable": true,
+            "showCategories": true
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicesOverview-4",
+          "type": "text",
+          "name": "Нужна помощь с выбором?",
+          "data": {
+            "title": "Нужна помощь с выбором?",
+            "description": "За уточнением порядка обращения перейдите в раздел контактов."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicesOverview-5",
+          "type": "button",
+          "name": "Перейти к контактам",
+          "data": {
+            "text": "Контакты больницы",
+            "url": "/contacts/"
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "servicePage",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "servicePage-1",
+          "type": "heading",
+          "name": "Заголовок страницы",
+          "data": {
+            "text": "Требует заполнения: название услуги",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-2",
+          "type": "text",
+          "name": "Об услуге",
+          "data": {
+            "title": "Об услуге",
+            "description": "Требует заполнения: кратко опишите назначение услуги понятным пациенту языком."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-3",
+          "type": "text",
+          "name": "Где оказывается услуга",
+          "data": {
+            "title": "Где оказывается услуга",
+            "description": "Требует заполнения: подразделение, адрес, корпус и кабинет при наличии подтверждённых данных. Добавьте ссылку на подразделение."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-4",
+          "type": "text",
+          "name": "Условия получения",
+          "data": {
+            "title": "Условия получения",
+            "description": "Требует заполнения: порядок обращения, необходимость направления и документов, условия оплаты. Не делайте выводов об ОМС по наличию услуги в прейскуранте."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-5",
+          "type": "text",
+          "name": "Подготовка",
+          "data": {
+            "title": "Подготовка",
+            "description": "Требует заполнения: согласованная инструкция или ссылка на памятку. Если сведений нет, уточните их у ответственного сотрудника."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-6",
+          "type": "text",
+          "name": "Стоимость",
+          "data": {
+            "title": "Стоимость",
+            "description": "Требует заполнения: добавьте ссылку на действующий официальный прейскурант. Связь с отдельными позициями будет доступна на следующем этапе."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "servicePage-7",
+          "type": "contactDirectory",
+          "name": "Контакты для записи",
+          "data": {
+            "title": "Как записаться",
+            "siteContacts": false,
+            "searchable": false,
+            "entries": []
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "paidServices",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "paidServices-1",
+          "type": "heading",
+          "name": "Заголовок страницы",
+          "data": {
+            "text": "Платные услуги",
+            "level": "h1"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "paidServices-2",
+          "type": "text",
+          "name": "Порядок обращения",
+          "data": {
+            "title": "Порядок обращения",
+            "description": "Требует заполнения: согласованный порядок получения платной помощи и необходимые документы."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "paidServices-3",
+          "type": "contactDirectory",
+          "name": "Контакты для записи",
+          "data": {
+            "title": "Как записаться",
+            "siteContacts": false,
+            "searchable": false,
+            "entries": []
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "paidServices-4",
+          "type": "text",
+          "name": "Прейскурант",
+          "data": {
+            "title": "Прейскурант",
+            "description": "Требует заполнения: ссылка на действующий официальный прейскурант, дата действия и источник. Таблица цен из справочника будет подключена отдельно."
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "paidServices-5",
+          "type": "text",
+          "name": "Документы и правила",
+          "data": {
+            "title": "Документы и правила",
+            "description": "Требует заполнения: ссылки на актуальные правила, формы документов и сведения об условиях предоставления услуг."
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
+  }
+]

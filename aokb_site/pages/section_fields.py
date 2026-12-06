@@ -1,0 +1,57 @@
+"""Optional section fields, matching the browser sectionFields.js contract."""
+import re
+
+def validate_section_fields(kind, settings):
+    def string(row, key, limit):
+        return key not in row or isinstance(row[key], str) and len(row[key]) <= limit
+    if kind == 'serviceCatalog':
+        if (not string(settings,'title',300) or settings.get('source','published_services') != 'published_services'
+                or any(key in settings and type(settings[key]) is not bool for key in ('searchable','showCategories'))):
+            raise ValueError('Invalid service catalog settings')
+    if kind == 'heading':
+        if (not string(settings, 'text', 1000)
+                or 'level' in settings and settings['level'] not in ('h1','h2','h3','h4','h5','h6')):
+            raise ValueError('Invalid heading text or level')
+    if kind == 'employees':
+        items = settings.get('items', [])
+        limits = {'id':100, 'name':300, 'position':500, 'department':500, 'experience':100,
+                  'description':10000, 'imageUrl':2048, 'linkUrl':2048}
+        if not isinstance(items, list) or len(items) > 1000:
+            raise ValueError('Invalid employees list')
+        for item in items:
+            if not isinstance(item, dict) or any(not string(item,key,limit) for key,limit in limits.items()):
+                raise ValueError('Invalid employee fields')
+    if kind == 'infoTiles':
+        if any(key in settings and type(settings[key]) is not bool for key in ('searchable','filterable')):
+            raise ValueError('Invalid catalog flags')
+        items = settings.get('items', [])
+        if not isinstance(items, list) or len(items) > 1000:
+            raise ValueError('Invalid catalog items')
+        for item in items:
+            if not isinstance(item, dict) or not string(item,'category',200) or not string(item,'actionUrl',2048):
+                raise ValueError('Invalid catalog item fields')
+    if kind == 'contactDirectory':
+        seen = set()
+        for entry in settings.get('entries', []):
+            if (not string(entry, 'linkText', 200) or not string(entry, 'linkUrl', 2048)
+                    or 'showLink' in entry and type(entry['showLink']) is not bool):
+                raise ValueError('Invalid contact extra link fields')
+            if not string(entry, 'purpose', 500) or ('inFooter' in entry and type(entry['inFooter']) is not bool):
+                raise ValueError('Invalid contact purpose or footer flag')
+            if 'methods' in entry:
+                methods = entry['methods']
+                if not isinstance(methods, list) or len(methods) > 20:
+                    raise ValueError('Invalid contact methods')
+                for method in methods:
+                    if (not isinstance(method, dict) or method.get('kind') not in ('phone', 'email')
+                            or not isinstance(method.get('value'), str)
+                            or len(method['value']) > (254 if method['kind'] == 'email' else 500)
+                            or not isinstance(method.get('label'), str) or len(method['label']) > 200):
+                        raise ValueError('Invalid contact method')
+            if not string(entry,'group',200):
+                raise ValueError('Invalid contact group')
+            if 'id' in entry:
+                ident = entry['id']
+                if not isinstance(ident,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',ident) or ident in seen:
+                    raise ValueError('Invalid or duplicate contact ID')
+                seen.add(ident)

@@ -1,0 +1,44 @@
+/* Page appearance shared by public rendering and builder preview. */
+.preview-page {
+  font-family: Montserrat,system-ui,sans-serif;
+  line-height: 1.7
+}
+
+.preview-page h1, .preview-page h2, .preview-page h3 {
+  letter-spacing: -.025em;
+  line-height: 1.2
+}
+
+.preview-page img {
+  max-width: 100%
+}
+
+.preview-page a:focus-visible {
+  outline: 3px solid #ff6f15;
+  outline-offset: 4px
+}
+
+.preview-page .hero-section {
+  background: linear-gradient(125deg,#fff7ef,#f4f6f9)
+}
+
+.preview-page .image-placeholder {
+  background: #f4f6f9;
+  color: #617080;
+  border-color: #dbe0e8;
+  min-height: 180px;
+  display: grid;
+  place-items: center
+}
+
+.preview-page table {
+  font-size: .92em
+}
+
+.preview-page th {
+  background: #f1f4f7
+}
+
+.preview-page td, .preview-page th {
+  padding: 14px 16px
+}

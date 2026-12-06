@@ -1,0 +1,13 @@
+__pycache__
+*.sqlite3
+.venv
+.python-deps
+.local
+.env
+.env.*
+.git
+media
+*.log
+*.dump
+*.pem
+*.key

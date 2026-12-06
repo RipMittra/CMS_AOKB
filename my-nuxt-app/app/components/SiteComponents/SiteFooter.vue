@@ -1,0 +1,186 @@
+<script setup>
+import { hospital } from '~/shared/siteNavigation.js'
+
+const props = defineProps({ contacts: { type: Array, required: true }, address: { type: String, required: true }, menu: { type: Array, required: true } })
+
+const footerLinks = computed(() => [
+  ...props.menu.filter(item => item.id !== 'contacts'),
+  { title: 'Документы АОКБ', to: 'https://aokb28.su/documents/dokuments-aokb/' },
+])
+</script>
+
+<template>
+  <footer class="hospital-footer">
+    <div class="container footer-grid">
+      <section class="footer-profile">
+        <NuxtLink to="/" class="footer-mark">
+          <img src="/images/logo_min.png" alt="" width="44" height="44" />
+          <span>{{ hospital.name }}</span>
+        </NuxtLink>
+        <p class="footer-quote">«Помощь пациенту начинается с внимания»</p>
+        <nav class="footer-socials" aria-label="АОКБ в соцсетях">
+          <div class="footer-social-links">
+            <a href="https://vk.com/gauz_ao_aokb" aria-label="АОКБ ВКонтакте" target="_blank" rel="noopener noreferrer">
+              <UIcon name="i-tabler-brand-vk" :size="20" mode="svg" aria-hidden="true" />
+            </a>
+            <a href="https://t.me/gauz_ao_aokb" aria-label="АОКБ в Telegram" target="_blank" rel="noopener noreferrer">
+              <UIcon name="i-tabler-brand-telegram" :size="20" mode="svg" aria-hidden="true" />
+            </a>
+          </div>
+        </nav>
+      </section>
+
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <ul class="footer-links">
+          <li v-for="link in footerLinks" :key="link.to">
+            <NuxtLink :to="link.to" :external="link.to.startsWith('https:')">{{ link.title }}</NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="footer-contact-column">
+        <h2>Контакты</h2>
+          <p v-if="!contacts.length">Телефоны временно недоступны</p>
+        <details v-if="contacts.length" class="footer-dropdown">
+          <summary :aria-label="`Контактные телефоны: ${contacts[0].phone}`">
+            <UIcon name="i-tabler-phone" :size="18" mode="svg" aria-hidden="true" />
+            <strong>{{ contacts[0].phone }}</strong>
+            <UIcon class="footer-chevron" name="i-tabler-chevron-down" :size="16" mode="svg" aria-hidden="true" />
+          </summary>
+          <ul class="footer-phone-list">
+            <li v-for="contact in contacts" :key="`${contact.label}-${contact.phoneLink}`">
+              <a :href="`tel:${contact.phoneLink}`">
+                <span class="footer-phone-icon" aria-hidden="true">
+                  <UIcon name="i-tabler-phone" :size="18" mode="svg" />
+                </span>
+                <span><strong>{{ contact.phone }}</strong><small>{{ contact.label }}</small></span>
+              </a>
+            </li>
+          </ul>
+        </details>
+        <address>
+          <UIcon name="i-tabler-map-pin" :size="18" mode="svg" aria-hidden="true" />
+          <span>{{ address }}</span>
+        </address>
+        <NuxtLink to="/contacts" class="footer-all-contacts">Все контакты</NuxtLink>
+      </section>
+
+    </div>
+
+    <div class="footer-legal">
+      <div class="container footer-legal-inner">
+        <NuxtLink to="https://aokb28.su/policy/" external>Политика конфиденциальности</NuxtLink>
+        <span>© {{ new Date().getFullYear() }} {{ hospital.name }}</span>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.hospital-footer {
+  border-top: 1px solid #dbe0e8;
+  background: var(--brand-graphite, #313b48);
+  color: var(--brand-white, #fff);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .95fr);
+  gap: clamp(16px, 2vw, 32px);
+  align-items: start;
+  padding-block: 24px;
+}
+.footer-grid > section { min-width: 0; }
+.footer-grid h2 { margin: 0 0 10px; font-size: 16px; font-weight: 750; }
+.footer-grid p { margin: 0; }
+.footer-mark { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; line-height: 1.25; }
+.footer-mark img { display: block; flex: none; border-radius: 8px; }
+.footer-grid .footer-quote { margin-top: 10px; padding-inline-start: 10px; border-inline-start: 2px solid #ff6f15; color: #dbe0e8; font-size: 14px; }
+.footer-nav { min-width: 0; }
+.footer-socials { margin-top: 12px; }
+.footer-contact-column { padding-inline-start: 16px; border-inline-start: 1px solid #697787; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; padding: 0; list-style: none; }
+.footer-links a {
+  position: relative;
+  display: inline-block;
+  padding-block: 4px;
+  text-decoration: none;
+}
+.footer-links a::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #ff6f15;
+  transform: scaleX(0);
+  transform-origin: left;
+  content: '';
+}
+.footer-links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.footer-contact-column address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block: 10px;
+  overflow-wrap: anywhere;
+}
+.footer-contact-column address svg { flex: none; color: #ffb586; }
+.footer-all-contacts, .footer-grid a:hover, .footer-legal a:hover { text-decoration: underline; }
+.footer-dropdown { position: relative; }
+.footer-dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid #697787;
+  border-radius: 8px;
+  background: var(--brand-graphite-dark, #252d37);
+  list-style: none;
+  cursor: pointer;
+}
+.footer-dropdown summary::-webkit-details-marker { display: none; }
+.footer-dropdown summary:focus-visible { outline: 3px solid #ff6f15; outline-offset: 2px; }
+.footer-dropdown summary svg { flex: none; }
+.footer-dropdown[open] .footer-chevron { transform: rotate(180deg); }
+.footer-phone-list {
+  max-height: min(46vh, 260px);
+  overflow: auto;
+  margin: 6px 0 0;
+  padding: 4px;
+  border: 1px solid #697787;
+  border-radius: 10px;
+  background: #313b48;
+  color: #fff;
+  list-style: none;
+}
+.footer-phone-list a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px; border-radius: 10px; color: inherit; }
+.footer-phone-list a:is(:hover, :focus-visible) { background: #252d37; }
+.footer-phone-list small { display: block; color: #dbe0e8; }
+.footer-phone-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #424e5e; }
+.footer-phone-list a:is(:hover, :focus-visible) .footer-phone-icon { background: #ff6f15; color: #171c23; }
+.footer-social-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.footer-social-links a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #697787; border-radius: 50%; }
+.footer-social-links a:is(:hover, :focus-visible) { background: #ff6f15; color: #171c23; }
+.footer-legal { background: var(--brand-white, #fff); color: var(--brand-graphite, #313b48); }
+.footer-legal-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 14px; font-size: 13px; }
+.footer-legal a { color: inherit; }
+:global(.site-shell.accessible-mode) .hospital-footer :is(h2, a, p, address, summary, .footer-legal-inner) { font-size: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer-links a::after, .footer-chevron { transition: transform 180ms ease-out; }
+  .footer-dropdown[open] .footer-phone-list { animation: footer-list-in 200ms ease-out both; }
+  .footer-social-links a:is(:hover, :focus-visible) svg { animation: footer-social-lift 320ms ease-out; }
+}
+@keyframes footer-list-in { from { opacity: 0; transform: translateY(-5px); } }
+@keyframes footer-social-lift { 45% { transform: translateY(-3px) rotate(-8deg); } }
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-nav { grid-area: 2 / 1 / 3 / -1; }
+  .footer-contact-column { grid-area: 1 / 2; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-nav, .footer-contact-column, .footer-socials { grid-area: auto; }
+  .footer-contact-column { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid #697787; }
+}
+</style>

@@ -3,8 +3,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   runtimeConfig: { djangoApiOrigin: process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000' },
   modules: [
-    'nuxt-studio',
-    '@nuxt/content',
     '@pinia/nuxt',
     '@nuxt/ui'
   ],

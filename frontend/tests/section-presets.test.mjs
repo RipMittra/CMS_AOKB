@@ -8,7 +8,7 @@ import {emailHref,filterContacts} from '../app/shared/contactDirectory.js'
 import {readFile} from 'node:fs/promises'
 
 test('Django API fixtures match the current browser preset generator',async()=>{
-  const fixtures=JSON.parse(await readFile(new URL('../../aokb_site/pages/fixtures/section-presets.json',import.meta.url),'utf8'))
+  const fixtures=JSON.parse(await readFile(new URL('../../backend/pages/fixtures/section-presets.json',import.meta.url),'utf8'))
   const current=getPagePresets().map(p=>{let n=0;return {id:p.id,document:writeDocument(createPresetBlocks(p.id,()=>`${p.id}-${++n}`))}})
   assert.deepEqual(fixtures,current)
 })

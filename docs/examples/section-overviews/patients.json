@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "9d629e6a-2f9d-5477-841b-5d0f8a995d1e",
+      "type": "heading",
+      "name": "heading",
+      "data": {
+        "text": "Пациентам",
+        "level": "h1"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "a027fb0c-bccc-5259-9836-69cf847e64d4",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Как обратиться в консультативную поликлинику",
+        "url": "/patients/demo-2/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "dfc2ccd7-3b63-5dd2-b173-6f89aa2e0d9a",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Плановое поступление в стационар",
+        "url": "/patients/demo-3/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "26116bd6-7c52-5625-864f-e5fa11ac1be0",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Права пациента и правила во время лечения",
+        "url": "/patients/demo-4/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "cb9de7af-308c-55fa-9ba9-55cd8ca25e8f",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Обращение в АОКБ из другого региона или страны",
+        "url": "/patients/demo-5/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "378de3a1-4a43-5ee7-8625-f7222b520807",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Часовня на территории стационара",
+        "url": "/patients/demo-6/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "c93452d1-902c-58e3-89e8-2604d1005a6b",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Документы для платного обращения",
+        "url": "/patients/demo-7/"
+      },
+      "style": {},
+      "responsive": {}
+    }
+  ],
+  "title": "Пациентам",
+  "slug": "patients",
+  "parent": null,
+  "seoTitle": "",
+  "seoDescription": ""
+}

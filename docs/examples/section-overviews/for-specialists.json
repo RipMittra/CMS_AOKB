@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "e088f3c8-7027-59b0-b6bf-7c763e5ec78b",
+      "type": "heading",
+      "name": "heading",
+      "data": {
+        "text": "Специалистам",
+        "level": "h1"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "c042fef0-319c-5404-aa74-1b9ff06b86bb",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Информационно-методические письма",
+        "url": "/for-specialists/demo-11/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "07971eea-f464-5689-86cc-35e4fa7aad1f",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Перечень модулей обязательных для освоения",
+        "url": "/for-specialists/demo-12/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "659ab3d7-d7e3-5694-bf4d-692edc46e674",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Доступ к клиническим рекомендациям",
+        "url": "/for-specialists/demo-13/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "64275c55-5503-5572-820b-6fda7d55ff8c",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Материалы по условиям труда",
+        "url": "/for-specialists/demo-14/"
+      },
+      "style": {},
+      "responsive": {}
+    }
+  ],
+  "title": "Специалистам",
+  "slug": "for-specialists",
+  "parent": null,
+  "seoTitle": "",
+  "seoDescription": ""
+}

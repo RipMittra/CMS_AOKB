@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "about-1",
+      "type": "heading",
+      "name": "Заголовок",
+      "data": {
+        "text": "О больнице",
+        "level": "h1"
+      },
+      "style": {
+        "align": "left"
+      },
+      "responsive": {}
+    },
+    {
+      "id": "about-2",
+      "type": "text",
+      "name": "Текстовый блок",
+      "data": {
+        "title": "Амурская областная клиническая больница",
+        "description": "Добавьте информацию об истории и деятельности больницы."
+      },
+      "style": {
+        "align": "left"
+      },
+      "responsive": {}
+    },
+    {
+      "id": "540bcd33-c773-524f-a445-c534b0940d87",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Начало истории областной больницы",
+        "url": "/about/demo-16/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "7666b7be-7080-56e4-9a78-5d55aee650a3",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Примеры подразделений в структуре АОКБ",
+        "url": "/about/demo-19/"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "9441326a-c4d3-5f52-8307-e50e6a6d27f1",
+      "type": "button",
+      "name": "button",
+      "data": {
+        "text": "Как больница развивает контроль качества",
+        "url": "/about/demo-24/"
+      },
+      "style": {},
+      "responsive": {}
+    }
+  ],
+  "title": "О больнице",
+  "slug": "about",
+  "parent": null,
+  "seoTitle": "",
+  "seoDescription": ""
+}

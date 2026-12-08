@@ -4,7 +4,7 @@ import { hospital } from '~/shared/siteNavigation.js'
 const props = defineProps({ contacts: { type: Array, required: true }, address: { type: String, required: true }, menu: { type: Array, required: true } })
 
 const footerLinks = computed(() => [
-  ...props.menu.filter(item => item.id !== 'contacts'),
+  ...props.menu.filter(item => item.id !== 'contacts' && item.to),
   { title: 'Документы АОКБ', to: 'https://aokb28.su/documents/dokuments-aokb/' },
 ])
 </script>

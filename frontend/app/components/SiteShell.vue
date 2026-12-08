@@ -11,7 +11,8 @@ const { data: publishedPaths } = useLazyAsyncData('published-navigation-pages', 
   ))
   return resolved.flatMap(result => result.status === 'fulfilled' ? [result.value] : [])
 }, { default: () => [] })
-const menu = computed(() => navigation.map(item => {
+const { data: managedNavigation } = useFetch('/api/public/navigation/', { lazy: true, retry: 0 })
+const menu = computed(() => managedNavigation.value?.menu ?? navigation.map(item => {
   const path = sectionOverviewPaths[item.id]
   if (!item.groups) return item
   return {

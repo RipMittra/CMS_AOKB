@@ -752,7 +752,7 @@ function importPage(event) {
       <nav aria-label="Настройки страницы"><button type="button" :aria-pressed="!searchSettings" @click="searchSettings=false">Основное</button><button type="button" :aria-pressed="searchSettings" @click="searchSettings=true">Адрес и поиск</button></nav>
       <div class="property-fields"><div v-show="!searchSettings">
       <label>Название <input @invalid="searchSettings=false" v-model.trim="form.title" required maxlength="200" /></label>
-      <label>Раздел <select v-model="form.parent" :disabled="page?.permissions?.can_move === false">
+      <label>Родительская страница <select v-model="form.parent" :disabled="page?.permissions?.can_move === false">
         <option :value="null">Корень сайта</option>
         <option v-if="form.parent && !parentChoices.some(p => p.id === form.parent)" :value="form.parent">Текущий раздел</option>
         <option v-for="parent in parentChoices.filter(p => p.id !== page?.backendId)" :key="parent.id" :value="parent.id">{{ parent.title }} · {{ parent.path }}</option>

@@ -159,6 +159,9 @@ class ContactDirectory(models.Model):
 
 
 class SiteConfiguration(models.Model):
+    navigation_draft = models.JSONField(null=True, blank=True)
+    navigation_published = models.JSONField(null=True, blank=True)
+    navigation_revision = models.PositiveBigIntegerField(default=0)
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     home_page = models.OneToOneField(Page, null=True, blank=True, on_delete=models.PROTECT, related_name='home_configuration')
     structure_version = models.PositiveBigIntegerField(default=0)

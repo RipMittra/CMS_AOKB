@@ -8,6 +8,8 @@ const Employees = defineAsyncComponent(() => import('./EmployeeDirectoryView.vue
 const News = defineAsyncComponent(() => import('./NewsDirectoryView.vue'))
 const Contacts = defineAsyncComponent(() => import('./ContactDirectoryView.vue'))
 const MedicalDirectory = defineAsyncComponent(() => import('./MedicalDirectoryView.vue'))
+const NavigationEditor = defineAsyncComponent(() => import('./NavigationEditor.vue'))
+const navigationEditor = ref(null), navigationLoaded = ref(false)
 const medicalDirectory = ref(null), medicalDirectoryLoaded = ref(false)
 const contacts = ref(null), contactsLoaded = ref(false)
 const news = ref(null), newsLoaded = ref(false)
@@ -46,6 +48,7 @@ async function login() {
   finally { password.value = ''; busy.value = false }
 }
 async function logout() {
+  if (navigationEditor.value?.hasUnsaved()) { activeSection.value='navigation'; error.value='Сначала сохраните изменения в меню.'; return }
   if (medicalDirectory.value?.hasUnsaved()) { activeSection.value='medical-directory'; error.value='Сначала сохраните или отмените правки в справочнике.'; return }
   if (contacts.value?.hasUnsaved()) { activeSection.value='contacts'; error.value='Сначала сохраните изменения в контактах.'; return }
   if (news.value?.hasUnsaved()) { activeSection.value='news'; error.value='Сначала сохраните изменения в новостях.'; return }
@@ -69,6 +72,7 @@ async function logout() {
         <nav aria-label="Основное меню">
           <button type="button" :class="{ 'cms-nav-current': activeSection==='pages' }" :aria-current="activeSection==='pages'?'page':undefined" @click="activeSection='pages'">Страницы сайта</button>
           <template v-if="['Editor','Administrator'].includes(account.role)">
+            <button type="button" :aria-current="activeSection==='navigation'?'page':undefined" :class="{ 'cms-nav-current': activeSection==='navigation' }" @click="navigationLoaded=true;activeSection='navigation'">Навигация сайта</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='services' }" :aria-current="activeSection==='services'?'page':undefined" @click="openServiceDirectory">Услуги</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='prices' }" :aria-current="activeSection==='prices'?'page':undefined" @click="openPrices">Прейскурант</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='news' }" :aria-current="activeSection==='news'?'page':undefined" @click="newsLoaded=true;activeSection='news'">Новости</button>
@@ -88,6 +92,7 @@ async function logout() {
         <News v-if="newsLoaded" v-show="activeSection==='news'" ref="news" />
         <Contacts v-if="contactsLoaded" v-show="activeSection==='contacts'" ref="contacts" />
         <MedicalDirectory v-if="medicalDirectoryLoaded" v-show="activeSection==='medical-directory'" ref="medicalDirectory" />
+        <NavigationEditor v-if="navigationLoaded" v-show="activeSection==='navigation'" ref="navigationEditor" />
         <section v-if="priceLoaded" v-show="activeSection==='prices'" class="cms-prices">
           <h1>Прейскурант</h1>
           <PriceEditor management :model-value="[]" :variants="[]" @blocked="priceBlocked=$event" />

@@ -32,7 +32,7 @@ onBeforeUnmount(() => { document.removeEventListener('click', outside); document
           <button v-if="item.groups" :ref="el => el ? triggers.set(item.id, el) : triggers.delete(item.id)" type="button" class="nav-link nav-disclosure" :aria-expanded="openId === item.id" aria-controls="site-navigation-panel" @mouseenter="hover(item)" @click="open(item)">
             {{ item.title }} <UIcon name="i-tabler-chevron-down" :size="16" mode="svg" aria-hidden="true" />
           </button>
-          <NuxtLink v-else :to="item.to" class="nav-link" @mouseenter="close()">{{ item.title }}</NuxtLink>
+          <NuxtLink v-else-if="item.to" :to="item.to" :external="item.to.startsWith('https:')" class="nav-link" @mouseenter="close()">{{ item.title }}</NuxtLink>
         </template>
       </div>
       <section v-if="current" id="site-navigation-panel" class="navigation-panel" :aria-label="current.title">
@@ -46,7 +46,7 @@ onBeforeUnmount(() => { document.removeEventListener('click', outside); document
             <NuxtLink v-for="link in current.groups[activeGroup].links" :key="link.to" :to="link.to" :external="link.to.startsWith('https:')" @click="close(); mobileOpen = false">{{ link.title }} <UIcon :name="link.to.startsWith('https:') ? 'i-tabler-external-link' : 'i-tabler-arrow-right'" :size="16" mode="svg" aria-hidden="true" /></NuxtLink>
           </div>
         </div>
-        <NuxtLink :to="current.to" :external="current.to.startsWith('https:')" class="navigation-overview" @click="close(); mobileOpen = false">
+        <NuxtLink v-if="current.to" :to="current.to" :external="current.to.startsWith('https:')" class="navigation-overview" @click="close(); mobileOpen = false">
           {{ current.to.startsWith('https:') ? 'Весь раздел на официальном сайте' : 'Все материалы раздела' }}
           <UIcon :name="current.to.startsWith('https:') ? 'i-tabler-external-link' : 'i-tabler-arrow-right'" :size="14" mode="svg" aria-hidden="true" />
         </NuxtLink>

@@ -15,8 +15,11 @@ from .employee_directory import EmployeeDirectory
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
 from .service_publication import ServicePublish, ServiceUnpublish
 from .news_api import CmsNewsDirectory, PublicNewsDirectory
+from .navigation_api import CmsNavigation, PublicNavigation
 
 urlpatterns = [
+    path('api/cms/navigation/', CmsNavigation.as_view(), name='cms-navigation'),
+    path('api/public/navigation/', PublicNavigation.as_view(), name='public-navigation'),
     path('api/cms/contact-directory/', CmsContactDirectory.as_view(), name='cms-contact-directory'),
     path('api/cms/news/', CmsNewsDirectory.as_view(), name='cms-news'),
     path('api/public/news/', PublicNewsDirectory.as_view(), name='public-news'),

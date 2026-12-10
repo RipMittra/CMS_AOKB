@@ -30,6 +30,15 @@ docker compose exec backend sh -c 'printf "CMS username: "; read -r CMS_BOOTSTRA
 
 Войдите с этими данными в [конструктор страниц](http://localhost:3001/builder).
 
+Если меняете адрес или порт стенда, укажите в `.env` адрес из браузера без пути `/builder`. Например, для `http://cms.local:3010/builder`:
+
+```dotenv
+DJANGO_CSRF_TRUSTED_ORIGINS=http://cms.local:3010
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend,cms.local
+```
+
+Для CSRF важны схема, имя хоста и порт. В `DJANGO_ALLOWED_HOSTS` указываются только имена хостов, без схемы и порта. После изменения `.env` выполните `docker compose up -d backend`, чтобы Compose применил настройки.
+
 Чтобы остановить стенд, выполните `docker compose down`. Учётная запись и страницы сохранятся в томе PostgreSQL.
 
 ## Медиафайлы

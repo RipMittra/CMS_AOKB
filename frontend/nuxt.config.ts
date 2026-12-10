@@ -7,6 +7,10 @@ export default defineNuxtConfig({
     '@nuxt/ui'
   ],
 
+  // Montserrat is served from public/fonts via global.css.
+  // Avoid initializing external font providers during startup.
+  ui: { fonts: false },
+
   icon: {
     clientBundle: {
       icons: [

@@ -35,10 +35,13 @@ if ($Configure) {
     if (-not (Test-Path -LiteralPath $credentialPath)) { throw 'Run database-local.ps1 -Configure first.' }
     $connection = Import-Clixml -LiteralPath $credentialPath
 }
-$variableNames = @('POSTGRES_DB','POSTGRES_HOST','POSTGRES_PORT','POSTGRES_USER','POSTGRES_PASSWORD')
+$variableNames = @('POSTGRES_DB','POSTGRES_HOST','POSTGRES_PORT','POSTGRES_USER','POSTGRES_PASSWORD','DJANGO_DEBUG')
 $previousValues = @{}
 foreach ($name in $variableNames) { $previousValues[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 try {
+    # This launcher serves only on loopback. Keep the shared Django settings
+    # secure by default, and enable local development only for this process.
+    if ([string]::IsNullOrWhiteSpace($env:DJANGO_DEBUG)) { $env:DJANGO_DEBUG = '1' }
     $env:POSTGRES_DB = $connection.Database
     $env:POSTGRES_HOST = $connection.Host
     $env:POSTGRES_PORT = [string]$connection.Port

@@ -118,6 +118,9 @@ export function createCmsBackend({ pages, currentPageId, flushLocal }, api = pag
     }
   }
   function savePageToBackend(id) {
+    if (['publish','unpublish','setHome'].includes(find(id)?.cmsPending?.action)) {
+      return Promise.reject(new Error('Результат предыдущей операции публикации ещё не установлен. Проверьте её результат отдельно; сохранение черновика не повторяет публикацию.'))
+    }
     return run(id,async () => {
       if (find(id)?.cmsConflict) throw new Error('Сначала сравните и разрешите конфликт версий.')
       return perform(id)

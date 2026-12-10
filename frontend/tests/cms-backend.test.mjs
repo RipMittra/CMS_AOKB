@@ -120,3 +120,18 @@ test('home assignment journals saved revision and site structure version',async(
   assert.equal(request.expected_structure_version,4)
   assert.equal(state.pages.value[0].publication.path,'/')
 })
+
+
+for (const action of ['publish', 'unpublish', 'setHome']) {
+  test(`draft save never retries a pending ${action} operation`, async () => {
+    const pending = {action, owner:'7', createdAt:Date.now(), payload:{operation_id:'pending-operation'}}
+    const initial = {...page(), cmsPending:pending}
+    let requests = 0
+    const unexpected = async () => { requests++; throw new Error('Unexpected request') }
+    const state = setup({getSession:unexpected, publishPage:unexpected, unpublishPage:unexpected,
+      setHomePage:unexpected, createPage:unexpected, updatePage:unexpected}, [initial])
+    await assert.rejects(state.savePageToBackend('local'), /сохранение черновика не повторяет публикацию/)
+    assert.equal(requests, 0)
+    assert.deepEqual(state.pages.value[0].cmsPending, pending)
+  })
+}

@@ -1,9 +1,8 @@
 
 <script setup>
 import { effectiveSettings, extraStyles, gridLayoutForDevice } from '../../shared/blockStyles.js'
-import { LAYOUTS } from '../../shared/blocks/layouts.js'
-import ContentTabs from '../Blocks/composite/tabs/ContentTabs.vue'
-import NavigationCatalog from '../Blocks/catalog/NavigationCatalog.vue'
+import { getCompositeRenderer } from '../Blocks/composite/renderer.js'
+import { getCatalogRenderer } from '../Blocks/catalog/renderer.js'
 import { STYLE_KEYS } from '../../shared/pageDocument.js'
 import {
   getBlockDefinition,
@@ -36,8 +35,10 @@ const sectionId = computed(() => {
     : `section-${props.block.id}`
 })
 
+const layoutRenderer = computed(() => getCatalogRenderer(props.block.type) ?? getCompositeRenderer(props.block.type))
+
 const isContainer = computed(
-  () => Boolean(LAYOUTS[props.block.type])
+  () => layoutRenderer.value?.mode === 'grid'
 )
 
 const children = computed(
@@ -54,7 +55,7 @@ const containerStyle = computed(() => {
   const { columns, narrowColumns, gap } = gridLayoutForDevice(props.block.type, props.siteTheme ? {} : props.block.settings, props.device)
 
   return {
-    '--nested-columns': String(columns),
+    '--nested-columns': String(props.block.type === 'cardGroup' ? Math.min(columns, Math.max(1, children.value.filter(child => !child.hidden).length)) : columns),
     '--nested-narrow-columns': String(narrowColumns),
     '--nested-gap': `${gap}px`
   }
@@ -115,6 +116,7 @@ function getContentStyle(block) {
     v-if="!block.hidden"
     :id="sectionId"
     :data-render-block="block.id" :data-block-label="block.name || block.type"
+    :data-content-presentation="block.settings?.presentation"
     class="content-section"
     :class="{
       'editor-node':editorMode, 'editor-selected':editorMode && selectedId === block.id,
@@ -130,12 +132,12 @@ function getContentStyle(block) {
       class="container"
       :style="getContentStyle(block)"
     >
-      <NavigationCatalog v-if="block.type === 'catalog'" :block="block" :selected-id="selectedId" :editor-mode="editorMode" :editor-view="catalogView">
+      <component v-if="layoutRenderer?.mode === 'catalog'" :is="layoutRenderer.component" :block="block" :selected-id="selectedId" :editor-mode="editorMode" :editor-view="catalogView">
         <template #default="{ blocks }">
           <RecursiveBlockNode v-for="child in blocks" :key="child.id" :block="child" :depth="depth + 2" :device="device" :editor-mode="editorMode" :selected-id="selectedId" :catalog-view="catalogView" site-theme />
         </template>
-      </NavigationCatalog>
-      <ContentTabs v-else-if="block.type === 'tabs'" :panels="children" :block-id="block.id" :editor-mode="editorMode" :selected-id="selectedId">
+      </component>
+      <component v-else-if="layoutRenderer?.mode === 'tabs'" :is="layoutRenderer.component" :panels="children" :block-id="block.id" :editor-mode="editorMode" :selected-id="selectedId">
         <template #default="{ panel }">
           <RecursiveBlockNode
             :block="panel"
@@ -146,7 +148,13 @@ function getContentStyle(block) {
             :site-theme="siteTheme" :catalog-view="catalogView"
           />
         </template>
-      </ContentTabs>
+      </component>
+      <details v-else-if="isContainer && block.type === 'section' && settings.collapsible === true" class="content-disclosure" :open="editorMode">
+        <summary>{{ settings.title || 'Подробнее' }}</summary>
+        <div class="nested-grid" :style="containerStyle">
+          <RecursiveBlockNode v-for="child in children" :key="child.id" :block="child" :depth="depth + 1" :device="device" :editor-mode="editorMode" :selected-id="selectedId" :site-theme="siteTheme" :catalog-view="catalogView" />
+        </div>
+      </details>
       <div
         v-else-if="isContainer"
         class="nested-grid"
@@ -193,6 +201,12 @@ function getContentStyle(block) {
 </template>
 
 <style scoped>
+.content-disclosure {border:1px solid #dce5eb;border-radius:8px;background:#fff;min-width:0}
+.content-disclosure > summary {cursor:pointer;padding:14px 16px;font-size:18px;line-height:1.4;font-weight:650;color:#313b48;transition:background .15s}
+.content-disclosure > summary:hover {background:#f6f8fa}
+.content-disclosure[open] > summary {border-bottom:1px solid #e6ebef;margin-bottom:14px}
+.content-disclosure > summary:focus-visible {outline:2px solid #17679b;outline-offset:3px}
+.content-disclosure > .nested-grid {padding:0 16px 16px;gap:14px}
 .container {
   box-sizing: border-box;
   width: min(1320px, calc(100% - 48px));

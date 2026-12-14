@@ -7,6 +7,8 @@ import { perinatalCenterBlocks } from './perinatalCenterPreset.js'
 const text=(title,description)=>({type:'text',name:title,settings:{title,description}})
 const entry=name=>({name,address:'',hours:'',phone:'',email:'',inHeader:false})
 const templates={
+  editorialArticle:{title:'Компактный информационный материал',description:'Вступление и смысловой текст. Абзацы редактируются внутри одного блока.',blocks:[{type:'section',name:'Информационный материал',settings:{title:'Информационный материал',presentation:'overview'},children:[{type:'text',name:'Вступление',settings:{title:'Название материала',description:'Добавьте краткое вступление.',presentation:'lead'}},{type:'text',name:'Основной текст',settings:{title:'Основные сведения',descriptionHtml:'<p>Добавьте согласованный текст материала.</p><p>Несколько абзацев можно хранить и редактировать в этом же блоке.</p>'}}]}]},
+  photoGroup:{title:'Группа фотографий',description:'Явная группа с тремя колонками. Фотографии можно добавлять, удалять и перемещать.',blocks:[{type:'columns3',name:'Фотографии',settings:{title:'Фотографии',presentation:'gallery'},children:[1,2,3].map(i=>({type:'image',name:'Фотография '+i,settings:{src:'',alt:'',caption:'',openOriginal:true}}))}]},
   ...servicePresets,
   centers:{title:'Центры: Перинатальный центр',description:'Официальный пример: описание центра, 13 подразделений, сотрудники, расписание и документы. Содержимое страницы; общий справочник не изменяется. Источники прочитаны 1 декабря 2026.',blocks:[]},
   patients:{title:'Пациентам: навигация раздела',description:'Плитки маршрутов, памятки и контакты.',blocks:[
@@ -57,7 +59,7 @@ const templates={
     ]},
   ]},
 }
-export function getPagePresets(){return ['centers','departments','department','contacts',...Object.keys(servicePresets)].map(id=>({id,title:templates[id].title,description:templates[id].description}))}
+export function getPagePresets(){return ['editorialArticle','photoGroup','centers','departments','department','contacts',...Object.keys(servicePresets)].map(id=>({id,title:templates[id].title,description:templates[id].description,kind:["editorialArticle","photoGroup"].includes(id)?"fragment":"page"}))}
 export function hasVisibleH1(items){
   const richH1 = value => typeof value==='string' && /<h1(?:\s|>)/i.test(sanitizeHtml(value,{allowedTags:['h1'],allowedAttributes:{}}))
   return items.some(block=>{

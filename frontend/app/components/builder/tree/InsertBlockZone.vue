@@ -1,8 +1,8 @@
 <script setup>
 import { inject, computed, nextTick, ref } from 'vue'
-import { getAvailableBlocks } from '../../rendering/blockRegistry.js'
+import { getAvailableBlocks } from '../../../shared/blocks/palette.js'
 import { MAX_BLOCK_DEPTH } from '../../../shared/blocks/tree.js'
-import { LAYOUTS } from '../../../shared/blocks/layouts.js'
+import { getLayoutDefinition } from '../../../shared/blocks/layouts.js'
 import { BLOCK_CATEGORIES, blockCategory, blockIcon, matchesBlockSearch } from '../../../shared/editorDesign.js'
 const props = defineProps({ parentId: { default: null }, index: Number, depth: Number, siblings: Array, disabled: Boolean, label: String })
 const commands = inject('builderCommands')
@@ -10,7 +10,7 @@ const open = ref(false), over = ref(false)
 const trigger = ref(null)
 const search = ref('')
 const searchInput = ref(null)
-const choices = computed(() => getAvailableBlocks(true).filter(b => (props.parentId ? commands.allowed(props.parentId)?.includes(b.type) : !['catalogEntry','catalogDetail'].includes(b.type)) && !(props.depth >= MAX_BLOCK_DEPTH && LAYOUTS[b.type])))
+const choices = computed(() => getAvailableBlocks(true).filter(b => (props.parentId ? commands.allowed(props.parentId)?.includes(b.type) : !['catalogEntry','catalogDetail'].includes(b.type)) && !(props.depth >= MAX_BLOCK_DEPTH && getLayoutDefinition(b.type))))
 const groups = computed(() => {
   const filtered = choices.value.filter(block => matchesBlockSearch(block, search.value))
   return BLOCK_CATEGORIES.map(title => ({ title, items: filtered.filter(block => blockCategory(block.type) === title) }))

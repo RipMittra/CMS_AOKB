@@ -1,3 +1,4 @@
+import { boundedString } from './validation.js'
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export function directorySourceUrl(value) {
   if (typeof value !== 'string' || /[\u0000-\u0020\u007f\\]/.test(value)) return undefined
@@ -11,5 +12,5 @@ export function validDirectoryLink(settings = {}) {
   if ('directoryId' in settings || 'directoryRevision' in settings) {
     if (typeof settings.directoryId !== 'string' || !uuid.test(settings.directoryId) || !Number.isSafeInteger(settings.directoryRevision) || settings.directoryRevision < 1) return false
   }
-  return ['unitSummary','unitHours'].every(key => !(key in settings) || (typeof settings[key] === 'string' && settings[key].length <= (key === 'unitHours' ? 500 : 1000)))
+  return ['unitSummary','unitHours'].every(key => !(key in settings) || boundedString(settings[key], key === 'unitHours' ? 500 : 1000))
 }

@@ -1,5 +1,109 @@
 [
   {
+    "id": "editorialArticle",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "editorialArticle-1",
+          "type": "section",
+          "name": "Информационный материал",
+          "data": {
+            "title": "Информационный материал",
+            "presentation": "overview"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "editorialArticle-2",
+              "type": "text",
+              "name": "Вступление",
+              "data": {
+                "title": "Название материала",
+                "description": "Добавьте краткое вступление.",
+                "presentation": "lead"
+              },
+              "style": {},
+              "responsive": {}
+            },
+            {
+              "id": "editorialArticle-3",
+              "type": "text",
+              "name": "Основной текст",
+              "data": {
+                "title": "Основные сведения",
+                "descriptionHtml": "<p>Добавьте согласованный текст материала.</p><p>Несколько абзацев можно хранить и редактировать в этом же блоке.</p>"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "photoGroup",
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "photoGroup-1",
+          "type": "columns3",
+          "name": "Фотографии",
+          "data": {
+            "title": "Фотографии",
+            "presentation": "gallery"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "photoGroup-2",
+              "type": "image",
+              "name": "Фотография 1",
+              "data": {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "openOriginal": true
+              },
+              "style": {},
+              "responsive": {}
+            },
+            {
+              "id": "photoGroup-3",
+              "type": "image",
+              "name": "Фотография 2",
+              "data": {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "openOriginal": true
+              },
+              "style": {},
+              "responsive": {}
+            },
+            {
+              "id": "photoGroup-4",
+              "type": "image",
+              "name": "Фотография 3",
+              "data": {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "openOriginal": true
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "centers",
     "document": {
       "schemaVersion": 2,

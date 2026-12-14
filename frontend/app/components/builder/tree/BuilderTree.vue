@@ -15,6 +15,34 @@ const emit = defineEmits(['select','move','duplicate','visibility','lock','remov
   </div>
 </template>
 
+
 <style scoped>
-.tree-empty-state { margin:4px 0; padding:4px 6px; color:var(--editor-ink-soft); font-size:11px; line-height:1.4; overflow-wrap:break-word; }
+.blocks-list {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0;
+}
+
+.tree-empty-state {
+  margin: 4px 0;
+  padding: 4px 6px;
+
+  color: var(--editor-ink-soft);
+  font-size: 11px;
+  line-height: 1.4;
+
+  overflow-wrap: break-word;
+}
+
+/* Компактные зоны вставки только внутри дерева */
+
+@media (hover: hover) and (pointer: fine) {
+  .blocks-list > :deep(
+    .insert-zone:not(.is-prominent):not(.is-open)
+  ) {
+    min-height: 6px;
+  }
+}
 </style>

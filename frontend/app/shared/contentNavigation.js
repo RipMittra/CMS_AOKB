@@ -13,7 +13,10 @@ export function contactFromHash(blockId, entries, hash) {
 export function panelForContact(panels, hash) {
   function contains(block) {
     if (block.hidden) return false
-    if (block.type === 'contactDirectory' && contactFromHash(block.id,block.settings?.entries,hash)) return true
+    if (block.type === 'contactDirectory' && (
+      contactFromHash(block.id,block.settings?.entries,hash) ||
+      (!block.settings?.siteContacts && block.settings?.contactMode === 'selected' &&
+       contactFromHash(block.settings?.sourceBlockId,(block.settings?.selectedContactIds ?? []).map(id=>({id})),hash)))) return true
     return (block.children ?? []).some(contains)
   }
   return (panels ?? []).find(contains) ?? null

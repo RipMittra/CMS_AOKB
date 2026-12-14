@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, inject } from 'vue'
 import BuilderTree from './BuilderTree.vue'
 import BlockActions from '../BlockActions.vue'
-import { LAYOUTS } from '../../../shared/blocks/layouts.js'
+import { getLayoutDefinition } from '../../../shared/blocks/layouts.js'
 import { findBlock } from '../../../shared/blocks/tree.js'
 import { catalogLabels } from '../../../shared/blocks/catalogEditor.js'
 import { blockIcon } from '../../../shared/editorDesign.js'
@@ -59,18 +59,48 @@ onUnmounted(() => titleResizeObserver?.disconnect())
 </script>
 <template>
   <article ref="row" class="builder-block" :class="{ selected: selectedId === block.id, 'block-hidden': block.hidden, 'block-locked': block.locked }" @click="emit('select', block.id)">
-    <button v-if="LAYOUTS[block.type]" type="button" class="editor-button editor-button--compact editor-button--quiet editor-button--icon compact-tree-control collapse-toggle" :aria-expanded="!collapsed" :aria-label="collapsed ? 'Раскрыть контейнер' : 'Свернуть контейнер'" @click.stop="collapsed = !collapsed"><UIcon :name="collapsed ? 'i-tabler-chevron-right' : 'i-tabler-chevron-down'" :size="14" mode="svg" aria-hidden="true" /></button>
+    <button v-if="getLayoutDefinition(block.type)" type="button" class="editor-button editor-button--compact editor-button--quiet editor-button--icon compact-tree-control collapse-toggle" :aria-expanded="!collapsed" :aria-label="collapsed ? 'Раскрыть контейнер' : 'Свернуть контейнер'" @click.stop="collapsed = !collapsed"><UIcon :name="collapsed ? 'i-tabler-chevron-right' : 'i-tabler-chevron-down'" :size="14" mode="svg" aria-hidden="true" /></button>
+    <span
+      v-else
+      class="tree-toggle-placeholder"
+      aria-hidden="true"
+    ></span>
+
     <UTooltip :text="EDITOR_TOOLTIPS.dragHandle">
-      <button type="button" class="editor-button editor-button--compact editor-button--quiet editor-button--icon compact-tree-control drag-handle" :disabled="block.locked || disabled" :draggable="!block.locked && !disabled" @dragstart.stop="$event.dataTransfer.setData('application/x-aokb-id', block.id)" aria-label="Перетащить, чтобы изменить порядок блока" @click.stop><UIcon name="i-tabler-grip-vertical" :size="15" mode="svg" aria-hidden="true" /></button>
+      <button
+        type="button"
+        class="editor-button editor-button--compact
+              editor-button--quiet editor-button--icon
+              compact-tree-control drag-handle block-icon"
+        :class="{ 'is-container': !!getLayoutDefinition(block.type) }"
+        :disabled="block.locked || disabled"
+        :draggable="!block.locked && !disabled"
+        :aria-label="`Перетащить блок: ${displayTitle}`"
+        @dragstart.stop="
+          $event.dataTransfer.setData(
+            'application/x-aokb-id',
+            block.id
+          )
+        "
+        @click.stop="emit('select', block.id)"
+      >
+        <UIcon
+          :name="blockIcon(block.type)"
+          :size="15"
+          mode="svg"
+          aria-hidden="true"
+        />
+      </button>
     </UTooltip>
-    <span class="block-icon"><UIcon :name="blockIcon(block.type)" :size="15" mode="svg" aria-hidden="true" /></span>
+
+
     <UTooltip :text="displayTitle" :disabled="!titleIsClipped">
       <button type="button" lang="ru" class="block-info" :aria-pressed="selectedId === block.id" @click.stop="emit('select', block.id)">
         <strong ref="titleElement" class="block-type">{{ displayTitle }}</strong>
         <span v-if="summary" class="block-summary">{{ typeLabel }}</span>
       </button>
     </UTooltip>
-    <span v-if="LAYOUTS[block.type] && children.length" class="state-indicator" :title="`Вложенных блоков: ${children.length}`" :aria-label="`Вложенных блоков: ${children.length}`">{{ children.length }}</span>
+    <span v-if="getLayoutDefinition(block.type) && children.length" class="state-indicator" :title="`Вложенных блоков: ${children.length}`" :aria-label="`Вложенных блоков: ${children.length}`">{{ children.length }}</span>
     <span v-if="block.hidden" class="state-indicator" title="Скрыт" role="img" aria-label="Скрыт"><UIcon name="i-tabler-eye-off" :size="14" mode="svg" aria-hidden="true" /></span>
     <span v-if="block.locked" class="state-indicator" title="Заблокирован" role="img" aria-label="Заблокирован"><UIcon name="i-tabler-lock" :size="14" mode="svg" aria-hidden="true" /></span>
     <BlockActions compact :block="block" :disabled="disabled"
@@ -79,38 +109,311 @@ onUnmounted(() => titleResizeObserver?.disconnect())
       @move="(id, direction) => emit('move', id, direction)" @duplicate="emit('duplicate', $event)"
       @visibility="emit('visibility', $event)" @lock="emit('lock', $event)" @remove="emit('remove', $event)" />
   </article>
-  <div v-if="LAYOUTS[block.type]" v-show="!collapsed" class="nested-children">
+  <div v-if="getLayoutDefinition(block.type)" v-show="!collapsed" class="nested-children">
     <BuilderTree :blocks="children" :parent-id="block.id" :disabled="disabled || block.locked" :selected-id="selectedId" :depth="depth + 1" @select="emit('select', $event)" @move="(id, direction) => emit('move', id, direction)" @duplicate="emit('duplicate', $event)" @visibility="emit('visibility', $event)" @lock="emit('lock', $event)" @remove="emit('remove', $event)" />
   </div>
 </template>
+
 <style scoped>
-.builder-block { display:flex; align-items:center; gap:var(--editor-space-1); min-height:var(--editor-control-height); padding:3px 6px; border:1px solid transparent; border-bottom-color:var(--editor-border); border-radius:0; background:transparent; cursor:pointer; min-width:0; }
-.builder-block:hover { border-radius:var(--editor-radius-sm); background:var(--editor-canvas); }
-.builder-block.selected { border-color:transparent; border-radius:var(--editor-radius-sm); background:var(--editor-selected); box-shadow:inset 3px 0 var(--editor-selected-border); }
-.block-hidden { opacity:.6; border-bottom-style:dashed; }
-.block-locked { box-shadow:inset 2px 0 var(--editor-ink-soft); }
-.drag-handle { cursor:grab; touch-action:none; }
-.drag-handle:disabled { cursor:not-allowed; }
-.compact-tree-control { box-sizing:border-box; flex:0 0 22px; width:22px; min-width:22px; padding:2px; }
-.block-icon { display:grid; place-items:center; flex:0 0 22px; height:22px; border-radius:var(--editor-radius-sm); background:var(--editor-canvas); color:var(--editor-ink); font-size:12px; }
-.block-info { min-width:0; min-height:28px; flex:1; display:flex; flex-direction:column; justify-content:center; text-align:left; }
-.block-type { display:-webkit-box; font-size:13px; line-height:1.25; color:var(--editor-ink); min-width:0; overflow:hidden; overflow-wrap:normal; word-break:normal; hyphens:auto; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
-.block-summary { font-size:12px; color:var(--editor-ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.state-indicator { flex-shrink:0; color:var(--editor-ink-soft); font-size:11px; }
-.nested-children { margin-left:8px; padding-left:4px; border-left:1px solid var(--editor-border); }
-.nested-children :deep(.block-icon) { display:none; }
-@media (hover:hover) and (pointer:fine) {
-  .builder-block :deep(.block-actions--compact > summary) { opacity:0; transition:opacity .12s ease; }
-  .builder-block:hover :deep(.block-actions--compact > summary),
-  .builder-block:focus-within :deep(.block-actions--compact > summary),
-  .builder-block.selected :deep(.block-actions--compact > summary),
-  .builder-block :deep(.block-actions--compact[open] > summary) { opacity:1; }
+/* Основная строка дерева */
+
+.builder-block {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  min-width: 0;
+  padding: 2px 4px;
+
+  border: 1px solid transparent;
+  border-radius: var(--editor-radius-sm);
+
+  background: transparent;
+  cursor: pointer;
 }
-@media (prefers-reduced-motion: reduce) {
-  .builder-block :deep(.block-actions--compact > summary) { transition:none; }
+
+.builder-block:hover {
+  background: var(--editor-canvas);
 }
+
+.builder-block.selected {
+  background: var(--editor-selected);
+  border-color: transparent;
+
+  box-shadow:
+    inset 2px 0 var(--editor-selected-border);
+}
+
+
+/* Скрытые и заблокированные блоки */
+
+.block-hidden .block-type,
+.block-hidden .block-icon {
+  opacity: 0.45;
+}
+
+.block-locked:not(.selected) {
+  box-shadow: inset 2px 0 var(--editor-ink-soft);
+}
+
+
+/* Стрелки раскрытия и перетаскивание */
+
+.builder-block .compact-tree-control {
+  box-sizing: border-box;
+
+  flex: 0 0 20px;
+  width: 20px;
+  min-width: 20px;
+  min-height: 24px;
+
+  padding: 0;
+}
+
+.tree-toggle-placeholder {
+  flex: 0 0 20px;
+  width: 20px;
+}
+
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle:disabled {
+  cursor: not-allowed;
+}
+
+
+/* Иконки типов блоков */
+
+.block-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 18px;
+  width: 18px;
+  height: 22px;
+
+  color: var(--editor-ink-soft);
+  background: transparent;
+}
+
+.block-icon.is-container {
+  color: var(--brand-orange-dark, #a74400);
+}
+
+
+/* Название блока */
+
+.block-info {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 24px;
+
+  padding: 0;
+
+  text-align: left;
+}
+
+.block-type {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  color: var(--editor-ink);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.builder-block.selected .block-type {
+  font-weight: 600;
+}
+
+/* Дополнительную строку с типом блока
+   пока скрываем для компактности */
+
+.block-summary {
+  display: none;
+}
+
+
+/* Индикаторы состояния */
+
+.state-indicator {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--editor-ink-soft);
+  font-size: 10px;
+}
+
+
+/* Вложенные блоки */
+
+.nested-children {
+  margin-left: 13px;
+  padding-left: 4px;
+
+  border-left: 1px solid var(--editor-border);
+}
+
+
+/* Контекстное меню */
+
+.builder-block :deep(.block-actions--compact) {
+  flex-shrink: 0;
+}
+
+.builder-block :deep(.block-actions--compact > summary) {
+  width: 24px;
+  min-width: 24px;
+  min-height: 24px;
+
+  padding: 2px;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+  .builder-block :deep(
+    .block-actions--compact > summary
+  ) {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .builder-block:hover :deep(
+    .block-actions--compact > summary
+  ),
+  .builder-block:focus-within :deep(
+    .block-actions--compact > summary
+  ),
+  .builder-block.selected :deep(
+    .block-actions--compact > summary
+  ),
+  .builder-block :deep(
+    .block-actions--compact[open] > summary
+  ) {
+    opacity: 1;
+  }
+}
+
+
+/* Устройства с сенсорным управлением */
+
 @media (pointer: coarse) {
-  .builder-block { min-height:44px; }
-  .compact-tree-control { flex-basis:36px; width:36px; min-width:36px; min-height:36px; }
+  .builder-block {
+    min-height: 44px;
+    gap: 4px;
+  }
+
+  .builder-block .compact-tree-control {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .tree-toggle-placeholder {
+    flex-basis: 36px;
+    width: 36px;
+  }
+
+  .builder-block :deep(.block-actions--compact > summary) {
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+
+/* Отключение анимации при необходимости */
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-block .drag-handle,
+  .builder-block :deep(.block-actions--compact > summary) {
+    transition: none;
+  }
+}
+
+/* Компактное дерево для настольных устройств */
+
+@media (hover: hover) and (pointer: fine) {
+  .builder-block {
+    gap: 2px;
+    min-height: 24px;
+    padding: 0 2px;
+  }
+
+  .builder-block .compact-tree-control {
+    flex: 0 0 18px;
+    width: 18px;
+    min-width: 18px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+  }
+
+  .tree-toggle-placeholder {
+    flex: 0 0 18px;
+    width: 18px;
+  }
+
+  .block-info {
+    min-height: 22px;
+  }
+
+  .builder-block .block-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    min-width: 18px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .builder-block .drag-handle {
+    opacity: 1;
+  }
+
+  .builder-block .drag-handle:disabled {
+    opacity: 0.6;
+  }
+
+  .nested-children {
+    margin-left: 7px;
+    padding-left: 3px;
+  }
+
+  .builder-block :deep(
+    .block-actions--compact > summary
+  ) {
+    width: 20px;
+    min-width: 20px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+  }
+
+  .state-indicator {
+    font-size: 10px;
+  }
 }
 </style>

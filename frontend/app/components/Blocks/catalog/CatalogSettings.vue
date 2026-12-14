@@ -1,11 +1,11 @@
 <script setup>
 import { computed, inject, ref } from 'vue'
 import { catalogLabels } from '../../../shared/blocks/catalogEditor.js'
-import { getBlockMetadata } from '../../rendering/blockRegistry.js'
+import { getBlockMetadata } from '../../../shared/blocks/palette.js'
 import DirectoryBinding from './DirectoryBinding.vue'
 import CatalogRecordList from './CatalogRecordList.vue'
 const props = defineProps({block:{type:Object,required:true}})
-const emit = defineEmits(['update-setting'])
+const emit = defineEmits(['update-setting', 'replace-settings'])
 const editor = inject('catalogEditor')
 const context = computed(() => editor?.context.value)
 const labels = computed(() => catalogLabels(context.value?.catalog))
@@ -31,7 +31,7 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
       </div>
       <label :for="`record-title-${block.id}`">{{ nameLabel }}</label>
       <input :id="`record-title-${block.id}`" :value="block.settings?.title || ''" maxlength="300" @input="emit('update-setting','title',$event.target.value)" />
-      <DirectoryBinding :key="`${editor.scope.value}-${block.id}`" :block="block" />
+      <DirectoryBinding v-if="isCenters || block.settings?.directoryId" :key="`${editor.scope.value}-${block.id}`" :block="block" />
       <template v-if="isCatalog">
         <label><input type="checkbox" :checked="block.settings?.searchable !== false" @change="emit('update-setting','searchable',$event.target.checked)" /> Поиск в боковом меню</label>
         <template v-if="!isCenters">
@@ -44,19 +44,19 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
       </template>
       <template v-else>
         <label>Краткое описание<input :value="block.settings.unitSummary || ''" maxlength="1000" @input="emit('update-setting','unitSummary',$event.target.value)" /></label>
-        <label v-if="!isEntry">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
-        <div v-if="isEntry" class="catalog-tabs" role="group" aria-label="Область редактирования центра">
+        <label v-if="!isEntry && (isCenters || block.settings?.directoryId)">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
+        <div v-if="isEntry" class="catalog-tabs" role="group" aria-label="Содержимое записи">
           <button type="button" class="editor-button" :aria-pressed="tab === 'description'" @click="editor.open(block.id,'description')">Описание</button>
           <button type="button" class="editor-button" :aria-pressed="tab === 'items'" @click="editor.open(block.id,'items')">{{ labels.details }}</button>
         </div>
         <template v-if="isEntry && tab === 'items'">
           <p class="settings-description">{{ isCenters ? 'Отделения этого центра. Их порядок определяет список на сайте.' : 'Вложенные записи выбранной категории.' }}</p>
           <button type="button" class="editor-button editor-button--primary" @click="editor.insert('catalogDetail',block.id)">{{ labels.addDetail }}</button>
-          <DirectoryBinding :key="`${editor.scope.value}-${block.id}-departments`" :block="block" department-picker />
+          <DirectoryBinding v-if="isCenters || block.settings?.directoryId" :key="`${editor.scope.value}-${block.id}-departments`" :block="block" department-picker />
           <CatalogRecordList :records="records" :noun="labels.detail" :centers="isCenters" />
         </template>
         <template v-else>
-          <h3>{{ isEntry ? 'Содержимое описания' : 'Содержимое отделения' }}</h3>
+          <h3>{{ isEntry ? 'Содержимое описания' : isCenters ? 'Содержимое отделения' : 'Содержимое записи' }}</h3>
           <p v-if="!content.length" class="settings-description">Добавьте первый блок содержимого.</p>
           <button v-for="row in content" :key="row.id" type="button" class="editor-button content-row" @click="editor.open(row.id)">{{ labelOf(row) }}{{ row.hidden ? ' (скрыто)' : '' }}</button>
           <label :for="`content-type-${block.id}`">Добавить блок</label>

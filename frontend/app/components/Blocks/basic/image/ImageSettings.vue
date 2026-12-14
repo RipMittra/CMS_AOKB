@@ -46,8 +46,16 @@ function choose(asset) {
           placeholder="Подпись под изображением"
           @input="updateSetting('caption', $event.target.value)"
         ></textarea>
+        <label>Ширина изображения
+          <select :value="settings.displayWidth ?? 'auto'" @change="updateSetting('displayWidth', $event.target.value)">
+            <option value="auto">По размеру изображения</option>
+            <option value="half">Половина ширины блока</option>
+            <option value="full">Вся ширина блока</option>
+          </select>
+        </label>
 
 
+        <label><input type="checkbox" :checked="settings.openOriginal === true" style="width:auto" @change="updateSetting('openOriginal', $event.target.checked)" /> Увеличивать изображение поверх страницы</label>
         <div v-if="settings.src" class="image-preview">
           <span>Предварительный просмотр</span>
           <img

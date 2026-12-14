@@ -67,9 +67,14 @@ async function logout() {
   <p v-if="!ready" role="status">Проверка доступа к CMS…</p>
   <template v-else-if="account">
     <div class="cms-shell" :class="{ 'cms-shell--compact': !sidebarOpen }">
-      <aside v-if="sidebarOpen" class="cms-sidebar" aria-label="Разделы CMS">
-        <div class="cms-brand"><strong>АОКБ</strong><span>Управление сайтом</span></div>
-        <nav aria-label="Основное меню">
+      <aside class="cms-sidebar" aria-label="Разделы CMS">
+        <div class="cms-brand">
+          <div v-if="sidebarOpen"><strong>АОКБ</strong><span>Управление сайтом</span></div>
+          <button class="cms-menu-toggle" type="button" :aria-expanded="sidebarOpen" aria-controls="cms-navigation" :aria-label="sidebarOpen ? 'Свернуть меню' : 'Показать меню'" :title="sidebarOpen ? 'Свернуть меню' : 'Показать меню'" @click="sidebarOpen = !sidebarOpen">
+            <UIcon :name="sidebarOpen ? 'i-tabler-layout-sidebar-left-collapse' : 'i-tabler-layout-sidebar-left-expand'" :size="22" mode="svg" aria-hidden="true" />
+          </button>
+        </div>
+        <nav id="cms-navigation" v-show="sidebarOpen" aria-label="Основное меню">
           <button type="button" :class="{ 'cms-nav-current': activeSection==='pages' }" :aria-current="activeSection==='pages'?'page':undefined" @click="activeSection='pages'">Страницы сайта</button>
           <template v-if="['Editor','Administrator'].includes(account.role)">
             <button type="button" :aria-current="activeSection==='navigation'?'page':undefined" :class="{ 'cms-nav-current': activeSection==='navigation' }" @click="navigationLoaded=true;activeSection='navigation'">Навигация сайта</button>
@@ -81,11 +86,18 @@ async function logout() {
           <button type="button" :class="{ 'cms-nav-current': activeSection==='employees' }" :aria-current="activeSection==='employees'?'page':undefined" @click="openEmployees">Сотрудники</button>
           <button v-if="['Editor','Administrator'].includes(account.role)" type="button" :class="{ 'cms-nav-current': activeSection==='medical-directory' }" :aria-current="activeSection==='medical-directory'?'page':undefined" @click="medicalDirectoryLoaded=true;activeSection='medical-directory'">Центры и отделения</button>
         </nav>
-        <p class="cms-sidebar-note">Разделы подключаются поэтапно.</p>
+        <div class="cms-account">
+          <div class="cms-profile" :title="account.username">
+            <UIcon name="i-tabler-user-circle" :size="28" mode="svg" aria-hidden="true" />
+            <div v-if="sidebarOpen" class="cms-profile-text"><strong>{{ account.username }}</strong><span>{{ account.role }}</span></div>
+          </div>
+          <button type="button" :disabled="busy" aria-label="Выйти из CMS" title="Выйти из CMS" @click="logout">
+            <UIcon name="i-tabler-logout" :size="20" mode="svg" aria-hidden="true" /><span v-if="sidebarOpen">Выйти</span>
+          </button>
+        </div>
       </aside>
       <div class="cms-content">
-        <button class="cms-menu-toggle" type="button" :aria-expanded="sidebarOpen" @click="sidebarOpen = !sidebarOpen">{{ sidebarOpen ? 'Свернуть меню' : 'Показать меню' }}</button>
-    <div class="cms-account">{{ account.username }} · {{ account.role }} <button type="button" :disabled="busy" @click="logout">Выйти</button><span role="alert">{{ error }}</span></div>
+        <p v-if="error" class="cms-account-error" role="alert">{{ error }}</p>
     <div v-show="activeSection==='pages'"><slot><Editor /></slot></div>
         <ServiceEditor v-if="directoryLoaded" v-show="activeSection==='services'" ref="serviceEditor" @close="activeSection='pages'" />
         <Employees v-if="employeesLoaded" v-show="activeSection==='employees'" ref="employees" :can-edit="['Editor','Administrator'].includes(account.role)" />
@@ -110,21 +122,22 @@ async function logout() {
   </form>
 </template>
 <style scoped>
-.cms-shell { display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100dvh;font-family:var(--font-sans, Montserrat, Arial, sans-serif);background:var(--editor-canvas) }
-.cms-shell--compact { grid-template-columns:minmax(0,1fr) }
+.cms-shell { display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;font-family:var(--font-sans, Montserrat, Arial, sans-serif);background:var(--editor-canvas) }
+.cms-shell--compact { grid-template-columns:72px minmax(0,1fr) }
 .cms-content { min-width:0;background:var(--editor-surface) }
-.cms-sidebar { position:sticky;top:0;align-self:start;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:28px;padding:24px 12px;background:var(--editor-ink);color:var(--brand-white) }
-.cms-brand { display:grid;gap:4px;padding:0 12px }
+.cms-sidebar { position:sticky;top:0;align-self:start;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:24px;padding:24px 12px 16px;background:var(--editor-ink);color:var(--brand-white) }
+.cms-brand { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0 }
+.cms-brand>div {display:grid;gap:4px;min-width:0}
 .cms-brand strong { font-size:26px;font-weight:700;color:var(--brand-white) }
 .cms-brand span { font-size:13px }
-.cms-sidebar nav { display:grid;gap:6px }
+.cms-sidebar nav { display:grid;gap:6px;overflow-y:auto;min-height:0 }
 .cms-sidebar nav button,.cms-nav-current { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:10px 12px;font-size:14px;text-align:left;border:0;border-left:3px solid transparent;border-radius:var(--editor-radius-sm) }
 .cms-nav-current { background:var(--editor-canvas);color:var(--editor-ink);border-left-color:var(--editor-accent);font-weight:600 }
 .cms-sidebar nav button:disabled { background:transparent;color:var(--brand-gray);cursor:default }
 .cms-sidebar nav button span { font-size:10px;color:var(--brand-gray);font-weight:400 }
-.cms-sidebar-note { margin-top:auto;padding:0 12px;font-size:12px;color:var(--brand-gray) }
-.cms-menu-toggle { margin:10px 20px;font-size:13px }
-@media(max-width:760px) { .cms-shell {grid-template-columns:minmax(0,1fr)}.cms-sidebar {position:static;height:auto;gap:16px}.cms-sidebar-note {margin:0}.cms-sidebar nav {grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} }
+.cms-sidebar .cms-menu-toggle {display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;padding:8px;background:transparent;color:inherit}
+.cms-sidebar button:focus-visible {outline:2px solid var(--editor-accent);outline-offset:2px}
+@media(max-width:760px) { .cms-shell:not(.cms-shell--compact) {grid-template-columns:minmax(0,1fr)}.cms-shell:not(.cms-shell--compact) .cms-sidebar {position:static;height:auto;gap:16px}.cms-sidebar nav {grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} }
 .cms-account,.cms-login { font-family:var(--font-sans, Montserrat, Arial, sans-serif) }
 .cms-login { display:grid;gap:18px;max-width:430px;margin:60px auto;padding:24px;color:var(--editor-ink);border:1px solid var(--editor-border);border-top:3px solid var(--editor-accent);border-radius:var(--editor-radius-lg) }
 .cms-login label {display:grid;gap:6px}
@@ -132,7 +145,15 @@ input,button {border:1px solid var(--editor-border);border-radius:var(--editor-r
 button {cursor:pointer;background:var(--editor-surface);color:var(--editor-ink)}
 button:hover {border-color:var(--editor-accent)}
 .cms-login button {background:var(--editor-accent);color:var(--brand-graphite-dark);font-weight:600}
-.cms-account {display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 20px;background:var(--editor-ink);color:var(--brand-white)}
-.cms-account button {background:transparent;color:inherit}
+.cms-account {display:grid;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--editor-ink-soft);flex-shrink:0}
+.cms-profile {display:flex;align-items:center;gap:10px;min-width:0}
+.cms-profile>span {flex-shrink:0}
+.cms-profile-text {display:grid;min-width:0;gap:2px}
+.cms-profile-text strong {overflow-wrap:anywhere;font-size:14px}
+.cms-profile-text span {font-size:12px;color:var(--brand-gray)}
+.cms-account button {display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:inherit}
+.cms-account button:disabled {opacity:.5;cursor:default}
+.cms-shell--compact .cms-profile {justify-content:center}
+.cms-account-error {margin:16px;padding:12px;border:1px solid var(--editor-danger);border-radius:var(--editor-radius-sm);color:var(--editor-danger)}
 .cms-prices {padding:24px;max-width:900px}
 </style>

@@ -1,0 +1,5959 @@
+{
+  "palette": [
+    {
+      "type": "catalog",
+      "title": "Каталог с боковым меню",
+      "description": "Каталог с боковым меню и списком разделов."
+    },
+    {
+      "type": "catalogEntry",
+      "title": "Запись каталога / центр",
+      "description": "Отдельная запись каталога, например центр."
+    },
+    {
+      "type": "catalogDetail",
+      "title": "Вложенная запись / отделение",
+      "description": "Подраздел внутри записи, например отделение."
+    },
+    {
+      "type": "table",
+      "title": "Таблица",
+      "description": "Строки, столбцы и заголовки"
+    },
+    {
+      "type": "section",
+      "title": "Секция",
+      "description": "Группа блоков, расположенных в одной колонке."
+    },
+    {
+      "type": "columns2",
+      "title": "Две колонки",
+      "description": "Область страницы с двумя колонками."
+    },
+    {
+      "type": "columns3",
+      "title": "Три колонки",
+      "description": "Область страницы с тремя колонками."
+    },
+    {
+      "type": "textImage",
+      "title": "Текст + изображение",
+      "description": "Сочетание текстового блока и изображения."
+    },
+    {
+      "type": "cardGroup",
+      "title": "Группа карточек",
+      "description": "Сетка карточек с одинаковой структурой."
+    },
+    {
+      "type": "card",
+      "title": "Карточка",
+      "description": "Карточка для заголовка, текста, изображения и ссылки."
+    },
+    {
+      "type": "tabs",
+      "title": "Вкладки",
+      "description": "Переключаемые вкладки с отдельным содержимым."
+    },
+    {
+      "type": "serviceCatalog",
+      "title": "Каталог услуг из справочника",
+      "description": "Поиск и направления опубликованных услуг"
+    },
+    {
+      "type": "button",
+      "title": "Кнопка / ссылка",
+      "description": "Переход на страницу или контакт"
+    },
+    {
+      "type": "divider",
+      "title": "Разделитель",
+      "description": "Горизонтальная линия"
+    },
+    {
+      "type": "documents",
+      "title": "Документы",
+      "description": "Список прикреплённых PDF-файлов"
+    },
+    {
+      "type": "container",
+      "title": "Контейнер",
+      "description": "Контейнер для размещения нескольких блоков."
+    },
+    {
+      "type": "text",
+      "title": "Текстовый блок",
+      "description": "Заголовок и текст"
+    },
+    {
+      "type": "heading",
+      "title": "Заголовок",
+      "description": "Заголовок страницы или раздела"
+    },
+    {
+      "type": "image",
+      "title": "Изображение",
+      "description": "Изображение с подписью"
+    },
+    {
+      "type": "list",
+      "title": "Список",
+      "description": "Маркированный и нумерованный список"
+    },
+    {
+      "type": "infoTiles",
+      "title": "Информационные плитки",
+      "description": "Редактируемая сетка информационных карточек"
+    },
+    {
+      "type": "hero",
+      "title": "Главный баннер",
+      "description": "Заголовок, описание и кнопка"
+    },
+    {
+      "type": "demoBanner",
+      "title": "Демонстрационный баннер АОКБ",
+      "description": "Первый экран с изображением, текстом и ссылками"
+    },
+    {
+      "type": "services",
+      "title": "Полезные разделы",
+      "description": "Карточки с быстрыми ссылками"
+    },
+    {
+      "type": "news",
+      "title": "Новости",
+      "description": "Блок новостей и объявлений"
+    },
+    {
+      "type": "departments",
+      "title": "Отделения",
+      "description": "Блок медицинских подразделений"
+    },
+    {
+      "type": "contacts",
+      "title": "Контакты",
+      "description": "Адрес и контактная информация"
+    },
+    {
+      "type": "contactDirectory",
+      "title": "Справочник контактов",
+      "description": "Адреса, графики и телефоны"
+    },
+    {
+      "type": "contactMap",
+      "title": "Карта проезда",
+      "description": "Встраиваемая карта и ссылка на маршрут"
+    },
+    {
+      "type": "slider",
+      "title": "Слайдер",
+      "description": "Слайдер с кнопками"
+    },
+    {
+      "type": "employees",
+      "title": "Сотрудники",
+      "description": "Карточки врачей и медицинских специалистов"
+    },
+    {
+      "type": "organizations",
+      "title": "Карусель-организаций",
+      "description": "Слайдер с организациями"
+    },
+    {
+      "type": "infpanel",
+      "title": "Правовая информационная панель",
+      "description": "Панель с блоками быстрого взаимодействия"
+    },
+    {
+      "type": "statistic",
+      "title": "Блок статистики",
+      "description": "Счётчики достижений"
+    },
+    {
+      "type": "awards",
+      "title": "Блок наград организации",
+      "description": "Дипломы, сертификации и т.д."
+    }
+  ],
+  "layouts": {
+    "catalog": {
+      "title": "Каталог с боковым меню",
+      "columns": 1
+    },
+    "catalogEntry": {
+      "title": "Запись каталога / центр",
+      "columns": 1
+    },
+    "catalogDetail": {
+      "title": "Вложенная запись / отделение",
+      "columns": 1
+    },
+    "container": {
+      "title": "Контейнер",
+      "columns": 2
+    },
+    "section": {
+      "title": "Секция",
+      "columns": 1
+    },
+    "columns2": {
+      "title": "Две колонки",
+      "columns": 2
+    },
+    "columns3": {
+      "title": "Три колонки",
+      "columns": 3
+    },
+    "textImage": {
+      "title": "Текст + изображение",
+      "columns": 2
+    },
+    "cardGroup": {
+      "title": "Группа карточек",
+      "columns": 3
+    },
+    "card": {
+      "title": "Карточка",
+      "columns": 1
+    },
+    "tabs": {
+      "title": "Вкладки",
+      "columns": 1
+    }
+  },
+  "allowedTypes": [
+    "heading",
+    "text",
+    "image",
+    "list",
+    "button",
+    "divider",
+    "container",
+    "infoTiles",
+    "hero",
+    "demoBanner",
+    "services",
+    "news",
+    "departments",
+    "contacts",
+    "slider",
+    "employees",
+    "organizations",
+    "infpanel",
+    "statistic",
+    "awards",
+    "serviceCatalog",
+    "table",
+    "documents",
+    "contactDirectory",
+    "contactMap",
+    "catalog",
+    "catalogEntry",
+    "catalogDetail",
+    "section",
+    "columns2",
+    "columns3",
+    "textImage",
+    "cardGroup",
+    "card",
+    "tabs"
+  ],
+  "blocks": [
+    {
+      "type": "catalog",
+      "metadata": {
+        "title": "Каталог с боковым меню",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "catalogEntry"
+      ],
+      "layout": {
+        "id": "catalog",
+        "type": "catalog",
+        "name": "Каталог с боковым меню",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Каталог",
+          "descriptionLabel": "Описание",
+          "collectionLabel": "Записи",
+          "searchable": true,
+          "source": "inline",
+          "formatVersion": 1
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "catalog",
+        "type": "catalog",
+        "name": "Каталог с боковым меню",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Каталог",
+          "descriptionLabel": "Описание",
+          "collectionLabel": "Записи",
+          "searchable": true,
+          "source": "inline",
+          "formatVersion": 1
+        },
+        "children": []
+      },
+      "doc": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "catalog",
+            "type": "catalog",
+            "name": "Каталог с боковым меню",
+            "data": {
+              "title": "Каталог",
+              "descriptionLabel": "Описание",
+              "collectionLabel": "Записи",
+              "searchable": true,
+              "source": "inline",
+              "formatVersion": 1
+            },
+            "style": {},
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "cases": [
+        {
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields; blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": [],
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields; blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": 3
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "descriptionLabel": "Описание",
+            "collectionLabel": "Отделения"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Отделения"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Отделения"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Отделения"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "descriptionLabel": null
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "collectionLabel": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "source": "inline",
+            "formatVersion": 1,
+            "searchable": false
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "source": "inline",
+                  "formatVersion": 1,
+                  "searchable": false
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "source": "inline",
+                  "formatVersion": 1,
+                  "searchable": false
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "source": "inline",
+                  "formatVersion": 1,
+                  "searchable": false
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "source": "directory"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "formatVersion": 2
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "searchable": "true"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid catalog settings"
+            ],
+            "count": 1
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "preset": "centers"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "preset": "centers"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "preset": "centers"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "preset": "centers"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "Описание",
+            "unitHours": "09:00–17:00"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "Описание",
+                  "unitHours": "09:00–17:00"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "Описание",
+                  "unitHours": "09:00–17:00"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "Описание",
+                  "unitHours": "09:00–17:00"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 3,
+            "keepPageDescription": true
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 3,
+                  "keepPageDescription": true
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 3,
+                  "keepPageDescription": true
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 2,
+                  "directoryPublishedRevision": 3,
+                  "keepPageDescription": true
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "wrong",
+            "directoryRevision": 1
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "wrong",
+                  "directoryRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "wrong",
+                  "directoryRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "wrong",
+                  "directoryRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryRevision": 0
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryPublishedRevision": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": 0
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": 0
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": "1"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": "1"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": "1"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                  "directoryRevision": 1,
+                  "directoryPublishedRevision": "1"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "extra": "legacy"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "extra": "legacy"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "extra": "legacy"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "catalog",
+                "type": "catalog",
+                "name": "catalog",
+                "data": {
+                  "extra": "legacy"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        }
+      ],
+      "nesting": [
+        {
+          "child": "heading",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "text",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "image",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "list",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "button",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "divider",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "container",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "infoTiles",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "hero",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "demoBanner",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "services",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "news",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "departments",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "contacts",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "slider",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "employees",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "organizations",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "infpanel",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "statistic",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "awards",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "serviceCatalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: only one service catalog at page root is allowed",
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "table",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "documents",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "contactDirectory",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "contactMap",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "catalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "catalogEntry",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          }
+        },
+        {
+          "child": "catalogDetail",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "section",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "columns2",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "columns3",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "textImage",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "cardGroup",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "card",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        },
+        {
+          "child": "tabs",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: type not allowed inside container"
+            ],
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "catalogEntry",
+      "metadata": {
+        "title": "Запись каталога / центр",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents",
+        "employees",
+        "contactDirectory",
+        "contactMap",
+        "section",
+        "catalogDetail"
+      ],
+      "layout": {
+        "id": "catalogEntry",
+        "type": "catalogEntry",
+        "name": "Запись каталога / центр",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Новая запись"
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "catalogEntry",
+        "type": "catalogEntry",
+        "name": "Запись каталога / центр",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Новая запись"
+        },
+        "children": []
+      },
+      "doc": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "root",
+            "type": "catalog",
+            "name": "Каталог с боковым меню",
+            "data": {
+              "title": "Каталог",
+              "descriptionLabel": "Описание",
+              "collectionLabel": "Записи",
+              "searchable": true,
+              "source": "inline",
+              "formatVersion": 1
+            },
+            "style": {},
+            "responsive": {},
+            "children": [
+              {
+                "id": "catalogEntry",
+                "type": "catalogEntry",
+                "name": "Запись каталога / центр",
+                "data": {
+                  "title": "Новая запись"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid settings",
+              "blocks[0].children[0]: invalid section fields",
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0].children[0]: invalid settings; blocks[0].children[0]: invalid section fields; blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": [],
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid settings",
+              "blocks[0].children[0]: invalid section fields",
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0].children[0]: invalid settings; blocks[0].children[0]: invalid section fields; blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {},
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "title": "Раздел"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "title": "Раздел"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "title": "Раздел"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": 3
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "descriptionLabel": "Описание",
+            "collectionLabel": "Отделения"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "descriptionLabel": "Описание",
+                      "collectionLabel": "Отделения"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "descriptionLabel": "Описание",
+                      "collectionLabel": "Отделения"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "descriptionLabel": "Описание",
+                      "collectionLabel": "Отделения"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "descriptionLabel": null
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "collectionLabel": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "source": "inline",
+            "formatVersion": 1,
+            "searchable": false
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "source": "inline",
+                      "formatVersion": 1,
+                      "searchable": false
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "source": "inline",
+                      "formatVersion": 1,
+                      "searchable": false
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "source": "inline",
+                      "formatVersion": 1,
+                      "searchable": false
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "source": "directory"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "formatVersion": 2
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "searchable": "true"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "preset": "centers"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "preset": "centers"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "preset": "centers"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "preset": "centers"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "Описание",
+            "unitHours": "09:00–17:00"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "unitSummary": "Описание",
+                      "unitHours": "09:00–17:00"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "unitSummary": "Описание",
+                      "unitHours": "09:00–17:00"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "unitSummary": "Описание",
+                      "unitHours": "09:00–17:00"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 1
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 1
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 1
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 3,
+            "keepPageDescription": true
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 3,
+                      "keepPageDescription": true
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 3,
+                      "keepPageDescription": true
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                      "directoryRevision": 2,
+                      "directoryPublishedRevision": 3,
+                      "keepPageDescription": true
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "wrong",
+            "directoryRevision": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryRevision": 0
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": 0
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": "1"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0]: invalid catalog settings"
+            ],
+            "count": 2
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "extra": "legacy"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 2
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "extra": "legacy"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "extra": "legacy"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogEntry",
+                    "type": "catalogEntry",
+                    "name": "catalogEntry",
+                    "data": {
+                      "extra": "legacy"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "nesting": [
+        {
+          "child": "heading",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "text",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "image",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "list",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "button",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "divider",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "container",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "infoTiles",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "hero",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "demoBanner",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "services",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "news",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "departments",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "contacts",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "slider",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "employees",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "organizations",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "infpanel",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "statistic",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "awards",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "serviceCatalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: only one service catalog at page root is allowed",
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "table",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "documents",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "contactDirectory",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "contactMap",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "catalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "catalogEntry",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "catalogDetail",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "section",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          }
+        },
+        {
+          "child": "columns2",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "columns3",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "textImage",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 5
+          }
+        },
+        {
+          "child": "cardGroup",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "card",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        },
+        {
+          "child": "tabs",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "catalogDetail",
+      "metadata": {
+        "title": "Вложенная запись / отделение",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents",
+        "employees",
+        "contactDirectory",
+        "contactMap",
+        "section",
+        "textImage"
+      ],
+      "layout": {
+        "id": "catalogDetail",
+        "type": "catalogDetail",
+        "name": "Вложенная запись / отделение",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Новая вложенная запись"
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "catalogDetail",
+        "type": "catalogDetail",
+        "name": "Вложенная запись / отделение",
+        "schemaVersion": 1,
+        "settings": {
+          "title": "Новая вложенная запись"
+        },
+        "children": []
+      },
+      "doc": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "root",
+            "type": "catalog",
+            "name": "Каталог с боковым меню",
+            "data": {
+              "title": "Каталог",
+              "descriptionLabel": "Описание",
+              "collectionLabel": "Записи",
+              "searchable": true,
+              "source": "inline",
+              "formatVersion": 1
+            },
+            "style": {},
+            "responsive": {},
+            "children": [
+              {
+                "id": "entry",
+                "type": "catalogEntry",
+                "name": "Запись каталога / центр",
+                "data": {
+                  "title": "Новая запись"
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "catalogDetail",
+                    "type": "catalogDetail",
+                    "name": "Вложенная запись / отделение",
+                    "data": {
+                      "title": "Новая вложенная запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid settings",
+              "blocks[0].children[0].children[0]: invalid section fields",
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0].children[0].children[0]: invalid settings; blocks[0].children[0].children[0]: invalid section fields; blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": [],
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid settings",
+              "blocks[0].children[0].children[0]: invalid section fields",
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": false,
+          "error": "blocks[0].children[0].children[0]: invalid settings; blocks[0].children[0].children[0]: invalid section fields; blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {},
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "title": "Раздел"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "title": "Раздел"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "title": "Раздел"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "title": 3
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "descriptionLabel": "Описание",
+            "collectionLabel": "Отделения"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "descriptionLabel": "Описание",
+                          "collectionLabel": "Отделения"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "descriptionLabel": "Описание",
+                          "collectionLabel": "Отделения"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "descriptionLabel": "Описание",
+                          "collectionLabel": "Отделения"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "descriptionLabel": null
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "collectionLabel": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "source": "inline",
+            "formatVersion": 1,
+            "searchable": false
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "source": "inline",
+                          "formatVersion": 1,
+                          "searchable": false
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "source": "inline",
+                          "formatVersion": 1,
+                          "searchable": false
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "source": "inline",
+                          "formatVersion": 1,
+                          "searchable": false
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "source": "directory"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "formatVersion": 2
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "searchable": "true"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "preset": "centers"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "preset": "centers"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "preset": "centers"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "preset": "centers"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "Описание",
+            "unitHours": "09:00–17:00"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "unitSummary": "Описание",
+                          "unitHours": "09:00–17:00"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "unitSummary": "Описание",
+                          "unitHours": "09:00–17:00"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "unitSummary": "Описание",
+                          "unitHours": "09:00–17:00"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "unitSummary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "unitHours": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 1
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 1
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 1
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 2,
+            "directoryPublishedRevision": 3,
+            "keepPageDescription": true
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 3,
+                          "keepPageDescription": true
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 3,
+                          "keepPageDescription": true
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+                          "directoryRevision": 2,
+                          "directoryPublishedRevision": 3,
+                          "keepPageDescription": true
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "settings": {
+            "directoryId": "wrong",
+            "directoryRevision": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryRevision": 0
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryPublishedRevision": 1
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": 0
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "directoryId": "b95f78e8-fb47-4a56-bc72-4fdb2d45c511",
+            "directoryRevision": 1,
+            "directoryPublishedRevision": "1"
+          },
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0]: invalid catalog settings"
+            ],
+            "count": 3
+          },
+          "catalog": false,
+          "section": true,
+          "error": "blocks[0].children[0].children[0]: invalid catalog settings"
+        },
+        {
+          "settings": {
+            "extra": "legacy"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 3
+          },
+          "catalog": true,
+          "section": true,
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "extra": "legacy"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "extra": "legacy"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "root",
+                "type": "catalog",
+                "name": "Каталог с боковым меню",
+                "data": {
+                  "title": "Каталог",
+                  "descriptionLabel": "Описание",
+                  "collectionLabel": "Записи",
+                  "searchable": true,
+                  "source": "inline",
+                  "formatVersion": 1
+                },
+                "style": {},
+                "responsive": {},
+                "children": [
+                  {
+                    "id": "entry",
+                    "type": "catalogEntry",
+                    "name": "Запись каталога / центр",
+                    "data": {
+                      "title": "Новая запись"
+                    },
+                    "style": {},
+                    "responsive": {},
+                    "children": [
+                      {
+                        "id": "catalogDetail",
+                        "type": "catalogDetail",
+                        "name": "catalogDetail",
+                        "data": {
+                          "extra": "legacy"
+                        },
+                        "style": {},
+                        "responsive": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "nesting": [
+        {
+          "child": "heading",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "text",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "image",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "list",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "button",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "divider",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "container",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "infoTiles",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "hero",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "demoBanner",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "services",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "news",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "departments",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "contacts",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "slider",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "employees",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "organizations",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "infpanel",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "statistic",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "awards",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "serviceCatalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: only one service catalog at page root is allowed",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "table",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "documents",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "contactDirectory",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "contactMap",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "catalog",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "catalogEntry",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "catalogDetail",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "section",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 4
+          }
+        },
+        {
+          "child": "columns2",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "columns3",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "textImage",
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 6
+          }
+        },
+        {
+          "child": "cardGroup",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "card",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog",
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        },
+        {
+          "child": "tabs",
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+            ],
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

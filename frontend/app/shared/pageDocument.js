@@ -37,7 +37,7 @@ function toV2(block) {
  if (style.layout === 'grid' || style.layout === 'flex') style.layout = {mode:style.layout}
  for (const flag of ['hidden','locked']) if (block[flag] !== undefined && typeof block[flag] !== 'boolean') throw new Error('Некорректный флаг блока')
  checkStyle(style);checkResponsive(responsive)
- return { id:block.id,type:block.type,name:block.name ?? block.type,data,style,responsive,
+ return { id:block.id,type:block.type,name:Object.hasOwn(block,'name') ? block.name : block.type,data,style,responsive,
   ...(block.hidden !== undefined ? {hidden:block.hidden} : {}),...(block.locked !== undefined ? {locked:block.locked} : {}),
   ...(block.children ? {children:block.children.map(toV2)} : {}) }
 }
@@ -45,13 +45,13 @@ function toLegacy(block) {
  if (!object(block) || !object(block.data) || !object(block.style)) throw new Error('Некорректный блок v2')
  checkStyle(block.style);checkResponsive(block.responsive)
  if (Object.keys(block.data).some(key => STYLE_KEYS.includes(key) || key === 'responsive')) throw new Error('Оформление не должно храниться в data')
- return { id:block.id,type:block.type,name:block.name ?? block.type,settings:{...block.data,...block.style,responsive:block.responsive ?? {}},
+ return { id:block.id,type:block.type,name:Object.hasOwn(block,'name') ? block.name : block.type,settings:{...block.data,...block.style,responsive:block.responsive ?? {}},
   ...(block.hidden !== undefined ? {hidden:block.hidden} : {}),...(block.locked !== undefined ? {locked:block.locked} : {}),
   ...(block.children ? {children:block.children.map(toLegacy)} : {}) }
 }
 export function readDocument(input) {
  if (!object(input) || !Array.isArray(input.blocks)) throw new Error('Ожидается документ с массивом blocks')
- const version = input.schemaVersion ?? 1
+ const version = Object.hasOwn(input, 'schemaVersion') ? input.schemaVersion : 1
  if (![1,2].includes(version)) throw new Error('Неподдерживаемая версия документа')
  // Check depth/IDs before recursively migrating potentially untrusted trees.
  if (version === 1) {

@@ -1,7 +1,8 @@
 import { allowedChildren } from './layouts.js'
 
 // The same content palette applies to descriptions of centers and departments.
-export const CATALOG_CONTENT_TYPES = ['heading','text','image','list','button','divider','table','employees','contactDirectory','contactMap','section','columns2','columns3','textImage','tabs']
+import { CATALOG_CONTENT_TYPES } from './navigationCatalog.js'
+export { CATALOG_CONTENT_TYPES } from './navigationCatalog.js'
 
 export function catalogLocation(blocks, id, path = []) {
   for (const block of blocks) {

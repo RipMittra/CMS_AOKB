@@ -1,14 +1,14 @@
+import { getBlockContract, BLOCK_TYPES, LEGACY_CORE_TYPES } from './definitions.js'
+import { BASIC_BLOCK_DEFINITIONS } from './basic.js'
 /** Pure tree operations. Existing flat pages remain valid. */
-import { LAYOUTS, allowedChildren, validTable } from './layouts.js'
+import { LAYOUTS, allowedChildren } from './layouts.js'
 import { validSectionFields } from '../sectionFields.js'
-import { validCatalogSettings } from './navigationCatalog.js'
 import { CATALOG_CONTENT_TYPES, catalogAllowedChildren } from './catalogEditor.js'
 export const BLOCK_SCHEMA_VERSION = 1
 export const MAX_BLOCK_DEPTH = 5
-export const CORE_TYPES = ['heading', 'text', 'image', 'container', 'infoTiles']
-export const ALLOWED_TYPES = ['heading', 'text', 'image', 'list', 'button', 'divider', 'container', 'infoTiles', 'hero', 'demoBanner', 'services', 'news', 'departments', 'contacts', 'slider', 'employees', 'organizations', 'infpanel', 'statistic', 'awards']
+export const CORE_TYPES = [...LEGACY_CORE_TYPES]
+export const ALLOWED_TYPES = [...BLOCK_TYPES]
 export const CHILD_TYPES = ['heading', 'text', 'image', 'list', 'button', 'divider', 'container']
-ALLOWED_TYPES.push('documents', 'serviceCatalog', 'table', 'contactDirectory', 'contactMap', ...Object.keys(LAYOUTS).filter(t => t !== 'container'))
 
 export function isBlock(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -34,26 +34,14 @@ export function validateBlockTree(blocks, { maxDepth = MAX_BLOCK_DEPTH, maxBlock
       if(node.type==='serviceCatalog' && (depth!==0 || ++serviceCatalogs>1))errors.push(`${at}: only one service catalog at page root is allowed`)
       if (catalogScope && ![...CATALOG_CONTENT_TYPES,'catalogEntry','catalogDetail'].includes(node.type)) errors.push(`${at}: type not allowed inside catalog`)
       if (!validSectionFields(node.type,node.settings)) errors.push(`${at}: invalid section fields`)
-      if (!validCatalogSettings(node.type,node.settings)) errors.push(`${at}: invalid catalog settings`)
-      if (!parentType && ['catalogEntry','catalogDetail'].includes(node.type)) errors.push(`${at}: catalog record requires a parent`)
+      const contract = getBlockContract(node.type)
+      const treeRule = contract?.treeValidation
+      const treeValidations = Array.isArray(treeRule) ? treeRule : treeRule ? [treeRule] : []
+      for (const rule of treeValidations) if (rule.beforeNesting && !rule.validate(node.settings)) errors.push(`${at}: ${rule.message}`)
+      if (!parentType && contract?.requiresParent) errors.push(`${at}: catalog record requires a parent`)
       if (parentType && !allowedChildren(parentType).includes(node.type)) errors.push(`${at}: type not allowed inside container`)
-      if (node.children?.length && !LAYOUTS[node.type]) errors.push(`${at}: only container accepts children`)
-      if (node.type === 'table' && !validTable(node.settings)) errors.push(`${at}: invalid table`)
-      if (node.type === 'contactDirectory') {
-        const entries = node.settings?.entries
-        if (!Array.isArray(entries) || entries.length > 100 || entries.some(entry =>
-          !entry || typeof entry !== 'object' || Array.isArray(entry) ||
-          ['name', 'address', 'hours', 'phone'].some(key =>
-            typeof entry[key] !== 'string' || entry[key].length > 500,
-          ) || ('inHeader' in entry && typeof entry.inHeader !== 'boolean'),
-        )) errors.push(`${at}: invalid contact directory`)
-        if ('siteContacts' in (node.settings ?? {}) && typeof node.settings.siteContacts !== 'boolean') {
-          errors.push(`${at}: invalid site contacts flag`)
-        }
-      }
-      if (node.type === 'contactMap' && ['title', 'address', 'mapUrl', 'routeUrl'].some(key =>
-        typeof node.settings?.[key] !== 'string' || node.settings[key].length > 2048,
-      )) errors.push(`${at}: invalid contact map settings`)
+      if (node.children?.length && !Object.hasOwn(LAYOUTS, node.type)) errors.push(`${at}: only container accepts children`)
+      for (const rule of treeValidations) if (!rule.beforeNesting && !rule.validate(node.settings)) errors.push(`${at}: ${rule.message}`)
       if (seen.has(node.id)) errors.push(`${at}: duplicate id ${node.id}`)
       seen.add(node.id)
       if (++count > maxBlocks) { errors.push('max blocks exceeded'); return }
@@ -87,7 +75,7 @@ export function insertBlock(blocks, block, parentId = null, index = undefined) {
   if (findBlock(blocks, block.id)) throw new Error(`Duplicate block id: ${block.id}`)
   const result = structuredClone(blocks)
   const parent = parentId === null ? null : findBlock(result, parentId)
-  if (parentId !== null && (!parent || !LAYOUTS[parent.type])) {
+  if (parentId !== null && (!parent || !Object.hasOwn(LAYOUTS, parent.type))) {
     throw new Error('Parent must be a container')
   }
   const target = parent ? (parent.children ??= []) : result
@@ -141,7 +129,7 @@ export function getMoveDestinations(blocks, id) {
 
   function collect(nodes, depth, path) {
     for (const [index, node] of nodes.entries()) {
-      if (node.locked || node.id === id || !LAYOUTS[node.type]) continue
+      if (node.locked || node.id === id || !Object.hasOwn(LAYOUTS, node.type)) continue
       const title = node.settings?.title?.trim?.() || node.name || LAYOUTS[node.type].title
       const nextPath = [...path, `${index + 1}. ${title}`]
       if (node.id !== source.parentId && depth + 1 + height <= MAX_BLOCK_DEPTH &&
@@ -158,10 +146,10 @@ export function getMoveDestinations(blocks, id) {
 export function createCoreBlock(type, id) {
   if (!CORE_TYPES.includes(type)) throw new Error(`Unknown core type: ${type}`)
   const defaults = {
-    heading: { text: 'Новый заголовок', level: 'h2', align: 'left' },
-    text: { title: '', description: '' },
-    image: { src: '', alt: '', caption: '' },
-    container: { layout: 'grid', columns: 2, gap: 16 },
+    heading: BASIC_BLOCK_DEFINITIONS.heading.defaults,
+    text: BASIC_BLOCK_DEFINITIONS.text.defaults,
+    image: BASIC_BLOCK_DEFINITIONS.image.defaults,
+    container: getBlockContract('container').createLegacyCoreSettings(),
     infoTiles: { title: '', description: '', items: [] },
   }
   return {

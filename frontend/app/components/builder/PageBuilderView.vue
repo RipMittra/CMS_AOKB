@@ -1,6 +1,10 @@
 <script setup>
-import { computed, ref, shallowRef, watch, onMounted, onUnmounted, provide, inject, nextTick } from 'vue'
+import { computed, ref, shallowRef, watch, onMounted, provide, inject, nextTick } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useBuilderPreview } from './composables/useBuilderPreview.js'
+import { useBuilderSelection } from './composables/useBuilderSelection.js'
+import { useBuilderShortcuts } from './composables/useBuilderShortcuts.js'
+import { usePageImportExport } from './composables/usePageImportExport.js'
 import BuilderTree from './tree/BuilderTree.vue'
 import CatalogPublicationReadiness from './CatalogPublicationReadiness.vue'
 import { findBlock, getMoveDestinations, validateBlockTree } from '../../shared/blocks/tree.js'
@@ -12,8 +16,8 @@ import InsertBlockZone from './tree/InsertBlockZone.vue'
 import { usePageBuilder } from '../../composables/usePageBuilder.js'
 import { VIEWPORTS } from '../../shared/blockStyles.js'
 import { blockPath } from '../../shared/editorDesign.js'
-import { writeDocument, toEditorBlocks } from '../../shared/pageDocument.js'
-import { LAYOUTS } from '../../shared/blocks/layouts.js'
+import { toEditorBlocks } from '../../shared/pageDocument.js'
+import { getLayoutDefinition } from '../../shared/blocks/layouts.js'
 import { catalogContext, catalogAllowedChildren, catalogLabels } from '../../shared/blocks/catalogEditor.js'
 import { apiRequest } from '../../api/index.js'
 import PageRenderer from '../rendering/PageRenderer.vue'
@@ -56,41 +60,112 @@ const structureError = ref('')
 const editing = ref(false)
 const pageSearch = ref('')
 const listingReady = ref(false)
+
 const reviewDialog = ref(null)
 const reviewed = ref(null)
 const reviewBusy = ref(false)
 const reviewError = ref('')
-const reviewPageId = ref(null)
-const publishedReview = ref(null)
-async function publishReview() {
-  reviewBusy.value = true
-  reviewError.value = ''
-  try {
-    const result = await publishReviewedPage(reviewPageId.value, reviewed.value)
-    publishedReview.value = result.publication
-    deletionMessage.value = 'Страница «' + result.draft.title + '» опубликована.'
-  } catch (error) { reviewError.value = error.message }
-  finally { reviewBusy.value = false }
-}
+
+// Обновление предпросмотра
 async function refreshReview() {
   reviewBusy.value = true
   reviewError.value = ''
-  try { reviewed.value = await getServerDraft() }
-  catch (error) { reviewError.value = error.message }
-  finally { reviewBusy.value = false }
+
+  try {
+    reviewed.value = await getServerDraft()
+  } catch (error) {
+    reviewError.value = error.message
+  } finally {
+    reviewBusy.value = false
+  }
 }
+
+// Открытие предпросмотра страницы
 async function reviewPage(item) {
   selectPage(item.id)
-  reviewPageId.value = item.id
-  publishedReview.value = null
+
   reviewed.value = null
   reviewError.value = ''
   reviewBusy.value = true
+
   reviewDialog.value.showModal()
-  try { reviewed.value = await getServerDraft() }
-  catch (error) { reviewError.value = error.message }
-  finally { reviewBusy.value = false }
+
+  try {
+    reviewed.value = await getServerDraft()
+  } catch (error) {
+    reviewError.value = error.message
+  } finally {
+    reviewBusy.value = false
+  }
 }
+
+// Публикация страницы из меню «Ещё»
+async function publishFromMenu(item) {
+  if (
+    deleting.value ||
+    !storageReady.value ||
+    item.cmsPending ||
+    item.backendStore !== 'cms-v1' ||
+    !item.permissions?.can_publish
+  ) {
+    return
+  }
+
+  selectPage(item.id)
+
+  if (
+    page.value?.id !== item.id ||
+    saveState.value.status === 'saving'
+  ) {
+    deletionMessage.value =
+      'Дождитесь завершения операции со страницей.'
+    return
+  }
+
+  deleting.value = true
+  deletionMessage.value = ''
+
+  try {
+    const draft = await getServerDraft()
+
+    if (!draft.permissions?.can_publish) {
+      throw new Error(
+        'У вас нет прав на публикацию этой страницы.'
+      )
+    }
+
+    const updating = draft.publication?.is_active
+
+    let message = updating
+      ? `Обновить публикацию страницы «${draft.draft.title}»?`
+      : `Опубликовать страницу «${draft.draft.title}»?`
+
+    if (isDirty.value) {
+      message +=
+        '\n\nНа этом устройстве есть несохранённые на сервере правки. Они не будут опубликованы.'
+    }
+
+    if (!window.confirm(message)) {
+      return
+    }
+
+    const result = await publishReviewedPage(
+      item.id,
+      draft
+    )
+
+    deletionMessage.value = updating
+      ? `Публикация страницы «${result.draft.title}» обновлена.`
+      : `Страница «${result.draft.title}» опубликована.`
+
+  } catch (error) {
+    deletionMessage.value =
+      error.message || 'Не удалось опубликовать страницу.'
+  } finally {
+    deleting.value = false
+  }
+}
+
 
 const propertiesDialog = ref(null)
 const form = ref({})
@@ -224,8 +299,9 @@ async function saveCurrentPage() {
 
 const saveLabel = computed(() => {
   if (!page.value) return 'Страница не выбрана'
+  if (page.value.cmsConflict) return 'На сервере другая версия — сравните черновики'
   if (saveState.value.status === 'saving') return 'Сохранение на сервере…'
-  if (saveState.value.status === 'error') return 'Ошибка сохранения на сервере'
+  if (saveState.value.status === 'error') return saveState.value.operation === 'publish' ? 'Ошибка публикации страницы' : 'Ошибка сохранения на сервере'
   if (saveState.value.status === 'conflict') return 'Конфликт версий — сравните с сервером'
   if (saveState.value.status === 'verifying') return 'Результат запроса неизвестен — требуется проверка'
   return isDirty.value ? 'Есть изменения для отправки на сервер' : 'Сохранено на сервере'
@@ -246,14 +322,17 @@ const localSaveLabel = computed(() => ({
   fallback: 'Черновик хранится в localStorage — объём ограничен',
 }[localSaveState.value.status]))
 
-const selectedId = ref(blocks.value[0]?.id ?? null)
-const catalogView = ref(null)
+const {
+  selectedId, selectedBlock, selectionPath, lockSource, selectionLocked,
+  catalogView, activeTextField, selectBlock, clearMissingSelection,
+  canMoveSelected, onSettingsFocus, restoreHistory,
+} = useBuilderSelection({ blocks, currentPageId, storageReady, travelHistory })
 const catalogSelection = computed(() => catalogContext(blocks.value,selectedId.value))
 const catalogPaletteParent = computed(() => {
   const at = catalogSelection.value
   if (!at.catalog) return null
   const selected = at.path.at(-1)
-  return LAYOUTS[selected?.type] ? selected.id : at.path.at(-2)?.id
+  return getLayoutDefinition(selected?.type) ? selected.id : at.path.at(-2)?.id
 })
 provide('catalogEditor', {
   context:catalogSelection, view:catalogView, paletteParent:catalogPaletteParent,
@@ -358,77 +437,29 @@ provide('catalogEditor', {
 const navigatorView = ref('structure')
 const navigatorVisible = ref(true)
 const propertiesVisible = ref(true)
-const showSplitNavigator = ref(false)
-let splitNavigatorMedia = null
-const updateSplitNavigator = event => { showSplitNavigator.value = event.matches }
-onMounted(() => {
-  splitNavigatorMedia = window.matchMedia('(min-width: 1600px)')
-  updateSplitNavigator(splitNavigatorMedia)
-  splitNavigatorMedia.addEventListener('change', updateSplitNavigator)
-})
-onUnmounted(() => splitNavigatorMedia?.removeEventListener('change', updateSplitNavigator))
 const canvasExpanded = ref(false)
 const showNavigator = computed(() => navigatorVisible.value && !canvasExpanded.value && !cleanPreview.value)
 const showProperties = computed(() => propertiesVisible.value && !canvasExpanded.value && !cleanPreview.value)
 const showStructure = computed(() => showNavigator.value && navigatorView.value === 'structure')
 const extraActions = ref(null)
-const importInput = ref(null)
 const blockSettings = ref(null)
 const canvasInsert = ref(null)
 const textToolbarTarget = shallowRef(null)
-const activeTextField = shallowRef(null)
 provide('builderTextToolbar', { target: textToolbarTarget, active: activeTextField })
-const scaleMode = ref('fit')
-const canvasHost = ref(null)
-const canvasWidth = ref(800)
-const previewScale = computed(() => scaleMode.value === 'actual' ? 1 : Math.min(1, canvasWidth.value / VIEWPORTS[deviceMode.value]))
-let resizeObserver
-onMounted(async () => {
- await nextTick()
- if (canvasHost.value) { resizeObserver = new ResizeObserver(entries => { canvasWidth.value = entries[0].contentRect.width }); resizeObserver.observe(canvasHost.value) }
-})
-onUnmounted(() => resizeObserver?.disconnect())
-const deviceMode = ref('desktop')
-const cleanPreview = ref(false)
-const previewFrame = ref(null)
-const previewUrl = '/builder-preview'
-const visibleBlocks = computed(() => blocks.value.filter(block => !block.hidden))
-const previewWidth = computed(() => `${VIEWPORTS[deviceMode.value]}px`)
+const {
+  scaleMode, canvasHost, previewScale, deviceMode, cleanPreview,
+  previewFrame, previewUrl, previewWidth, sendPreviewState, scrollToSelectedBlock,
+} = useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlock: selectBlock, openBlockPalette })
 
-function sendPreviewState() {
-  const frame = previewFrame.value?.contentWindow
-  if (!frame) return
-  frame.postMessage({
-    channel: 'aokb-builder-preview', type: 'state',
-    blocks: JSON.parse(JSON.stringify(visibleBlocks.value)),
-    selectedId: selectedId.value,
-    catalogView: catalogView.value ? {...catalogView.value} : null,
-    cleanPreview: cleanPreview.value,
-  }, window.location.origin)
-}
-function onPreviewMessage(event) {
-  if (event.origin !== window.location.origin || event.source !== previewFrame.value?.contentWindow) return
-  const data = event.data
-  if (data?.channel !== 'aokb-builder-preview') return
-  if (data.type === 'ready') sendPreviewState()
-  if (data.type === 'open-palette') openBlockPalette()
-  if (data.type === 'select' && Boolean(findBlock(visibleBlocks.value, data.id))) {
-    activeTextField.value = null
-    catalogView.value = null
-    selectedId.value = data.id
-  }
-}
-function scrollToSelectedBlock() {
-  previewFrame.value?.contentWindow?.postMessage({
-    channel: 'aokb-builder-preview', type: 'scroll-to', id: selectedId.value,
-  }, window.location.origin)
-}
 function selectFromTree(id) {
-  catalogView.value = null
-  activeTextField.value = null
-  selectedId.value = id
+  selectBlock(id)
   scrollToSelectedBlock()
 }
+const notice = ref('')
+const { importInput, pendingImport, exportPage, importPage, confirmImport } = usePageImportExport({
+  page, blocks, currentPageId, selectedId, structureError, notice, runCommand,
+})
+
 const pageSectionRequest = inject('cmsPageSectionRequest', ref(null))
 function findSectionBlock(nodes, type) {
   for (const node of nodes) {
@@ -461,35 +492,10 @@ watch([pageSectionRequest, listingReady, storageReady], async ([request, ready, 
     notice.value = `«${request.title}». Выберите нужный блок страницы в списке слева. Изменения появятся на сайте после публикации страницы.`
   }
 }, { immediate: true })
-watch([visibleBlocks, selectedId, cleanPreview, catalogView], sendPreviewState, { deep: true, flush: 'post' })
-onMounted(() => window.addEventListener('message', onPreviewMessage))
-onUnmounted(() => window.removeEventListener('message', onPreviewMessage))
-
-const selectedBlock = computed(
-  () =>
-    findBlock(blocks.value, selectedId.value) ?? null,
-)
-const selectionPath = computed(() => blockPath(blocks.value, selectedId.value))
-const lockSource = computed(() => selectionPath.value.find(({ id }) => findBlock(blocks.value, id)?.locked))
-const selectionLocked = computed(() => Boolean(lockSource.value))
 const showCanvasEdit = computed(() => Boolean(selectedBlock.value) && !showProperties.value)
 const showCanvasActions = computed(() => Boolean(selectedBlock.value) && !showStructure.value &&
   (!lockSource.value || lockSource.value.id === selectedId.value))
-function canMoveSelected(direction) {
-  if (selectionLocked.value) return false
-  const parent = selectionPath.value.at(-2)
-  const siblings = parent ? findBlock(blocks.value, parent.id)?.children : blocks.value
-  const index = siblings?.findIndex(block => block.id === selectedId.value) ?? -1
-  const neighbor = index < 0 ? null : siblings[index + direction]
-  return Boolean(neighbor && !neighbor.locked)
-}
-watch([selectedId, currentPageId, showProperties, selectionLocked], () => {
-  activeTextField.value = null
-})
-
-function onSettingsFocus(event) {
-  if (!activeTextField.value?.contains(event.target)) activeTextField.value = null
-}
+watch(showProperties, () => { activeTextField.value = null })
 
 async function editSelectedBlock(action) {
   canvasExpanded.value = false
@@ -498,32 +504,9 @@ async function editSelectedBlock(action) {
   await blockSettings.value?.openContent(action)
 }
 
-// При переключении страницы выбираем первый блок новой страницы.
-watch([currentPageId, storageReady], () => {
-  catalogView.value = null
-  selectedId.value = blocks.value[0]?.id ?? null
-})
-
-function restoreHistory(direction) {
-  activeTextField.value = null
-  travelHistory(direction)
-  if (!findBlock(blocks.value,selectedId.value)) selectedId.value = null
-}
 function runCommand(action) {
   try { const result = action(); structureError.value = ''; return result }
   catch (error) { structureError.value = error.message }
-}
-
-function onHistoryKeydown(event) {
-  if (!editing.value || cleanPreview.value) return
-  if (!(event.ctrlKey || event.metaKey) || event.altKey) return
-  const target = event.target
-  if (target?.closest?.('input, textarea, select, [contenteditable="true"]')) return
-  if (event.key.toLowerCase() !== 'z' && event.key.toLowerCase() !== 'y') return
-  const redo = event.key.toLowerCase() === 'y' || event.shiftKey
-  if (redo ? !canRedo.value : !canUndo.value) return
-  event.preventDefault()
-  restoreHistory(redo ? 1 : -1)
 }
 
 function openBlockPalette() {
@@ -532,27 +515,10 @@ function openBlockPalette() {
   canvasInsert.value?.openMenu()
 }
 
-function onPaletteKeydown(event) {
-  if (!editing.value) return
-  if (event.defaultPrevented || event.key !== '/'
-    || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
-  if (cleanPreview.value || !page.value) return
-  if (event.target?.closest?.('input, textarea, select, [contenteditable], [role="dialog"]')) return
-  event.preventDefault()
-  openBlockPalette()
-}
-
-onMounted(() => window.addEventListener('keydown', onHistoryKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onHistoryKeydown))
-onMounted(() => window.addEventListener('keydown', onPaletteKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onPaletteKeydown))
-
-
+useBuilderShortcuts({ editing, cleanPreview, page, canUndo, canRedo, restoreHistory, openBlockPalette })
 
 const newPageOpen = ref(false)
 const newPageTitle = ref('')
-const notice = ref('')
-const pendingImport = ref(null)
 function createPage() { newPageOpen.value = true }
 function submitNewPage() {
   const created = addPage(newPageTitle.value)
@@ -563,18 +529,6 @@ function submitNewPage() {
   newPageTitle.value = ''
   notice.value = 'Новая страница создана'
 }
-function confirmImport() {
-  if (!pendingImport.value || pendingImport.value.pageId !== currentPageId.value) {
-    pendingImport.value = null
-    structureError.value = 'Выбранная страница изменилась. Выберите файл повторно.'
-    return
-  }
-  runCommand(() => { blocks.value = pendingImport.value.blocks })
-  if (!structureError.value) { selectedId.value = null; notice.value = 'Страница импортирована. Изменение можно отменить.' }
-  pendingImport.value = null
-}
-watch(currentPageId, () => { pendingImport.value = null })
-
 function addBlock(blockInfo) {
   const block = runCommand(() => {
     const parentId = catalogPaletteParent.value
@@ -620,85 +574,11 @@ function duplicateBlock(id) {
 }
 function removeBlock(id) {
   runCommand(() => removeDocumentBlock(id))
-  if (!findBlock(blocks.value,selectedId.value)) selectedId.value = null
+  clearMissingSelection()
 }
 function toggleVisibility(id) { runCommand(() => toggleDocumentVisibility(id)) }
 function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
 
-function exportPage() {
-  if (!page.value) {
-    structureError.value = 'Сначала выберите страницу'
-    return
-  }
-
-  const exportedPage = {
-    ...writeDocument(blocks.value),
-    id: page.value.id,
-    title: page.value.title,
-    slug: page.value.slug || page.value.id,
-    parent: page.value.parent ?? null,
-    seoTitle: page.value.seoTitle || '',
-    seoDescription: page.value.seoDescription || '',
-    exportedAt: new Date().toISOString(),
-  }
-
-  const blob = new Blob(
-    [JSON.stringify(exportedPage, null, 2)],
-    { type: 'application/json;charset=utf-8' },
-  )
-
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-
-  const safeName =
-    page.value.title
-      .toLowerCase()
-      .replace(/[^a-zа-яё0-9]+/gi, '-')
-      .replace(/^-|-$/g, '') || 'page'
-
-  link.href = url
-  link.download = `${safeName}.json`
-
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
-function importPage(event) {
-  const input = event.target
-  const file = input.files?.[0]
-
-  if (!file) return
-
-  const importPageId = currentPageId.value
-  const reader = new FileReader()
-
-  reader.onload = () => {
-    try {
-      const importedBlocks = toEditorBlocks(JSON.parse(reader.result))
-
-      if (!page.value) {
-        throw new Error('Текущая страница не найдена')
-      }
-
-      if (currentPageId.value !== importPageId) throw new Error('Страница изменилась во время чтения файла')
-      pendingImport.value = { pageId:importPageId, blocks:importedBlocks }
-    } catch (error) {
-      structureError.value = `Ошибка импорта: ${error.message}`
-    } finally {
-      input.value = ''
-    }
-  }
-
-  reader.onerror = () => {
-    structureError.value = 'Не удалось прочитать файл'
-    input.value = ''
-  }
-
-  reader.readAsText(file, 'UTF-8')
-}
 </script>
 
 <template>
@@ -718,6 +598,23 @@ function importPage(event) {
       <button class="editor-button" :disabled="!storageReady || !!item.cmsPending || saveState.status === 'saving'" @click="openProperties(item)">Свойства</button>
       <details name="page-actions" @focusout="!$event.currentTarget.contains($event.relatedTarget) && ($event.currentTarget.open = false)"><summary class="editor-button">Ещё</summary><div class="page-menu" @click="$event.currentTarget.parentElement.open = false">
         <button v-if="item.backendStore === 'cms-v1'" :disabled="!!item.cmsPending" @click="reviewPage(item)">Предпросмотр черновика</button>
+
+        <button
+          v-if="
+            item.backendStore === 'cms-v1' &&
+            item.permissions?.can_publish
+          "
+          class="editor-button"
+          :disabled="!storageReady || !!item.cmsPending"
+          @click="publishFromMenu(item)"
+        >
+          {{
+            item.publication?.is_active
+              ? 'Обновить публикацию'
+              : 'Опубликовать'
+          }}
+        </button>
+
         <button v-if="item.permissions?.can_unpublish && item.publication?.is_active" class="editor-button" :disabled="!!item.cmsPending" @click="managePage(item,'unpublish')">Снять с публикации</button>
         <button v-if="item.permissions?.can_set_home && !item.parent" class="editor-button" :disabled="!!item.cmsPending" @click="managePage(item,'home')">Назначить главной и опубликовать</button>
       <button v-if="!item.backendId || item.permissions?.can_delete" class="editor-button delete-action"
@@ -728,24 +625,77 @@ function importPage(event) {
       <nav v-if="pageCount > 1" aria-label="Страницы списка"><button :disabled="listPage === 1" @click="listPage--">Назад</button> {{ listPage }} / {{ pageCount }} <button :disabled="listPage === pageCount" @click="listPage++">Далее</button></nav>
     </footer>
   </section>
-  <dialog ref="reviewDialog" class="cms-review" aria-labelledby="review-title" @cancel="reviewBusy && $event.preventDefault()">
-    <header><h2 id="review-title">Сохранённый черновик</h2><button class="editor-button" :disabled="reviewBusy" @click="reviewDialog.close()">Закрыть</button></header>
-    <p v-if="reviewBusy" role="status">Загружаем черновик с сервера…</p>
-    <p v-if="reviewError" role="alert">{{ reviewError }}</p>
+
+  <dialog
+    ref="reviewDialog"
+    class="cms-review"
+    aria-labelledby="review-title"
+    @cancel="reviewBusy && $event.preventDefault()"
+  >
+    <header>
+      <h2 id="review-title">
+        Предпросмотр черновика
+      </h2>
+
+      <button
+        class="editor-button"
+        :disabled="reviewBusy"
+        @click="reviewDialog.close()"
+      >
+        Закрыть
+      </button>
+    </header>
+
+    <p v-if="reviewBusy" role="status">
+      Загружаем черновик с сервера…
+    </p>
+
+    <p v-if="reviewError" role="alert">
+      {{ reviewError }}
+    </p>
+
     <template v-if="reviewed">
+
       <h3>{{ reviewed.draft.title }}</h3>
-      <p v-if="isDirty">На этом устройстве есть дополнительные правки. Они доступны в редакторе.</p>
-      <p v-if="publishedReview" role="status">Страница опубликована.</p>
-      <p v-else>Посетители увидят этот материал после публикации.</p>
+
+      <p v-if="isDirty">
+        На этом устройстве есть дополнительные
+        правки. Они доступны в редакторе.
+      </p>
+
+      <p>
+        Отображается сохранённая на сервере
+        версия черновика.
+      </p>
+
       <div class="review-actions">
-        <button v-if="!publishedReview && reviewed.permissions?.can_publish" class="review-publish" :disabled="reviewBusy" @click="publishReview">Опубликовать просмотренную версию</button>
-        <button v-if="!publishedReview" :disabled="reviewBusy || !!page?.cmsPending" @click="refreshReview">Обновить предпросмотр</button>
-        <a v-if="publishedReview?.path && publishedReview.path.startsWith('/') && !publishedReview.path.startsWith('//')" :href="publishedReview.path" target="_blank" rel="noopener">Открыть на сайте</a>
+
+        <button
+          class="editor-button"
+          :disabled="reviewBusy || !!page?.cmsPending"
+          @click="refreshReview"
+        >
+          Обновить предпросмотр
+        </button>
+
+        <button
+          class="editor-button"
+          :disabled="reviewBusy"
+          @click="reviewDialog.close(); editing = true"
+        >
+          Открыть редактор
+        </button>
+
       </div>
-      <PageRenderer :blocks="toEditorBlocks(reviewed.draft.content)" :navigation-enabled="false" />
-      <button class="editor-button" :disabled="reviewBusy" @click="reviewDialog.close(); editing = true">Открыть редактор</button>
+
+      <PageRenderer
+        :blocks="toEditorBlocks(reviewed.draft.content)"
+        :navigation-enabled="false"
+      />
+
     </template>
   </dialog>
+
   <dialog ref="propertiesDialog" class="cms-properties" aria-labelledby="props-title" @cancel="savingProperties && $event.preventDefault()">
     <form @submit.prevent="saveProperties"><fieldset :disabled="savingProperties">
       <h2 id="props-title">Свойства страницы</h2>
@@ -838,6 +788,10 @@ function importPage(event) {
     </button>
     </div>
     <p v-if="notice" role="status">{{ notice }}</p>
+    <div v-if="page?.cmsConflict && editing" class="server-version-notice" role="status">
+      <p>На сервере сохранена другая версия страницы. Сейчас показана локальная копия; ваши правки сохранены. Сравните версии перед продолжением.</p>
+      <button type="button" class="editor-button" @click="openServerPreview">Сравнить с сервером</button>
+    </div>
     <p role="status" aria-live="polite">{{ localSaveLabel }}</p>
     <button v-if="localRecoveryAvailable" type="button" class="editor-button" @click="recoverLocalDraft">Восстановить локальную копию</button>
     <header v-show="editing && !cleanPreview" class="builder-header" :inert="!storageReady">
@@ -884,16 +838,15 @@ function importPage(event) {
     <p v-if="storageError" role="alert">{{ storageError }}</p>
     <p v-if="structureError" role="alert">Не удалось выполнить действие: {{ structureError }}</p>
     <div class="builder-layout" :inert="!storageReady" :class="{ 'no-navigator': !showNavigator, 'no-properties': !showProperties }">
-      <aside id="builder-navigator" v-show="showNavigator" class="sidebar navigator-sidebar" :class="{ 'navigator-sidebar--split': showSplitNavigator }" aria-label="Блоки страницы">
-        <div v-show="!showSplitNavigator" class="navigator-switch" role="group" aria-label="Левая панель">
+      <aside id="builder-navigator" v-show="showNavigator" class="sidebar navigator-sidebar" aria-label="Блоки страницы">
+        <div class="navigator-switch" role="group" aria-label="Левая панель">
           <button class="editor-button editor-button--compact" type="button" :aria-pressed="navigatorView === 'structure'" @click="navigatorView = 'structure'"><UIcon name="i-tabler-sitemap" :size="15" mode="svg" aria-hidden="true" />Структура</button>
           <button class="editor-button editor-button--compact" type="button" :aria-pressed="navigatorView === 'library'" @click="navigatorView = 'library'"><UIcon name="i-tabler-books" :size="15" mode="svg" aria-hidden="true" />Библиотека</button>
         </div>
-        <div v-show="navigatorView === 'structure' || showSplitNavigator" class="navigator-content">
-          <h3 v-if="showSplitNavigator" class="navigator-section-title">Структура страницы</h3>
+        <div v-show="navigatorView === 'structure'" class="navigator-content">
           <BuilderTree :blocks="blocks" :selected-id="selectedId" @select="selectFromTree" @move="moveBlockById" @duplicate="duplicateBlock" @visibility="toggleVisibility" @lock="toggleLock" @remove="removeBlock" />
         </div>
-        <div v-show="navigatorView === 'library' || showSplitNavigator" class="navigator-content">
+        <div v-show="navigatorView === 'library'" class="navigator-content">
           <BlockPalette @add-block="addBlock" @add-preset="addPreset" />
         </div>
       </aside>
@@ -982,7 +935,6 @@ function importPage(event) {
 .cms-review { box-sizing:border-box;width:min(1100px,calc(100% - 24px));max-height:90dvh;overflow:auto;padding:24px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-lg);background:var(--editor-surface);color:var(--editor-ink);font-family:var(--font-sans,Montserrat,Arial,sans-serif) }
 .cms-review header {position:sticky;top:-24px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;background:var(--editor-surface);z-index:2;border-bottom:2px solid var(--editor-accent)}
 .cms-review button {padding:8px 14px;border:1px solid var(--editor-border);border-radius:6px;background:var(--editor-surface);font:inherit}
-.cms-review .review-publish {background:var(--editor-accent);color:var(--brand-graphite-dark);font-weight:600}
 .review-actions {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
 .cms-review button:disabled {opacity:.5;cursor:default}
 .cms-review::backdrop {background:rgb(49 59 72 / 42%)}
@@ -1118,9 +1070,6 @@ select {
 }
 .navigator-sidebar { display:flex; flex-direction:column; padding:10px; overflow:hidden; }
 .navigator-content { flex:1 1 auto; min-height:0; overflow:auto; }
-.navigator-sidebar--split { display:grid; grid-template-rows:minmax(0, 1.1fr) minmax(0, .9fr); gap:10px; }
-.navigator-sidebar--split .navigator-content { flex:auto; }
-.navigator-section-title { position:sticky; top:0; z-index:1; margin:0; padding:4px 0 8px; background:var(--editor-surface); color:var(--editor-ink); font-size:13px; }
 .navigator-switch {
   display:grid;
   grid-template-columns:1fr 1fr;

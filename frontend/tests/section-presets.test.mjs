@@ -39,13 +39,13 @@ test('appending a complete preset preserves existing blocks and undo restores th
 })
 
 test('current shelf includes service compositions; historical factories remain available',()=>{
-  assert.deepEqual(getPagePresets().map(p=>p.id),['centers','departments','department','contacts','servicesOverview','servicePage','paidServices'])
+  assert.deepEqual(getPagePresets().map(p=>p.id),['editorialArticle','photoGroup','centers','departments','department','contacts','servicesOverview','servicePage','paidServices'])
   for(const id of ['patients','patientGuide'])assert.ok(writeDocument(createPresetBlocks(id)).blocks.length)
 })
 
 test('presets provide one H1 and avoid adding another to existing content',()=>{
-  for(const {id} of getPagePresets()){
-    assert.equal(createPresetBlocks(id).filter(b=>b.type==='heading' && b.settings.level==='h1').length,1)
+  for(const {id,kind} of getPagePresets()){
+    assert.equal(createPresetBlocks(id).filter(b=>b.type==='heading' && b.settings.level==='h1').length,kind==='fragment'?0:1)
     const existing=[{type:'section',children:[{type:'heading',settings:{level:'h1'}}]}]
     const added=createPresetBlocks(id,undefined,existing)
     assert.equal(added.filter(b=>b.type==='heading' && b.settings.level==='h1').length,0)

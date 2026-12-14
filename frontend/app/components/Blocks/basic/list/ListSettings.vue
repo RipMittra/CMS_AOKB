@@ -29,6 +29,7 @@ function removeListItem(index) { const items = [...(props.settings.items ?? [])]
         </select>
 
         <label>Пункты списка</label>
+        <label><input type="checkbox" :checked="settings.searchable === true" @change="updateSetting('searchable', $event.target.checked)" /> Показывать поиск по списку</label>
 
         <div
           v-for="(item, index) in settings.items ?? []"
@@ -62,6 +63,7 @@ function removeListItem(index) { const items = [...(props.settings.items ?? [])]
 <style scoped>
 label { color: var(--aokb-ink); font-size: 13px; font-weight: 600; }
 input, textarea, select { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--aokb-control-border); border-radius: 6px; color: var(--aokb-ink); background: #fff; font: inherit; }
+input[type="checkbox"] {width:auto}
 textarea { resize: vertical; }
 .editor-fields { display: flex; flex-direction: column; gap: 10px; }
  .list-item-editor { display: flex; align-items: center; gap: 6px; }

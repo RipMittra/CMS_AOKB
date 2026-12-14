@@ -8,10 +8,12 @@ const search=ref(''), searchId=useId()
 const navigation=inject('pageBlockNavigation',null)
 const directory=ref(null)
 const published = !props.settings.siteContacts ? usePublishedContacts() : null
+const usesSelectedContacts = computed(() => !props.settings.siteContacts && props.settings.contactMode === 'selected')
 const entries = computed(() => {
-  if (props.settings.siteContacts || props.settings.contactMode !== 'selected') return props.settings.entries ?? []
+  if (!usesSelectedContacts.value) return props.settings.entries ?? []
   const ids = new Set(props.settings.selectedContactIds ?? [])
-  return (publishedContactSource(published?.data.value)?.entries ?? []).filter(entry => ids.has(entry.id))
+  const source = publishedContactSource(published?.data.value)?.entries ?? []
+  return [...ids].map(id => source.find(entry => entry.id === id)).filter(Boolean)
 })
 const contacts=computed(()=>entries.value.filter(hasContactContent))
 const showSearch=computed(()=>props.settings.searchable!==false && contacts.value.length>3)
@@ -22,6 +24,7 @@ watch(() => [navigation?.hash.value,navigation?.enabled.value,entries.value], as
   const request=++scrollRequest
   if (!navigation?.enabled.value) return
   const entry=contactFromHash(props.blockId,entries.value,navigation.hash.value)
+    ?? (usesSelectedContacts.value ? contactFromHash(props.settings.sourceBlockId,entries.value,navigation.hash.value) : null)
   if (!entry) return
   search.value=''
   await nextTick()
@@ -37,6 +40,7 @@ onBeforeUnmount(() => { scrollRequest++ })
 
 <template>
   <div ref="directory" class="contact-directory">
+    <p v-if="usesSelectedContacts && published?.error.value" role="status">Не удалось загрузить контакты. Обновите страницу.</p>
     <h2 v-if="settings.title">{{ settings.title }}</h2>
     <p v-if="settings.address">{{ settings.address }}</p>
     <p v-if="settings.hours">{{ settings.hours }}</p><p v-if="commonGroup" class="contact-group">{{ commonGroup }}</p>
@@ -45,12 +49,13 @@ onBeforeUnmount(() => { scrollRequest++ })
     </label>
     <button v-if="showSearch && search" type="button" @click="search=''">Сбросить поиск</button>
     <p v-if="search && !visible.length" role="status">Контакты не найдены.</p>
-    <ul v-if="visible.length" class="contact-directory-grid" :class="{'contact-list': contacts.length>3}">
+    <ul v-if="visible.length" class="contact-directory-grid" :class="{'contact-list': contacts.length>3}" :style="{'--contact-columns': Math.min(3, visible.length)}">
       <li v-for="(entry, index) in visible" :key="entry.id || index" :id="contactAnchor(blockId,entry.id)" tabindex="-1">
+        <span v-if="usesSelectedContacts && settings.sourceBlockId && settings.sourceBlockId !== blockId" :id="contactAnchor(settings.sourceBlockId,entry.id)" class="contact-anchor" aria-hidden="true"></span>
         <div class="contact-info"><h3>{{ entry.name || 'Контакт' }}</h3>
         <p v-if="entry.group && !commonGroup" class="contact-group">{{ entry.group }}</p><p v-if="entry.purpose">{{ entry.purpose }}</p>
         <p v-if="entry.address"><strong>Адрес:</strong> {{ entry.address }}</p>
-        <p v-if="entry.hours"><strong>График:</strong> {{ entry.hours }}</p>
+        <p v-if="entry.hours" class="contact-hours"><strong>График:</strong> {{ entry.hours }}</p>
         </div><div class="contact-ways"><p v-for="(method, methodIndex) in contactMethods(entry)" :key="methodIndex" class="contact-method">
           <span v-if="method.label">{{ method.label }}: </span>
           <a v-if="contactMethodHref(method)" :href="contactMethodHref(method)">{{ method.value }}</a><span v-else>{{ method.value }}</span>
@@ -64,16 +69,18 @@ onBeforeUnmount(() => { scrollRequest++ })
 
 <style scoped>
 .contact-directory {color:var(--brand-graphite,#313b48);container-type:inline-size}
+.contact-anchor {position:absolute;width:0;height:0;overflow:hidden}
 .contact-directory h2 {font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.3;margin:0 0 16px}
-.contact-directory-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;margin:20px 0;list-style:none}
+.contact-directory-grid {display:grid;grid-template-columns:repeat(var(--contact-columns,3),minmax(0,1fr));gap:16px;padding:0;margin:12px 0 0;list-style:none}
 .contact-directory-grid li {padding:20px;border:1px solid var(--brand-gray,#dbe0e8);border-radius:8px;min-width:0;overflow-wrap:anywhere}
 .contact-directory-grid.contact-list {display:block;border-top:1px solid var(--brand-gray,#dbe0e8)}
-.contact-list li {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:20px 0;border:0;border-bottom:1px solid var(--brand-gray,#dbe0e8);border-radius:0}
+.contact-list li {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:24px;padding:16px 0;border:0;border-bottom:1px solid var(--brand-gray,#dbe0e8);border-radius:0}
 .contact-directory h3 {font-size:17px;font-weight:650;line-height:1.45;margin:0 0 10px}
 .contact-directory p {margin:6px 0;line-height:1.55}.contact-group {color:#5f6b79;font-size:14px}
 .contact-method span {display:block;font-size:14px}.contact-method a {font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .contact-method a:hover {color:var(--brand-orange-dark,#a74400)}
-.contact-ways {align-self:center;min-width:0}.contact-directory strong {font-weight:500;color:#5f6b79}
+.contact-ways {align-self:start;min-width:0}.contact-directory strong {font-weight:500;color:#5f6b79}
+.contact-hours {white-space:pre-line}
 .contact-extra-link {display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .contact-extra-link:hover {color:var(--brand-orange-dark,#a74400)}
 .contact-directory label {display:grid;gap:6px;margin:20px 0 12px;max-width:520px;font-size:14px}

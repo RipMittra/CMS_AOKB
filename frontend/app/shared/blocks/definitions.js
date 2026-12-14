@@ -1,56 +1,73 @@
-/** Editor-neutral definitions. Existing blockRegistry.js remains the renderer registry. */
-export const CORE_BLOCK_DEFINITIONS = Object.freeze({
-  heading: {
-    type: 'heading', title: 'Заголовок', category: 'content', acceptsChildren: false,
-    defaults: { text: 'Новый заголовок', level: 'h2', align: 'left' },
-    fields: [
-      { path: 'text', label: 'Текст заголовка', control: 'text' },
-      { path: 'level', label: 'Уровень заголовка', control: 'select', options: ['h1','h2','h3','h4','h5','h6'] },
-      { path: 'align', label: 'Выравнивание текста', control: 'select', options: ['left','center','right','justify'] },
-    ],
-  },
-  text: {
-    type: 'text', title: 'Текстовый блок', category: 'content', acceptsChildren: false,
-    defaults: { title: '', description: '' },
-    fields: [
-      { path: 'title', label: 'Заголовок', control: 'text' },
-      { path: 'description', label: 'Текст', control: 'richtext' },
-    ],
-  },
-  image: {
-    type: 'image', title: 'Изображение', category: 'content', acceptsChildren: false,
-    defaults: { src: '', alt: '', caption: '' },
-    fields: [
-      { path: 'src', label: 'Файл изображения', control: 'media' },
-      { path: 'alt', label: 'Альтернативный текст', control: 'text' },
-      { path: 'caption', label: 'Подпись', control: 'text' },
-    ],
-  },
-  container: {
-    type: 'container', title: 'Контейнер', category: 'layout', acceptsChildren: true,
-    defaults: { layout: { mode: 'grid', columns: 2, gap: 16 }, columns: 2, gap: 16 },
-    fields: [
-      { path: 'columns', label: 'Колонки', control: 'number', min: 1, max: 4 },
-      { path: 'gap', label: 'Расстояние (px)', control: 'number', min: 0, max: 96 },
-    ],
-  },
-  infoTiles: {
-    type: 'infoTiles', title: 'Информационные плитки', category: 'content', acceptsChildren: false,
-    defaults: { title: '', description: '', items: [], searchable:false, filterable:false },
-    fields: [
-      { path: 'title', label: 'Заголовок', control: 'text' },
-      { path: 'description', label: 'Описание', control: 'textarea' },
-      { path: 'items', label: 'Карточки', control: 'collection' },
-    ],
-  },
-})
+import { NAVIGATION_CATALOG_DEFINITIONS } from './navigationCatalog.js'
+import { COMPOSITE_BLOCK_DEFINITIONS } from './composite.js'
+import { STANDALONE_BLOCK_DEFINITIONS } from './standalone.js'
+import { DOMAIN_BLOCK_DEFINITIONS } from './domain.js'
+import { VISUAL_BLOCK_DEFINITIONS } from './visual.js'
+import { UTILITY_BLOCK_DEFINITIONS } from './utility.js'
+import { BASIC_BLOCK_DEFINITIONS } from './basic.js'
+import { DOCUMENTS_DEFINITION } from './documents.js'
+
+import { buildRegistry } from './registry.js'
+
+// One canonical registry. Declaration order preserves the historical ALLOWED_TYPES order.
+export const BLOCK_DEFINITIONS = buildRegistry([
+  BASIC_BLOCK_DEFINITIONS.heading,
+  BASIC_BLOCK_DEFINITIONS.text,
+  BASIC_BLOCK_DEFINITIONS.image,
+  UTILITY_BLOCK_DEFINITIONS.list,
+  UTILITY_BLOCK_DEFINITIONS.button,
+  UTILITY_BLOCK_DEFINITIONS.divider,
+  COMPOSITE_BLOCK_DEFINITIONS.container,
+  VISUAL_BLOCK_DEFINITIONS.infoTiles,
+  VISUAL_BLOCK_DEFINITIONS.hero,
+  VISUAL_BLOCK_DEFINITIONS.demoBanner,
+  DOMAIN_BLOCK_DEFINITIONS.services,
+  DOMAIN_BLOCK_DEFINITIONS.news,
+  DOMAIN_BLOCK_DEFINITIONS.departments,
+  DOMAIN_BLOCK_DEFINITIONS.contacts,
+  VISUAL_BLOCK_DEFINITIONS.slider,
+  DOMAIN_BLOCK_DEFINITIONS.employees,
+  STANDALONE_BLOCK_DEFINITIONS.organizations,
+  STANDALONE_BLOCK_DEFINITIONS.infpanel,
+  STANDALONE_BLOCK_DEFINITIONS.statistic,
+  STANDALONE_BLOCK_DEFINITIONS.awards,
+  DOMAIN_BLOCK_DEFINITIONS.serviceCatalog,
+  UTILITY_BLOCK_DEFINITIONS.table,
+  DOCUMENTS_DEFINITION,
+  DOMAIN_BLOCK_DEFINITIONS.contactDirectory,
+  DOMAIN_BLOCK_DEFINITIONS.contactMap,
+  NAVIGATION_CATALOG_DEFINITIONS.catalog,
+  NAVIGATION_CATALOG_DEFINITIONS.catalogEntry,
+  NAVIGATION_CATALOG_DEFINITIONS.catalogDetail,
+  COMPOSITE_BLOCK_DEFINITIONS.section,
+  COMPOSITE_BLOCK_DEFINITIONS.columns2,
+  COMPOSITE_BLOCK_DEFINITIONS.columns3,
+  COMPOSITE_BLOCK_DEFINITIONS.textImage,
+  COMPOSITE_BLOCK_DEFINITIONS.cardGroup,
+  COMPOSITE_BLOCK_DEFINITIONS.card,
+  COMPOSITE_BLOCK_DEFINITIONS.tabs,
+], { label: 'block definitions', expectedKeys: [
+  ...Object.keys(BASIC_BLOCK_DEFINITIONS), ...Object.keys(UTILITY_BLOCK_DEFINITIONS),
+  ...Object.keys(VISUAL_BLOCK_DEFINITIONS), ...Object.keys(DOMAIN_BLOCK_DEFINITIONS),
+  ...Object.keys(STANDALONE_BLOCK_DEFINITIONS), ...Object.keys(COMPOSITE_BLOCK_DEFINITIONS),
+  ...Object.keys(NAVIGATION_CATALOG_DEFINITIONS), DOCUMENTS_DEFINITION.type,
+] })
+export const BLOCK_TYPES = Object.freeze(Object.keys(BLOCK_DEFINITIONS))
+
+export function getBlockContract(type) {
+  return typeof type === 'string' && Object.hasOwn(BLOCK_DEFINITIONS, type) ? BLOCK_DEFINITIONS[type] : null
+}
+
+// Compatibility projection, not a second source of definitions.
+export const LEGACY_CORE_TYPES = Object.freeze(['heading', 'text', 'image', 'container', 'infoTiles'])
+export const CORE_BLOCK_DEFINITIONS = Object.freeze(Object.fromEntries(LEGACY_CORE_TYPES.map(type => [type, getBlockContract(type)])))
 
 export function getCoreBlockDefinition(type) {
-  return CORE_BLOCK_DEFINITIONS[type] ?? null
+  return typeof type === 'string' && Object.hasOwn(CORE_BLOCK_DEFINITIONS, type) ? getBlockContract(type) : null
 }
 
 export function getCoreBlockDefinitions() {
-  return Object.values(CORE_BLOCK_DEFINITIONS)
+  return LEGACY_CORE_TYPES.map(getBlockContract)
 }
 
 export function createDefinedBlock(type, id) {
@@ -114,4 +131,9 @@ export function validateCoreBlocksInTree(blocks) {
   }
   walk(blocks)
   return { valid: errors.length === 0, errors }
+}
+
+/** Complete settings for new blocks, independently of the old settings-only API. */
+export function createContractDefaults(type) {
+  return getBlockContract(type)?.createDefaults?.() ?? null
 }

@@ -1,4 +1,4 @@
-import { LAYOUTS } from './blocks/layouts.js'
+import { getLayoutDefinition } from './blocks/layouts.js'
 const BLOCK_ICONS = {
   heading: 'heading',
   text: 'align-left',
@@ -57,7 +57,7 @@ export function blockPath(blocks, id, path = []) {
   return []
 }
 export function blockCategory(type) {
-  if (LAYOUTS[type]) return 'Структура страницы'
+  if (getLayoutDefinition(type)) return 'Структура страницы'
   if (['heading','text','image','list','button','divider','table'].includes(type)) return 'Текст и оформление'
   if (['contacts','contactDirectory','contactMap'].includes(type)) return 'Контакты и адреса'
   if (['serviceCatalog','services','departments','employees','organizations'].includes(type)) return 'Услуги и подразделения'

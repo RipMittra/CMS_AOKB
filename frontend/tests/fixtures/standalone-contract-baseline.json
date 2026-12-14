@@ -1,0 +1,2850 @@
+{
+  "palette": [
+    {
+      "type": "catalog",
+      "title": "Каталог с боковым меню",
+      "description": "Каталог с боковым меню и списком разделов."
+    },
+    {
+      "type": "catalogEntry",
+      "title": "Запись каталога / центр",
+      "description": "Отдельная запись каталога, например центр."
+    },
+    {
+      "type": "catalogDetail",
+      "title": "Вложенная запись / отделение",
+      "description": "Подраздел внутри записи, например отделение."
+    },
+    {
+      "type": "table",
+      "title": "Таблица",
+      "description": "Строки, столбцы и заголовки"
+    },
+    {
+      "type": "section",
+      "title": "Секция",
+      "description": "Группа блоков, расположенных в одной колонке."
+    },
+    {
+      "type": "columns2",
+      "title": "Две колонки",
+      "description": "Область страницы с двумя колонками."
+    },
+    {
+      "type": "columns3",
+      "title": "Три колонки",
+      "description": "Область страницы с тремя колонками."
+    },
+    {
+      "type": "textImage",
+      "title": "Текст + изображение",
+      "description": "Сочетание текстового блока и изображения."
+    },
+    {
+      "type": "cardGroup",
+      "title": "Группа карточек",
+      "description": "Сетка карточек с одинаковой структурой."
+    },
+    {
+      "type": "card",
+      "title": "Карточка",
+      "description": "Карточка для заголовка, текста, изображения и ссылки."
+    },
+    {
+      "type": "tabs",
+      "title": "Вкладки",
+      "description": "Переключаемые вкладки с отдельным содержимым."
+    },
+    {
+      "type": "serviceCatalog",
+      "title": "Каталог услуг из справочника",
+      "description": "Поиск и направления опубликованных услуг"
+    },
+    {
+      "type": "button",
+      "title": "Кнопка / ссылка",
+      "description": "Переход на страницу или контакт"
+    },
+    {
+      "type": "divider",
+      "title": "Разделитель",
+      "description": "Горизонтальная линия"
+    },
+    {
+      "type": "documents",
+      "title": "Документы",
+      "description": "Список прикреплённых PDF-файлов"
+    },
+    {
+      "type": "container",
+      "title": "Контейнер",
+      "description": "Контейнер для размещения нескольких блоков."
+    },
+    {
+      "type": "text",
+      "title": "Текстовый блок",
+      "description": "Заголовок и текст"
+    },
+    {
+      "type": "heading",
+      "title": "Заголовок",
+      "description": "Заголовок страницы или раздела"
+    },
+    {
+      "type": "image",
+      "title": "Изображение",
+      "description": "Изображение с подписью"
+    },
+    {
+      "type": "list",
+      "title": "Список",
+      "description": "Маркированный и нумерованный список"
+    },
+    {
+      "type": "infoTiles",
+      "title": "Информационные плитки",
+      "description": "Редактируемая сетка информационных карточек"
+    },
+    {
+      "type": "hero",
+      "title": "Главный баннер",
+      "description": "Заголовок, описание и кнопка"
+    },
+    {
+      "type": "demoBanner",
+      "title": "Демонстрационный баннер АОКБ",
+      "description": "Первый экран с изображением, текстом и ссылками"
+    },
+    {
+      "type": "services",
+      "title": "Полезные разделы",
+      "description": "Карточки с быстрыми ссылками"
+    },
+    {
+      "type": "news",
+      "title": "Новости",
+      "description": "Блок новостей и объявлений"
+    },
+    {
+      "type": "departments",
+      "title": "Отделения",
+      "description": "Блок медицинских подразделений"
+    },
+    {
+      "type": "contacts",
+      "title": "Контакты",
+      "description": "Адрес и контактная информация"
+    },
+    {
+      "type": "contactDirectory",
+      "title": "Справочник контактов",
+      "description": "Адреса, графики и телефоны"
+    },
+    {
+      "type": "contactMap",
+      "title": "Карта проезда",
+      "description": "Встраиваемая карта и ссылка на маршрут"
+    },
+    {
+      "type": "slider",
+      "title": "Слайдер",
+      "description": "Слайдер с кнопками"
+    },
+    {
+      "type": "employees",
+      "title": "Сотрудники",
+      "description": "Карточки врачей и медицинских специалистов"
+    },
+    {
+      "type": "organizations",
+      "title": "Карусель-организаций",
+      "description": "Слайдер с организациями"
+    },
+    {
+      "type": "infpanel",
+      "title": "Правовая информационная панель",
+      "description": "Панель с блоками быстрого взаимодействия"
+    },
+    {
+      "type": "statistic",
+      "title": "Блок статистики",
+      "description": "Счётчики достижений"
+    },
+    {
+      "type": "awards",
+      "title": "Блок наград организации",
+      "description": "Дипломы, сертификации и т.д."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "organizations",
+      "settings": {
+        "title": "Карусель организаций",
+        "description": "Список организаций",
+        "items": [
+          {
+            "id": "organization-1",
+            "name": "Министерство здравоохранения",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-2",
+            "name": "Портал государственных услуг",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-3",
+            "name": "Территориальный фонд ОМС",
+            "logo": "",
+            "url": ""
+          }
+        ],
+        "itemsPerView": 4
+      },
+      "block": {
+        "id": "organizations",
+        "type": "organizations",
+        "name": "Карусель-организаций",
+        "settings": {
+          "title": "Карусель организаций",
+          "description": "Список организаций",
+          "items": [
+            {
+              "id": "organization-1",
+              "name": "Министерство здравоохранения",
+              "logo": "",
+              "url": ""
+            },
+            {
+              "id": "organization-2",
+              "name": "Портал государственных услуг",
+              "logo": "",
+              "url": ""
+            },
+            {
+              "id": "organization-3",
+              "name": "Территориальный фонд ОМС",
+              "logo": "",
+              "url": ""
+            }
+          ],
+          "itemsPerView": 4
+        }
+      },
+      "partial": {
+        "id": "organizations",
+        "type": "organizations",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "organizations",
+        "type": "organizations",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "organizations",
+            "type": "organizations",
+            "name": "Карусель-организаций",
+            "data": {
+              "title": "Карусель организаций",
+              "description": "Список организаций",
+              "items": [
+                {
+                  "id": "organization-1",
+                  "name": "Министерство здравоохранения",
+                  "logo": "",
+                  "url": ""
+                },
+                {
+                  "id": "organization-2",
+                  "name": "Портал государственных услуг",
+                  "logo": "",
+                  "url": ""
+                },
+                {
+                  "id": "organization-3",
+                  "name": "Территориальный фонд ОМС",
+                  "logo": "",
+                  "url": ""
+                }
+              ],
+              "itemsPerView": 4
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "unknown": true
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "one",
+                "name": "Организация",
+                "logo": "/images/a.png",
+                "url": "/contacts/"
+              }
+            ],
+            "itemsPerView": 3
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "name": "Организация",
+                      "logo": "/images/a.png",
+                      "url": "/contacts/"
+                    }
+                  ],
+                  "itemsPerView": 3
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "name": "Организация",
+                      "logo": "/images/a.png",
+                      "url": "/contacts/"
+                    }
+                  ],
+                  "itemsPerView": 3
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "name": "Организация",
+                      "logo": "/images/a.png",
+                      "url": "/contacts/"
+                    }
+                  ],
+                  "itemsPerView": 3
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              null
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "itemsPerView": 0
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "itemsPerView": 12
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 12
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 12
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "organizations",
+                "type": "organizations",
+                "name": "organizations",
+                "data": {
+                  "itemsPerView": 12
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "infpanel",
+      "settings": {
+        "title": "Информация для пациентов",
+        "registryUrl": "",
+        "gosuslugiUrl": "",
+        "phone": "+7 (4162) 222-888",
+        "appealImage": "",
+        "appealUrl": "",
+        "honorTitle": "Доска почёта",
+        "honorDescription": "Наши специалисты и их достижения",
+        "allSpecialistsUrl": "",
+        "intervalSeconds": 5,
+        "categories": [
+          {
+            "id": "honor-category-test-1",
+            "name": "Заслуженные врачи РФ",
+            "employees": []
+          },
+          {
+            "id": "honor-category-test-2",
+            "name": "Заслуженные врачи АО",
+            "employees": []
+          }
+        ]
+      },
+      "block": {
+        "id": "infpanel",
+        "type": "infpanel",
+        "name": "Правовая информационная панель",
+        "settings": {
+          "title": "Информация для пациентов",
+          "registryUrl": "",
+          "gosuslugiUrl": "",
+          "phone": "+7 (4162) 222-888",
+          "appealImage": "",
+          "appealUrl": "",
+          "honorTitle": "Доска почёта",
+          "honorDescription": "Наши специалисты и их достижения",
+          "allSpecialistsUrl": "",
+          "intervalSeconds": 5,
+          "categories": [
+            {
+              "id": "honor-category-test-1",
+              "name": "Заслуженные врачи РФ",
+              "employees": []
+            },
+            {
+              "id": "honor-category-test-2",
+              "name": "Заслуженные врачи АО",
+              "employees": []
+            }
+          ]
+        }
+      },
+      "partial": {
+        "id": "infpanel",
+        "type": "infpanel",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "infpanel",
+        "type": "infpanel",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "infpanel",
+            "type": "infpanel",
+            "name": "Правовая информационная панель",
+            "data": {
+              "title": "Информация для пациентов",
+              "registryUrl": "",
+              "gosuslugiUrl": "",
+              "phone": "+7 (4162) 222-888",
+              "appealImage": "",
+              "appealUrl": "",
+              "honorTitle": "Доска почёта",
+              "honorDescription": "Наши специалисты и их достижения",
+              "allSpecialistsUrl": "",
+              "intervalSeconds": 5,
+              "categories": [
+                {
+                  "id": "honor-category-test-1",
+                  "name": "Заслуженные врачи РФ",
+                  "employees": []
+                },
+                {
+                  "id": "honor-category-test-2",
+                  "name": "Заслуженные врачи АО",
+                  "employees": []
+                }
+              ]
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "unknown": true
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "categories": [
+              {
+                "id": "c",
+                "name": "Врачи",
+                "employees": [
+                  {
+                    "id": "e",
+                    "name": "Врач"
+                  }
+                ]
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": [
+                    {
+                      "id": "c",
+                      "name": "Врачи",
+                      "employees": [
+                        {
+                          "id": "e",
+                          "name": "Врач"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": [
+                    {
+                      "id": "c",
+                      "name": "Врачи",
+                      "employees": [
+                        {
+                          "id": "e",
+                          "name": "Врач"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": [
+                    {
+                      "id": "c",
+                      "name": "Врачи",
+                      "employees": [
+                        {
+                          "id": "e",
+                          "name": "Врач"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "categories": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "categories": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "intervalSeconds": 0
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "intervalSeconds": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "intervalSeconds": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "intervalSeconds": 0
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "registryUrl": "javascript:alert(1)"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "registryUrl": "javascript:alert(1)"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "registryUrl": "javascript:alert(1)"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "infpanel",
+                "type": "infpanel",
+                "name": "infpanel",
+                "data": {
+                  "registryUrl": "javascript:alert(1)"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "statistic",
+      "settings": {
+        "title": "Статистика достижений",
+        "items": [
+          {
+            "id": "stat-test-1",
+            "label": "Пациенты",
+            "value": 703973,
+            "icon": "patients"
+          },
+          {
+            "id": "stat-test-2",
+            "label": "Операции",
+            "value": 381603,
+            "icon": "operations"
+          },
+          {
+            "id": "stat-test-3",
+            "label": "Сотрудники",
+            "value": 2094,
+            "icon": "employees"
+          },
+          {
+            "id": "stat-test-4",
+            "label": "Больничные койки",
+            "value": 850,
+            "icon": "beds"
+          }
+        ]
+      },
+      "block": {
+        "id": "statistic",
+        "type": "statistic",
+        "name": "Блок статистики",
+        "settings": {
+          "title": "Статистика достижений",
+          "items": [
+            {
+              "id": "stat-test-1",
+              "label": "Пациенты",
+              "value": 703973,
+              "icon": "patients"
+            },
+            {
+              "id": "stat-test-2",
+              "label": "Операции",
+              "value": 381603,
+              "icon": "operations"
+            },
+            {
+              "id": "stat-test-3",
+              "label": "Сотрудники",
+              "value": 2094,
+              "icon": "employees"
+            },
+            {
+              "id": "stat-test-4",
+              "label": "Больничные койки",
+              "value": 850,
+              "icon": "beds"
+            }
+          ]
+        }
+      },
+      "partial": {
+        "id": "statistic",
+        "type": "statistic",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "statistic",
+        "type": "statistic",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "statistic",
+            "type": "statistic",
+            "name": "Блок статистики",
+            "data": {
+              "title": "Статистика достижений",
+              "items": [
+                {
+                  "id": "stat-test-1",
+                  "label": "Пациенты",
+                  "value": 703973,
+                  "icon": "patients"
+                },
+                {
+                  "id": "stat-test-2",
+                  "label": "Операции",
+                  "value": 381603,
+                  "icon": "operations"
+                },
+                {
+                  "id": "stat-test-3",
+                  "label": "Сотрудники",
+                  "value": 2094,
+                  "icon": "employees"
+                },
+                {
+                  "id": "stat-test-4",
+                  "label": "Больничные койки",
+                  "value": 850,
+                  "icon": "beds"
+                }
+              ]
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "unknown": true
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "s",
+                "label": "Пациенты",
+                "value": 42,
+                "icon": "patients",
+                "suffix": "+"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "id": "s",
+                      "label": "Пациенты",
+                      "value": 42,
+                      "icon": "patients",
+                      "suffix": "+"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "id": "s",
+                      "label": "Пациенты",
+                      "value": 42,
+                      "icon": "patients",
+                      "suffix": "+"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "id": "s",
+                      "label": "Пациенты",
+                      "value": 42,
+                      "icon": "patients",
+                      "suffix": "+"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "value": -1
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": -1
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": -1
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": -1
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "value": "12"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": "12"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": "12"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    {
+                      "value": "12"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              null
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "statistic",
+                "type": "statistic",
+                "name": "statistic",
+                "data": {
+                  "items": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "awards",
+      "settings": {
+        "title": "Наши награды",
+        "description": "Награды, дипломы и сертификаты больницы",
+        "awards": []
+      },
+      "block": {
+        "id": "awards",
+        "type": "awards",
+        "name": "Блок наград организации",
+        "settings": {
+          "title": "Наши награды",
+          "description": "Награды, дипломы и сертификаты больницы",
+          "awards": []
+        }
+      },
+      "partial": {
+        "id": "awards",
+        "type": "awards",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "awards",
+        "type": "awards",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "awards",
+            "type": "awards",
+            "name": "Блок наград организации",
+            "data": {
+              "title": "Наши награды",
+              "description": "Награды, дипломы и сертификаты больницы",
+              "awards": []
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "unknown": true
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "unknown": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "awards": [
+              {
+                "id": "a",
+                "title": "Награда",
+                "image": "/images/a.png"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "id": "a",
+                      "title": "Награда",
+                      "image": "/images/a.png"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "id": "a",
+                      "title": "Награда",
+                      "image": "/images/a.png"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "id": "a",
+                      "title": "Награда",
+                      "image": "/images/a.png"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "awards": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "awards": [
+              null
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    null
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "awards": [
+              {
+                "unknown": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "unknown": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "unknown": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "awards",
+                "type": "awards",
+                "name": "awards",
+                "data": {
+                  "awards": [
+                    {
+                      "unknown": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    }
+  ]
+}

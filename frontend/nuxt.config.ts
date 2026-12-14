@@ -118,6 +118,7 @@ export default defineNuxtConfig({
     '~/assets/css/styles/global.css',
     '~/assets/css/styles/site.css',
     '~/assets/css/styles/site-theme.css',
+    '~/assets/css/styles/editorial.css',
     '~/assets/css/styles/editor-brand.css'
   ],
 

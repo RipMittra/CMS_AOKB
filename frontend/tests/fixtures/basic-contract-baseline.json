@@ -1,0 +1,1617 @@
+[
+  {
+    "type": "heading",
+    "title": "Заголовок",
+    "settings": {
+      "text": "Новый заголовок",
+      "level": "h2",
+      "align": "left"
+    },
+    "block": {
+      "id": "heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    "core": {
+      "id": "heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    "defined": {
+      "id": "heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    "partial": {
+      "id": "heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "heading",
+          "type": "heading",
+          "name": "Заголовок",
+          "data": {
+            "text": "Новый заголовок",
+            "level": "h2"
+          },
+          "style": {
+            "align": "left"
+          },
+          "responsive": {}
+        }
+      ]
+    },
+    "cases": [
+      {
+        "settings": {},
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "Заголовок",
+          "level": "h1",
+          "align": "justify"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": null
+        },
+        "fields": false,
+        "tree": false,
+        "serializationError": "blocks[0]: invalid section fields",
+        "backend": false
+      },
+      {
+        "settings": {
+          "level": "h7"
+        },
+        "fields": false,
+        "tree": false,
+        "serializationError": "blocks[0]: invalid section fields",
+        "backend": false
+      },
+      {
+        "settings": {
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": false,
+        "tree": false,
+        "serializationError": "blocks[0]: invalid section fields",
+        "backend": false
+      },
+      {
+        "settings": {
+          "title": "Текст",
+          "descriptionHtml": "<p>Пример</p>",
+          "align": "right"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "src": "/media/image.jpg",
+          "mediaId": 123,
+          "displayWidth": "half",
+          "caption": "Подпись",
+          "align": "center"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "align": "legacy",
+          "foo": "extra"
+        },
+        "fields": true,
+        "tree": true,
+        "serializationError": "Некорректное значение: align",
+        "backend": false
+      },
+      {
+        "settings": {
+          "description": null,
+          "src": null
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "heading",
+              "type": "heading",
+              "name": "heading",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        },
+        "fields": false,
+        "tree": false,
+        "serializationError": "blocks[0]: invalid section fields",
+        "backend": true
+      }
+    ]
+  },
+  {
+    "type": "text",
+    "title": "Текстовый блок",
+    "settings": {
+      "title": "Текстовый блок",
+      "description": "Введите текст для этого блока.",
+      "align": "left"
+    },
+    "block": {
+      "id": "text",
+      "type": "text",
+      "name": "Текстовый блок",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Текстовый блок",
+        "description": "Введите текст для этого блока.",
+        "align": "left"
+      }
+    },
+    "core": {
+      "id": "text",
+      "type": "text",
+      "name": "Текст",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "defined": {
+      "id": "text",
+      "type": "text",
+      "name": "Текстовый блок",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "partial": {
+      "id": "text",
+      "type": "text",
+      "name": "Текстовый блок",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "name": "Текстовый блок",
+          "data": {
+            "title": "Текстовый блок",
+            "description": "Введите текст для этого блока."
+          },
+          "style": {
+            "align": "left"
+          },
+          "responsive": {}
+        }
+      ]
+    },
+    "cases": [
+      {
+        "settings": {},
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "Заголовок",
+          "level": "h1",
+          "align": "justify"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": null
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "level": "h7"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "title": "Текст",
+          "descriptionHtml": "<p>Пример</p>",
+          "align": "right"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "src": "/media/image.jpg",
+          "mediaId": 123,
+          "displayWidth": "half",
+          "caption": "Подпись",
+          "align": "center"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "align": "legacy",
+          "foo": "extra"
+        },
+        "fields": true,
+        "tree": true,
+        "serializationError": "Некорректное значение: align",
+        "backend": false
+      },
+      {
+        "settings": {
+          "description": null,
+          "src": null
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "text",
+              "type": "text",
+              "name": "text",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      }
+    ]
+  },
+  {
+    "type": "image",
+    "title": "Изображение",
+    "settings": {
+      "src": "",
+      "alt": "",
+      "caption": "",
+      "align": "center"
+    },
+    "block": {
+      "id": "image",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "align": "center"
+      }
+    },
+    "core": {
+      "id": "image",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": ""
+      }
+    },
+    "defined": {
+      "id": "image",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": ""
+      }
+    },
+    "partial": {
+      "id": "image",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": ""
+      }
+    },
+    "document": {
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "image",
+          "type": "image",
+          "name": "Изображение",
+          "data": {
+            "src": "",
+            "alt": "",
+            "caption": ""
+          },
+          "style": {
+            "align": "center"
+          },
+          "responsive": {}
+        }
+      ]
+    },
+    "cases": [
+      {
+        "settings": {},
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {},
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "Заголовок",
+          "level": "h1",
+          "align": "justify"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "Заголовок",
+                "level": "h1"
+              },
+              "style": {
+                "align": "justify"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": null
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "level": "h7"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "level": "h7"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "title": "Текст",
+          "descriptionHtml": "<p>Пример</p>",
+          "align": "right"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "title": "Текст",
+                "descriptionHtml": "<p>Пример</p>"
+              },
+              "style": {
+                "align": "right"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "src": "/media/image.jpg",
+          "mediaId": 123,
+          "displayWidth": "half",
+          "caption": "Подпись",
+          "align": "center"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "src": "/media/image.jpg",
+                "mediaId": 123,
+                "displayWidth": "half",
+                "caption": "Подпись"
+              },
+              "style": {
+                "align": "center"
+              },
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "align": "legacy",
+          "foo": "extra"
+        },
+        "fields": true,
+        "tree": true,
+        "serializationError": "Некорректное значение: align",
+        "backend": false
+      },
+      {
+        "settings": {
+          "description": null,
+          "src": null
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "description": null,
+                "src": null
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      },
+      {
+        "settings": {
+          "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        },
+        "fields": true,
+        "tree": true,
+        "serialized": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "roundtrip": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "legacy": {
+          "schemaVersion": 2,
+          "blocks": [
+            {
+              "id": "image",
+              "type": "image",
+              "name": "image",
+              "data": {
+                "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+              },
+              "style": {},
+              "responsive": {}
+            }
+          ]
+        },
+        "backend": true
+      }
+    ]
+  }
+]

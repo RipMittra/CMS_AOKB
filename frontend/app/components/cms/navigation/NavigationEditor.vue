@@ -1,125 +1,46 @@
 <script setup>
 import { apiRequest } from '../../../api/index.js'
-import { navigation, sectionOverviewPaths } from '../../../shared/siteNavigation.js'
-
-const pages = ref([]), state = ref(null), menu = ref([]), baseline = ref('')
-const active = ref(0), busy = ref(false), error = ref(''), notice = ref('')
-const dirty = computed(() => JSON.stringify(menu.value) !== baseline.value)
-defineExpose({ hasUnsaved: () => Boolean(state.value && dirty.value) || busy.value })
-
-function pageId(path) {
-  return pages.value.find(page => page.path.replace(/\/$/, '') === path.replace(/\/$/, ''))?.pageId
-}
-function target(path, preferred = path) {
-  const id = pageId(preferred) || pageId(path)
-  return id ? { pageId: id } : path.startsWith('https://') ? { url: path } : { pageId: null }
-}
-function defaults() {
-  return navigation.map(section => ({
-    id: section.id, target: target(section.to, sectionOverviewPaths[section.id]),
-    groups: (section.groups ?? []).map(group => ({ title: group.title,
-      links: group.links.filter(link => !link.publishedOnly || pageId(link.to)).map(link => ({
-        title: link.title, target: target(link.to, link.localPath),
-      })),
-    })),
-  }))
-}
-function setTarget(row, value) {
-  row.target = value === 'external' ? { url: '' } : { pageId: Number(value) || null }
-}
-function move(links, index, step) {
-  const [link] = links.splice(index, 1)
-  links.splice(index + step, 0, link)
-}
-async function loadPages() {
-  const options = await apiRequest('/cms/link-options/')
-  pages.value = options.filter(page => page.state === 'published').map(page => ({ ...page, pageId: Number(page.id.slice(10)) }))
-}
-async function refreshPages() {
-  busy.value = true
-  error.value = ''
-  try { await loadPages() }
-  catch (failure) { error.value = failure.message }
-  finally { busy.value = false }
-}
-async function request(action) {
-  busy.value = true
-  error.value = ''
-  notice.value = ''
-  try {
-    if (!action) await loadPages()
-    state.value = await apiRequest('/cms/navigation/', action ? {
-      method: 'POST', body: JSON.stringify({ action, revision: state.value.revision, ...(action === 'save' ? { menu: menu.value } : {}) }),
-    } : undefined)
-    menu.value = state.value.menu ?? defaults()
-    baseline.value = JSON.stringify(menu.value)
-    if (action) notice.value = action === 'save' ? 'Черновик меню сохранён.' : 'Меню опубликовано.'
-  } catch (failure) { error.value = failure.message }
-  finally { busy.value = false }
-}
-const section = computed(() => menu.value[active.value])
-onMounted(() => request())
+import { navigation } from '../../../shared/siteNavigation.js'
+import { tabQueryKey } from '../../../shared/contentNavigation.js'
+import SiteNavigation from '../../site/SiteNavigation.vue'
+const pages=ref([]),menu=ref([]),revision=ref(0),baseline=ref(''),busy=ref(false),error=ref(''),notice=ref('')
+const active=ref(0),selection=ref({kind:'section'}),mode=ref('scheme'),zoom=ref(1),search=ref(''),preview=ref(false),collapsed=ref({})
+const section=computed(()=>menu.value[active.value]),group=computed(()=>section.value?.groups[selection.value.group])
+const item=computed(()=>selection.value.kind==='section'?section.value:selection.value.kind==='group'?group.value:group.value?.links[selection.value.index])
+const dirty=computed(()=>JSON.stringify(menu.value)!==baseline.value)
+const targetPage=computed(()=>pages.value.find(p=>p.id===item.value?.target?.pageId))
+const choices=computed(()=>pages.value.filter(p=>`${p.title} ${p.path}`.toLocaleLowerCase('ru').includes(search.value.toLocaleLowerCase('ru'))))
+defineExpose({hasUnsaved:()=>dirty.value||busy.value})
+function select(kind,g,index){selection.value={kind,group:g,index};search.value=''}
+function chooseSection(i){active.value=i;select('section')}
+function addGroup(){if(section.value.groups.length>=12)return;section.value.groups.push({title:'Новая группа',links:[]});select('group',section.value.groups.length-1)}
+function addLink(g){if(section.value.groups[g].links.length>=30)return;section.value.groups[g].links.push({title:'Новый пункт',target:{pageId:null}});select('link',g,section.value.groups[g].links.length-1)}
+function remove(){if(selection.value.kind==='link')group.value.links.splice(selection.value.index,1);else section.value.groups.splice(selection.value.group,1);select('section')}
+function move(step){const isGroup=selection.value.kind==='group',rows=isGroup?section.value.groups:group.value.links,index=isGroup?selection.value.group:selection.value.index;if(index+step<0||index+step>=rows.length)return;const [row]=rows.splice(index,1);rows.splice(index+step,0,row);selection.value={...selection.value,[isGroup?'group':'index']:index+step}}
+function reparent(value){const g=Number(value);if(g===selection.value.group||section.value.groups[g].links.length>=30)return;const [row]=group.value.links.splice(selection.value.index,1);section.value.groups[g].links.push(row);select('link',g,section.value.groups[g].links.length-1)}
+async function refreshMaterials(){busy.value=true;error.value='';try{const r=await apiRequest('/cms/navigation/');pages.value=r.pages||[]}catch(e){error.value=e.message}finally{busy.value=false}}
+function editorLink(t){const p=pages.value.find(p=>p.id===t?.pageId);if(!p)return '#';const topic=p.topics.find(x=>x.id===t.topicId);return '/preview?'+new URLSearchParams({page:'cms-'+p.id,...(topic?{[tabQueryKey(topic.tabId)]:topic.id}:{})})}
+function title(i){return navigation[i]?.title||'Раздел'}
+function describe(t){if(t?.url!==undefined)return t.url||'Укажите внешний адрес';const p=pages.value.find(p=>p.id===t?.pageId);return p?p.title+(p.topics.find(x=>x.id===t.topicId)?' → '+p.topics.find(x=>x.id===t.topicId).title:'')+(p.state==='draft'?' · черновик':''):'Выберите материал'}
+function url(t){if(t?.url)return t.url;const p=pages.value.find(p=>p.id===t?.pageId);if(!p)return null;const topic=p.topics.find(x=>x.id===t.topicId);return p.path+(topic?'?'+new URLSearchParams({[tabQueryKey(topic.tabId)]:topic.id}):'')}
+const previewMenu=computed(()=>menu.value.flatMap((s,i)=>s.hidden?[]:[{id:s.id,title:title(i),to:url(s.target),groups:s.groups.map(g=>({title:g.title,links:g.links.filter(l=>!l.hidden).map(l=>({title:l.title,to:url(l.target)||'#'}))})).filter(g=>g.links.length)}]))
+async function request(action){busy.value=true;error.value='';notice.value='';try{const r=await apiRequest('/cms/navigation/',action?{method:'POST',body:JSON.stringify({action,revision:revision.value,...(action==='save'?{menu:menu.value}:{})})}:undefined);pages.value=r.pages||[];menu.value=r.menu||navigation.map(s=>({id:s.id,target:{url:s.to},groups:[]}));revision.value=r.revision;baseline.value=JSON.stringify(menu.value);select('section');if(action)notice.value=action==='save'?'Черновик сохранён. Меню на сайте не изменилось.':'Меню опубликовано.'}catch(e){error.value=e.message}finally{busy.value=false}}
+onMounted(()=>request())
 </script>
-
 <template>
-  <section class="navigation-editor">
-    <h1>Навигация сайта</h1>
-    <p>Выберите раздел меню, затем настройте его основную ссылку и ссылки внутри раздела.</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <button v-if="!state && error" type="button" @click="request()">Повторить загрузку</button>
-    <fieldset v-if="section" :disabled="busy">
-      <button type="button" @click="refreshPages">Обновить список страниц</button>
-      <label>Раздел <select v-model="active"><option v-for="(row, index) in navigation" :key="row.id" :value="index">{{ row.title }}</option></select></label>
-      <label>Основная ссылка
-        <select :value="section.target.url !== undefined ? 'external' : section.target.pageId" @change="setTarget(section, $event.target.value)">
-          <option value="">Выберите страницу</option><option value="external">Внешний адрес</option>
-          <option v-if="section.target.pageId && !pages.some(page => page.pageId === section.target.pageId)" :value="section.target.pageId">Ранее выбранная страница</option>
-          <option v-for="page in pages" :key="page.id" :value="page.pageId">{{ page.title }} · {{ page.path }}</option>
-        </select>
-      </label>
-      <label v-if="section.target.url !== undefined">Внешний адрес <input v-model="section.target.url" type="url" /></label>
-      <section v-for="(group, groupIndex) in section.groups" :key="groupIndex" class="navigation-group">
-        <label>Подпись группы <input v-model="group.title" maxlength="120" /></label>
-        <div v-for="(link, index) in group.links" :key="index" class="navigation-item">
-          <label>Подпись пункта <input v-model="link.title" maxlength="120" /></label>
-          <label>Куда ведёт пункт
-            <select :value="link.target.url !== undefined ? 'external' : link.target.pageId" @change="setTarget(link, $event.target.value)">
-              <option value="">Выберите страницу</option><option value="external">Внешний адрес</option>
-              <option v-if="link.target.pageId && !pages.some(page => page.pageId === link.target.pageId)" :value="link.target.pageId">Ранее выбранная страница</option>
-              <option v-for="page in pages" :key="page.id" :value="page.pageId">{{ page.title }} · {{ page.path }}</option>
-            </select>
-          </label>
-          <label v-if="link.target.url !== undefined">Внешний адрес <input v-model="link.target.url" type="url" /></label>
-          <div class="navigation-actions">
-            <button type="button" :disabled="index === 0" @click="move(group.links, index, -1)">Выше</button>
-            <button type="button" :disabled="index === group.links.length - 1" @click="move(group.links, index, 1)">Ниже</button>
-            <button type="button" @click="group.links.splice(index, 1)">Удалить пункт</button>
-          </div>
-        </div>
-        <div class="navigation-actions">
-          <button type="button" :disabled="group.links.length >= 30" @click="group.links.push({ title: '', target: { pageId: null } })">Добавить пункт</button>
-          <button type="button" @click="section.groups.splice(groupIndex, 1)">Удалить группу</button>
-        </div>
-      </section>
-      <button type="button" :disabled="section.groups.length >= 12" @click="section.groups.push({ title: '', links: [] })">Добавить группу ссылок</button>
-      <div class="navigation-actions">
-        <button type="button" :disabled="!dirty && Boolean(state.revision)" @click="request('save')">Сохранить черновик</button>
-        <button class="navigation-publish" type="button" :disabled="dirty || !state.has_changes" @click="request('publish')">Опубликовать меню</button>
-      </div>
-    </fieldset>
-  </section>
+<section class="navigation-editor">
+<header class="top"><div><h1>Навигация сайта</h1><p>Выберите пункт на схеме и настройте его справа.</p></div><div class="actions"><button @click="preview=!preview">Предпросмотр меню</button><button :disabled="busy||!dirty" @click="request('save')">Сохранить черновик</button><button :disabled="busy||dirty||!revision" @click="request('publish')">Опубликовать меню</button></div></header>
+<p v-if="error" role="alert" class="error">{{error}} <button v-if="!menu.length" @click="request()">Повторить</button></p><p v-if="notice" role="status">{{notice}}</p>
+<div v-if="preview" class="menu-preview"><p>Черновик меню. Измените ширину окна браузера для проверки мобильного вида. Переходы отключены.</p><SiteNavigation :menu="previewMenu" @click.capture.prevent /></div>
+<template v-if="section"><nav class="section-tabs" aria-label="Разделы сайта"><button v-for="(row,i) in menu" :key="row.id" :aria-pressed="active===i" @click="chooseSection(i)">{{title(i)}}{{row.hidden?' · скрыт':''}}</button></nav>
+<div class="workspace" :inert="busy"><div class="canvas-shell"><div class="canvas-toolbar"><div class="actions"><button :aria-pressed="mode==='scheme'" @click="mode='scheme'">Схема</button><button :aria-pressed="mode==='list'" @click="mode='list'">Список</button></div><div v-if="mode==='scheme'" class="actions"><button aria-label="Уменьшить" :disabled="zoom<=.6" @click="zoom=Math.max(.6,zoom-.1)">−</button><span>{{Math.round(zoom*100)}}%</span><button aria-label="Увеличить" :disabled="zoom>=1.5" @click="zoom=Math.min(1.5,zoom+.1)">+</button><button @click="zoom=1">100%</button></div></div>
+<div class="canvas" :class="mode"><div class="tree" :style="mode==='scheme'?{zoom}:{}"><button class="node root-node" :class="{selected:selection.kind==='section',muted:section.hidden}" @click="select('section')"><small>Раздел сайта</small><strong>{{title(active)}}</strong><span>{{describe(section.target)}}</span></button>
+<div class="branches"><section v-for="(g,gi) in section.groups" :key="gi" class="branch"><button class="node" :class="{selected:selection.kind==='group'&&selection.group===gi}" @click="select('group',gi)"><small>Группа</small><strong>{{g.title}}</strong></button><button :aria-expanded="!collapsed[active+'-'+gi]" @click="collapsed[active+'-'+gi]=!collapsed[active+'-'+gi]">{{collapsed[active+'-'+gi]?'Развернуть':'Свернуть'}}</button><div class="leaves" v-show="!collapsed[active+'-'+gi]"><button v-for="(link,li) in g.links" :key="li" class="node" :class="{selected:selection.kind==='link'&&selection.group===gi&&selection.index===li,muted:link.hidden}" @click="select('link',gi,li)"><small>{{link.hidden?'Скрыт':'Пункт меню'}}</small><strong>{{link.title}}</strong><span>{{describe(link.target)}}</span></button><button class="add" :disabled="g.links.length>=30" @click="addLink(gi)">+ Добавить пункт</button></div></section><button class="add" :disabled="section.groups.length>=12" @click="addGroup">+ Добавить группу</button></div></div></div></div>
+<aside v-if="item" class="inspector"><h2>{{selection.kind==='section'?'Настройки раздела':selection.kind==='group'?'Настройки группы':'Настройки пункта'}}</h2><fieldset :disabled="busy"><label v-if="selection.kind!=='section'">Название в меню<input v-model="item.title" maxlength="120" /></label><strong v-else>{{title(active)}}</strong>
+<template v-if="selection.kind!=='group'"><label>Куда ведёт<select :value="item.target.url!==undefined?'external':'page'" @change="item.target=$event.target.value==='external'?{url:''}:{pageId:null}"><option value="page">Страница или тема</option><option value="external">Внешний ресурс</option></select></label><label v-if="item.target.url!==undefined">Адрес ресурса<input v-model="item.target.url" type="url" placeholder="https://…" /></label><template v-else><button @click="refreshMaterials">Обновить материалы</button><label>Найти материал<input v-model="search" type="search" placeholder="Название страницы" /></label><label>Страница<select :value="item.target.pageId||''" @change="item.target={pageId:Number($event.target.value)||null}"><option value="">Выберите страницу</option><option v-if="targetPage&&!choices.includes(targetPage)" :value="targetPage.id">{{targetPage.title}}</option><option v-for="p in choices" :key="p.id" :value="p.id">{{p.title}}{{p.state==='draft'?' · черновик':''}}</option></select></label><label v-if="targetPage?.topics.length">Тема на странице<select :value="item.target.topicId||''" @change="item.target=$event.target.value?{pageId:targetPage.id,topicId:$event.target.value}:{pageId:targetPage.id}"><option value="">Начало страницы</option><option v-for="t in targetPage.topics" :key="t.id" :value="t.id">{{t.title}}</option></select></label><p v-if="item.target.topicId&&!targetPage?.topics.some(t=>t.id===item.target.topicId)" role="alert">Тема больше не найдена. Выберите другую.</p><a v-if="targetPage" :href="editorLink(item.target)" target="_blank" rel="noopener">Открыть содержание</a></template><label class="check"><input type="checkbox" :checked="!item.hidden" @change="item.hidden=!$event.target.checked" />Показывать в меню</label></template>
+<label v-if="selection.kind==='link'">Группа<select :value="selection.group" @change="reparent($event.target.value)"><option v-for="(g,i) in section.groups" :key="i" :value="i">{{g.title}}</option></select></label><div v-if="selection.kind!=='section'" class="actions"><button @click="move(-1)">Выше</button><button @click="move(1)">Ниже</button><button class="danger" @click="remove">Убрать из меню</button></div><button v-if="selection.kind==='group'" @click="addLink(selection.group)">+ Добавить пункт</button><button v-if="selection.kind==='section'" @click="addGroup">+ Добавить группу</button></fieldset><p class="hint">Удаление пункта сохраняет материал. Изменения появятся на сайте после отдельной публикации меню и связанных материалов.</p></aside></div></template>
+</section>
 </template>
-
 <style scoped>
-.navigation-editor { max-width: 62rem; padding: 1.5rem; }
-h1 { font-size: 1.5rem; font-weight: 700; }
-fieldset, .navigation-group, .navigation-item, label { display: grid; gap: .55rem; min-width: 0; }
-fieldset { margin-top: 1rem; }
-.navigation-group, .navigation-item { border: 1px solid #d5dce6; border-radius: .5rem; padding: .8rem; }
-input, select, button { border: 1px solid #aebccd; border-radius: .4rem; padding: .45rem .65rem; background: white; }
-button { justify-self: start; }
-button:disabled { opacity: .5; }
-.navigation-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
-.navigation-publish { background: #ff781f; color: #202936; }
+.navigation-editor{padding:24px;color:#273443}.top,.actions,.canvas-toolbar,.section-tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;margin-bottom:16px}h1{font-size:26px;font-weight:700}h2{font-size:19px;font-weight:700;margin-bottom:20px}p{margin:8px 0;color:#586675}button,input,select{border:1px solid #bbc8d3;border-radius:8px;background:white;padding:9px 12px;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff8a36;outline-offset:2px}.section-tabs{margin-bottom:16px}.section-tabs [aria-pressed=true],.actions [aria-pressed=true]{background:#ffead8;border-color:#ef7a2c}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}.canvas-shell{border:1px solid #d5dfe6;border-radius:12px;overflow:hidden}.canvas-toolbar{padding:12px;justify-content:space-between}.canvas{height:65vh;min-height:450px;overflow:auto;background-color:#f0f4f7;background-image:radial-gradient(#bccbd8 1px,transparent 1px);background-size:18px 18px}.tree{padding:32px;min-width:500px}.node{display:grid;text-align:left;gap:7px;min-width:210px;max-width:320px;position:relative;box-shadow:0 3px 8px #18364f0d}.node small{font-size:11px;color:#687b8d}.node strong{font-size:15px}.node span{font-size:12px;color:#617487;overflow-wrap:anywhere}.selected{border:2px solid #ed7a2f;background:#fff9f3}.muted{opacity:.55}.branches{border-left:2px solid #bacbd8;margin-left:24px;padding:24px 0 0 30px;display:grid;gap:24px}.branch{position:relative}.branch:before{content:'';position:absolute;left:-32px;top:24px;width:32px;border-top:2px solid #bacbd8}.leaves{border-left:2px solid #bacbd8;margin-left:24px;padding:18px 0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(210px,1fr));gap:12px}.add{border-style:dashed;color:#4b6a7f;justify-self:start}.inspector{padding:22px;border:1px solid #d5dfe6;border-radius:12px;background:#fff;position:sticky;top:16px}fieldset,label{display:grid;gap:9px;min-width:0}fieldset{gap:20px}.check{display:flex;align-items:center}.hint{font-size:12px;border-top:1px solid #dde4ea;padding-top:15px}.danger,.error{color:#a03928}.menu-preview{padding:16px;border:1px solid #d5dfe6;margin-bottom:16px;resize:horizontal;overflow:auto;max-width:100%;min-width:300px}.list{background:#f5f7f9}.list .tree{min-width:0;padding:16px}.list .branches,.list .leaves{display:grid;grid-template-columns:1fr;gap:8px;padding-top:8px}.list .node{max-width:none;box-shadow:none}.list .branch:before{display:none}@media(max-width:1000px){.workspace{grid-template-columns:1fr}.inspector{position:static}.canvas{height:50vh}.tree{min-width:400px}.leaves{grid-template-columns:1fr}}
 </style>

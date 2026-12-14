@@ -7,7 +7,7 @@ import { mapEmbedUrl, yandexMapUrl } from '~/shared/contactLinks.js'
 import { filterContacts, identifyContacts, siteContactPresentation, contactSourcePlacement, contactMethods, contactMethodHref } from '~/shared/contactDirectory.js'
 
 const props = defineProps({ type: String, blockId: String, directoryMode: Boolean, settings: { type: Object, required: true } })
-const emit = defineEmits(['update-setting'])
+const emit = defineEmits(['update-setting', 'replace-settings'])
 const siteEditor = inject('siteContactsEditor', null)
 const placement = computed(() => contactSourcePlacement(siteEditor?.blocks.value ?? [], props.blockId))
 const sitePreview = computed(() => siteContactPresentation(siteEditor?.blocks.value ?? []))
@@ -21,7 +21,13 @@ const published = !props.directoryMode && props.type === 'contactDirectory' ? us
 const availableContacts = computed(() => (publishedContactSource(published?.data.value)?.entries ?? []).filter(entry => entry.id && entry.name?.trim()))
 const selectedIds = computed(() => props.settings.selectedContactIds ?? [])
 function selectContact(id, checked) {
-  emit('update-setting', 'selectedContactIds', checked ? [...selectedIds.value, id] : selectedIds.value.filter(value => value !== id))
+  const blocks = published?.data.value
+  const source = publishedContactSource(blocks)
+  const sourceBlock = source && blocks.find(block => block.settings === source)
+  if (!sourceBlock?.id) return
+  // Commit both fields in a single document operation: two events can read stale props.
+  const ids = checked ? [...new Set([...selectedIds.value, id])] : selectedIds.value.filter(value => value !== id)
+  emit('replace-settings', { ...props.settings, sourceBlockId: sourceBlock.id, selectedContactIds: ids })
 }
 const search = ref('')
 const scope = ref('general')

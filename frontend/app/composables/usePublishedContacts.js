@@ -1,11 +1,10 @@
 import { toEditorBlocks } from '~/shared/pageDocument.js'
 
 export function usePublishedContacts() {
-  return useFetch('/_cms-public/page', {
-    query:{path:'/contacts/'},
+  return useFetch('/api/public/contact-directory/', {
     key: 'published-hospital-contacts',
     lazy: true,
     timeout: 4000,
-    transform: page => toEditorBlocks(page.content),
+    transform: document => toEditorBlocks(document),
   })
 }

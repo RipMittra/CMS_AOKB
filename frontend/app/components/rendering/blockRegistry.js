@@ -1,149 +1,77 @@
+import { BLOCK_TYPES, getBlockContract } from '../../shared/blocks/definitions.js'
+import { buildRegistry } from '../../shared/blocks/registry.js'
 import { getCoreMetadata } from '../../shared/blocks/catalog.js'
-import { LAYOUTS } from '../../shared/blocks/layouts.js'
-import Documents from '../Blocks/documents/Documents.vue'
-import Table from '../Blocks/basic/table/Table.vue'
+import { getLeafMetadata } from '../../shared/blocks/palette.js'
+export { getBlockMetadata, getAvailableBlocks } from '../../shared/blocks/palette.js'
+import { tableRenderer } from '../Blocks/basic/table/renderer.js'
 // Единая регистрация типов блоков. Идентификаторы должны оставаться стабильными:
 // они уже используются в сохранённых страницах Django.
-import InfoTiles from '../Blocks/visual/info-tiles/InfoTiles.vue'
-import Awards from '../Blocks/standalone/awards/Awards.vue'
-import Contacts from '../Blocks/domain/contacts/Contacts.vue'
-import ContentSlider from '../Blocks/visual/slider/ContentSlider.vue'
-import Departments from '../Blocks/domain/departments/Departments.vue'
-import Employees from '../Blocks/employees/Employees.vue'
-import Heading from '../Blocks/basic/heading/Heading.vue'
-import HeroBanner from '../Blocks/visual/hero/HeroBanner.vue'
-import HomeDemoBanner from '../Blocks/visual/demo-banner/HomeDemoBanner.vue'
-import Image from '../Blocks/basic/image/Image.vue'
-import InfPanel from '../Blocks/standalone/infpanel/InfPanel.vue'
-import List from '../Blocks/basic/list/List.vue'
-import News from '../Blocks/domain/news/News.vue'
-import Organizations from '../Blocks/standalone/organizations/Organizations.vue'
-import Services from '../Blocks/domain/services/Services.vue'
-import Statistic from '../Blocks/statistics/Statistic.vue'
-import Text from '../Blocks/basic/text/TextBlock.vue'
-import Button from '../Blocks/basic/button/Button.vue'
-import Divider from '../Blocks/basic/divider/Divider.vue'
-import ContactDirectory from '../Blocks/domain/contacts/ContactDirectory.vue'
-import ContactMap from '../Blocks/domain/contacts/ContactMap.vue'
-import ServiceCatalog from '../Blocks/domain/service-catalog/ServiceCatalog.vue'
+import { infoTilesRenderer } from '../Blocks/visual/info-tiles/renderer.js'
+import { awardsRenderer } from '../Blocks/standalone/awards/renderer.js'
+import { contactsRenderer } from '../Blocks/domain/contacts/renderer.js'
+import { sliderRenderer } from '../Blocks/visual/slider/renderer.js'
+import { departmentsRenderer } from '../Blocks/domain/departments/renderer.js'
+import { employeesRenderer } from '../Blocks/employees/renderer.js'
+import { headingRenderer } from '../Blocks/basic/heading/renderer.js'
+import { heroRenderer } from '../Blocks/visual/hero/renderer.js'
+import { demoBannerRenderer } from '../Blocks/visual/demo-banner/renderer.js'
+import { documentsRenderer } from '../Blocks/documents/renderer.js'
+import { imageRenderer } from '../Blocks/basic/image/renderer.js'
+import { infpanelRenderer } from '../Blocks/standalone/infpanel/renderer.js'
+import { listRenderer } from '../Blocks/basic/list/renderer.js'
+import { newsRenderer } from '../Blocks/domain/news/renderer.js'
+import { organizationsRenderer } from '../Blocks/standalone/organizations/renderer.js'
+import { servicesRenderer } from '../Blocks/domain/services/renderer.js'
+import { statisticRenderer } from '../Blocks/statistics/renderer.js'
+import { textRenderer } from '../Blocks/basic/text/renderer.js'
+import { buttonRenderer } from '../Blocks/basic/button/renderer.js'
+import { dividerRenderer } from '../Blocks/basic/divider/renderer.js'
+import { contactDirectoryRenderer } from '../Blocks/domain/contacts/renderer.js'
+import { contactMapRenderer } from '../Blocks/domain/contacts/renderer.js'
+import { serviceCatalogRenderer } from '../Blocks/domain/service-catalog/renderer.js'
 
 const withSettings = (block) => ({ settings: block.settings ?? {} })
 
-export const blockRegistry = {
-  documents: {title:'Документы',description:'Список PDF-файлов',component:Documents},
-  serviceCatalog:{title:'Каталог услуг из справочника',description:'Поиск и направления опубликованных услуг',component:ServiceCatalog,getProps:block=>({...withSettings(block),blockId:block.id})},
-  demoBanner: { title: 'Демонстрационный баннер АОКБ', description: 'Готовый первый экран с записью на приём и фотокомпозицией', component: HomeDemoBanner, getProps: () => ({}) },
-  contactDirectory: { title: 'Справочник контактов', description: 'Адреса, графики и телефоны', component: ContactDirectory, getProps: block => ({...withSettings(block), blockId:block.id}) },
-  contactMap: { title: 'Карта проезда', description: 'Встраиваемая карта и ссылка на маршрут', component: ContactMap },
-  table:{ title:'Таблица',description:'Строки, столбцы и заголовки',component:Table },
-  button: { title:'Кнопка / ссылка', description:'Переход на страницу или контакт', component:Button },
-  divider: { title:'Разделитель', description:'Горизонтальная линия', component:Divider },
-  hero: {
-    title: 'Главный баннер',
-    description: 'Заголовок, описание и кнопка', component: HeroBanner },
-  infoTiles: { title: 'Информационные плитки', description: 'Редактируемая сетка информационных карточек', component: InfoTiles },
-  services: {
-    title: 'Полезные разделы',
-    description: 'Карточки с быстрыми ссылками', component: Services },
-  employees: {
-    title: 'Сотрудники',
-    description: 'Карточки врачей и медицинских специалистов', component: Employees },
-  news: {
-    title: 'Новости',
-    description: 'Блок новостей и объявлений', component: News },
-  departments: {
-    title: 'Отделения',
-    description: 'Блок медицинских подразделений', component: Departments },
-  contacts: {
-    title: 'Контакты',
-    description: 'Адрес и контактная информация', component: Contacts },
-  heading: {
-    title: 'Заголовок',
-    description: 'Заголовок страницы или раздела', component: Heading },
-  text: {
-    title: 'Текстовый блок',
-    description: 'Заголовок и текст', component: Text },
-  image: {
-    title: 'Изображение',
-    description: 'Изображение с подписью', component: Image },
-  list: {
-    title: 'Список',
-    description: 'Маркированный и нумерованный список', component: List },
-  slider: {
-    title: 'Слайдер',
-    description: 'Слайдер с кнопками', component: ContentSlider, getProps: (block) => ({ slides: block.settings?.slides ?? [] }) },
-  organizations: {
-    title: 'Карусель-организаций',
-    description: 'Слайдер с организациями',
-    component: Organizations,
-    getProps: (block) => ({
-      title: block.settings?.title,
-      description: block.settings?.description,
-      items: block.settings?.items ?? [],
-      itemsPerView: block.settings?.itemsPerView ?? 4,
-    }),
-  },
-  infpanel: {
-    title: 'Правовая информационная панель',
-    description: 'Панель с блоками быстрого взаимодействия', component: InfPanel },
-  statistic: {
-    title: 'Блок статистики',
-    description: 'Счётчики достижений', component: Statistic },
-  awards: {
-    title: 'Блок наград организации',
-    description: 'Дипломы, сертификации и т.д.', component: Awards },
-}
+const rendererBindings = buildRegistry([
+  serviceCatalogRenderer,
+  demoBannerRenderer,
+  documentsRenderer,
+  contactDirectoryRenderer,
+  contactMapRenderer,
+  tableRenderer,
+  buttonRenderer,
+  dividerRenderer,
+  heroRenderer,
+  infoTilesRenderer,
+  servicesRenderer,
+  employeesRenderer,
+  newsRenderer,
+  departmentsRenderer,
+  contactsRenderer,
+  headingRenderer,
+  textRenderer,
+  imageRenderer,
+  listRenderer,
+  sliderRenderer,
+  organizationsRenderer,
+  infpanelRenderer,
+  statisticRenderer,
+  awardsRenderer,
+], { label: 'leaf renderers', expectedKeys: BLOCK_TYPES.filter(type => !getBlockContract(type).acceptsChildren).map(type => getBlockContract(type).rendererKey) })
+
+export const blockRegistry = Object.freeze(Object.fromEntries(Object.entries(rendererBindings).map(([type, binding]) => [type, {
+  ...getLeafMetadata(type), component: binding.component,
+  ...(binding.getProps ? { getProps: binding.getProps } : {}),
+}])))
 
 export function getBlockDefinition(type) {
-  const legacy = blockRegistry[type]
+  const legacy = typeof type === 'string' && Object.hasOwn(blockRegistry, type) ? blockRegistry[type] : null
   if (!legacy) return null
   const core = getCoreMetadata(type)
   return core ? { ...legacy, ...core } : legacy
 }
 
-// Layout-only block: handled by RecursiveBlockNode, not a Vue leaf component.
-export function getBlockMetadata(type) {
-  if (LAYOUTS[type] && type !== 'container') return { ...LAYOUTS[type], category:'layout', acceptsChildren:true }
-  if (type === 'container') return getCoreMetadata(type)
-  return getBlockDefinition(type)
-}
-
 export function getBlockProps(block) {
   const definition = getBlockDefinition(block.type)
   return definition?.getProps?.(block) ?? withSettings(block)
-}
-
-// Порядок сохранён таким же, как в палитре до рефакторинга.
-const paletteOrder = [
-  'catalog', 'catalogEntry', 'catalogDetail', 'table', 'section', 'columns2', 'columns3', 'textImage', 'cardGroup', 'card', 'tabs',
-  'serviceCatalog', 'button', 'divider', 'documents',
-  'container',
-  'text', 'heading', 'image', 'list', 'infoTiles', 'hero', 'demoBanner', 'services', 'news',
-  'departments', 'contacts', 'contactDirectory', 'contactMap', 'slider', 'employees', 'organizations',
-  'infpanel', 'statistic', 'awards',
-]
-
-const paletteDescriptions = {
-  catalog: 'Каталог с боковым меню и списком разделов.',
-  catalogEntry: 'Отдельная запись каталога, например центр.',
-  catalogDetail: 'Подраздел внутри записи, например отделение.',
-  section: 'Группа блоков, расположенных в одной колонке.',
-  columns2: 'Область страницы с двумя колонками.',
-  columns3: 'Область страницы с тремя колонками.',
-  textImage: 'Сочетание текстового блока и изображения.',
-  cardGroup: 'Сетка карточек с одинаковой структурой.',
-  card: 'Карточка для заголовка, текста, изображения и ссылки.',
-  tabs: 'Переключаемые вкладки с отдельным содержимым.',
-  container: 'Контейнер для размещения нескольких блоков.',
-}
-
-export function getAvailableBlocks(includeRecords = false) {
-  return paletteOrder
-    .map((type) => {
-      if (!includeRecords && ['catalogEntry','catalogDetail'].includes(type)) return null
-      const definition = getBlockMetadata(type)
-      if (!definition || definition.availableInPalette === false) return null
-      return { type, title: definition.title, description: definition.description ?? paletteDescriptions[type] ?? 'Содержательный блок для страницы.' }
-    })
-    .filter(Boolean)
 }

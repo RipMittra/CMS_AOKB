@@ -48,3 +48,15 @@ test('resolving deep links does not modify or unhide page content', () => {
   assert.deepEqual(blocks,before)
 })
 
+
+test('selected contacts open nested tabs through their published source anchor, not stale local bindings', () => {
+  const selected = {id:'selection',type:'contactDirectory',settings:{contactMode:'selected',sourceBlockId:'main',selectedContactIds:['b','a'],entries:[]}}
+  const tree = [{id:'tabs',type:'tabs',children:[{id:'empty',type:'section',children:[]},{id:'contacts',type:'section',children:[selected]}]}]
+  const sourceHash='#'+contactAnchor('main','a')
+  assert.equal(panelForContact(tree[0].children,sourceHash).id,'contacts')
+  assert.deepEqual(contactTabSelections(tree,sourceHash),{[tabQueryKey('tabs')]:'contacts'})
+  assert.equal(panelForContact(tree[0].children,'#'+contactAnchor('main','missing')),null)
+  selected.hidden=true; assert.equal(panelForContact(tree[0].children,sourceHash),null)
+  selected.hidden=false; selected.settings.contactMode='local'; assert.equal(panelForContact(tree[0].children,sourceHash),null)
+  selected.settings.contactMode='selected'; selected.settings.siteContacts=true; assert.equal(panelForContact(tree[0].children,sourceHash),null)
+})

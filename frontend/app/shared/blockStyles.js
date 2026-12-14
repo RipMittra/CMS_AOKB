@@ -1,4 +1,4 @@
-import { LAYOUTS } from './blocks/layouts.js'
+import { getLayoutDefinition } from './blocks/layouts.js'
 
 export const VIEWPORTS = Object.freeze({ desktop: 1440, tablet: 768, mobile: 375 })
 export function deviceForWidth(width) { return width <= 520 ? 'mobile' : width <= 1024 ? 'tablet' : 'desktop' }
@@ -21,7 +21,7 @@ export function gridLayoutForDevice(blockType, settings = {}, device = 'base') {
   const override = device === 'base' ? undefined : settings.responsive?.[device]
   const overrideColumns = override?.layout?.columns ?? override?.columns
   const clampColumns = value => Math.min(4, Math.max(1, Math.round(Number(value)) || 1))
-  const columns = clampColumns(layout.columns ?? LAYOUTS[blockType]?.columns ?? 2)
+  const columns = clampColumns(layout.columns ?? getLayoutDefinition(blockType)?.columns ?? 2)
   const narrowColumns = clampColumns(overrideColumns ?? 1)
 
   return {

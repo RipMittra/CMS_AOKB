@@ -1,0 +1,824 @@
+{
+  "catalog:insert-v1": {
+    "sha256": "e84a537456410d55882483f055d55d796306b8e174ff54a90838dca1da9fe1a2"
+  },
+  "catalog:insert-v2": {
+    "sha256": "e84a537456410d55882483f055d55d796306b8e174ff54a90838dca1da9fe1a2"
+  },
+  "catalog:settings:0": {
+    "sha256": "6e13650edcb7f11361a6968e9e8feff305e726e76bb4231d026224b95bbeda20"
+  },
+  "catalog:v2:0": {
+    "sha256": "6e13650edcb7f11361a6968e9e8feff305e726e76bb4231d026224b95bbeda20"
+  },
+  "catalog:settings:1": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalog:settings:2": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalog:settings:3": {
+    "sha256": "6e13650edcb7f11361a6968e9e8feff305e726e76bb4231d026224b95bbeda20"
+  },
+  "catalog:v2:3": {
+    "sha256": "6e13650edcb7f11361a6968e9e8feff305e726e76bb4231d026224b95bbeda20"
+  },
+  "catalog:settings:4": {
+    "sha256": "651c302f3d4d23d1c5b08f68eb07e2006488194d792cee532df94f9bbb4b9f10"
+  },
+  "catalog:v2:4": {
+    "sha256": "651c302f3d4d23d1c5b08f68eb07e2006488194d792cee532df94f9bbb4b9f10"
+  },
+  "catalog:settings:5": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalog:settings:6": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalog:settings:7": {
+    "sha256": "7b030ee9e00be0f07edfa97286513af91aa3f96523f46b2f1abac88fff124617"
+  },
+  "catalog:v2:7": {
+    "sha256": "7b030ee9e00be0f07edfa97286513af91aa3f96523f46b2f1abac88fff124617"
+  },
+  "catalog:settings:8": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalog:settings:9": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalog:settings:10": {
+    "sha256": "a30b34dcfaac138d234a2b9ed6ebf48f093104ce0deee7d477d431a8d34f37ae"
+  },
+  "catalog:v2:10": {
+    "sha256": "a30b34dcfaac138d234a2b9ed6ebf48f093104ce0deee7d477d431a8d34f37ae"
+  },
+  "catalog:settings:11": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalog:settings:12": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalog:settings:13": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalog:settings:14": {
+    "sha256": "957613e482eb1454e07be172460601297949a44308940a190bd4d7fa158d2e32"
+  },
+  "catalog:v2:14": {
+    "sha256": "957613e482eb1454e07be172460601297949a44308940a190bd4d7fa158d2e32"
+  },
+  "catalog:settings:15": {
+    "sha256": "662bf4cea8bdcf43bcef95f74a4e7a5bcd125fa2861a5057f8613d29f2836bc3"
+  },
+  "catalog:v2:15": {
+    "sha256": "662bf4cea8bdcf43bcef95f74a4e7a5bcd125fa2861a5057f8613d29f2836bc3"
+  },
+  "catalog:settings:16": {
+    "sha256": "a5870d1ea114e6edd5f290ca8af9ba645cec6db282e59514534a68df7615adf0"
+  },
+  "catalog:v2:16": {
+    "sha256": "a5870d1ea114e6edd5f290ca8af9ba645cec6db282e59514534a68df7615adf0"
+  },
+  "catalog:settings:17": {
+    "sha256": "3d1214c79ccbe33b7f2a88dd74e64ad97dffcd593bf52f68ed1bd2ff8c780027"
+  },
+  "catalog:v2:17": {
+    "sha256": "3d1214c79ccbe33b7f2a88dd74e64ad97dffcd593bf52f68ed1bd2ff8c780027"
+  },
+  "catalog:settings:18": {
+    "sha256": "c4702daa3cf5adab546ecec94a1dcd374e33297e80cd990d5919bc3f59ebd5da"
+  },
+  "catalog:v2:18": {
+    "sha256": "c4702daa3cf5adab546ecec94a1dcd374e33297e80cd990d5919bc3f59ebd5da"
+  },
+  "catalog:settings:19": {
+    "sha256": "3f346337f6c77036aabb22c28dee24ee915216a8b2700b8d539f024303a82964"
+  },
+  "catalog:v2:19": {
+    "sha256": "3f346337f6c77036aabb22c28dee24ee915216a8b2700b8d539f024303a82964"
+  },
+  "catalog:settings:20": {
+    "sha256": "276f356e57114b49efec3fee7c43342b78e514d178b86b1907bfb0a0da7490ed"
+  },
+  "catalog:v2:20": {
+    "sha256": "276f356e57114b49efec3fee7c43342b78e514d178b86b1907bfb0a0da7490ed"
+  },
+  "catalog:settings:21": {
+    "sha256": "b7156bb585808f68cd6e2f8696f8ccd7d36792919256c444ba1d8bef7adccbca"
+  },
+  "catalog:v2:21": {
+    "sha256": "b7156bb585808f68cd6e2f8696f8ccd7d36792919256c444ba1d8bef7adccbca"
+  },
+  "catalog:settings:22": {
+    "sha256": "3091c737b72cdec736350430fa36db2a795fd846870ac9f40a7866cc457310fa"
+  },
+  "catalog:v2:22": {
+    "sha256": "3091c737b72cdec736350430fa36db2a795fd846870ac9f40a7866cc457310fa"
+  },
+  "catalog:settings:23": {
+    "sha256": "5924974fed683a05fb233ad18b2751d7ee94f15628ae2c2ad79fb6a48940a808"
+  },
+  "catalog:v2:23": {
+    "sha256": "5924974fed683a05fb233ad18b2751d7ee94f15628ae2c2ad79fb6a48940a808"
+  },
+  "catalog:settings:24": {
+    "sha256": "f5e1181ef172c1e30d5e17a6a76b00c6ee4ed742b367175ea241652d21b18740"
+  },
+  "catalog:v2:24": {
+    "sha256": "f5e1181ef172c1e30d5e17a6a76b00c6ee4ed742b367175ea241652d21b18740"
+  },
+  "catalog:settings:25": {
+    "sha256": "b7153d678918baf35b4089916455dfce1cbf8012df0928893a13eeb5f6090178"
+  },
+  "catalog:v2:25": {
+    "sha256": "b7153d678918baf35b4089916455dfce1cbf8012df0928893a13eeb5f6090178"
+  },
+  "catalog:settings:26": {
+    "sha256": "5f378a3d4d12734fbf9842a53e3f546c443981a28fca4a5a9dc286b5a09e809d"
+  },
+  "catalog:v2:26": {
+    "sha256": "5f378a3d4d12734fbf9842a53e3f546c443981a28fca4a5a9dc286b5a09e809d"
+  },
+  "catalog:child:heading": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:text": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:image": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:list": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:button": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:divider": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:container": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:infoTiles": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:hero": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:demoBanner": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:services": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:news": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:departments": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:contacts": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:slider": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:employees": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:organizations": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:infpanel": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:statistic": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:awards": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:serviceCatalog": {
+    "error": "ValueError",
+    "message": "Only one service catalog at page root is allowed"
+  },
+  "catalog:child:table": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:documents": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:contactDirectory": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:contactMap": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:catalog": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:catalogEntry": {
+    "sha256": "7c5e008f615edd48d5b6e5283d7f02cf7d39fc4ca2c848efe61c2603c2497b9d"
+  },
+  "catalog:child:catalogDetail": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:section": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:columns2": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:columns3": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:textImage": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:child:cardGroup": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:card": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalog:child:tabs": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalog:root": {
+    "sha256": "e84a537456410d55882483f055d55d796306b8e174ff54a90838dca1da9fe1a2"
+  },
+  "catalogEntry:insert-v1": {
+    "sha256": "714695926c6f310b4a09b105915d29d9c3ba3f734f1ad3a78413ca85c2e58b70"
+  },
+  "catalogEntry:insert-v2": {
+    "sha256": "f4542c3693e6cfdfd1803e89af31667a5fa90d2cb6d1e351822a9d82fca6b2f2"
+  },
+  "catalogEntry:settings:0": {
+    "sha256": "5ca4b896d64ebf7564a1064d0675ff55fb6377aecfefc0b1dafcaff78b9b31d4"
+  },
+  "catalogEntry:v2:0": {
+    "sha256": "33c7fa4d77e65218f4d6c023d6760a705794b4c18f81b7036abfb8a821c48d1e"
+  },
+  "catalogEntry:settings:1": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalogEntry:settings:2": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalogEntry:settings:3": {
+    "sha256": "5ca4b896d64ebf7564a1064d0675ff55fb6377aecfefc0b1dafcaff78b9b31d4"
+  },
+  "catalogEntry:v2:3": {
+    "sha256": "33c7fa4d77e65218f4d6c023d6760a705794b4c18f81b7036abfb8a821c48d1e"
+  },
+  "catalogEntry:settings:4": {
+    "sha256": "8c20b1fcf4bebfa63da2df3944e4178a08b8ea08e21a06561c4d9fe2aa4a61ff"
+  },
+  "catalogEntry:v2:4": {
+    "sha256": "e4aea4e444ec1ebc5e44b01ce52438534f412cfe9df80e38e79252bd0026d9aa"
+  },
+  "catalogEntry:settings:5": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogEntry:settings:6": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogEntry:settings:7": {
+    "sha256": "c3d5beee82f60e99aed73e2a4f347070c1ff0f46ebf9fc8d3e9b1362ee1ae876"
+  },
+  "catalogEntry:v2:7": {
+    "sha256": "39bfdb237940c3f06a150fa5e28b00e708b440b451aba670053b2eff0cb7c05d"
+  },
+  "catalogEntry:settings:8": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogEntry:settings:9": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogEntry:settings:10": {
+    "sha256": "58ee506843bcfead69bbc73c94adc1a0b117bc41b4a01b8adcb3d1c1f25fd76c"
+  },
+  "catalogEntry:v2:10": {
+    "sha256": "de16f125b00ccb846747fc46b70952b4c6daa075d0703b3197b5ff99d54255b6"
+  },
+  "catalogEntry:settings:11": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogEntry:settings:12": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogEntry:settings:13": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogEntry:settings:14": {
+    "sha256": "0aafb1593af22a61b4ac92f6d7e1faa2e8a776c527d62d27f629a620038f9013"
+  },
+  "catalogEntry:v2:14": {
+    "sha256": "c3571f1662385bad8cb6820a4ef3aa5bb9cbda248b7dfcd3c1f1629a2c2862ec"
+  },
+  "catalogEntry:settings:15": {
+    "sha256": "3ad62c24c138b341d03d40053d9bd9e52be34404ac71d503261c5b1c25a46436"
+  },
+  "catalogEntry:v2:15": {
+    "sha256": "82a1e0116de55f9746aff534d0c621a9ce9d22417648617bf9b20456ff89f7b6"
+  },
+  "catalogEntry:settings:16": {
+    "error": "ValueError",
+    "message": "Invalid unit information"
+  },
+  "catalogEntry:settings:17": {
+    "error": "ValueError",
+    "message": "Invalid unit information"
+  },
+  "catalogEntry:settings:18": {
+    "sha256": "df644004ffc47cf1a0efb38bc70f8514f3d8d1c1f9345a0c1406b38b6a767e52"
+  },
+  "catalogEntry:v2:18": {
+    "sha256": "75a632257620cf4d87e2d453c9a6ebaa3d27d864de47ca99b07abf6519840f32"
+  },
+  "catalogEntry:settings:19": {
+    "sha256": "539c213a0bab87f95b2ee7dadf5f9512d6a6b0266f5a35715aac8ce2dec73cca"
+  },
+  "catalogEntry:v2:19": {
+    "sha256": "818b704685df9464426db0e1153a92d8e99d6591d5d212d9e06af7ab4379b95d"
+  },
+  "catalogEntry:settings:20": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogEntry:settings:21": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogEntry:settings:22": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogEntry:settings:23": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogEntry:settings:24": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogEntry:settings:25": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogEntry:settings:26": {
+    "sha256": "4d95e24e76509b5bc89e265d34683d67b39bc61b0b9a4f45e0bc7b03f3335d17"
+  },
+  "catalogEntry:v2:26": {
+    "sha256": "179685a045b02dd687f8733e8c9851b742a68c63d55d5befb30bb9fa3635464e"
+  },
+  "catalogEntry:child:heading": {
+    "sha256": "e8a2f2a65f5bc3cd59d1d57350b5cc133513322b7a9883f675c0a2cc8281af47"
+  },
+  "catalogEntry:child:text": {
+    "sha256": "0919ec805de717e54d697ba66efa9246bb6799280ff6b0dcc3bd2fc5a0d11c9d"
+  },
+  "catalogEntry:child:image": {
+    "sha256": "0c51fbe47b2d63d62c339878fc8a0cc1c2cdb56efb97bbf42c571f17c59fdd8a"
+  },
+  "catalogEntry:child:list": {
+    "sha256": "3785e89d8c3c1aeef1c1f848a0332ed8ba18350349e0fe03d73c1d8d01933087"
+  },
+  "catalogEntry:child:button": {
+    "sha256": "c0f90f2302f5410f9af7dcdd21d2dfc17cd6258dae8005df32d4ff55ba6e6a8c"
+  },
+  "catalogEntry:child:divider": {
+    "sha256": "bb8005142bd87a68a1c7b97cb9a6232a98011a906a8243a78b39baed775ea9ec"
+  },
+  "catalogEntry:child:container": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:infoTiles": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:hero": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:demoBanner": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:services": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:news": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:departments": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:contacts": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:slider": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:employees": {
+    "sha256": "57964be11b3280490396c7a69738e8bbc4b537874a02e824619eef9530f22527"
+  },
+  "catalogEntry:child:organizations": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:infpanel": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:statistic": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:awards": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:serviceCatalog": {
+    "error": "ValueError",
+    "message": "Only one service catalog at page root is allowed"
+  },
+  "catalogEntry:child:table": {
+    "sha256": "df77df94d6d0c76719d6c42e66657db979b230c73dddd50ea40dc78b9c9134c4"
+  },
+  "catalogEntry:child:documents": {
+    "sha256": "b347e0fbafd9bba6f479083dd920b2f521a717aba988a7e372e9fdb1d857e559"
+  },
+  "catalogEntry:child:contactDirectory": {
+    "sha256": "06372d2f1edc76c8b3629029c411135c59fb2ac21f99b6ad945c10781d3beeeb"
+  },
+  "catalogEntry:child:contactMap": {
+    "sha256": "15a3527c80a844c2cca85f22a968947e1923f23dc24de26b513d678e968daaf9"
+  },
+  "catalogEntry:child:catalog": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:catalogEntry": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogEntry:child:catalogDetail": {
+    "sha256": "35ffe76d979cd54751b1e56ca238bd661746f288b7a95f95327756adad214757"
+  },
+  "catalogEntry:child:section": {
+    "sha256": "fa80387293380c6b9f78b220b6e8e44109a6d9a2791bc52fd4dd7c0fac6c2fd4"
+  },
+  "catalogEntry:child:columns2": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogEntry:child:columns3": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogEntry:child:textImage": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogEntry:child:cardGroup": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:card": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogEntry:child:tabs": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogEntry:root": {
+    "error": "ValueError",
+    "message": "Catalog record requires a parent"
+  },
+  "catalogDetail:insert-v1": {
+    "sha256": "7605891b6374c2ded16ea7f2849cac7b66660c0ad73a68509f275cec50f74826"
+  },
+  "catalogDetail:insert-v2": {
+    "sha256": "22810d524bb77295a0fdc84772cf4906bb0967453329730a8efd607c8ce4b43c"
+  },
+  "catalogDetail:settings:0": {
+    "sha256": "85e6a9e4bc7f760500f4ab0a6a82cdf83da05883cfef74885f79c8080c3009d4"
+  },
+  "catalogDetail:v2:0": {
+    "sha256": "73366bbfe763cfde01b23616137e636181b736830543c4ff78f3a970d979fec9"
+  },
+  "catalogDetail:settings:1": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalogDetail:settings:2": {
+    "error": "ValueError",
+    "message": "Invalid settings"
+  },
+  "catalogDetail:settings:3": {
+    "sha256": "85e6a9e4bc7f760500f4ab0a6a82cdf83da05883cfef74885f79c8080c3009d4"
+  },
+  "catalogDetail:v2:3": {
+    "sha256": "73366bbfe763cfde01b23616137e636181b736830543c4ff78f3a970d979fec9"
+  },
+  "catalogDetail:settings:4": {
+    "sha256": "d6c5f02c895e73d7b8e7e1a830e13e747b9702cc852da7242c46d8e2ee1d6f6a"
+  },
+  "catalogDetail:v2:4": {
+    "sha256": "c9cc0de144c3ab873b50de99c0e1bf4d2f0aafac7af01bed0c315825e6172090"
+  },
+  "catalogDetail:settings:5": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogDetail:settings:6": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogDetail:settings:7": {
+    "sha256": "da79e35dfaa3ae6836ddab0237b7e67a25628084cbcc1282105442525d70127c"
+  },
+  "catalogDetail:v2:7": {
+    "sha256": "bb06d5e6f47f883bdafc2edd3615768e60c1a8de7a4c478538e216f62bc72b39"
+  },
+  "catalogDetail:settings:8": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogDetail:settings:9": {
+    "error": "ValueError",
+    "message": "Invalid catalog text"
+  },
+  "catalogDetail:settings:10": {
+    "sha256": "dd74506a396cfbf8a8e56dc15d7c688ea6a2871ab6956c660dd6b6673d2f162b"
+  },
+  "catalogDetail:v2:10": {
+    "sha256": "56b246a2a3810f72d1db7a828a4b254a7100a9f24ca6cd545db4aa422de921ef"
+  },
+  "catalogDetail:settings:11": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogDetail:settings:12": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogDetail:settings:13": {
+    "error": "ValueError",
+    "message": "Invalid catalog settings"
+  },
+  "catalogDetail:settings:14": {
+    "sha256": "fe74b0dbb85cca2f0963e37d024c070d4afb03c281aae03e7850299371861809"
+  },
+  "catalogDetail:v2:14": {
+    "sha256": "2ca257d2ae82ba0207f3545292b4ac47103d0ef83c596190dcdd147045f8bb84"
+  },
+  "catalogDetail:settings:15": {
+    "sha256": "789bb9ef573f46efd86559e2788fed657d3b1c0cb53d14fdefd03b866a9884dc"
+  },
+  "catalogDetail:v2:15": {
+    "sha256": "50a45307fc5a9af5bccc8ee2d987e233becb65d867f673361c80d76fd1bf595a"
+  },
+  "catalogDetail:settings:16": {
+    "error": "ValueError",
+    "message": "Invalid unit information"
+  },
+  "catalogDetail:settings:17": {
+    "error": "ValueError",
+    "message": "Invalid unit information"
+  },
+  "catalogDetail:settings:18": {
+    "sha256": "982e75ab5ab3d39076d6f059cb49cca9646c79f680c106aa3b37958bee6229c8"
+  },
+  "catalogDetail:v2:18": {
+    "sha256": "80439282504bff16dee1f20e34c19eba041f6423c807fb9319fdb4985d4e066c"
+  },
+  "catalogDetail:settings:19": {
+    "sha256": "1e24283a432232d402f3a89ec0fe2762eb025a3bb186ce160fc747af88527aed"
+  },
+  "catalogDetail:v2:19": {
+    "sha256": "e92d01deb7a5a3437c0ed26d36bba1f5ee72bf9699c8d5fdc3c284c62192199c"
+  },
+  "catalogDetail:settings:20": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogDetail:settings:21": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogDetail:settings:22": {
+    "error": "ValueError",
+    "message": "Invalid directory reference"
+  },
+  "catalogDetail:settings:23": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogDetail:settings:24": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogDetail:settings:25": {
+    "error": "ValueError",
+    "message": "Invalid published directory reference"
+  },
+  "catalogDetail:settings:26": {
+    "sha256": "7756cf7ad5392a9b326b1e7187ef54d974fb34d55e125962c4d4c904c3bbf091"
+  },
+  "catalogDetail:v2:26": {
+    "sha256": "fdcc36edf12f3aa26a5b25137a8bc06088f49eeb4047dbf24f05ab0b40e8ed16"
+  },
+  "catalogDetail:child:heading": {
+    "sha256": "a940a6020f5b58ff3d5b423ccc77f0d73cadb1b67c2f3220f4436aa3d7a374f0"
+  },
+  "catalogDetail:child:text": {
+    "sha256": "2ab7e270a4ccdfbbfe85f1451f96f5eb17104dc1cd09a4d652b1f55a941cf2e8"
+  },
+  "catalogDetail:child:image": {
+    "sha256": "8cf15389052e751f3e48e2cc0ceb09c4a7b1ef726363d74f74ded7d9635d9ff7"
+  },
+  "catalogDetail:child:list": {
+    "sha256": "c831f928e693ad9a08b6a53a31755cd11019dbf10991d141460edaf886d6b71b"
+  },
+  "catalogDetail:child:button": {
+    "sha256": "0ff642645f994c29192d2d00b7028428aef2e12e2f5a86e2b9448780914e6882"
+  },
+  "catalogDetail:child:divider": {
+    "sha256": "0bfc97649d2900f5edd274fa022a991cd650beaff951ee70a304daf2fafbbefd"
+  },
+  "catalogDetail:child:container": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:infoTiles": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:hero": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:demoBanner": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:services": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:news": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:departments": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:contacts": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:slider": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:employees": {
+    "sha256": "97acc1e8498d99b5557f49e35ea02f946a693c6307d42fc763580d0f047a1753"
+  },
+  "catalogDetail:child:organizations": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:infpanel": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:statistic": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:awards": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:serviceCatalog": {
+    "error": "ValueError",
+    "message": "Only one service catalog at page root is allowed"
+  },
+  "catalogDetail:child:table": {
+    "sha256": "ea423761f79858a885b4e95a8793631211d0531460282f2bf8e4223ebaf8524f"
+  },
+  "catalogDetail:child:documents": {
+    "sha256": "bb3f057f5afbc11d151b57a79299ddd185b3b6f8c6b315a1ed0cbee6dbab54bc"
+  },
+  "catalogDetail:child:contactDirectory": {
+    "sha256": "5b0d87885fac9a084043dc9551691bca15da6dbaf1cd8072fef75a7f63d5f545"
+  },
+  "catalogDetail:child:contactMap": {
+    "sha256": "d3936dddec676d0a17b73f16734bdbe6129ffe34263adec105781135da5179b2"
+  },
+  "catalogDetail:child:catalog": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:catalogEntry": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogDetail:child:catalogDetail": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogDetail:child:section": {
+    "sha256": "b6ff0b9b9f5e962b0d4a48a15be12a5dcc833aa5a5ba00cd6362b519dbadc2a3"
+  },
+  "catalogDetail:child:columns2": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogDetail:child:columns3": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogDetail:child:textImage": {
+    "sha256": "3467962f2052ea0df1a1fdaba0b23ea9885827ff5af14e77b7907d055730431f"
+  },
+  "catalogDetail:child:cardGroup": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:card": {
+    "error": "ValueError",
+    "message": "Type not allowed inside catalog"
+  },
+  "catalogDetail:child:tabs": {
+    "error": "ValueError",
+    "message": "Type not allowed inside container"
+  },
+  "catalogDetail:root": {
+    "error": "ValueError",
+    "message": "Catalog record requires a parent"
+  }
+}

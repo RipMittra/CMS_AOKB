@@ -58,6 +58,8 @@ function handleTransitionEnd() {
 }
 
 async function resetPosition() {
+  // The immediate watcher also runs during SSR; animation is browser-only.
+  if (typeof window === 'undefined') return
   transitionEnabled.value = false
   await nextTick()
 

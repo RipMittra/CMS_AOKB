@@ -1,0 +1,6469 @@
+{
+  "palette": [
+    {
+      "type": "catalog",
+      "title": "Каталог с боковым меню",
+      "description": "Каталог с боковым меню и списком разделов."
+    },
+    {
+      "type": "catalogEntry",
+      "title": "Запись каталога / центр",
+      "description": "Отдельная запись каталога, например центр."
+    },
+    {
+      "type": "catalogDetail",
+      "title": "Вложенная запись / отделение",
+      "description": "Подраздел внутри записи, например отделение."
+    },
+    {
+      "type": "table",
+      "title": "Таблица",
+      "description": "Строки, столбцы и заголовки"
+    },
+    {
+      "type": "section",
+      "title": "Секция",
+      "description": "Группа блоков, расположенных в одной колонке."
+    },
+    {
+      "type": "columns2",
+      "title": "Две колонки",
+      "description": "Область страницы с двумя колонками."
+    },
+    {
+      "type": "columns3",
+      "title": "Три колонки",
+      "description": "Область страницы с тремя колонками."
+    },
+    {
+      "type": "textImage",
+      "title": "Текст + изображение",
+      "description": "Сочетание текстового блока и изображения."
+    },
+    {
+      "type": "cardGroup",
+      "title": "Группа карточек",
+      "description": "Сетка карточек с одинаковой структурой."
+    },
+    {
+      "type": "card",
+      "title": "Карточка",
+      "description": "Карточка для заголовка, текста, изображения и ссылки."
+    },
+    {
+      "type": "tabs",
+      "title": "Вкладки",
+      "description": "Переключаемые вкладки с отдельным содержимым."
+    },
+    {
+      "type": "serviceCatalog",
+      "title": "Каталог услуг из справочника",
+      "description": "Поиск и направления опубликованных услуг"
+    },
+    {
+      "type": "button",
+      "title": "Кнопка / ссылка",
+      "description": "Переход на страницу или контакт"
+    },
+    {
+      "type": "divider",
+      "title": "Разделитель",
+      "description": "Горизонтальная линия"
+    },
+    {
+      "type": "documents",
+      "title": "Документы",
+      "description": "Список прикреплённых PDF-файлов"
+    },
+    {
+      "type": "container",
+      "title": "Контейнер",
+      "description": "Контейнер для размещения нескольких блоков."
+    },
+    {
+      "type": "text",
+      "title": "Текстовый блок",
+      "description": "Заголовок и текст"
+    },
+    {
+      "type": "heading",
+      "title": "Заголовок",
+      "description": "Заголовок страницы или раздела"
+    },
+    {
+      "type": "image",
+      "title": "Изображение",
+      "description": "Изображение с подписью"
+    },
+    {
+      "type": "list",
+      "title": "Список",
+      "description": "Маркированный и нумерованный список"
+    },
+    {
+      "type": "infoTiles",
+      "title": "Информационные плитки",
+      "description": "Редактируемая сетка информационных карточек"
+    },
+    {
+      "type": "hero",
+      "title": "Главный баннер",
+      "description": "Заголовок, описание и кнопка"
+    },
+    {
+      "type": "demoBanner",
+      "title": "Демонстрационный баннер АОКБ",
+      "description": "Первый экран с изображением, текстом и ссылками"
+    },
+    {
+      "type": "services",
+      "title": "Полезные разделы",
+      "description": "Карточки с быстрыми ссылками"
+    },
+    {
+      "type": "news",
+      "title": "Новости",
+      "description": "Блок новостей и объявлений"
+    },
+    {
+      "type": "departments",
+      "title": "Отделения",
+      "description": "Блок медицинских подразделений"
+    },
+    {
+      "type": "contacts",
+      "title": "Контакты",
+      "description": "Адрес и контактная информация"
+    },
+    {
+      "type": "contactDirectory",
+      "title": "Справочник контактов",
+      "description": "Адреса, графики и телефоны"
+    },
+    {
+      "type": "contactMap",
+      "title": "Карта проезда",
+      "description": "Встраиваемая карта и ссылка на маршрут"
+    },
+    {
+      "type": "slider",
+      "title": "Слайдер",
+      "description": "Слайдер с кнопками"
+    },
+    {
+      "type": "employees",
+      "title": "Сотрудники",
+      "description": "Карточки врачей и медицинских специалистов"
+    },
+    {
+      "type": "organizations",
+      "title": "Карусель-организаций",
+      "description": "Слайдер с организациями"
+    },
+    {
+      "type": "infpanel",
+      "title": "Правовая информационная панель",
+      "description": "Панель с блоками быстрого взаимодействия"
+    },
+    {
+      "type": "statistic",
+      "title": "Блок статистики",
+      "description": "Счётчики достижений"
+    },
+    {
+      "type": "awards",
+      "title": "Блок наград организации",
+      "description": "Дипломы, сертификации и т.д."
+    }
+  ],
+  "layouts": {
+    "catalog": {
+      "title": "Каталог с боковым меню",
+      "columns": 1
+    },
+    "catalogEntry": {
+      "title": "Запись каталога / центр",
+      "columns": 1
+    },
+    "catalogDetail": {
+      "title": "Вложенная запись / отделение",
+      "columns": 1
+    },
+    "container": {
+      "title": "Контейнер",
+      "columns": 2
+    },
+    "section": {
+      "title": "Секция",
+      "columns": 1
+    },
+    "columns2": {
+      "title": "Две колонки",
+      "columns": 2
+    },
+    "columns3": {
+      "title": "Три колонки",
+      "columns": 3
+    },
+    "textImage": {
+      "title": "Текст + изображение",
+      "columns": 2
+    },
+    "cardGroup": {
+      "title": "Группа карточек",
+      "columns": 3
+    },
+    "card": {
+      "title": "Карточка",
+      "columns": 1
+    },
+    "tabs": {
+      "title": "Вкладки",
+      "columns": 1
+    }
+  },
+  "allowed": {
+    "catalog": [
+      "catalogEntry"
+    ],
+    "catalogEntry": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents",
+      "employees",
+      "contactDirectory",
+      "contactMap",
+      "section",
+      "catalogDetail"
+    ],
+    "catalogDetail": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents",
+      "employees",
+      "contactDirectory",
+      "contactMap",
+      "section",
+      "textImage"
+    ],
+    "container": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents",
+      "employees",
+      "contactDirectory",
+      "contactMap",
+      "catalog",
+      "container",
+      "section",
+      "columns2",
+      "columns3",
+      "textImage",
+      "cardGroup"
+    ],
+    "section": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents",
+      "employees",
+      "contactDirectory",
+      "contactMap",
+      "catalog",
+      "container",
+      "section",
+      "columns2",
+      "columns3",
+      "textImage",
+      "cardGroup",
+      "tabs"
+    ],
+    "columns2": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents"
+    ],
+    "columns3": [
+      "heading",
+      "text",
+      "image",
+      "list",
+      "button",
+      "divider",
+      "table",
+      "documents"
+    ],
+    "textImage": [
+      "text",
+      "image"
+    ],
+    "cardGroup": [
+      "card"
+    ],
+    "card": [
+      "image",
+      "heading",
+      "text",
+      "button"
+    ],
+    "tabs": [
+      "section"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "container",
+      "block": {
+        "id": "container",
+        "type": "container",
+        "name": "Контейнер",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "mode": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "columns": 2,
+          "gap": 16
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "container",
+            "type": "container",
+            "name": "Контейнер",
+            "data": {},
+            "style": {
+              "layout": {
+                "mode": "grid",
+                "columns": 2,
+                "gap": 16
+              },
+              "columns": 2,
+              "gap": 16
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "container",
+        "type": "container",
+        "name": "Контейнер",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "container",
+        "type": "container",
+        "name": "Custom",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "mode": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "columns": 2,
+          "gap": 16
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Контейнер",
+        "category": "layout",
+        "acceptsChildren": true,
+        "fields": [
+          {
+            "path": "columns",
+            "label": "Колонки",
+            "control": "number",
+            "min": 1,
+            "max": 4
+          },
+          {
+            "path": "gap",
+            "label": "Расстояние (px)",
+            "control": "number",
+            "min": 0,
+            "max": 96
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents",
+        "employees",
+        "contactDirectory",
+        "contactMap",
+        "catalog",
+        "container",
+        "section",
+        "columns2",
+        "columns3",
+        "textImage",
+        "cardGroup"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "container",
+                "type": "container",
+                "name": "container",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "block": {
+        "id": "section",
+        "type": "section",
+        "name": "Секция",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "section",
+            "type": "section",
+            "name": "Секция",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 1,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "section",
+        "type": "section",
+        "name": "Секция",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "section",
+        "type": "section",
+        "name": "Секция",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Секция",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents",
+        "employees",
+        "contactDirectory",
+        "contactMap",
+        "catalog",
+        "container",
+        "section",
+        "columns2",
+        "columns3",
+        "textImage",
+        "cardGroup",
+        "tabs"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "section",
+                "type": "section",
+                "name": "section",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "columns2",
+      "block": {
+        "id": "columns2",
+        "type": "columns2",
+        "name": "Две колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "columns2",
+            "type": "columns2",
+            "name": "Две колонки",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 2,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "columns2",
+        "type": "columns2",
+        "name": "Две колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "columns2",
+        "type": "columns2",
+        "name": "Две колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Две колонки",
+        "columns": 2,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns2",
+                "type": "columns2",
+                "name": "columns2",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "columns3",
+      "block": {
+        "id": "columns3",
+        "type": "columns3",
+        "name": "Три колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "columns3",
+            "type": "columns3",
+            "name": "Три колонки",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 3,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "columns3",
+        "type": "columns3",
+        "name": "Три колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "columns3",
+        "type": "columns3",
+        "name": "Три колонки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Три колонки",
+        "columns": 3,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "heading",
+        "text",
+        "image",
+        "list",
+        "button",
+        "divider",
+        "table",
+        "documents"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "columns3",
+                "type": "columns3",
+                "name": "columns3",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "textImage",
+      "block": {
+        "id": "textImage",
+        "type": "textImage",
+        "name": "Текст + изображение",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "textImage-text",
+            "type": "text",
+            "name": "Текст",
+            "settings": {
+              "description": "Введите текст секции"
+            }
+          },
+          {
+            "id": "textImage-image",
+            "type": "image",
+            "name": "Изображение",
+            "settings": {
+              "src": "",
+              "alt": ""
+            }
+          }
+        ]
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "textImage",
+            "type": "textImage",
+            "name": "Текст + изображение",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 2,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": [
+              {
+                "id": "textImage-text",
+                "type": "text",
+                "name": "Текст",
+                "data": {
+                  "description": "Введите текст секции"
+                },
+                "style": {},
+                "responsive": {}
+              },
+              {
+                "id": "textImage-image",
+                "type": "image",
+                "name": "Изображение",
+                "data": {
+                  "src": "",
+                  "alt": ""
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "id": "textImage",
+        "type": "textImage",
+        "name": "Текст + изображение",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "textImage-text",
+            "type": "text",
+            "name": "Текст",
+            "settings": {
+              "description": "Введите текст секции"
+            }
+          },
+          {
+            "id": "textImage-image",
+            "type": "image",
+            "name": "Изображение",
+            "settings": {
+              "src": "",
+              "alt": ""
+            }
+          }
+        ]
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "textImage",
+        "type": "textImage",
+        "name": "Текст + изображение",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 2,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "textImage-text",
+            "type": "text",
+            "name": "Текст",
+            "settings": {
+              "description": "Введите текст секции"
+            }
+          },
+          {
+            "id": "textImage-image",
+            "type": "image",
+            "name": "Изображение",
+            "settings": {
+              "src": "",
+              "alt": ""
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Текст + изображение",
+        "columns": 2,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "text",
+        "image"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "textImage",
+                "type": "textImage",
+                "name": "textImage",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "cardGroup",
+      "block": {
+        "id": "cardGroup",
+        "type": "cardGroup",
+        "name": "Группа карточек",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "cardGroup",
+            "type": "cardGroup",
+            "name": "Группа карточек",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 3,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "cardGroup",
+        "type": "cardGroup",
+        "name": "Группа карточек",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "cardGroup",
+        "type": "cardGroup",
+        "name": "Группа карточек",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 3,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Группа карточек",
+        "columns": 3,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "card"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "cardGroup",
+                "type": "cardGroup",
+                "name": "cardGroup",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "block": {
+        "id": "card",
+        "type": "card",
+        "name": "Карточка",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          },
+          "backgroundColor": "#F4F5F7",
+          "borderRadius": 12,
+          "padding": 20
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "card",
+            "type": "card",
+            "name": "Карточка",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 1,
+                "gap": 24
+              },
+              "backgroundColor": "#F4F5F7",
+              "borderRadius": 12,
+              "padding": 20
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "card",
+        "type": "card",
+        "name": "Карточка",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          },
+          "backgroundColor": "#F4F5F7",
+          "borderRadius": 12,
+          "padding": 20
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "card",
+        "type": "card",
+        "name": "Карточка",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          },
+          "backgroundColor": "#F4F5F7",
+          "borderRadius": 12,
+          "padding": 20
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Карточка",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "image",
+        "heading",
+        "text",
+        "button"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "card",
+                "type": "card",
+                "name": "card",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    },
+    {
+      "type": "tabs",
+      "block": {
+        "id": "tabs",
+        "type": "tabs",
+        "name": "Вкладки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "tabs",
+            "type": "tabs",
+            "name": "Вкладки",
+            "data": {},
+            "style": {
+              "layout": {
+                "columns": 1,
+                "gap": 24
+              }
+            },
+            "responsive": {},
+            "children": []
+          }
+        ]
+      },
+      "layout": {
+        "id": "tabs",
+        "type": "tabs",
+        "name": "Вкладки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "legacyDefaults": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "custom": {
+        "id": "tabs",
+        "type": "tabs",
+        "name": "Вкладки",
+        "schemaVersion": 1,
+        "settings": {
+          "layout": {
+            "columns": 1,
+            "gap": 24
+          }
+        },
+        "children": []
+      },
+      "metadata": {
+        "title": "Вкладки",
+        "columns": 1,
+        "category": "layout",
+        "acceptsChildren": true
+      },
+      "allowed": [
+        "section"
+      ],
+      "cases": [
+        {
+          "settings": {},
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": "Раздел"
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": "Раздел"
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 4,
+              "gap": 12
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 4,
+                    "gap": 12
+                  }
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": "grid",
+            "columns": 2,
+            "gap": 16
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "mode": "grid"
+                  },
+                  "columns": 2,
+                  "gap": 16
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 1,
+              "gap": 16
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 16
+            }
+          ]
+        },
+        {
+          "settings": {
+            "columns": 5
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "columns": 5
+                },
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 4,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 0,
+              "gap": -1
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "error": "Некорректные параметры layout",
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "title": null
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {
+                  "title": null
+                },
+                "style": {},
+                "responsive": {},
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            },
+            {
+              "columns": 1,
+              "narrowColumns": 1,
+              "gap": 24
+            }
+          ]
+        },
+        {
+          "settings": {
+            "layout": {
+              "columns": 3,
+              "gap": 12
+            },
+            "responsive": {
+              "mobile": {
+                "columns": 2
+              }
+            }
+          },
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "doc": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "tabs",
+                "type": "tabs",
+                "name": "tabs",
+                "data": {},
+                "style": {
+                  "layout": {
+                    "columns": 3,
+                    "gap": 12
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "columns": 2
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          "grid": [
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 3,
+              "narrowColumns": 1,
+              "gap": 12
+            },
+            {
+              "columns": 2,
+              "narrowColumns": 2,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "settings": null,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid settings",
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid settings; blocks[0]: invalid section fields"
+        }
+      ]
+    }
+  ],
+  "core": {
+    "id": "c",
+    "type": "container",
+    "name": "Контейнер",
+    "schemaVersion": 1,
+    "settings": {
+      "layout": "grid",
+      "columns": 2,
+      "gap": 16
+    },
+    "children": []
+  },
+  "defined": {
+    "id": "c",
+    "type": "container",
+    "name": "Контейнер",
+    "schemaVersion": 1,
+    "settings": {
+      "layout": {
+        "mode": "grid",
+        "columns": 2,
+        "gap": 16
+      },
+      "columns": 2,
+      "gap": 16
+    },
+    "children": []
+  },
+  "coreValidation": [
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": false,
+      "errors": [
+        "columns: expected number from 1 to 4"
+      ],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": true,
+      "errors": [],
+      "recognized": true
+    },
+    {
+      "valid": false,
+      "errors": [
+        "settings: expected object"
+      ],
+      "recognized": true
+    }
+  ],
+  "allowedTypes": [
+    "heading",
+    "text",
+    "image",
+    "list",
+    "button",
+    "divider",
+    "container",
+    "infoTiles",
+    "hero",
+    "demoBanner",
+    "services",
+    "news",
+    "departments",
+    "contacts",
+    "slider",
+    "employees",
+    "organizations",
+    "infpanel",
+    "statistic",
+    "awards",
+    "serviceCatalog",
+    "table",
+    "documents",
+    "contactDirectory",
+    "contactMap",
+    "catalog",
+    "catalogEntry",
+    "catalogDetail",
+    "section",
+    "columns2",
+    "columns3",
+    "textImage",
+    "cardGroup",
+    "card",
+    "tabs"
+  ]
+}

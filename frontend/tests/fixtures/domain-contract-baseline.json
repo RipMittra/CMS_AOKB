@@ -1,0 +1,3320 @@
+{
+  "palette": [
+    {
+      "type": "catalog",
+      "title": "Каталог с боковым меню",
+      "description": "Каталог с боковым меню и списком разделов."
+    },
+    {
+      "type": "catalogEntry",
+      "title": "Запись каталога / центр",
+      "description": "Отдельная запись каталога, например центр."
+    },
+    {
+      "type": "catalogDetail",
+      "title": "Вложенная запись / отделение",
+      "description": "Подраздел внутри записи, например отделение."
+    },
+    {
+      "type": "table",
+      "title": "Таблица",
+      "description": "Строки, столбцы и заголовки"
+    },
+    {
+      "type": "section",
+      "title": "Секция",
+      "description": "Группа блоков, расположенных в одной колонке."
+    },
+    {
+      "type": "columns2",
+      "title": "Две колонки",
+      "description": "Область страницы с двумя колонками."
+    },
+    {
+      "type": "columns3",
+      "title": "Три колонки",
+      "description": "Область страницы с тремя колонками."
+    },
+    {
+      "type": "textImage",
+      "title": "Текст + изображение",
+      "description": "Сочетание текстового блока и изображения."
+    },
+    {
+      "type": "cardGroup",
+      "title": "Группа карточек",
+      "description": "Сетка карточек с одинаковой структурой."
+    },
+    {
+      "type": "card",
+      "title": "Карточка",
+      "description": "Карточка для заголовка, текста, изображения и ссылки."
+    },
+    {
+      "type": "tabs",
+      "title": "Вкладки",
+      "description": "Переключаемые вкладки с отдельным содержимым."
+    },
+    {
+      "type": "serviceCatalog",
+      "title": "Каталог услуг из справочника",
+      "description": "Поиск и направления опубликованных услуг"
+    },
+    {
+      "type": "button",
+      "title": "Кнопка / ссылка",
+      "description": "Переход на страницу или контакт"
+    },
+    {
+      "type": "divider",
+      "title": "Разделитель",
+      "description": "Горизонтальная линия"
+    },
+    {
+      "type": "documents",
+      "title": "Документы",
+      "description": "Список прикреплённых PDF-файлов"
+    },
+    {
+      "type": "container",
+      "title": "Контейнер",
+      "description": "Контейнер для размещения нескольких блоков."
+    },
+    {
+      "type": "text",
+      "title": "Текстовый блок",
+      "description": "Заголовок и текст"
+    },
+    {
+      "type": "heading",
+      "title": "Заголовок",
+      "description": "Заголовок страницы или раздела"
+    },
+    {
+      "type": "image",
+      "title": "Изображение",
+      "description": "Изображение с подписью"
+    },
+    {
+      "type": "list",
+      "title": "Список",
+      "description": "Маркированный и нумерованный список"
+    },
+    {
+      "type": "infoTiles",
+      "title": "Информационные плитки",
+      "description": "Редактируемая сетка информационных карточек"
+    },
+    {
+      "type": "hero",
+      "title": "Главный баннер",
+      "description": "Заголовок, описание и кнопка"
+    },
+    {
+      "type": "demoBanner",
+      "title": "Демонстрационный баннер АОКБ",
+      "description": "Первый экран с изображением, текстом и ссылками"
+    },
+    {
+      "type": "services",
+      "title": "Полезные разделы",
+      "description": "Карточки с быстрыми ссылками"
+    },
+    {
+      "type": "news",
+      "title": "Новости",
+      "description": "Блок новостей и объявлений"
+    },
+    {
+      "type": "departments",
+      "title": "Отделения",
+      "description": "Блок медицинских подразделений"
+    },
+    {
+      "type": "contacts",
+      "title": "Контакты",
+      "description": "Адрес и контактная информация"
+    },
+    {
+      "type": "contactDirectory",
+      "title": "Справочник контактов",
+      "description": "Адреса, графики и телефоны"
+    },
+    {
+      "type": "contactMap",
+      "title": "Карта проезда",
+      "description": "Встраиваемая карта и ссылка на маршрут"
+    },
+    {
+      "type": "slider",
+      "title": "Слайдер",
+      "description": "Слайдер с кнопками"
+    },
+    {
+      "type": "employees",
+      "title": "Сотрудники",
+      "description": "Карточки врачей и медицинских специалистов"
+    },
+    {
+      "type": "organizations",
+      "title": "Карусель-организаций",
+      "description": "Слайдер с организациями"
+    },
+    {
+      "type": "infpanel",
+      "title": "Правовая информационная панель",
+      "description": "Панель с блоками быстрого взаимодействия"
+    },
+    {
+      "type": "statistic",
+      "title": "Блок статистики",
+      "description": "Счётчики достижений"
+    },
+    {
+      "type": "awards",
+      "title": "Блок наград организации",
+      "description": "Дипломы, сертификации и т.д."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "services",
+      "settings": {
+        "title": "Полезные разделы",
+        "description": ""
+      },
+      "block": {
+        "id": "services",
+        "type": "services",
+        "name": "Полезные разделы",
+        "settings": {
+          "title": "Полезные разделы",
+          "description": ""
+        }
+      },
+      "partial": {
+        "id": "services",
+        "type": "services",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "services",
+        "type": "services",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "services",
+            "type": "services",
+            "name": "Полезные разделы",
+            "data": {
+              "title": "Полезные разделы",
+              "description": ""
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание",
+            "descriptionHtml": "<p>Текст</p>"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null,
+            "description": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "one",
+                "title": "Пример",
+                "url": "/contacts/",
+                "custom": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "services",
+                "type": "services",
+                "name": "services",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "settings": {
+        "title": "Новости",
+        "description": ""
+      },
+      "block": {
+        "id": "news",
+        "type": "news",
+        "name": "Новости",
+        "settings": {
+          "title": "Новости",
+          "description": ""
+        }
+      },
+      "partial": {
+        "id": "news",
+        "type": "news",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "news",
+        "type": "news",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "news",
+            "type": "news",
+            "name": "Новости",
+            "data": {
+              "title": "Новости",
+              "description": ""
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание",
+            "descriptionHtml": "<p>Текст</p>"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null,
+            "description": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "one",
+                "title": "Пример",
+                "url": "/contacts/",
+                "custom": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "news",
+                "type": "news",
+                "name": "news",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "departments",
+      "settings": {
+        "title": "Отделения",
+        "description": ""
+      },
+      "block": {
+        "id": "departments",
+        "type": "departments",
+        "name": "Отделения",
+        "settings": {
+          "title": "Отделения",
+          "description": ""
+        }
+      },
+      "partial": {
+        "id": "departments",
+        "type": "departments",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "departments",
+        "type": "departments",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "departments",
+            "type": "departments",
+            "name": "Отделения",
+            "data": {
+              "title": "Отделения",
+              "description": ""
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание",
+            "descriptionHtml": "<p>Текст</p>"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null,
+            "description": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "one",
+                "title": "Пример",
+                "url": "/contacts/",
+                "custom": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "departments",
+                "type": "departments",
+                "name": "departments",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "contacts",
+      "settings": {
+        "title": "Контактная информация",
+        "description": ""
+      },
+      "block": {
+        "id": "contacts",
+        "type": "contacts",
+        "name": "Контакты",
+        "settings": {
+          "title": "Контактная информация",
+          "description": ""
+        }
+      },
+      "partial": {
+        "id": "contacts",
+        "type": "contacts",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "contacts",
+        "type": "contacts",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "contacts",
+            "type": "contacts",
+            "name": "Контакты",
+            "data": {
+              "title": "Контактная информация",
+              "description": ""
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Название",
+            "description": "Описание",
+            "descriptionHtml": "<p>Текст</p>"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": "Название",
+                  "description": "Описание",
+                  "descriptionHtml": "<p>Текст</p>"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": null,
+            "description": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "title": null,
+                  "description": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "id": "one",
+                "title": "Пример",
+                "url": "/contacts/",
+                "custom": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": [
+                    {
+                      "id": "one",
+                      "title": "Пример",
+                      "url": "/contacts/",
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contacts",
+                "type": "contacts",
+                "name": "contacts",
+                "data": {
+                  "items": null
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "employees",
+      "settings": {
+        "title": "Сотрудники",
+        "description": "",
+        "items": []
+      },
+      "block": {
+        "id": "employees",
+        "type": "employees",
+        "name": "Сотрудники",
+        "settings": {
+          "title": "Сотрудники",
+          "description": "",
+          "items": []
+        }
+      },
+      "partial": {
+        "id": "employees",
+        "type": "employees",
+        "name": "Пользовательское имя",
+        "settings": {}
+      },
+      "untitled": {
+        "id": "employees",
+        "type": "employees",
+        "name": "Новый блок",
+        "settings": {}
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "employees",
+            "type": "employees",
+            "name": "Сотрудники",
+            "data": {
+              "title": "Сотрудники",
+              "description": "",
+              "items": []
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": []
+                    },
+                    {
+                      "id": "employees",
+                      "type": "employees",
+                      "name": "Сотрудники",
+                      "settings": {
+                        "title": "Сотрудники",
+                        "description": "",
+                        "items": []
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": [
+                        {
+                          "id": "employees",
+                          "type": "employees",
+                          "name": "Сотрудники",
+                          "settings": {
+                            "title": "Сотрудники",
+                            "description": "",
+                            "items": []
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": []
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "displayMode": "profile",
+            "items": [
+              {
+                "name": "Врач",
+                "id": "profile-1",
+                "biographyHtml": "<p>Биография</p>"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "profile",
+                  "items": [
+                    {
+                      "name": "Врач",
+                      "id": "profile-1",
+                      "biographyHtml": "<p>Биография</p>"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "profile",
+                  "items": [
+                    {
+                      "name": "Врач",
+                      "id": "profile-1",
+                      "biographyHtml": "<p>Биография</p>"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "profile",
+                  "items": [
+                    {
+                      "name": "Врач",
+                      "id": "profile-1",
+                      "biographyHtml": "<p>Биография</p>"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "displayMode": "profile",
+            "items": []
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "displayMode": "directory",
+            "items": []
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "directory",
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "directory",
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "directory",
+                  "items": []
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "displayMode": "selected"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "selected"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "selected"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "displayMode": "selected"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "displayMode": "bad"
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "items": null
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "items": [
+              null
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "custom": true
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "custom": true
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "items": [
+              {
+                "linkUrl": "javascript:alert(1)"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "linkUrl": "javascript:alert(1)"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "linkUrl": "javascript:alert(1)"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "employees",
+                "type": "employees",
+                "name": "employees",
+                "data": {
+                  "items": [
+                    {
+                      "linkUrl": "javascript:alert(1)"
+                    }
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "serviceCatalog",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "block": {
+        "id": "serviceCatalog",
+        "type": "serviceCatalog",
+        "name": "Каталог услуг из справочника",
+        "settings": {
+          "title": "Найти услугу",
+          "source": "published_services",
+          "searchable": true,
+          "showCategories": true
+        }
+      },
+      "partial": {
+        "id": "serviceCatalog",
+        "type": "serviceCatalog",
+        "name": "Каталог услуг из справочника",
+        "settings": {
+          "title": "Найти услугу",
+          "source": "published_services",
+          "searchable": true,
+          "showCategories": true
+        }
+      },
+      "untitled": {
+        "id": "serviceCatalog",
+        "type": "serviceCatalog",
+        "name": "Каталог услуг из справочника",
+        "settings": {
+          "title": "Найти услугу",
+          "source": "published_services",
+          "searchable": true,
+          "showCategories": true
+        }
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "serviceCatalog",
+            "type": "serviceCatalog",
+            "name": "Каталог услуг из справочника",
+            "data": {
+              "title": "Найти услугу",
+              "source": "published_services",
+              "searchable": true,
+              "showCategories": true
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: only one service catalog at page root is allowed; blocks[0].children[1]: type not allowed inside catalog; blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "error": "blocks[0].children[0].children[1]: only one service catalog at page root is allowed; blocks[0].children[0].children[1]: type not allowed inside catalog; blocks[0].children[0].children[1]: type not allowed inside container"
+        },
+        "detail": {
+          "error": "blocks[0].children[0].children[0].children[0]: only one service catalog at page root is allowed; blocks[0].children[0].children[0].children[0]: type not allowed inside catalog; blocks[0].children[0].children[0].children[0]: type not allowed inside container"
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {},
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "title": "Услуги",
+            "source": "published_services",
+            "searchable": true,
+            "showCategories": false
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {
+                  "title": "Услуги",
+                  "source": "published_services",
+                  "searchable": true,
+                  "showCategories": false
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {
+                  "title": "Услуги",
+                  "source": "published_services",
+                  "searchable": true,
+                  "showCategories": false
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "serviceCatalog",
+                "type": "serviceCatalog",
+                "name": "serviceCatalog",
+                "data": {
+                  "title": "Услуги",
+                  "source": "published_services",
+                  "searchable": true,
+                  "showCategories": false
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "source": "inline"
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "searchable": "true"
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "showCategories": null
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        },
+        {
+          "settings": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields",
+          "backend": false
+        }
+      ]
+    },
+    {
+      "type": "contactDirectory",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "block": {
+        "id": "contactDirectory",
+        "type": "contactDirectory",
+        "name": "Справочник контактов",
+        "settings": {
+          "title": "",
+          "entries": [],
+          "siteContacts": false,
+          "searchable": true
+        }
+      },
+      "partial": {
+        "id": "contactDirectory",
+        "type": "contactDirectory",
+        "name": "Пользовательское имя",
+        "settings": {
+          "title": "",
+          "entries": [],
+          "siteContacts": false,
+          "searchable": true
+        }
+      },
+      "untitled": {
+        "id": "contactDirectory",
+        "type": "contactDirectory",
+        "name": "Справочник контактов",
+        "settings": {
+          "title": "",
+          "entries": [],
+          "siteContacts": false,
+          "searchable": true
+        }
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "contactDirectory",
+            "type": "contactDirectory",
+            "name": "Справочник контактов",
+            "data": {
+              "title": "",
+              "entries": [],
+              "siteContacts": false,
+              "searchable": true
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": []
+                    },
+                    {
+                      "id": "contactDirectory",
+                      "type": "contactDirectory",
+                      "name": "Справочник контактов",
+                      "settings": {
+                        "title": "",
+                        "entries": [],
+                        "siteContacts": false,
+                        "searchable": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": [
+                        {
+                          "id": "contactDirectory",
+                          "type": "contactDirectory",
+                          "name": "Справочник контактов",
+                          "settings": {
+                            "title": "",
+                            "entries": [],
+                            "siteContacts": false,
+                            "searchable": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [],
+            "searchable": true
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": true
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "id": "a",
+                "name": "Регистратура",
+                "email": "a@example.org",
+                "methods": [
+                  {
+                    "kind": "phone",
+                    "label": "Телефон",
+                    "value": "+7 000"
+                  }
+                ]
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": null
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              null
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "id": "a"
+              },
+              {
+                "id": "a"
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "id": "bad id"
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "methods": [
+                  {
+                    "kind": "fax",
+                    "label": "",
+                    "value": "123"
+                  }
+                ]
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "methods": [
+                  {
+                    "kind": "phone",
+                    "label": "",
+                    "value": "123"
+                  }
+                ],
+                "showLink": true,
+                "linkUrl": "/contacts/"
+              }
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "inFooter": "true"
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [
+              {
+                "email": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            ]
+          },
+          "fields": false,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid section fields",
+              "blocks[0]: invalid contact directory"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid section fields; blocks[0]: invalid contact directory",
+          "backend": false
+        },
+        {
+          "settings": {
+            "entries": [],
+            "searchable": false,
+            "source": "published_contacts",
+            "selectedContactIds": [
+              "a"
+            ]
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": false,
+                  "source": "published_contacts",
+                  "selectedContactIds": [
+                    "a"
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": false,
+                  "source": "published_contacts",
+                  "selectedContactIds": [
+                    "a"
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactDirectory",
+                "type": "contactDirectory",
+                "name": "contactDirectory",
+                "data": {
+                  "entries": [],
+                  "searchable": false,
+                  "source": "published_contacts",
+                  "selectedContactIds": [
+                    "a"
+                  ]
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        }
+      ]
+    },
+    {
+      "type": "contactMap",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      },
+      "block": {
+        "id": "contactMap",
+        "type": "contactMap",
+        "name": "Карта проезда",
+        "settings": {
+          "title": "Как добраться",
+          "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+          "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+          "routeUrl": ""
+        }
+      },
+      "partial": {
+        "id": "contactMap",
+        "type": "contactMap",
+        "name": "Пользовательское имя",
+        "settings": {
+          "title": "Как добраться",
+          "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+          "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+          "routeUrl": ""
+        }
+      },
+      "untitled": {
+        "id": "contactMap",
+        "type": "contactMap",
+        "name": "Карта проезда",
+        "settings": {
+          "title": "Как добраться",
+          "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+          "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+          "routeUrl": ""
+        }
+      },
+      "document": {
+        "schemaVersion": 2,
+        "blocks": [
+          {
+            "id": "contactMap",
+            "type": "contactMap",
+            "name": "Карта проезда",
+            "data": {
+              "title": "Как добраться",
+              "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+              "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+              "routeUrl": ""
+            },
+            "style": {},
+            "responsive": {}
+          }
+        ]
+      },
+      "nesting": {
+        "cat": {
+          "error": "blocks[0].children[1]: type not allowed inside container"
+        },
+        "entry": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": []
+                    },
+                    {
+                      "id": "contactMap",
+                      "type": "contactMap",
+                      "name": "Карта проезда",
+                      "settings": {
+                        "title": "Как добраться",
+                        "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+                        "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+                        "routeUrl": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "result": [
+            {
+              "id": "cat",
+              "type": "catalog",
+              "settings": {},
+              "children": [
+                {
+                  "id": "entry",
+                  "type": "catalogEntry",
+                  "settings": {},
+                  "children": [
+                    {
+                      "id": "detail",
+                      "type": "catalogDetail",
+                      "settings": {},
+                      "children": [
+                        {
+                          "id": "contactMap",
+                          "type": "contactMap",
+                          "name": "Карта проезда",
+                          "settings": {
+                            "title": "Как добраться",
+                            "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+                            "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+                            "routeUrl": ""
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "settings": {},
+          "fields": true,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid contact map settings"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid contact map settings",
+          "backend": false
+        },
+        {
+          "settings": {
+            "title": "Карта",
+            "address": "Адрес",
+            "mapUrl": "https://yandex.ru/map-widget/v1/",
+            "routeUrl": "https://yandex.ru/maps/"
+          },
+          "fields": true,
+          "tree": {
+            "valid": true,
+            "errors": [],
+            "count": 1
+          },
+          "serialized": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactMap",
+                "type": "contactMap",
+                "name": "contactMap",
+                "data": {
+                  "title": "Карта",
+                  "address": "Адрес",
+                  "mapUrl": "https://yandex.ru/map-widget/v1/",
+                  "routeUrl": "https://yandex.ru/maps/"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "roundtrip": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactMap",
+                "type": "contactMap",
+                "name": "contactMap",
+                "data": {
+                  "title": "Карта",
+                  "address": "Адрес",
+                  "mapUrl": "https://yandex.ru/map-widget/v1/",
+                  "routeUrl": "https://yandex.ru/maps/"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "legacy": {
+            "schemaVersion": 2,
+            "blocks": [
+              {
+                "id": "contactMap",
+                "type": "contactMap",
+                "name": "contactMap",
+                "data": {
+                  "title": "Карта",
+                  "address": "Адрес",
+                  "mapUrl": "https://yandex.ru/map-widget/v1/",
+                  "routeUrl": "https://yandex.ru/maps/"
+                },
+                "style": {},
+                "responsive": {}
+              }
+            ]
+          },
+          "backend": true
+        },
+        {
+          "settings": {
+            "mapUrl": "javascript:alert(1)"
+          },
+          "fields": true,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid contact map settings"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid contact map settings",
+          "backend": false
+        },
+        {
+          "settings": {
+            "address": null
+          },
+          "fields": true,
+          "tree": {
+            "valid": false,
+            "errors": [
+              "blocks[0]: invalid contact map settings"
+            ],
+            "count": 1
+          },
+          "error": "blocks[0]: invalid contact map settings",
+          "backend": false
+        }
+      ]
+    }
+  ]
+}

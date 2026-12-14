@@ -1,0 +1,1689 @@
+{
+  "catalog": [
+    {
+      "id": "x",
+      "type": "catalog",
+      "name": "Каталог с боковым меню",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Каталог",
+        "descriptionLabel": "Описание",
+        "collectionLabel": "Записи",
+        "searchable": true,
+        "source": "inline",
+        "formatVersion": 1
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalog",
+      "name": "Каталог с боковым меню",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Каталог",
+        "descriptionLabel": "Описание",
+        "collectionLabel": "Записи",
+        "searchable": true,
+        "source": "inline",
+        "formatVersion": 1
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalog",
+      "name": "Каталог с боковым меню",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Каталог",
+        "descriptionLabel": "Описание",
+        "collectionLabel": "Записи",
+        "searchable": true,
+        "source": "inline",
+        "formatVersion": 1
+      },
+      "children": []
+    }
+  ],
+  "catalogEntry": [
+    {
+      "id": "x",
+      "type": "catalogEntry",
+      "name": "Запись каталога / центр",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая запись"
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalogEntry",
+      "name": "Запись каталога / центр",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая запись"
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalogEntry",
+      "name": "Запись каталога / центр",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая запись"
+      },
+      "children": []
+    }
+  ],
+  "catalogDetail": [
+    {
+      "id": "x",
+      "type": "catalogDetail",
+      "name": "Вложенная запись / отделение",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая вложенная запись"
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalogDetail",
+      "name": "Вложенная запись / отделение",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая вложенная запись"
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "catalogDetail",
+      "name": "Вложенная запись / отделение",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Новая вложенная запись"
+      },
+      "children": []
+    }
+  ],
+  "table": [
+    {
+      "id": "x",
+      "type": "table",
+      "name": "Таблица",
+      "settings": {
+        "rows": [
+          [
+            "Заголовок 1",
+            "Заголовок 2"
+          ],
+          [
+            "Значение",
+            "Значение"
+          ]
+        ],
+        "header": true,
+        "caption": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "table",
+      "name": "Таблица",
+      "settings": {
+        "rows": [
+          [
+            "Заголовок 1",
+            "Заголовок 2"
+          ],
+          [
+            "Значение",
+            "Значение"
+          ]
+        ],
+        "header": true,
+        "caption": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "table",
+      "name": "Таблица",
+      "settings": {
+        "rows": [
+          [
+            "Заголовок 1",
+            "Заголовок 2"
+          ],
+          [
+            "Значение",
+            "Значение"
+          ]
+        ],
+        "header": true,
+        "caption": ""
+      }
+    }
+  ],
+  "section": [
+    {
+      "id": "x",
+      "type": "section",
+      "name": "Секция",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "section",
+      "name": "Секция",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "section",
+      "name": "Секция",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    }
+  ],
+  "columns2": [
+    {
+      "id": "x",
+      "type": "columns2",
+      "name": "Две колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "columns2",
+      "name": "Две колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "columns2",
+      "name": "Две колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": []
+    }
+  ],
+  "columns3": [
+    {
+      "id": "x",
+      "type": "columns3",
+      "name": "Три колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "columns3",
+      "name": "Три колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "columns3",
+      "name": "Три колонки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    }
+  ],
+  "textImage": [
+    {
+      "id": "x",
+      "type": "textImage",
+      "name": "Текст + изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": [
+        {
+          "id": "x-text",
+          "type": "text",
+          "name": "Текст",
+          "settings": {
+            "description": "Введите текст секции"
+          }
+        },
+        {
+          "id": "x-image",
+          "type": "image",
+          "name": "Изображение",
+          "settings": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "type": "textImage",
+      "name": "Текст + изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": [
+        {
+          "id": "x-text",
+          "type": "text",
+          "name": "Текст",
+          "settings": {
+            "description": "Введите текст секции"
+          }
+        },
+        {
+          "id": "x-image",
+          "type": "image",
+          "name": "Изображение",
+          "settings": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "type": "textImage",
+      "name": "Текст + изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 2,
+          "gap": 24
+        }
+      },
+      "children": [
+        {
+          "id": "x-text",
+          "type": "text",
+          "name": "Текст",
+          "settings": {
+            "description": "Введите текст секции"
+          }
+        },
+        {
+          "id": "x-image",
+          "type": "image",
+          "name": "Изображение",
+          "settings": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      ]
+    }
+  ],
+  "cardGroup": [
+    {
+      "id": "x",
+      "type": "cardGroup",
+      "name": "Группа карточек",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "cardGroup",
+      "name": "Группа карточек",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "cardGroup",
+      "name": "Группа карточек",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 3,
+          "gap": 24
+        }
+      },
+      "children": []
+    }
+  ],
+  "card": [
+    {
+      "id": "x",
+      "type": "card",
+      "name": "Карточка",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        },
+        "backgroundColor": "#F4F5F7",
+        "borderRadius": 12,
+        "padding": 20
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "card",
+      "name": "Карточка",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        },
+        "backgroundColor": "#F4F5F7",
+        "borderRadius": 12,
+        "padding": 20
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "card",
+      "name": "Карточка",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        },
+        "backgroundColor": "#F4F5F7",
+        "borderRadius": 12,
+        "padding": 20
+      },
+      "children": []
+    }
+  ],
+  "tabs": [
+    {
+      "id": "x",
+      "type": "tabs",
+      "name": "Вкладки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "tabs",
+      "name": "Вкладки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "tabs",
+      "name": "Вкладки",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "columns": 1,
+          "gap": 24
+        }
+      },
+      "children": []
+    }
+  ],
+  "serviceCatalog": [
+    {
+      "id": "x",
+      "type": "serviceCatalog",
+      "name": "Каталог услуг из справочника",
+      "settings": {
+        "title": "Найти услугу",
+        "source": "published_services",
+        "searchable": true,
+        "showCategories": true
+      }
+    },
+    {
+      "id": "x",
+      "type": "serviceCatalog",
+      "name": "Каталог услуг из справочника",
+      "settings": {
+        "title": "Найти услугу",
+        "source": "published_services",
+        "searchable": true,
+        "showCategories": true
+      }
+    },
+    {
+      "id": "x",
+      "type": "serviceCatalog",
+      "name": "Каталог услуг из справочника",
+      "settings": {
+        "title": "Найти услугу",
+        "source": "published_services",
+        "searchable": true,
+        "showCategories": true
+      }
+    }
+  ],
+  "button": [
+    {
+      "id": "x",
+      "type": "button",
+      "name": "Кнопка / ссылка",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "button",
+      "name": "Custom",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "button",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    }
+  ],
+  "divider": [
+    {
+      "id": "x",
+      "type": "divider",
+      "name": "Разделитель",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "divider",
+      "name": "Custom",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "divider",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "x",
+      "type": "documents",
+      "name": "Документы",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "documents",
+      "name": "Custom",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "documents",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    }
+  ],
+  "container": [
+    {
+      "id": "x",
+      "type": "container",
+      "name": "Контейнер",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "mode": "grid",
+          "columns": 2,
+          "gap": 16
+        },
+        "columns": 2,
+        "gap": 16
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "container",
+      "name": "Custom",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "mode": "grid",
+          "columns": 2,
+          "gap": 16
+        },
+        "columns": 2,
+        "gap": 16
+      },
+      "children": []
+    },
+    {
+      "id": "x",
+      "type": "container",
+      "name": "Контейнер",
+      "schemaVersion": 1,
+      "settings": {
+        "layout": {
+          "mode": "grid",
+          "columns": 2,
+          "gap": 16
+        },
+        "columns": 2,
+        "gap": 16
+      },
+      "children": []
+    }
+  ],
+  "text": [
+    {
+      "id": "x",
+      "type": "text",
+      "name": "Текстовый блок",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Текстовый блок",
+        "description": "Введите текст для этого блока.",
+        "align": "left"
+      }
+    },
+    {
+      "id": "x",
+      "type": "text",
+      "name": "Custom",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Текстовый блок",
+        "description": "Введите текст для этого блока.",
+        "align": "left"
+      }
+    },
+    {
+      "id": "x",
+      "type": "text",
+      "name": "Текстовый блок",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Текстовый блок",
+        "description": "Введите текст для этого блока.",
+        "align": "left"
+      }
+    }
+  ],
+  "heading": [
+    {
+      "id": "x",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    {
+      "id": "x",
+      "type": "heading",
+      "name": "Custom",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    },
+    {
+      "id": "x",
+      "type": "heading",
+      "name": "Заголовок",
+      "schemaVersion": 1,
+      "settings": {
+        "text": "Новый заголовок",
+        "level": "h2",
+        "align": "left"
+      }
+    }
+  ],
+  "image": [
+    {
+      "id": "x",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "align": "center"
+      }
+    },
+    {
+      "id": "x",
+      "type": "image",
+      "name": "Custom",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "align": "center"
+      }
+    },
+    {
+      "id": "x",
+      "type": "image",
+      "name": "Изображение",
+      "schemaVersion": 1,
+      "settings": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "align": "center"
+      }
+    }
+  ],
+  "list": [
+    {
+      "id": "x",
+      "type": "list",
+      "name": "Список",
+      "settings": {
+        "title": "Новый список",
+        "items": [
+          "Первый пункт",
+          "Второй пункт"
+        ],
+        "listType": "bullet"
+      }
+    },
+    {
+      "id": "x",
+      "type": "list",
+      "name": "Custom",
+      "settings": {
+        "title": "Новый список",
+        "items": [
+          "Первый пункт",
+          "Второй пункт"
+        ],
+        "listType": "bullet"
+      }
+    },
+    {
+      "id": "x",
+      "type": "list",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новый список",
+        "items": [
+          "Первый пункт",
+          "Второй пункт"
+        ],
+        "listType": "bullet"
+      }
+    }
+  ],
+  "infoTiles": [
+    {
+      "id": "x",
+      "type": "infoTiles",
+      "name": "Информационные плитки",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Полезная информация",
+        "description": "",
+        "items": [
+          {
+            "id": "tile-canonical-1",
+            "title": "Запись к врачу",
+            "description": "Информация о записи на приём",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "calendar",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          },
+          {
+            "id": "tile-canonical-2",
+            "title": "Документы",
+            "description": "Памятки и инструкции",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "document",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          }
+        ],
+        "searchable": false,
+        "filterable": false,
+        "columns": 3,
+        "tileSize": "normal"
+      }
+    },
+    {
+      "id": "x",
+      "type": "infoTiles",
+      "name": "Custom",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Полезная информация",
+        "description": "",
+        "items": [
+          {
+            "id": "tile-canonical-1",
+            "title": "Запись к врачу",
+            "description": "Информация о записи на приём",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "calendar",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          },
+          {
+            "id": "tile-canonical-2",
+            "title": "Документы",
+            "description": "Памятки и инструкции",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "document",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          }
+        ],
+        "searchable": false,
+        "filterable": false,
+        "columns": 3,
+        "tileSize": "normal"
+      }
+    },
+    {
+      "id": "x",
+      "type": "infoTiles",
+      "name": "Информационные плитки",
+      "schemaVersion": 1,
+      "settings": {
+        "title": "Полезная информация",
+        "description": "",
+        "items": [
+          {
+            "id": "tile-canonical-1",
+            "title": "Запись к врачу",
+            "description": "Информация о записи на приём",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "calendar",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          },
+          {
+            "id": "tile-canonical-2",
+            "title": "Документы",
+            "description": "Памятки и инструкции",
+            "actionType": "none",
+            "actionUrl": "",
+            "visualType": "icon",
+            "icon": "document",
+            "imageUrl": "",
+            "imageAlt": "",
+            "backgroundColor": "#ffffff",
+            "textColor": "#23313e",
+            "accentColor": "#17679b"
+          }
+        ],
+        "searchable": false,
+        "filterable": false,
+        "columns": 3,
+        "tileSize": "normal"
+      }
+    }
+  ],
+  "hero": [
+    {
+      "id": "x",
+      "type": "hero",
+      "name": "Главный баннер",
+      "settings": {
+        "slides": [
+          {
+            "id": "hero-slide-canonical-1",
+            "title": "Амурская областная клиническая больница",
+            "description": "Информация для пациентов, сведения о медицинских подразделениях и специалистах больницы.",
+            "mediaUrl": "",
+            "mediaType": "image",
+            "showButton": true,
+            "buttonText": "Подробнее",
+            "buttonUrl": ""
+          }
+        ],
+        "autoplay": true,
+        "intervalSeconds": 5
+      }
+    },
+    {
+      "id": "x",
+      "type": "hero",
+      "name": "Custom",
+      "settings": {
+        "slides": [
+          {
+            "id": "hero-slide-canonical-1",
+            "title": "Амурская областная клиническая больница",
+            "description": "Информация для пациентов, сведения о медицинских подразделениях и специалистах больницы.",
+            "mediaUrl": "",
+            "mediaType": "image",
+            "showButton": true,
+            "buttonText": "Подробнее",
+            "buttonUrl": ""
+          }
+        ],
+        "autoplay": true,
+        "intervalSeconds": 5
+      }
+    },
+    {
+      "id": "x",
+      "type": "hero",
+      "name": "Новый блок",
+      "settings": {
+        "slides": [
+          {
+            "id": "hero-slide-canonical-1",
+            "title": "Амурская областная клиническая больница",
+            "description": "Информация для пациентов, сведения о медицинских подразделениях и специалистах больницы.",
+            "mediaUrl": "",
+            "mediaType": "image",
+            "showButton": true,
+            "buttonText": "Подробнее",
+            "buttonUrl": ""
+          }
+        ],
+        "autoplay": true,
+        "intervalSeconds": 5
+      }
+    }
+  ],
+  "demoBanner": [
+    {
+      "id": "x",
+      "type": "demoBanner",
+      "name": "Демонстрационный баннер АОКБ",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "demoBanner",
+      "name": "Custom",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "demoBanner",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новый блок",
+        "description": ""
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "x",
+      "type": "services",
+      "name": "Полезные разделы",
+      "settings": {
+        "title": "Полезные разделы",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "services",
+      "name": "Custom",
+      "settings": {
+        "title": "Полезные разделы",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "services",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Полезные разделы",
+        "description": ""
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "x",
+      "type": "news",
+      "name": "Новости",
+      "settings": {
+        "title": "Новости",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "news",
+      "name": "Custom",
+      "settings": {
+        "title": "Новости",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "news",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Новости",
+        "description": ""
+      }
+    }
+  ],
+  "departments": [
+    {
+      "id": "x",
+      "type": "departments",
+      "name": "Отделения",
+      "settings": {
+        "title": "Отделения",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "departments",
+      "name": "Custom",
+      "settings": {
+        "title": "Отделения",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "departments",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Отделения",
+        "description": ""
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "id": "x",
+      "type": "contacts",
+      "name": "Контакты",
+      "settings": {
+        "title": "Контактная информация",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "contacts",
+      "name": "Custom",
+      "settings": {
+        "title": "Контактная информация",
+        "description": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "contacts",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Контактная информация",
+        "description": ""
+      }
+    }
+  ],
+  "contactDirectory": [
+    {
+      "id": "x",
+      "type": "contactDirectory",
+      "name": "Справочник контактов",
+      "settings": {
+        "title": "",
+        "entries": [],
+        "siteContacts": false,
+        "searchable": true
+      }
+    },
+    {
+      "id": "x",
+      "type": "contactDirectory",
+      "name": "Custom",
+      "settings": {
+        "title": "",
+        "entries": [],
+        "siteContacts": false,
+        "searchable": true
+      }
+    },
+    {
+      "id": "x",
+      "type": "contactDirectory",
+      "name": "Справочник контактов",
+      "settings": {
+        "title": "",
+        "entries": [],
+        "siteContacts": false,
+        "searchable": true
+      }
+    }
+  ],
+  "contactMap": [
+    {
+      "id": "x",
+      "type": "contactMap",
+      "name": "Карта проезда",
+      "settings": {
+        "title": "Как добраться",
+        "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+        "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+        "routeUrl": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "contactMap",
+      "name": "Custom",
+      "settings": {
+        "title": "Как добраться",
+        "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+        "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+        "routeUrl": ""
+      }
+    },
+    {
+      "id": "x",
+      "type": "contactMap",
+      "name": "Карта проезда",
+      "settings": {
+        "title": "Как добраться",
+        "address": "675028, г. Благовещенск, ул. Воронкова, 26",
+        "mapUrl": "https://www.openstreetmap.org/export/embed?bbox=127.4967670440674%2C50.30096383050124%2C127.51685142517091%2C50.31165345938878&layer=mapnik",
+        "routeUrl": ""
+      }
+    }
+  ],
+  "slider": [
+    {
+      "id": "x",
+      "type": "slider",
+      "name": "Слайдер",
+      "settings": {
+        "slides": [
+          {
+            "id": "slide-canonical-1",
+            "title": "Добро пожаловать",
+            "text": "Амурская областная клиническая больница",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-2",
+            "title": "Забота о здоровье",
+            "text": "Современная медицинская помощь для пациентов",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-3",
+            "title": "Наши специалисты",
+            "text": "Профессионализм и внимание к каждому пациенту",
+            "image": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "slider",
+      "name": "Custom",
+      "settings": {
+        "slides": [
+          {
+            "id": "slide-canonical-1",
+            "title": "Добро пожаловать",
+            "text": "Амурская областная клиническая больница",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-2",
+            "title": "Забота о здоровье",
+            "text": "Современная медицинская помощь для пациентов",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-3",
+            "title": "Наши специалисты",
+            "text": "Профессионализм и внимание к каждому пациенту",
+            "image": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "slider",
+      "name": "Новый блок",
+      "settings": {
+        "slides": [
+          {
+            "id": "slide-canonical-1",
+            "title": "Добро пожаловать",
+            "text": "Амурская областная клиническая больница",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-2",
+            "title": "Забота о здоровье",
+            "text": "Современная медицинская помощь для пациентов",
+            "image": ""
+          },
+          {
+            "id": "slide-canonical-3",
+            "title": "Наши специалисты",
+            "text": "Профессионализм и внимание к каждому пациенту",
+            "image": ""
+          }
+        ]
+      }
+    }
+  ],
+  "employees": [
+    {
+      "id": "x",
+      "type": "employees",
+      "name": "Сотрудники",
+      "settings": {
+        "title": "Сотрудники",
+        "description": "",
+        "items": []
+      }
+    },
+    {
+      "id": "x",
+      "type": "employees",
+      "name": "Custom",
+      "settings": {
+        "title": "Сотрудники",
+        "description": "",
+        "items": []
+      }
+    },
+    {
+      "id": "x",
+      "type": "employees",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Сотрудники",
+        "description": "",
+        "items": []
+      }
+    }
+  ],
+  "organizations": [
+    {
+      "id": "x",
+      "type": "organizations",
+      "name": "Карусель-организаций",
+      "settings": {
+        "title": "Карусель организаций",
+        "description": "Список организаций",
+        "items": [
+          {
+            "id": "organization-1",
+            "name": "Министерство здравоохранения",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-2",
+            "name": "Портал государственных услуг",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-3",
+            "name": "Территориальный фонд ОМС",
+            "logo": "",
+            "url": ""
+          }
+        ],
+        "itemsPerView": 4
+      }
+    },
+    {
+      "id": "x",
+      "type": "organizations",
+      "name": "Custom",
+      "settings": {
+        "title": "Карусель организаций",
+        "description": "Список организаций",
+        "items": [
+          {
+            "id": "organization-1",
+            "name": "Министерство здравоохранения",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-2",
+            "name": "Портал государственных услуг",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-3",
+            "name": "Территориальный фонд ОМС",
+            "logo": "",
+            "url": ""
+          }
+        ],
+        "itemsPerView": 4
+      }
+    },
+    {
+      "id": "x",
+      "type": "organizations",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Карусель организаций",
+        "description": "Список организаций",
+        "items": [
+          {
+            "id": "organization-1",
+            "name": "Министерство здравоохранения",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-2",
+            "name": "Портал государственных услуг",
+            "logo": "",
+            "url": ""
+          },
+          {
+            "id": "organization-3",
+            "name": "Территориальный фонд ОМС",
+            "logo": "",
+            "url": ""
+          }
+        ],
+        "itemsPerView": 4
+      }
+    }
+  ],
+  "infpanel": [
+    {
+      "id": "x",
+      "type": "infpanel",
+      "name": "Правовая информационная панель",
+      "settings": {
+        "title": "Информация для пациентов",
+        "registryUrl": "",
+        "gosuslugiUrl": "",
+        "phone": "+7 (4162) 222-888",
+        "appealImage": "",
+        "appealUrl": "",
+        "honorTitle": "Доска почёта",
+        "honorDescription": "Наши специалисты и их достижения",
+        "allSpecialistsUrl": "",
+        "intervalSeconds": 5,
+        "categories": [
+          {
+            "id": "honor-category-canonical-1",
+            "name": "Заслуженные врачи РФ",
+            "employees": []
+          },
+          {
+            "id": "honor-category-canonical-2",
+            "name": "Заслуженные врачи АО",
+            "employees": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "infpanel",
+      "name": "Custom",
+      "settings": {
+        "title": "Информация для пациентов",
+        "registryUrl": "",
+        "gosuslugiUrl": "",
+        "phone": "+7 (4162) 222-888",
+        "appealImage": "",
+        "appealUrl": "",
+        "honorTitle": "Доска почёта",
+        "honorDescription": "Наши специалисты и их достижения",
+        "allSpecialistsUrl": "",
+        "intervalSeconds": 5,
+        "categories": [
+          {
+            "id": "honor-category-canonical-1",
+            "name": "Заслуженные врачи РФ",
+            "employees": []
+          },
+          {
+            "id": "honor-category-canonical-2",
+            "name": "Заслуженные врачи АО",
+            "employees": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "infpanel",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Информация для пациентов",
+        "registryUrl": "",
+        "gosuslugiUrl": "",
+        "phone": "+7 (4162) 222-888",
+        "appealImage": "",
+        "appealUrl": "",
+        "honorTitle": "Доска почёта",
+        "honorDescription": "Наши специалисты и их достижения",
+        "allSpecialistsUrl": "",
+        "intervalSeconds": 5,
+        "categories": [
+          {
+            "id": "honor-category-canonical-1",
+            "name": "Заслуженные врачи РФ",
+            "employees": []
+          },
+          {
+            "id": "honor-category-canonical-2",
+            "name": "Заслуженные врачи АО",
+            "employees": []
+          }
+        ]
+      }
+    }
+  ],
+  "statistic": [
+    {
+      "id": "x",
+      "type": "statistic",
+      "name": "Блок статистики",
+      "settings": {
+        "title": "Статистика достижений",
+        "items": [
+          {
+            "id": "stat-canonical-1",
+            "label": "Пациенты",
+            "value": 703973,
+            "icon": "patients"
+          },
+          {
+            "id": "stat-canonical-2",
+            "label": "Операции",
+            "value": 381603,
+            "icon": "operations"
+          },
+          {
+            "id": "stat-canonical-3",
+            "label": "Сотрудники",
+            "value": 2094,
+            "icon": "employees"
+          },
+          {
+            "id": "stat-canonical-4",
+            "label": "Больничные койки",
+            "value": 850,
+            "icon": "beds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "statistic",
+      "name": "Custom",
+      "settings": {
+        "title": "Статистика достижений",
+        "items": [
+          {
+            "id": "stat-canonical-1",
+            "label": "Пациенты",
+            "value": 703973,
+            "icon": "patients"
+          },
+          {
+            "id": "stat-canonical-2",
+            "label": "Операции",
+            "value": 381603,
+            "icon": "operations"
+          },
+          {
+            "id": "stat-canonical-3",
+            "label": "Сотрудники",
+            "value": 2094,
+            "icon": "employees"
+          },
+          {
+            "id": "stat-canonical-4",
+            "label": "Больничные койки",
+            "value": 850,
+            "icon": "beds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "x",
+      "type": "statistic",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Статистика достижений",
+        "items": [
+          {
+            "id": "stat-canonical-1",
+            "label": "Пациенты",
+            "value": 703973,
+            "icon": "patients"
+          },
+          {
+            "id": "stat-canonical-2",
+            "label": "Операции",
+            "value": 381603,
+            "icon": "operations"
+          },
+          {
+            "id": "stat-canonical-3",
+            "label": "Сотрудники",
+            "value": 2094,
+            "icon": "employees"
+          },
+          {
+            "id": "stat-canonical-4",
+            "label": "Больничные койки",
+            "value": 850,
+            "icon": "beds"
+          }
+        ]
+      }
+    }
+  ],
+  "awards": [
+    {
+      "id": "x",
+      "type": "awards",
+      "name": "Блок наград организации",
+      "settings": {
+        "title": "Наши награды",
+        "description": "Награды, дипломы и сертификаты больницы",
+        "awards": []
+      }
+    },
+    {
+      "id": "x",
+      "type": "awards",
+      "name": "Custom",
+      "settings": {
+        "title": "Наши награды",
+        "description": "Награды, дипломы и сертификаты больницы",
+        "awards": []
+      }
+    },
+    {
+      "id": "x",
+      "type": "awards",
+      "name": "Новый блок",
+      "settings": {
+        "title": "Наши награды",
+        "description": "Награды, дипломы и сертификаты больницы",
+        "awards": []
+      }
+    }
+  ]
+}

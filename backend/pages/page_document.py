@@ -15,7 +15,7 @@ def check_style(style):
             raise ValueError('Unknown style property')
         number = isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
         if key in {'width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight'}:
-            if not number and not (isinstance(value, str) and re.fullmatch(r'auto|\d+(?:\.\d+)?(?:px|%|rem|vh|vw)', value)):
+            if not number and not (isinstance(value, str) and re.fullmatch(r'auto|[0-9]+(?:\.[0-9]+)?(?:px|%|rem|vh|vw)', value)):
                 raise ValueError('Invalid dimension')
         elif key.endswith('Color'):
             if not isinstance(value, str) or not re.fullmatch(r'#(?:[a-fA-F0-9]{3,4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})', value):

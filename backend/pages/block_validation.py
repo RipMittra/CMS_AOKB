@@ -3,11 +3,18 @@ from .section_fields import validate_section_fields
 ALLOWED_TYPES = frozenset('heading text image list button divider container infoTiles hero demoBanner services news departments contacts slider employees organizations infpanel statistic awards'.split())
 CHILD_TYPES = frozenset('heading text image list button divider container'.split())
 MAX_BLOCK_DEPTH = 5
+# A revision must round-trip losslessly through a JavaScript JSON client.
+MAX_SAFE_REVISION = 2 ** 53 - 1
+
 LAYOUT_TYPES = frozenset('catalog catalogEntry catalogDetail container section columns2 columns3 textImage cardGroup card tabs'.split())
-BASIC_TYPES = frozenset('heading text image list button divider table'.split())
+BASIC_TYPES = frozenset('heading text image list button divider table documents'.split())
 CONTACT_TYPES = frozenset({'contactDirectory', 'contactMap'})
 ALLOWED_TYPES = ALLOWED_TYPES | LAYOUT_TYPES | BASIC_TYPES | CONTACT_TYPES | {'serviceCatalog'}
 CATALOG_CONTENT_TYPES = BASIC_TYPES | CONTACT_TYPES | {'employees'} | {'section', 'columns2', 'columns3', 'textImage', 'tabs'}
+
+
+def valid_directory_revision(value):
+    return type(value) is int and 1 <= value <= MAX_SAFE_REVISION
 
 
 def allowed_children(parent):
@@ -82,20 +89,31 @@ def validate_content(content):
                             parsed = str(uuid.UUID(settings['directoryId']))
                             if parsed != settings['directoryId'].lower():
                                 raise ValueError()
-                            if type(settings.get('directoryRevision')) is not int or settings['directoryRevision'] < 1:
+                            if not valid_directory_revision(settings.get('directoryRevision')):
                                 raise ValueError()
                         except (ValueError,AttributeError):
                             raise ValueError('Invalid directory reference')
                     for key,limit in [('unitSummary',1000),('unitHours',500)]:
                         if key in settings and (not isinstance(settings[key],str) or len(settings[key])>limit):
                             raise ValueError('Invalid unit information')
-                    if 'directoryPublishedRevision' in settings and (not settings.get('directoryId') or type(settings['directoryPublishedRevision']) is not int or settings['directoryPublishedRevision'] < 1):
+                    if 'directoryPublishedRevision' in settings and (not settings.get('directoryId') or not valid_directory_revision(settings['directoryPublishedRevision'])):
                         raise ValueError('Invalid published directory reference')
                 if ('source' in settings and settings['source'] != 'inline'
                         or 'formatVersion' in settings and (type(settings['formatVersion']) is not int or settings['formatVersion'] != 1)
                         or 'searchable' in settings and type(settings['searchable']) is not bool):
                     raise ValueError('Invalid catalog settings')
             if block_type == 'contactDirectory':
+                if settings.get('contactMode', 'local') not in ('local', 'selected'):
+                    raise ValueError('Invalid contact source')
+                selected = settings.get('selectedContactIds', [])
+                if (not isinstance(selected, list) or len(selected) > 100 or
+                        any(not isinstance(key, str) or not key or len(key) > 200 for key in selected) or
+                        len(set(selected)) != len(selected)):
+                    raise ValueError('Invalid selected contacts')
+                if 'sourceBlockId' in settings and (
+                        not isinstance(settings['sourceBlockId'], str) or not settings['sourceBlockId'] or
+                        len(settings['sourceBlockId']) > 200):
+                    raise ValueError('Invalid contact source block')
                 entries = settings.get('entries')
                 if not isinstance(entries, list) or len(entries) > 100:
                     raise ValueError('Invalid contact directory')

@@ -1,0 +1,514 @@
+[
+  {
+    "name": "missing items",
+    "settings": {},
+    "frontend": true,
+    "backend": true
+  },
+  {
+    "name": "empty list",
+    "settings": {
+      "items": []
+    },
+    "frontend": true,
+    "backend": true
+  },
+  {
+    "name": "valid PDF",
+    "settings": {
+      "title": "Документы",
+      "items": [
+        {
+          "title": "Памятка",
+          "url": "/media/a.pdf"
+        }
+      ]
+    },
+    "frontend": true,
+    "backend": true
+  },
+  {
+    "name": "missing URL",
+    "settings": {
+      "items": [
+        {
+          "title": "A"
+        }
+      ]
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "invalid title",
+    "settings": {
+      "title": 5
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "oversize title",
+    "settings": {
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "oversize URL",
+    "settings": {
+      "items": [
+        {
+          "title": "x",
+          "url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "invalid collection",
+    "settings": {
+      "items": {}
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "too many",
+    "settings": {
+      "items": [
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        },
+        {
+          "title": "x",
+          "url": "/a"
+        }
+      ]
+    },
+    "frontend": false,
+    "backend": false
+  },
+  {
+    "name": "existing divergence: null items",
+    "settings": {
+      "items": null
+    },
+    "frontend": true,
+    "backend": false
+  },
+  {
+    "name": "existing divergence: extra item field",
+    "settings": {
+      "items": [
+        {
+          "title": "x",
+          "url": "/a",
+          "id": "old"
+        }
+      ]
+    },
+    "frontend": true,
+    "backend": false
+  }
+]

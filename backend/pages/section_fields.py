@@ -2,8 +2,18 @@
 import re
 
 def validate_section_fields(kind, settings):
+    if kind == 'section' and 'collapsible' in settings and type(settings['collapsible']) is not bool:
+        raise ValueError('Invalid section disclosure setting')
+    if kind == 'list' and 'searchable' in settings and type(settings['searchable']) is not bool:
+        raise ValueError('Invalid list search setting')
     def string(row, key, limit):
         return key not in row or isinstance(row[key], str) and len(row[key]) <= limit
+    if kind == 'documents':
+        items = settings.get('items', [])
+        if (not string(settings, 'title', 300) or not isinstance(items, list) or len(items) > 100
+                or any(not isinstance(item, dict) or set(item) != {'title', 'url'}
+                       or not string(item, 'title', 300) or not string(item, 'url', 2048) for item in items)):
+            raise ValueError('Invalid documents block')
     if kind == 'serviceCatalog':
         if (not string(settings,'title',300) or settings.get('source','published_services') != 'published_services'
                 or any(key in settings and type(settings[key]) is not bool for key in ('searchable','showCategories'))):
@@ -13,11 +23,16 @@ def validate_section_fields(kind, settings):
                 or 'level' in settings and settings['level'] not in ('h1','h2','h3','h4','h5','h6')):
             raise ValueError('Invalid heading text or level')
     if kind == 'employees':
+        if settings.get('displayMode', 'cards') not in ('cards', 'profile', 'directory', 'selected'):
+            raise ValueError('Invalid employee display mode')
         items = settings.get('items', [])
         limits = {'id':100, 'name':300, 'position':500, 'department':500, 'experience':100,
-                  'description':10000, 'imageUrl':2048, 'linkUrl':2048}
+                  'description':10000, 'imageUrl':2048, 'linkUrl':2048,
+                  'biographyHtml':100000, 'sourceUrl':2048, 'phone':100, 'phoneLabel':200}
         if not isinstance(items, list) or len(items) > 1000:
             raise ValueError('Invalid employees list')
+        if settings.get('displayMode') == 'profile' and len(items) != 1:
+            raise ValueError('A profile requires exactly one employee')
         for item in items:
             if not isinstance(item, dict) or any(not string(item,key,limit) for key,limit in limits.items()):
                 raise ValueError('Invalid employee fields')

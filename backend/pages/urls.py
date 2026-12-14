@@ -2,7 +2,7 @@ from django.urls import path
 from . import views
 from .builder_api import BuilderPageList, BuilderPageDetail, DatabaseHealth
 from .media_api import DocumentListCreate, MediaListCreate
-from .cms_api import CmsContactDirectory, CmsSetHome, CmsLinkOptions
+from .cms_api import PublicContactDirectory, CmsContactDirectory, CmsSetHome, CmsLinkOptions
 from .cms_api import CmsPages, CmsPage, CmsPublish, CmsUnpublish, PublicResolve, PublicLegacyPages, CmsAllowedParents
 from .medical_units_api import MedicalCenters, MedicalUnit, MedicalDepartmentDetail, MedicalCenterDepartments
 from .medical_units_api import MedicalUnitPublish, MedicalDepartmentPublish
@@ -19,7 +19,7 @@ from .news_api import CmsNewsDirectory, PublicNewsDirectory
 from .navigation_api import CmsNavigation, PublicNavigation
 
 urlpatterns = [
-    path('api/documents/', DocumentListCreate.as_view(), name='cms-documents'),
+    path('api/public/contact-directory/', PublicContactDirectory.as_view()),
     path('api/cms/employees/', EmployeeRecords.as_view(), name='cms-employees'),
     path('api/cms/employees/<int:pk>/', EmployeeDetail.as_view(), name='cms-employee'),
     path('api/cms/employees/<int:pk>/publish/', EmployeePublish.as_view(), name='cms-employee-publish'),
@@ -63,6 +63,7 @@ urlpatterns = [
     path('api/cms/pages/<int:pk>/unpublish/', CmsUnpublish.as_view(), name='cms-unpublish'),
     path('api/public/pages/resolve/', PublicResolve.as_view(), name='public-page-resolve'),
     path('api/media/', MediaListCreate.as_view(), name='builder-media'),
+    path('api/documents/', DocumentListCreate.as_view(), name='builder-documents'),
     path('api/pages/', BuilderPageList.as_view(), name='builder-pages'),
     path('api/pages/<int:pk>/', BuilderPageDetail.as_view(), name='builder-page'),
     path('api/database-health/', DatabaseHealth.as_view(), name='database-health'),

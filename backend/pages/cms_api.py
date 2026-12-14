@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from django.db import transaction
 from .cms_service import CmsError, read_draft, write_draft, change_publication, resolve_public_page, public_data
 from .models import ContactDirectory, PagePublication
-from .contact_directory import contact_directory_sources
+from .contact_directory import contact_directory_sources, published_contact_block
 from .cms_service import broad
 from .page_document import normalize_document
 from .cms_service import list_drafts, allowed_parents, set_home_page, list_link_options
@@ -38,6 +38,17 @@ class CmsAPIView(APIView):
         response['Cache-Control'] = 'private, no-store'
         from django.utils.cache import patch_vary_headers
         patch_vary_headers(response, ['Cookie'])
+        return response
+
+
+class PublicContactDirectory(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        block = published_contact_block()
+        response = Response({'blocks': [block] if block else [], 'schemaVersion': 2})
+        response['Cache-Control'] = 'no-store'
         return response
 
 

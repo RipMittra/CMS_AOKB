@@ -17,10 +17,12 @@ def visible_contacts(publication):
         for block in blocks:
             if block.get('hidden') or block['type']=='catalog':continue
             if block['type']=='contactDirectory':
-                for entry in block.get('data',{}).get('entries',[]):
+                data=block.get('data',{})
+                source_id=data.get('sourceBlockId') if data.get('contactMode')=='selected' and not data.get('siteContacts') else None
+                for entry in data.get('entries',[]):
                     if entry.get('id') and entry.get('name','').strip():
                         result.append({'label':entry['name'],'address':entry.get('address',''),
-                            'reference':{'page_path':'/contacts/','publication_version':publication.publication_version,'block_id':block['id'],'entry_id':entry['id']}})
+                            'reference':{'page_path':'/contacts/','publication_version':publication.publication_version,'block_id':source_id or block['id'],'entry_id':entry['id']}})
             walk(block.get('children',[]))
     walk(contact_public_content(publication)['blocks']);return result
 

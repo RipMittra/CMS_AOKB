@@ -1,11 +1,39 @@
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
 
 from django.db import transaction
 from rest_framework.response import Response
 
 from .cms_api import CmsAPIView
 from .cms_service import CmsError, broad, lock_site
-from .models import PagePublication, SiteConfiguration
+from .models import Page, PagePublication, SiteConfiguration
+
+
+def topics(document):
+    result = []
+    def walk(blocks):
+        for block in blocks:
+            if block.get('hidden'):
+                continue
+            if block.get('type') == 'tabs':
+                result.extend(dict(id=panel['id'], title=panel.get('data', {}).get('title') or panel.get('name', 'Тема'), tabId=block['id']) for panel in block.get('children', []) if not panel.get('hidden'))
+            walk(block.get('children', []))
+    walk((document or {}).get('blocks', []))
+    return result
+
+
+def destination(target, publications):
+    if 'url' in target:
+        return target['url']
+    pub = publications.get(target.get('pageId'))
+    if pub is None:
+        return None
+    if 'topicId' not in target:
+        return pub.path
+    topic = next((t for t in topics(pub.content) if t['id'] == target['topicId']), None)
+    if topic is None:
+        return None
+    key = 'tab_' + '-'.join(format(ord(char), 'x') for char in topic['tabId'])
+    return pub.path + '?' + urlencode({key: topic['id']})
 
 
 SECTIONS = (
@@ -21,8 +49,10 @@ def require(condition):
 
 def valid_target(target):
     require(isinstance(target, dict))
-    if set(target) == {'pageId'}:
+    if set(target) in ({'pageId'}, {'pageId', 'topicId'}):
         require(type(target['pageId']) is int and 0 < target['pageId'] < 2**63)
+        if 'topicId' in target:
+            require(isinstance(target['topicId'], str) and 0 < len(target['topicId']) <= 200)
         return
     require(set(target) == {'url'})
     url = target['url']
@@ -37,7 +67,8 @@ def valid_target(target):
 def validate_menu(sections):
     require(isinstance(sections, list) and len(sections) == len(SECTIONS))
     for section, (key, title) in zip(sections, SECTIONS):
-        require(isinstance(section, dict) and set(section) == {'id', 'target', 'groups'} and section['id'] == key)
+        require(isinstance(section, dict) and {'id', 'target', 'groups'} <= set(section) <= {'id', 'target', 'groups', 'hidden'} and section['id'] == key)
+        require('hidden' not in section or type(section['hidden']) is bool)
         valid_target(section['target'])
         groups = section['groups']
         require(isinstance(groups, list) and len(groups) <= 12)
@@ -46,7 +77,8 @@ def validate_menu(sections):
             require(isinstance(group['title'], str) and 0 < len(group['title'].strip()) <= 120)
             require(isinstance(group['links'], list) and len(group['links']) <= 30)
             for link in group['links']:
-                require(isinstance(link, dict) and set(link) == {'title', 'target'})
+                require(isinstance(link, dict) and {'title', 'target'} <= set(link) <= {'title', 'target', 'hidden'})
+                require('hidden' not in link or type(link['hidden']) is bool)
                 require(isinstance(link['title'], str) and 0 < len(link['title'].strip()) <= 120)
                 valid_target(link['target'])
 
@@ -58,7 +90,11 @@ class CmsNavigation(CmsAPIView):
         return self.state(SiteConfiguration.objects.filter(pk=1).first())
 
     def state(self, site):
+        from .cms_service import path_for
+        published = {p.page_id: p for p in PagePublication.objects.filter(is_active=True)}
+        pages = [dict(id=p.pk, title=p.title, path=path_for(p), state='published' if p.pk in published and published[p.pk].source_revision == p.draft_revision else 'draft', topics=topics(p.content)) for p in Page.objects.filter(employee_record__isnull=True).order_by('title')]
         return Response(dict(menu=site.navigation_draft if site else None,
+                             pages=pages,
                              revision=site.navigation_revision if site else 0,
                              has_changes=bool(site and site.navigation_draft != site.navigation_published)))
 
@@ -78,6 +114,17 @@ class CmsNavigation(CmsAPIView):
             site.navigation_draft = data['menu']
         else:
             validate_menu(site.navigation_draft)
+            publications = {p.page_id: p for p in PagePublication.objects.filter(is_active=True, page__employee_record__isnull=True)}
+            for section in site.navigation_draft:
+                if section.get('hidden'):
+                    continue
+                if destination(section['target'], publications) is None:
+                    raise CmsError('unpublished_destination', 'Сначала опубликуйте связанные страницы и темы. Меню не изменено.', 409)
+                for group in section['groups']:
+                    for link in group['links']:
+                        if not link.get('hidden'):
+                            if destination(link['target'], publications) is None:
+                                raise CmsError('unpublished_destination', 'Сначала опубликуйте связанные страницы и темы. Меню не изменено.', 409)
             site.navigation_published = site.navigation_draft
         site.navigation_revision += 1
         site.save(update_fields=['navigation_draft', 'navigation_published', 'navigation_revision'])
@@ -92,16 +139,18 @@ class PublicNavigation(CmsAPIView):
         if menu is None:
             return Response({'menu': None})
         targets = [section['target'] for section in menu] + [link['target'] for section in menu for group in section['groups'] for link in group['links']]
-        paths = dict(PagePublication.objects.filter(is_active=True, page_id__in=[t['pageId'] for t in targets if 'pageId' in t]).values_list('page_id', 'path'))
+        publications = {p.page_id: p for p in PagePublication.objects.filter(is_active=True, page__employee_record__isnull=True, page_id__in=[t['pageId'] for t in targets if 'pageId' in t])}
 
         def resolve(target):
-            return target.get('url') or paths.get(target.get('pageId'))
+            return destination(target, publications)
 
         result = []
         for section, (key, title) in zip(menu, SECTIONS):
+            if section.get('hidden'):
+                continue
             groups = []
             for group in section['groups']:
-                links = [dict(title=link['title'], to=path) for link in group['links'] if (path := resolve(link['target']))]
+                links = [dict(title=link['title'], to=path) for link in group['links'] if not link.get('hidden') and (path := resolve(link['target']))]
                 if links:
                     groups.append(dict(title=group['title'], links=links))
             result.append(dict(id=key, title=title, to=resolve(section['target']), groups=groups or None))

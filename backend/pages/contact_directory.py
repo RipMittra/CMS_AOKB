@@ -21,20 +21,36 @@ def contact_directory_sources():
     return draft, published
 
 
+def published_contact_block():
+    """The public API may read only independently published or page-snapshot data."""
+    published = ContactDirectory.objects.filter(pk=1).values_list('published_block', flat=True).first()
+    if published is not None:
+        return published
+    publication = PagePublication.objects.filter(path='/contacts/', is_active=True).first()
+    return main_contact_block(publication.content) if publication else None
+
+
 def contact_public_content(publication):
     content = publication.content
     original = main_contact_block(content)
     published = ContactDirectory.objects.filter(pk=1).values_list('published_block', flat=True).first()
-    if not published:
-        return content
-    if original is None:
-        if any(block['id'] == published['id'] for block in content['blocks']):
-            return content
-        blocks = content['blocks']
-        return {**content, 'blocks': [*blocks[:1], published, *blocks[1:]]}
-    if published['id'] != original['id']:
-        return content
-    return {**content, 'blocks': [
-        {**block, 'data': published['data']} if block['id'] == original['id'] else block
-        for block in content['blocks']
-    ]}
+    source = published if published is not None else original
+    # Historic contacts may not yet have IDs. They cannot be selected by ID.
+    # With no published source, selected blocks must not expose stale local copies.
+    entries = {entry['id']: entry for entry in (source or {}).get('data', {}).get('entries', []) if entry.get('id')}
+
+    def resolve(blocks):
+        result = []
+        for block in blocks:
+            data = block.get('data', {})
+            if block['type'] == 'contactDirectory' and not data.get('siteContacts') and data.get('contactMode') == 'selected':
+                block = {**block, 'data': {**data, 'entries': [
+                    entries[key] for key in dict.fromkeys(data.get('selectedContactIds', [])) if key in entries
+                ]}}
+            elif published and original and block['id'] == original['id'] == published['id']:
+                block = {**block, 'data': published['data']}
+            if 'children' in block:
+                block = {**block, 'children': resolve(block['children'])}
+            result.append(block)
+        return result
+    return {**content, 'blocks': resolve(content['blocks'])}

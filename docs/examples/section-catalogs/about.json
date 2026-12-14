@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "about-heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "data": {
+        "text": "О больнице",
+        "level": "h1"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "about-catalog",
+      "type": "catalog",
+      "name": "Каталог материалов",
+      "data": {
+        "title": "Каталог материалов",
+        "descriptionLabel": "Описание",
+        "collectionLabel": "Материалы",
+        "searchable": true,
+        "source": "inline",
+        "formatVersion": 1
+      },
+      "style": {},
+      "responsive": {},
+      "children": [
+        {
+          "id": "about-hospital",
+          "type": "catalogEntry",
+          "name": "История, руководство и структура",
+          "data": {
+            "title": "История, руководство и структура"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "about-material-16",
+              "type": "catalogDetail",
+              "name": "Начало истории областной больницы",
+              "data": {
+                "title": "Начало истории областной больницы"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-16-45bb4e46-55da-5779-93df-f2c2aa858d51",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "История АОКБ на официальном сайте начинается с 27 марта 1950 года. Областную больницу организовали в Благовещенске, объединив хирургическую и терапевтическую больницы с центральной поликлиникой. На старте учреждение располагало 150 койками и тремя отделениями: хирургическим, терапевтическим и травматологическим."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-16-1a0a0823-7eea-572a-a2fb-7940fad4dc50",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Первоначально подразделения находились в разных зданиях. В 1954 году помощь уже оказывалась по десяти специальностям. Развёрнутая историческая справка, фотографии и последующие этапы развития доступны на странице больницы. Для демонстрации выбран этот законченный исторический фрагмент; существующая ручная страница «О больнице» сохраняется отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-16-6d77a1d2-a046-5cdf-8ae1-4b30a713aec4",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-16-6c7d9bed-d8e4-5178-8bf4-402518019a1b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-17",
+              "type": "catalogDetail",
+              "name": "Руководство",
+              "data": {
+                "title": "Руководство"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-17-d3e772d2-8f6c-5e32-8732-957169dfb5de",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-c1400338-b8b5-55b1-8cab-20350c066770",
+                  "type": "text",
+                  "name": "Лисин Сергей Алексеевич Главный врач 8 (4162)-23-85-22 (Приемная)",
+                  "data": {
+                    "title": "Лисин Сергей Алексеевич Главный врач 8 (4162)-23-85-22 (Приемная)",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-6c10f31b-7264-5d45-9e01-fc1bbc9bdabf",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/about/managment/lisin-sergey-alekseevich/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-2fd03be1-d560-5c61-a6dd-466eba44b3da",
+                  "type": "text",
+                  "name": "Остапенко Людмила Евгеньевна Заместитель главного врача по медицинской части 8(4162)-22-28-88 (Call-центр)",
+                  "data": {
+                    "title": "Остапенко Людмила Евгеньевна Заместитель главного врача по медицинской части 8(4162)-22-28-88 (Call-центр)",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-f1bd5f6f-3982-5c2a-8f4d-d0c8a91c120b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/about/managment/ostapenko-lyudmila-evgenevna/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-e802577b-4f4b-5638-8c20-c08bc790bad8",
+                  "type": "text",
+                  "name": "Брегадзе Евгений Юрьевич Заместитель главного врача по хирургии 8(4162)-22-28-88 (Call-центр)",
+                  "data": {
+                    "title": "Брегадзе Евгений Юрьевич Заместитель главного врача по хирургии 8(4162)-22-28-88 (Call-центр)",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-2ead109c-30c5-5ccc-bb21-652e043a6d36",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/about/managment/bregadze-evgeniy-yurevich/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-472ce036-5aad-5bee-9444-0935a17f33dc",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-17-cf42a576-b599-5e49-bb1d-2f46d13ae42b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/managment/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-18",
+              "type": "catalogDetail",
+              "name": "Специалисты",
+              "data": {
+                "title": "Специалисты"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-18-3ecbeec3-b9c8-5022-a4bb-3d8c52584a98",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-cd5fb3c4-3bb7-55e9-957d-9f38673e029f",
+                  "type": "text",
+                  "name": "Бойко Ирина Климовна Медицинская сестра по физиотерапии Физиотерапевтическое отделение",
+                  "data": {
+                    "title": "Бойко Ирина Климовна Медицинская сестра по физиотерапии Физиотерапевтическое отделение",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-88d9c26f-0dc2-5492-8965-d4487cebef6b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/specialists/boyko-irina-klimovna/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-84f6eac1-cd58-5a25-85bc-ebfde0b3a82a",
+                  "type": "text",
+                  "name": "Лаптева Ирина Александровна Заведующий женской консультацией - врач - акушер - гинеколог",
+                  "data": {
+                    "title": "Лаптева Ирина Александровна Заведующий женской консультацией - врач - акушер - гинеколог",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-73bb1b08-cb20-5366-adde-e00186119786",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/specialists/lapteva-irina-aleksandrovna/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-435c3e85-39cb-5f32-9aa1-44123a3b593a",
+                  "type": "text",
+                  "name": "Бабанцева Рина Леонидовна Медицинская сестра - анестезист",
+                  "data": {
+                    "title": "Бабанцева Рина Леонидовна Медицинская сестра - анестезист",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-1bdd6092-d60c-5ad0-ab42-c82efb44750b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/specialists/babantseva-rina-leonidovna/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-908bd408-7dde-5e8b-bb65-8ca934cad21e",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-18-d9699424-2fe6-518e-b255-8086f7203bc9",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/specialists/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-19",
+              "type": "catalogDetail",
+              "name": "Примеры подразделений в структуре АОКБ",
+              "data": {
+                "title": "Примеры подразделений в структуре АОКБ"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-19-287ae177-4925-5f1a-94db-fefb5afc91c1",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "В официальной структуре перечислены лечебные, диагностические и вспомогательные подразделения. Для проверки редактирования выбран небольшой набор: аптека готовых лекарственных форм, бактериологическая лаборатория и гастроэнтерологическое отделение. Полный состав учреждения доступен в источнике. Этот список относится к данной странице и не изменяет общий справочник центров."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-19-e07161bb-c3fe-57fa-9740-705fbd0b8de3",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-19-52039e74-d797-5d8f-8c2d-6cee65f46876",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/structure/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "about-organizations",
+          "type": "catalogEntry",
+          "name": "Управление и страховые организации",
+          "data": {
+            "title": "Управление и страховые организации"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "about-material-20",
+              "type": "catalogDetail",
+              "name": "Организации из официального раздела контроля",
+              "data": {
+                "title": "Организации из официального раздела контроля"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-20-952db346-6a1d-5ec6-aabb-7e3b8a64ea00",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Для демонстрации выбраны две организации из опубликованного списка больницы. Контакты ниже относятся к этой странице; они не назначаются контактами шапки и подвала. Актуальность реквизитов перед обращением следует уточнить по источнику."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-20-465a7810-3e42-53d7-b49f-bda66f34769b",
+                  "type": "contactDirectory",
+                  "name": "Контакты организаций",
+                  "data": {
+                    "title": "Контакты организаций",
+                    "entries": [
+                      {
+                        "name": "Страховая компания «СОГАЗ-Мед»",
+                        "address": "г. Благовещенск, ул. Красноармейская, 110, кабинеты 201–202",
+                        "phone": "8-800-100-07-02",
+                        "hours": "Пн–пт 08:00–17:00, без перерыва",
+                        "email": "",
+                        "id": "d6e6daf8-3f41-51e3-aade-463aa64bb93b",
+                        "inHeader": false
+                      },
+                      {
+                        "name": "Управление Роспотребнадзора по Амурской области",
+                        "address": "г. Благовещенск, ул. Первомайская, 30",
+                        "phone": "+7 (4162) 525-629; 8 (4162) 49-49-80",
+                        "hours": "Пн–чт 09:00–18:00; пт 09:00–16:45; перерыв 12:00–12:45",
+                        "email": "info@28.rospotrebnadzor.ru",
+                        "id": "aaf62472-d182-5c90-a7e9-2f2ff0f90ef5",
+                        "inHeader": false
+                      }
+                    ],
+                    "searchable": true,
+                    "siteContacts": false
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-20-2052ae10-00bc-5ee1-9788-b74b1ca64bfd",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-20-ebaa34b5-da12-572e-8749-38499239b0be",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/controls/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-21",
+              "type": "catalogDetail",
+              "name": "Контакты по вопросам ОМС",
+              "data": {
+                "title": "Контакты по вопросам ОМС"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-21-be5aa8aa-d595-5d8b-a1f9-39db2123a97a",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "На странице больницы представлены страховая организация и территориальный фонд ОМС. Для демонстрации сохранены две местные записи. Эти сведения не подменяют основной справочник контактов сайта."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-21-6ea1ab7f-8bbd-59d6-b255-3df4e1b90d0d",
+                  "type": "contactDirectory",
+                  "name": "Контакты организаций",
+                  "data": {
+                    "title": "Контакты организаций",
+                    "entries": [
+                      {
+                        "name": "Амурский филиал «СОГАЗ-Мед», защита прав застрахованных",
+                        "address": "г. Благовещенск, ул. Красноармейская, 110",
+                        "phone": "8 (4162) 496-493",
+                        "hours": "",
+                        "email": "amur@sogaz-med.ru",
+                        "id": "f7a78689-93df-586a-8106-79e7fbd96bd9",
+                        "inHeader": false
+                      },
+                      {
+                        "name": "Территориальный фонд ОМС Амурской области",
+                        "address": "г. Благовещенск, ул. Воронкова, 26/2, 5 этаж",
+                        "phone": "8 (4162) 49-49-29, доб. 201",
+                        "hours": "",
+                        "email": "",
+                        "id": "a4ce390e-8bd2-5f97-84d5-2df9b5e0bec8",
+                        "inHeader": false
+                      }
+                    ],
+                    "searchable": true,
+                    "siteContacts": false
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-21-f2cc18ad-d361-5f8d-ab69-06b46c45d2d1",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-21-74df370e-18cb-5687-9bf2-a2bd7d282775",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/strakhovye-meditsinskie-organizatsii/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-22",
+              "type": "catalogDetail",
+              "name": "Наблюдательный совет",
+              "data": {
+                "title": "Наблюдательный совет"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-22-e3ca8807-417d-5d13-be1d-1b0ebcdff9b1",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-22-0633f0d2-d308-54fd-a7a9-7a8142ceec85",
+                  "type": "text",
+                  "name": "Приказ от 04.07.2025 г. № Пр-459 \"О назначении членов наблюдательного совета государственного автономного учреждения здравоохранения Амурской области \"Амурская областная клиническая больница\"",
+                  "data": {
+                    "title": "Приказ от 04.07.2025 г. № Пр-459 \"О назначении членов наблюдательного совета государственного автономного учреждения здравоохранения Амурской области \"Амурская областная клиническая больница\"",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-22-0c4df971-25d6-5c7d-a3f2-204e0c7b88f9",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/b80/0ku38pb1yy9dct1szfgsyr28v3z23vjx.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-22-66efb5f9-c10f-5969-9909-13bb572b6523",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-22-b226eab8-e375-50e2-a239-0b88a041174c",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/nok/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "about-quality",
+          "type": "catalogEntry",
+          "name": "Качество и взаимодействие",
+          "data": {
+            "title": "Качество и взаимодействие"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "about-material-23",
+              "type": "catalogDetail",
+              "name": "Взаимодействие с СО НКО и волонтерскими организациями",
+              "data": {
+                "title": "Взаимодействие с СО НКО и волонтерскими организациями"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-23-9c8aad4d-8e10-54b8-ab4f-0c4d233221dd",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-e248fef3-9ebc-54a8-8f14-10c169f5c22f",
+                  "type": "text",
+                  "name": "Методические рекомендации к порядкам взаимодействия органов власти, государственных учреждений, с организаторами добровольческой (волонтерской) деятельности и добровольческими (волонтерскими) организациями при содействии в оказании медицинской помощи в организациях, оказывающих медицинскую помощь",
+                  "data": {
+                    "title": "Методические рекомендации к порядкам взаимодействия органов власти, государственных учреждений, с организаторами добровольческой (волонтерской) деятельности и добровольческими (волонтерскими) организациями при содействии в оказании медицинской помощи в организациях, оказывающих медицинскую помощь",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-105f1e91-0fac-56c9-94ef-cc5b139db248",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/194/4phl3nu3rurwrj98wbv2n2s9vz1j4aar.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-9c523514-505e-5b10-9a9c-d8b71e6a2436",
+                  "type": "text",
+                  "name": "Федеральный закон от 11.08.1995 № 135-ФЗ",
+                  "data": {
+                    "title": "Федеральный закон от 11.08.1995 № 135-ФЗ",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-c8c077eb-69e9-517b-9e84-49c7b37ac06b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/9c3/ynhojb7b25x500p56oxvi2vzzqy0jold.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-c72c5df3-c0ec-5b1c-a936-60cdcfca001b",
+                  "type": "text",
+                  "name": "Постановление Правительства РФ от 28.11.2018 № 1425",
+                  "data": {
+                    "title": "Постановление Правительства РФ от 28.11.2018 № 1425",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-a1d0e24c-880d-5a08-9487-d9c7f708988d",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/55b/tda5yu2koybdra7bzj8371052xnsk3vh.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-0ab42ff2-0a23-5f4e-9900-98facc3e048c",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-23-1fe8c946-d21f-5a5a-9470-9f9165f98716",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/volonter/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-24",
+              "type": "catalogDetail",
+              "name": "Как больница развивает контроль качества",
+              "data": {
+                "title": "Как больница развивает контроль качества"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-24-24fa5d97-ae8a-55c5-8353-ee7203be1264",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "В разделе АОКБ описана работа по внутреннему контролю качества и безопасности медицинской деятельности: оценка организации процессов, обмен опытом, обучение сотрудников и аудиты. По опубликованной хронологии с 2023 года в учреждении работает отдел системы менеджмента качества."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-24-c9a6e8ed-ba2c-5d6c-8185-ccce1e81f5bd",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Страница сообщает о выдаче сертификата № 0268/01КБМД со сроком с 29 мая 2024 года по 29 мая 2027 года. Для приёмки CMS приведена краткая справка по источнику; она не заменяет проверку самого сертификата и не является самостоятельной оценкой качества медицинской помощи."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-24-f8f16417-0ff6-508a-8ef0-5e4efdc4456c",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-24-b44212f9-c45b-5e8a-8096-f9027625a676",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/quality-management-system/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-25",
+              "type": "catalogDetail",
+              "name": "Отзывы",
+              "data": {
+                "title": "Отзывы"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-25-a1c097cf-075e-537f-998f-38bbd2c3dd4c",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-2df3ab9f-2f0e-502e-8119-957d5fc22bd8",
+                  "type": "text",
+                  "name": "согласие на обработку своих персональных данных",
+                  "data": {
+                    "title": "согласие на обработку своих персональных данных",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-a6f9a15c-0003-5b74-9924-5cff85abb6ae",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/public-offer/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-f4fd8649-a765-51e6-9ee3-2f8ef22472e5",
+                  "type": "text",
+                  "name": "политикой обработки персональных данных",
+                  "data": {
+                    "title": "политикой обработки персональных данных",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-e5a5bdce-f965-549e-bc31-21efc30f9a0f",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/policy/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-f92825e4-aca0-5a6a-b256-52e7b5623d6e",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-25-163d20b8-b0f2-5522-91d6-f61b55ef72f9",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/about/reviews/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "about-documents",
+          "type": "catalogEntry",
+          "name": "Документы",
+          "data": {
+            "title": "Документы"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "about-material-28",
+              "type": "catalogDetail",
+              "name": "Регламентирующие документы",
+              "data": {
+                "title": "Регламентирующие документы"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-28-6c9c875e-bc9e-5435-8a54-ec23809831d3",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-1ebcddcd-7cb8-56b6-ac64-57b4c3f76573",
+                  "type": "text",
+                  "name": "Положение о системе нормирования труда ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Положение о системе нормирования труда ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-2dce850c-51ac-5658-842b-040268c85cde",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/98c/k9ejn792oiblz0batmepipc78xm22egm.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-fae3846d-094b-57c0-bee8-3b06d5f667df",
+                  "type": "text",
+                  "name": "Приказ №06-553 от 26.12.2023г. «О внесении изменений в приказ ГАУЗ АО «АОКБ» от 21.09.2022 № 06-522 об утверждении положения об обработке и защите персональных данных в ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Приказ №06-553 от 26.12.2023г. «О внесении изменений в приказ ГАУЗ АО «АОКБ» от 21.09.2022 № 06-522 об утверждении положения об обработке и защите персональных данных в ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-6e9cf2fd-70b0-52a4-80e5-92fe76ad64fe",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/f02/vyuvh9cloyps2dx03wp6x6ju790gi3cy.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-721ae94b-4035-52e4-bbf3-fa07b3cce07e",
+                  "type": "text",
+                  "name": "Приказ №06-522 от 21.09.2022г. «Об утверждении положения об обработке и защите персональных данных в ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Приказ №06-522 от 21.09.2022г. «Об утверждении положения об обработке и защите персональных данных в ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-7d33459f-903e-5f90-854b-d4e867983e47",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/5ca/5cf8wv3jptelra6dbam1u2wawwev3nuo.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-368ded6a-2de0-56f9-9ae8-208f6f77d534",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-28-ff0324d9-9307-5206-8105-f13332a9cd55",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/documents/other-documents/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-29",
+              "type": "catalogDetail",
+              "name": "Нормативно-правовые акты в сфере охраны здоровья",
+              "data": {
+                "title": "Нормативно-правовые акты в сфере охраны здоровья"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-29-7b70ab22-d304-5acc-8457-408e71d5ed72",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-26a2d4dd-7c15-55ad-8339-1b5b44d363c3",
+                  "type": "text",
+                  "name": "Закон РФ от 07.02.1992 N 2300-1 (ред. от 07.07.2025) \"О защите прав потребителей\"",
+                  "data": {
+                    "title": "Закон РФ от 07.02.1992 N 2300-1 (ред. от 07.07.2025) \"О защите прав потребителей\"",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-f7812442-2e92-5d62-af67-35eded9252f1",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/dc8/k4u5lz3pup993n2hnaclxvw5cw8ixuj3.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-979cc08b-6925-5585-bd4e-7571aace1945",
+                  "type": "text",
+                  "name": "Приказ МЗ РФ от 15.03.2022 №168Н \"Об утверждении порядка проведения диспансерного наблюдения за взрослыми\"",
+                  "data": {
+                    "title": "Приказ МЗ РФ от 15.03.2022 №168Н \"Об утверждении порядка проведения диспансерного наблюдения за взрослыми\"",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-5307061c-1ef9-5b6c-9481-d46d4e3feb60",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/1e1/701pnz3ac1bsnxxb4wccy6yeq04bukzx.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-09e07466-7995-5941-b845-8cdf71fb2844",
+                  "type": "text",
+                  "name": "Постановление Правительства РФ от 29.12.2025 N 2188 \"О Программе государственных гарантий бесплатного оказания гражданам медицинской помощи на 2026 год и на плановый период 2027 и 2028 годов\"",
+                  "data": {
+                    "title": "Постановление Правительства РФ от 29.12.2025 N 2188 \"О Программе государственных гарантий бесплатного оказания гражданам медицинской помощи на 2026 год и на плановый период 2027 и 2028 годов\"",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-db4c9552-8147-59d1-873b-08e0566d7057",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/e1d/f5e3vqh447omhmm9b4ba20lhuyhb5z59.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-c26a2cb5-1099-57e8-9a0e-8d3a51448ccc",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-29-bacecf8f-c5b2-54bf-ad8d-a5e96d62a372",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/documents/norm-docs/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-30",
+              "type": "catalogDetail",
+              "name": "Антикоррупционные действия",
+              "data": {
+                "title": "Антикоррупционные действия"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-30-317895a0-ba19-5d22-8b32-f82188ab993d",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-756067ab-0b2a-5fa4-93f2-93a13dd74bb4",
+                  "type": "text",
+                  "name": "Приказ ГАУЗ АО «АОКБ» от 20.01.2026 №06-24 «Об утверждении локально-нормативных актов, ответственных структурных подразделений (работников) в рамках антикоррупционной политики ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Приказ ГАУЗ АО «АОКБ» от 20.01.2026 №06-24 «Об утверждении локально-нормативных актов, ответственных структурных подразделений (работников) в рамках антикоррупционной политики ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-f1ca382e-13a0-59d0-b26e-e9e336afd54c",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/454/1igz0x88bjcjl5m8u0m9o6152n4tj9uy.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-6266703b-29a2-5231-b9db-d7edcec8cb14",
+                  "type": "text",
+                  "name": "Приказ ГАУЗ АО «АОКБ» от 20.01.2026 N 06-25 \"Об утверждении плана реализации антикоррупционных мероприятий на 2026г.\"",
+                  "data": {
+                    "title": "Приказ ГАУЗ АО «АОКБ» от 20.01.2026 N 06-25 \"Об утверждении плана реализации антикоррупционных мероприятий на 2026г.\"",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-25b7d2a6-5e01-56da-8bb7-13ed9d7c73f7",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/932/xgc7zxmnsl484yyauy0ml8whdj54enzj.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-e3c349cd-331a-5c32-a011-ac4535fea9e3",
+                  "type": "text",
+                  "name": "Отчет о выполнении плана мероприятий по противодействию коррупции в ГАУЗ АО «АОКБ» за 2025г.",
+                  "data": {
+                    "title": "Отчет о выполнении плана мероприятий по противодействию коррупции в ГАУЗ АО «АОКБ» за 2025г.",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-5d2f1d48-de62-5afb-ad42-d2ddc1afabad",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/e3b/k0qsgmqghd9w6vjaawpsos9xske29idb.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-1ad54d85-b819-5c5e-9f61-fcd4fce97020",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-30-24639d6d-2b12-5fa4-a73a-a5d3e8eb68d8",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/documents/antikorruptsionnye-deystviya/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "about-material-31",
+              "type": "catalogDetail",
+              "name": "Платные услуги",
+              "data": {
+                "title": "Платные услуги"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-31-3ced9241-7397-5e9c-ab86-d7374f8a2d94",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-4652019f-de72-521c-a6b9-1ee28ff99e5d",
+                  "type": "text",
+                  "name": "Приказ №06-341 от 04.05.2026 «Об утверждении «Положения по предоставлению платных медицинских (немедицинских) услуг в ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Приказ №06-341 от 04.05.2026 «Об утверждении «Положения по предоставлению платных медицинских (немедицинских) услуг в ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-a268dba5-ebe9-5a37-9110-8f36bc79035b",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/2c2/o33bkwl0pq5namyp6g9umuu1yxwz8z3p.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-ac7b7e72-8721-5661-90be-78e3a6a906f9",
+                  "type": "text",
+                  "name": "Приказ 06-213 от 22.05.2026 «Об утверждении списка врачей, допущенных к оказанию платных медицинских услуг в ГАУЗ АО «АОКБ»",
+                  "data": {
+                    "title": "Приказ 06-213 от 22.05.2026 «Об утверждении списка врачей, допущенных к оказанию платных медицинских услуг в ГАУЗ АО «АОКБ»",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-0875b58a-a0bc-5dc0-bbb4-18118083e287",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/5a7/ou2u5wmczmr7r6svams3d34t1ku8uknb.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-6498972f-680d-57cb-88bf-75c41b7537fe",
+                  "type": "text",
+                  "name": "Список врачей, оказывающих платные услуги",
+                  "data": {
+                    "title": "Список врачей, оказывающих платные услуги",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-ddcf99a1-1dd9-5daf-b4f9-af5873a68047",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/iblock/996/hy421d55l3dzyrgvpfos38ryc8mdrd95.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-4b17be75-0454-53b1-9615-1171adbcc74a",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-31-1b692848-d069-5a0c-9752-fcb724f20d0d",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/platnye-uslugi.php?clear_cache=Y"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "about-media",
+          "type": "catalogEntry",
+          "name": "АОКБ в объективе",
+          "data": {
+            "title": "АОКБ в объективе"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "about-material-33",
+              "type": "catalogDetail",
+              "name": "Видеогалерея",
+              "data": {
+                "title": "Видеогалерея"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "about-material-33-45faef13-df6a-568c-8045-b1d249636729",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-e1c7165d-73bd-52f3-84a4-855d6fcc5135",
+                  "type": "text",
+                  "name": "Год семьи в АОКБ",
+                  "data": {
+                    "title": "Год семьи в АОКБ",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-d230dbd0-fe2b-5fcf-be1d-2a35c6507686",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://drive.google.com/file/d/1Y9EySatn44DmJSDrtakJEsCs8n8n5_HE/view?usp=drive_link"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-71ef52a5-e016-50eb-860c-e0a32550006b",
+                  "type": "text",
+                  "name": "Реанимационно-анестезиологическая служба",
+                  "data": {
+                    "title": "Реанимационно-анестезиологическая служба",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-7d622271-a870-5182-8a99-fbf383f930a4",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://drive.google.com/file/d/1nCXkA8WBub5ZKQDE1S_eQFxrxP-WKbaR/view?usp=drive_link"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-8f06838f-89c7-50f1-ab9f-2bb6ce3eac85",
+                  "type": "text",
+                  "name": "Рабочие будни АОКБ",
+                  "data": {
+                    "title": "Рабочие будни АОКБ",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-fde21d41-6b2c-5918-8f1b-f85847fb2cee",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://drive.google.com/file/d/10h5AHmnSAXm2EzaMfFw2sqUnyIcmGCQS/view?usp=sharing"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-02da68b0-d47c-5916-82c4-524fbc87a9ba",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "about-material-33-3420bada-250a-5a67-a069-b62b3802bd4f",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/aokb-v-obektive/videogalereya/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "О больнице",
+  "slug": "about",
+  "parent": null
+}

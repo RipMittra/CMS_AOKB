@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "for-specialists-heading",
+      "type": "heading",
+      "name": "Заголовок",
+      "data": {
+        "text": "Специалистам",
+        "level": "h1"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "for-specialists-catalog",
+      "type": "catalog",
+      "name": "Каталог материалов",
+      "data": {
+        "title": "Каталог материалов",
+        "descriptionLabel": "Описание",
+        "collectionLabel": "Материалы",
+        "searchable": true,
+        "source": "inline",
+        "formatVersion": 1
+      },
+      "style": {},
+      "responsive": {},
+      "children": [
+        {
+          "id": "for-specialists-training",
+          "type": "catalogEntry",
+          "name": "Обучение и обязательные модули",
+          "data": {
+            "title": "Обучение и обязательные модули"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "for-specialists-material-10",
+              "type": "catalogDetail",
+              "name": "Обучающие материалы по ТМ:МИС",
+              "data": {
+                "title": "Обучающие материалы по ТМ:МИС"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "for-specialists-material-10-7dce6fed-87e6-59f9-bff0-b73e374d6271",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Подборка официальных материалов для демонстрационной приёмки. Содержание и порядок ссылок редактируются на этой странице. Материалы по ссылкам открываются на исходном сайте."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-10-f7574b6f-7fbd-52d8-8bcf-646e337ecf90",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть внешний ресурс",
+                    "url": "https://disk.yandex.ru/d/hweeKMb0gLO8lg?w=1"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "for-specialists-material-12",
+              "type": "catalogDetail",
+              "name": "Перечень модулей обязательных для освоения",
+              "data": {
+                "title": "Перечень модулей обязательных для освоения"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "for-specialists-material-12-46a2b613-b848-5775-8768-3e67681fdb38",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-e7f14224-9e6e-5095-bc98-8d95d9f5c646",
+                  "type": "text",
+                  "name": "Врачами скорой медицинской помощи",
+                  "data": {
+                    "title": "Врачами скорой медицинской помощи",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-8835221d-a794-50fc-b76c-7b3484437500",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/70b/byr6fh9u3psjzy1vepeg091oh9ew9zni.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-3551805c-9982-5299-b11d-b4cceffab593",
+                  "type": "text",
+                  "name": "Фельдшерами",
+                  "data": {
+                    "title": "Фельдшерами",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-1d2dcb62-e689-568d-9777-b2a8874a4490",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/upload/medialibrary/f91/csim2xmydaqooj1y4pe64jswkvb0v2wy.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-ffd3aeff-234e-55ee-82a3-cf4479f0ff05",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-12-dba76753-6e54-5677-925f-91fa45439600",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/specialists/perechen-moduley-obyazatelnykh-dlya-osvoeniya/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "for-specialists-guidance",
+          "type": "catalogEntry",
+          "name": "Методические материалы и рекомендации",
+          "data": {
+            "title": "Методические материалы и рекомендации"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "for-specialists-material-11",
+              "type": "catalogDetail",
+              "name": "Информационно-методические письма",
+              "data": {
+                "title": "Информационно-методические письма"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "for-specialists-material-11-00cb3a46-0077-5b94-99d2-37954fb5a3ba",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Небольшая подборка записей из официального раздела больницы. Состав и порядок можно изменить в содержимом этой страницы. Полный список доступен по ссылке на источник."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-e4e71420-064b-5c81-a3c6-6a994946a4bc",
+                  "type": "text",
+                  "name": "2024 год",
+                  "data": {
+                    "title": "2024 год",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-9b0455bf-4356-56aa-be97-c5bd2e0d3e66",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/info-letters/2024.php?clear_cache=Y"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-75b20024-87cb-5efd-9de2-74daf0402c39",
+                  "type": "text",
+                  "name": "2025 год",
+                  "data": {
+                    "title": "2025 год",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-edd915e3-41b3-5dd8-83a9-dc770c07e97a",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/info-letters/informatsionno-metodicheskie-pisma-2025g.php"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-8e61e91d-b59c-5210-ac21-449de8ef01f0",
+                  "type": "text",
+                  "name": "2026 год",
+                  "data": {
+                    "title": "2026 год",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-94f49c11-d457-5589-b4c0-5f0569cd23dd",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://aokb28.su/informatsionno-metodichesskie-pisma-2026.php?clear_cache=Y"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-53b56d17-1650-5a0a-ae6b-ad63a8a51611",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Названия и адреса взяты из содержания страницы; доступность и редакцию вложенных файлов следует проверить отдельно."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-11-cb313b8a-cf72-522b-b030-ee03293aa2bc",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/info-letters/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            },
+            {
+              "id": "for-specialists-material-13",
+              "type": "catalogDetail",
+              "name": "Доступ к клиническим рекомендациям",
+              "data": {
+                "title": "Доступ к клиническим рекомендациям"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "for-specialists-material-13-da6f80f8-ac42-5e9d-8089-8a7c5fdb98cd",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Больница направляет специалистов к официальному реестру клинических рекомендаций Минздрава России. На странице АОКБ эти документы представлены как источник подходов к диагностике, лечению и профилактике заболеваний."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-13-cf856549-68ee-5067-98b8-631073e8e6a2",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Для работы с конкретной рекомендацией откройте реестр по ссылке ниже и выберите нужный документ. Демонстрационная CMS хранит описание и переход к реестру, а не собственную копию рекомендаций."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-13-29280f65-7987-5f7f-b133-9956d5cc1f99",
+                  "type": "text",
+                  "name": "https://cr.minzdrav.gov.ru",
+                  "data": {
+                    "title": "https://cr.minzdrav.gov.ru",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-13-acc09c59-993e-565f-b818-a7e322c10056",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://cr.minzdrav.gov.ru/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-13-738159e0-21f9-5731-a63e-f4f40faf046a",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-13-b49f5350-a0fa-536c-a02d-d256f5fddea6",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://aokb28.su/documents/clinical-guidelines/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "for-specialists-safety",
+          "type": "catalogEntry",
+          "name": "Охрана труда",
+          "data": {
+            "title": "Охрана труда"
+          },
+          "style": {},
+          "responsive": {},
+          "children": [
+            {
+              "id": "for-specialists-material-14",
+              "type": "catalogDetail",
+              "name": "Материалы по условиям труда",
+              "data": {
+                "title": "Материалы по условиям труда"
+              },
+              "style": {},
+              "responsive": {},
+              "children": [
+                {
+                  "id": "for-specialists-material-14-9e728b4c-d39d-5a55-aa2d-876507984871",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Больница разместила два материала: рекомендуемые меры по улучшению условий труда и сводные результаты специальной оценки. Оба документа доступны по отдельным ссылкам. Внутри CMS можно изменить описание и порядок этих записей; содержание самих PDF остаётся в официальном источнике."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-88fc6ecc-16c0-5109-9c6d-d901b8138e9d",
+                  "type": "text",
+                  "name": "Мероприятия для улучшения условий труда",
+                  "data": {
+                    "title": "Мероприятия для улучшения условий труда",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-71c121d2-65a0-5487-aaa3-25b5f84008d6",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://www.aokb28.su/upload/medialibrary/8c0/q9yvgxi92c33yaldoodfawr1reg1l60h.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-999af993-ba5f-56da-939a-17c43b0489e2",
+                  "type": "text",
+                  "name": "Сводные результаты специальной оценки",
+                  "data": {
+                    "title": "Сводные результаты специальной оценки",
+                    "description": "Материал из официальной подборки больницы."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-027b9f06-7f01-51aa-9c3d-8d8ef7af0bfd",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Открыть материал",
+                    "url": "https://www.aokb28.su/upload/medialibrary/9bd/iwuu52sipxjwf92tdz8gnehzp3i75sp5.pdf"
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-c8d91101-db75-5300-a52d-44846c05452a",
+                  "type": "text",
+                  "name": "text",
+                  "data": {
+                    "description": "Источник сверён 2026-12-04. Краткая редакция для демонстрации; полное содержание и приложения доступны в оригинале."
+                  },
+                  "style": {},
+                  "responsive": {}
+                },
+                {
+                  "id": "for-specialists-material-14-94e41df9-9048-578c-be98-4dd17a4ff81a",
+                  "type": "button",
+                  "name": "button",
+                  "data": {
+                    "text": "Официальный источник",
+                    "url": "https://www.aokb28.su/specialists/OhranaTruda/"
+                  },
+                  "style": {},
+                  "responsive": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Специалистам",
+  "slug": "for-specialists",
+  "parent": null
+}

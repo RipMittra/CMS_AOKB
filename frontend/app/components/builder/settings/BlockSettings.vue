@@ -14,6 +14,7 @@ import EmployeesSettings from '../../Blocks/employees/EmployeesSettings.vue'
 import OrganizationsSettings from '../../Blocks/standalone/organizations/OrganizationsSettings.vue'
 import AwardsSettings from '../../Blocks/standalone/awards/AwardsSettings.vue'
 import InfPanelSettings from '../../Blocks/standalone/infpanel/InfPanelSettings.vue'
+import DocumentSettings from '../../Blocks/documents/DocumentSettings.vue'
 import TableSettings from '../../Blocks/basic/table/TableSettings.vue'
 import ContactSettings from '../../Blocks/domain/contacts/ContactSettings.vue'
 import ServiceCatalogSettings from '../../Blocks/domain/service-catalog/ServiceCatalogSettings.vue'
@@ -28,6 +29,7 @@ import { useSettingsCollection } from '../../../composables/useSettingsCollectio
 const catalogEditor = inject('catalogEditor',null)
 const builderCommands = inject('builderCommands',null)
 const contentPanels = {
+  documents: DocumentSettings,
   serviceCatalog:ServiceCatalogSettings,
   awards: AwardsSettings,
   contactDirectory: ContactSettings,

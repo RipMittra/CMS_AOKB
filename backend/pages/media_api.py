@@ -1,11 +1,18 @@
 import uuid
 from io import BytesIO
 from PIL import Image, UnidentifiedImageError
-from rest_framework import serializers, generics
+from rest_framework import serializers, generics, permissions
+from rest_framework.authentication import SessionAuthentication
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.pagination import LimitOffsetPagination
 from .models import MediaAsset
 from .builder_api import DemoOnly
+
+
+class CanEditMedia(permissions.BasePermission):
+    def has_permission(self, request, view):
+        user = request.user
+        return user.is_authenticated and user.is_active and user.groups.filter(name__in=['Editor', 'Administrator']).exists()
 
 
 def inspect_image(upload):
@@ -48,9 +55,14 @@ class MediaSerializer(serializers.ModelSerializer):
         original_name = upload.name
         fmt, width, height = self.image_metadata
         extension = {'JPEG':'jpg', 'PNG':'png', 'WEBP':'webp'}[fmt]
+        mime_type = f'image/{"jpeg" if fmt == "JPEG" else fmt.lower()}'
+        return self.store(validated_data, original_name, extension, mime_type, width, height)
+
+    def store(self, validated_data, original_name, extension, mime_type, width, height):
+        upload = validated_data['file']
         upload.name = f'{uuid.uuid4().hex}.{extension}'
         asset = MediaAsset(**validated_data, original_name=original_name[:255], size=upload.size,
-                           width=width, height=height, mime_type=f'image/{"jpeg" if fmt == "JPEG" else fmt.lower()}')
+                           width=width, height=height, mime_type=mime_type)
         try:
             asset.save()
         except Exception:
@@ -66,9 +78,31 @@ class MediaPagination(LimitOffsetPagination):
 
 
 class MediaListCreate(generics.ListCreateAPIView):
-    queryset = MediaAsset.objects.order_by('-created_at')
+    queryset = MediaAsset.objects.filter(mime_type__startswith='image/').order_by('-created_at')
     serializer_class = MediaSerializer
-    authentication_classes = []
-    permission_classes = [DemoOnly]
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [CanEditMedia | DemoOnly]
     parser_classes = [MultiPartParser, FormParser]
     pagination_class = MediaPagination
+
+
+class DocumentSerializer(MediaSerializer):
+    def validate_file(self, upload):
+        if upload.size > 20 * 1024 * 1024:
+            raise serializers.ValidationError('Максимальный размер PDF — 20 МБ.')
+        header = upload.read(8)
+        upload.seek(max(0, upload.size - 1024))
+        ending = upload.read().rstrip()
+        upload.seek(0)
+        if not header.startswith(b'%PDF-') or not ending.endswith(b'%%EOF'):
+            raise serializers.ValidationError('Выберите корректный PDF-файл.')
+        return upload
+
+    def create(self, validated_data):
+        return self.store(validated_data, validated_data['file'].name, 'pdf', 'application/pdf', 0, 0)
+
+
+class DocumentListCreate(MediaListCreate):
+    queryset = MediaAsset.objects.filter(mime_type='application/pdf').order_by('-created_at')
+    serializer_class = DocumentSerializer
+    permission_classes = [CanEditMedia]

@@ -1,4 +1,4 @@
-export const BASIC_TYPES = ['heading','text','image','list','button','divider','table']
+export const BASIC_TYPES = ['heading','text','image','list','button','divider','table','documents']
 export const LAYOUTS = {
  catalog:{ title:'Каталог с боковым меню', columns:1 },
  catalogEntry:{ title:'Запись каталога / центр', columns:1 },

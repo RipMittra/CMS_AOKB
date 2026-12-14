@@ -8,7 +8,7 @@ export const MAX_BLOCK_DEPTH = 5
 export const CORE_TYPES = ['heading', 'text', 'image', 'container', 'infoTiles']
 export const ALLOWED_TYPES = ['heading', 'text', 'image', 'list', 'button', 'divider', 'container', 'infoTiles', 'hero', 'demoBanner', 'services', 'news', 'departments', 'contacts', 'slider', 'employees', 'organizations', 'infpanel', 'statistic', 'awards']
 export const CHILD_TYPES = ['heading', 'text', 'image', 'list', 'button', 'divider', 'container']
-ALLOWED_TYPES.push('serviceCatalog', 'table', 'contactDirectory', 'contactMap', ...Object.keys(LAYOUTS).filter(t => t !== 'container'))
+ALLOWED_TYPES.push('documents', 'serviceCatalog', 'table', 'contactDirectory', 'contactMap', ...Object.keys(LAYOUTS).filter(t => t !== 'container'))
 
 export function isBlock(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value)

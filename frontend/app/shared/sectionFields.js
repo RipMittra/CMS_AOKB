@@ -1,6 +1,8 @@
 // Optional additions to historical documents; no IDs are generated while reading.
+import { validDocumentsSettings } from './blocks/documents.js'
 export function validSectionFields(type, settings = {}) {
   if(!settings || typeof settings!=='object' || Array.isArray(settings))return false
+  if (type === 'documents') return validDocumentsSettings(settings)
   const string = (row,key,max) => !(key in row) || (typeof row[key]==='string' && row[key].length<=max)
   if(type==='serviceCatalog')return string(settings,'title',300) && (!('source' in settings)||settings.source==='published_services') && ['searchable','showCategories'].every(key=>!(key in settings)||typeof settings[key]==='boolean')
   if(type==='heading') {

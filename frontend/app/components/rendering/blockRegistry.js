@@ -1,5 +1,6 @@
 import { getCoreMetadata } from '../../shared/blocks/catalog.js'
 import { LAYOUTS } from '../../shared/blocks/layouts.js'
+import Documents from '../Blocks/documents/Documents.vue'
 import Table from '../Blocks/basic/table/Table.vue'
 // Единая регистрация типов блоков. Идентификаторы должны оставаться стабильными:
 // они уже используются в сохранённых страницах Django.
@@ -29,6 +30,7 @@ import ServiceCatalog from '../Blocks/domain/service-catalog/ServiceCatalog.vue'
 const withSettings = (block) => ({ settings: block.settings ?? {} })
 
 export const blockRegistry = {
+  documents: {title:'Документы',description:'Список PDF-файлов',component:Documents},
   serviceCatalog:{title:'Каталог услуг из справочника',description:'Поиск и направления опубликованных услуг',component:ServiceCatalog,getProps:block=>({...withSettings(block),blockId:block.id})},
   demoBanner: { title: 'Демонстрационный баннер АОКБ', description: 'Готовый первый экран с записью на приём и фотокомпозицией', component: HomeDemoBanner, getProps: () => ({}) },
   contactDirectory: { title: 'Справочник контактов', description: 'Адреса, графики и телефоны', component: ContactDirectory, getProps: block => ({...withSettings(block), blockId:block.id}) },
@@ -114,7 +116,7 @@ export function getBlockProps(block) {
 // Порядок сохранён таким же, как в палитре до рефакторинга.
 const paletteOrder = [
   'catalog', 'catalogEntry', 'catalogDetail', 'table', 'section', 'columns2', 'columns3', 'textImage', 'cardGroup', 'card', 'tabs',
-  'serviceCatalog', 'button', 'divider',
+  'serviceCatalog', 'button', 'divider', 'documents',
   'container',
   'text', 'heading', 'image', 'list', 'infoTiles', 'hero', 'demoBanner', 'services', 'news',
   'departments', 'contacts', 'contactDirectory', 'contactMap', 'slider', 'employees', 'organizations',

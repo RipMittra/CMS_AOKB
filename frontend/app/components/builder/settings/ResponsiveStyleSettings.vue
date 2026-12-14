@@ -5,7 +5,7 @@ import { STYLE_PRESETS, applyStylePreset } from '../../../shared/editorDesign.js
 import { blockStyleProfile } from '../../../shared/blocks/styleProfiles.js'
 import ColorPicker from '../../ui/ColorPicker.vue'
 import SpacingControl from './SpacingControl.vue'
-import InfoTilesStyleSettings from './InfoTilesStyleSettings.vue'
+import InfoTilesStyleSettings from '../../Blocks/visual/info-tiles/InfoTilesStyleSettings.vue'
 
 const props = defineProps({
   settings: { type: Object, required: true },

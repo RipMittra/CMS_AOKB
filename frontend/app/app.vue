@@ -1,6 +1,6 @@
 <!-- app.vue -->
 <script setup>
-import SiteShell from './components/SiteShell.vue'
+import SiteShell from './components/site/SiteShell.vue'
 
 const route = useRoute()
 const isEditor = computed(() => ['/builder','/builder/','/builder-preview','/builder-preview/','/preview','/preview/'].includes(route.path))

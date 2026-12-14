@@ -2,7 +2,7 @@
 import { computed, ref, inject } from 'vue'
 import { getPagePresets } from '../../shared/pagePresets.js'
 import { getBlockInsertionHint } from '../../shared/editorHints.js'
-import { getAvailableBlocks } from './blockRegistry'
+import { getAvailableBlocks } from '../rendering/blockRegistry'
 import { BLOCK_CATEGORIES, blockCategory, blockIcon, matchesBlockSearch } from '../../shared/editorDesign.js'
 import EditorHint from '../ui/EditorHint.vue'
 const emit = defineEmits(['add-block','add-preset'])

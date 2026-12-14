@@ -1,5 +1,5 @@
 <script setup>
-import PublishedPage from '../components/PublishedPage.vue'
+import PublishedPage from '../components/rendering/PublishedPage.vue'
 definePageMeta({key:route=>route.path})
 </script>
 <template><PublishedPage /></template>

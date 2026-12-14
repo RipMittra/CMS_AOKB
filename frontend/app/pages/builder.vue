@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CmsWorkspace from '~/components/builder/CmsWorkspace.vue'
+import CmsWorkspace from '~/components/cms/CmsWorkspace.vue'
 
 definePageMeta({
   ssr: false,

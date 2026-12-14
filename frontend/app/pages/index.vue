@@ -1,4 +1,4 @@
 <script setup>
-import PublishedPage from '../components/PublishedPage.vue'
+import PublishedPage from '../components/rendering/PublishedPage.vue'
 </script>
 <template><PublishedPage /></template>

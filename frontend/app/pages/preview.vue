@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PreviewView from '~/components/views/PreviewView.vue';
-import CmsWorkspace from '~/components/builder/CmsWorkspace.vue'
+import PreviewView from '~/components/builder/preview/PreviewView.vue';
+import CmsWorkspace from '~/components/cms/CmsWorkspace.vue'
 
 definePageMeta({
   ssr: false,

@@ -1,5 +1,5 @@
 <script setup>
-import BuilderPreviewFrame from '~/components/builder/BuilderPreviewFrame.vue'
+import BuilderPreviewFrame from '~/components/builder/preview/BuilderPreviewFrame.vue'
 
 definePageMeta({
   ssr: false,

@@ -49,10 +49,10 @@ def permissions(user, page):
 
 def accessible(user, pk, lock=False):
     roles(user)
-    qs = Page.objects.select_for_update() if lock else Page.objects.all()
+    qs = Page.objects.select_for_update(of=('self',)) if lock else Page.objects.all()
     if not broad(user):
         qs = qs.filter(created_by=user)
-    page = qs.filter(pk=pk).first()
+    page = qs.filter(pk=pk, employee_record__isnull=True).first()
     if page is None:
         raise CmsError('page_not_found', 'Страница не найдена.', 404)
     return page
@@ -294,7 +294,7 @@ def read_draft(user, pk):
 def list_drafts(user):
     roles(user)
     _, user = lock_site(user)
-    pages = Page.objects.order_by('pk')
+    pages = Page.objects.filter(employee_record__isnull=True).order_by('pk')
     if not broad(user):
         pages = pages.filter(created_by=user)
     return [represent(user,page) for page in pages]
@@ -304,9 +304,9 @@ def list_drafts(user):
 def list_link_options(user):
     roles(user)
     _, user = lock_site(user)
-    publications = {p.page_id:p for p in PagePublication.objects.filter(is_active=True).order_by('path')}
+    publications = {p.page_id:p for p in PagePublication.objects.filter(is_active=True, page__employee_record__isnull=True).order_by('path')}
     result = [dict(id=f'published-{p.page_id}',title=p.title,path=p.path,state='published') for p in publications.values()]
-    pages = Page.objects.all() if broad(user) else Page.objects.filter(created_by=user)
+    pages = Page.objects.filter(employee_record__isnull=True) if broad(user) else Page.objects.filter(created_by=user, employee_record__isnull=True)
     for page in pages.order_by('pk'):
         pub = publications.get(page.pk)
         path = path_for(page)
@@ -319,7 +319,7 @@ def list_link_options(user):
 def allowed_parents(user):
     roles(user)
     _, user = lock_site(user)
-    pages = Page.objects.order_by('pk')
+    pages = Page.objects.filter(employee_record__isnull=True).order_by('pk')
     if not broad(user):
         pages = pages.filter(Q(placement_grants__user=user) | Q(placement_grants__group__in=user.groups.all())).distinct()
     return [dict(id=p.pk,title=p.title,path=path_for(p)) for p in pages]
@@ -431,7 +431,7 @@ def resolve_public_page(raw_path):
         path = path.rstrip('/') + '/'
     if len(path)>1024 or not re.fullmatch(r'/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*',path):
         raise CmsError('validation_error','Некорректный путь страницы.')
-    pub = PagePublication.objects.filter(is_active=True,path=path).first()
+    pub = PagePublication.objects.filter(is_active=True,path=path,page__employee_record__isnull=True).first()
     if pub is None:
         service_path=re.fullmatch(r'/services/([a-z0-9]+(?:-[a-z0-9]+)*)/',path)
         if service_path:

@@ -11,13 +11,22 @@ from .medical_units_api import MedicalDirectoryReadiness
 from .services_api import Services, ServiceDetail, ServiceCategories
 from .public_services_api import PublicServices
 from .service_readiness import ServiceReadiness, ServiceLinkOptions
-from .employee_directory import EmployeeDirectory
+from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences
+from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, PublicEmployee
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
 from .service_publication import ServicePublish, ServiceUnpublish
 from .news_api import CmsNewsDirectory, PublicNewsDirectory
 from .navigation_api import CmsNavigation, PublicNavigation
 
 urlpatterns = [
+    path('api/cms/employees/', EmployeeRecords.as_view(), name='cms-employees'),
+    path('api/cms/employees/<int:pk>/', EmployeeDetail.as_view(), name='cms-employee'),
+    path('api/cms/employees/<int:pk>/publish/', EmployeePublish.as_view(), name='cms-employee-publish'),
+    path('api/cms/employees/<int:pk>/unpublish/', EmployeeUnpublish.as_view(), name='cms-employee-unpublish'),
+    path('api/public/employees/by-slug/', PublicEmployee.as_view(), name='public-employee-slug'),
+    path('api/public/employees/<int:pk>/', PublicEmployee.as_view(), name='public-employee'),
+    path('api/public/employees/', PublicEmployeeDirectory.as_view(), name='public-employees'),
+    path('api/public/employees/resolve/', PublicEmployeeReferences.as_view(), name='public-employee-references'),
     path('api/cms/navigation/', CmsNavigation.as_view(), name='cms-navigation'),
     path('api/public/navigation/', PublicNavigation.as_view(), name='public-navigation'),
     path('api/cms/contact-directory/', CmsContactDirectory.as_view(), name='cms-contact-directory'),

@@ -281,6 +281,18 @@ class MedicalDepartment(MedicalUnitDraft):
         ]
 
 # Services: draft aggregate only. Public snapshots are a separate implementation stage.
+class EmployeeRecord(models.Model):
+    """Shared employee data, independent of CMS pages and their layouts."""
+    client_id = models.UUIDField(unique=True, default=uuid.uuid4, editable=False)
+    source_page = models.OneToOneField(Page, null=True, blank=True, on_delete=models.PROTECT, related_name='employee_record')
+    draft = models.JSONField(default=dict)
+    published = models.JSONField(null=True, blank=True)
+    draft_revision = models.PositiveBigIntegerField(default=1)
+    source_revision = models.PositiveBigIntegerField(default=0)
+    publication_version = models.PositiveBigIntegerField(default=0)
+    is_active = models.BooleanField(default=False)
+
+
 class ServiceCategory(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=300)

@@ -14,7 +14,7 @@ async function search() {
   error.value = ''
   try {
     const data = await apiRequest('/cms/employee-directory/?q=' + encodeURIComponent(query.value.trim()))
-    results.value = data.items.map(({ pageId, ...employee }) => employee)
+    results.value = data.items.map(({ employeeId, ...employee }) => employee)
   } catch {
     results.value = null
     error.value = 'Не удалось загрузить список специалистов.'
@@ -27,6 +27,7 @@ async function search() {
 <template>
   <details>
     <summary>Выбрать сотрудника из списка</summary>
+    <p>Выбранная карточка будет показывать опубликованные сведения общего профиля. Его публикация обновляет связанные карточки; снятие с сайта скрывает их.</p>
     <label>Имя, должность или отделение
       <input v-model="query" type="search" maxlength="200" @keydown.enter.prevent="search" />
     </label>

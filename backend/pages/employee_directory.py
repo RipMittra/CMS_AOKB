@@ -1,57 +1,216 @@
-"""Published specialist pages supply reusable employee cards."""
+"""One shared employee record; public views read only its publication."""
+import copy
+import hashlib
+import json
+from datetime import timedelta
+from django.db import transaction, DatabaseError
+from django.utils import timezone
 from rest_framework.response import Response
-
 from .cms_api import CmsAPIView
-from .cms_service import CmsError, roles
+from .cms_service import CmsError, roles, lock_site, uuid_value
 from .medical_units_api import require_editor
-from .models import Page, PagePublication
+from .models import EmployeeRecord, CmsOperation
+from .section_fields import validate_section_fields
+
+FIELDS = {'name', 'position', 'department', 'imageUrl', 'description', 'biographyHtml', 'sourceUrl', 'experience'}
 
 
 def profile_card(document):
+    # Used only when transferring legacy profile documents.
     for block in document.get('blocks', []):
-        if block.get('type') != 'employees' or block.get('hidden'):
+        if block.get('type') != 'employees' or block.get('hidden') or block.get('data', {}).get('displayMode') == 'directory':
             continue
-        candidates = block.get('data', {}).get('items', [])
-        if len(candidates) == 1 and candidates[0].get('name', '').strip():
-            return candidates[0]
+        items = block.get('data', {}).get('items', [])
+        if len(items) == 1 and items[0].get('name', '').strip():
+            return items[0]
+
+
+def profile_document(data):
+    fields = copy.deepcopy(data.get('fields', {}))
+    fields['id'] = 'employee-fields'
+    fields['linkUrl'] = ''
+    return {'schemaVersion': 2, 'blocks': [
+        {'id': 'employee-name', 'type': 'heading', 'data': {'text': fields.get('name', ''), 'level': 'h1'}, 'style': {}, 'responsive': {}},
+        {'id': 'employee-data', 'type': 'employees', 'data': {'displayMode': 'profile', 'items': [fields]}, 'style': {}, 'responsive': {}},
+        *copy.deepcopy(data.get('extraBlocks', [])),
+    ]}
+
+
+def represent(obj):
+    return {'id': obj.pk, 'fields': obj.draft.get('fields', {}),
+            'draft': {'content': profile_document(obj.draft)}, 'draft_revision': obj.draft_revision,
+            'publication': {'version': obj.publication_version, 'is_active': obj.is_active,
+                            'path': '/employee/?id=' + str(obj.pk)},
+            'status': {'has_unpublished_changes': obj.draft_revision != obj.source_revision}}
+
+
+def public_card(obj, data):
+    fields = data.get('fields', {})
+    return {**{key: fields.get(key, '') for key in ('name', 'position', 'department', 'imageUrl')},
+            'id': f'profile-{obj.pk}', 'employeeId': obj.pk, 'linkUrl': '/employee/?id=' + str(obj.pk)}
+
+
+def get_employee(pk, lock=False):
+    query = EmployeeRecord.objects.select_for_update() if lock else EmployeeRecord.objects
+    obj = query.filter(pk=pk).first()
+    if obj is None:
+        raise CmsError('employee_not_found', 'Сотрудник не найден.', 404)
+    return obj
+
+
+def directory(request, management=False):
+    q = request.query_params.get('q', '')
+    department = request.query_params.get('department', '')
+    offset = request.query_params.get('offset', '0')
+    if len(q) > 200 or len(department) > 500 or not offset.isascii() or not offset.isdecimal() or len(offset) > 5:
+        raise CmsError('validation_error', 'Некорректный запрос списка сотрудников.')
+    query = EmployeeRecord.objects.all() if management else EmployeeRecord.objects.filter(is_active=True, published__isnull=False)
+    items, departments = [], set()
+    for obj in query.iterator(chunk_size=100):
+        data = obj.draft if management else obj.published
+        fields = data.get('fields', {})
+        unit = fields.get('department', '')
+        if unit:
+            departments.add(unit)
+        if department and department != unit:
+            continue
+        if q.strip().casefold() not in ' '.join(fields.get(key, '') for key in ('name', 'position', 'department')).casefold():
+            continue
+        item = public_card(obj, data)
+        if management:
+            item['state'] = ('Черновик' if obj.published is None else 'Снят с сайта' if not obj.is_active else
+                             'На сайте · есть правки' if obj.draft_revision != obj.source_revision else 'На сайте')
+        items.append(item)
+    items.sort(key=lambda item: (item['name'].casefold(), item['employeeId']))
+    start = int(offset)
+    return {'items': items[start:start + 50], 'departments': sorted(departments),
+            'next_offset': start + 50 if len(items) > start + 50 else None}
 
 
 class EmployeeDirectory(CmsAPIView):
     def get(self, request):
         roles(request.user)
-        term = request.query_params.get('q', '').strip().casefold()[:200]
-        offset = request.query_params.get('offset', '0')
-        if not offset.isascii() or not offset.isdecimal() or len(offset) > 5:
-            raise CmsError('validation_error', 'Некорректная страница списка специалистов.')
-        remaining = int(offset)
         management = request.query_params.get('management') == 'true'
         if management:
             require_editor(request.user)
-        items = []
-        profiles = Page.objects.filter(
-            parent__slug='specialists', parent__parent__isnull=True,
-        ).select_related('publication').defer('publication__content').order_by('title', 'pk') if management else PagePublication.objects.filter(
-            is_active=True, path__regex=r'^/specialists/[a-z0-9]+(-[a-z0-9]+)*/$',
-        ).order_by('title', 'pk')
-        for profile in profiles.iterator(chunk_size=100):
-            employee = profile_card(profile.content)
-            if employee is None or term not in ' '.join(
-                employee.get(key, '') for key in ('name', 'position', 'department')
-            ).casefold():
-                continue
-            if remaining:
-                remaining -= 1
-                continue
-            publication = getattr(profile, 'publication', None) if management else profile
-            page_id = profile.pk if management else profile.page_id
-            card = {key: employee.get(key, '') for key in ('name', 'position', 'department', 'imageUrl')}
-            card.update(id=f'profile-{page_id}', pageId=page_id,
-                        linkUrl=publication.path if publication and publication.is_active else '')
-            if management:
-                card['state'] = ('Черновик' if publication is None else 'Снят с сайта' if not publication.is_active
-                                 else 'На сайте · есть правки' if profile.draft_revision != publication.source_revision
-                                 else 'На сайте')
-            items.append(card)
-            if len(items) > 50:
-                break
-        return Response({'items': items[:50], 'next_offset': int(offset) + 50 if len(items)>50 else None})
+        return Response(directory(request, management))
+
+
+class PublicEmployeeDirectory(CmsAPIView):
+    authentication_classes = []
+    def get(self, request):
+        return Response(directory(request))
+
+
+class PublicEmployeeReferences(CmsAPIView):
+    authentication_classes = []
+    def get(self, request):
+        raw = request.query_params.get('ids', '')
+        ids = raw.split(',') if raw else []
+        if len(ids) > 1000 or any(not value.isascii() or not value.isdecimal() or len(value) > 10 or int(value) < 1 for value in ids):
+            raise CmsError('validation_error', 'Некорректный список сотрудников.')
+        rows = EmployeeRecord.objects.filter(pk__in=[int(value) for value in ids], is_active=True, published__isnull=False)
+        return Response({'items': [public_card(obj, obj.published) for obj in rows.iterator(chunk_size=100)]})
+
+
+class PublicEmployee(CmsAPIView):
+    authentication_classes = []
+    def get(self, request, pk=None):
+        if pk is None:
+            slug = request.query_params.get('slug', '')
+            obj = EmployeeRecord.objects.filter(source_page__slug=slug, is_active=True, published__isnull=False).first()
+        else:
+            obj = EmployeeRecord.objects.filter(pk=pk, is_active=True, published__isnull=False).first()
+        if obj is None:
+            raise CmsError('employee_not_found', 'Профиль не опубликован или снят с сайта.', 404)
+        return Response({'id': obj.pk, 'name': obj.published.get('fields', {}).get('name', ''),
+                         'content': profile_document(obj.published), 'path': '/employee/?id=' + str(obj.pk)})
+
+
+def validate_fields(fields):
+    if not isinstance(fields, dict) or set(fields) - FIELDS or not isinstance(fields.get('name'), str) or not fields['name'].strip():
+        raise CmsError('validation_error', 'Заполните имя сотрудника и проверьте поля.')
+    try:
+        validate_section_fields('employees', {'displayMode': 'profile', 'items': [fields]})
+    except (ValueError, TypeError):
+        raise CmsError('validation_error', 'Некорректные сведения о сотруднике.')
+    return {key: value.strip() for key, value in fields.items()}
+
+
+@transaction.atomic
+def mutate(user, payload, action, pk=None):
+    require_editor(user)
+    if not isinstance(payload, dict):
+        raise CmsError('validation_error', 'Ожидается JSON-объект.')
+    required = {'operation_id'} | ({'client_id', 'fields'} if action == 'create' else
+               {'expected_revision', 'fields'} if action == 'save' else
+               {'expected_revision', 'expected_publication_version'} if action == 'publish' else {'expected_publication_version'})
+    if set(payload) != required:
+        raise CmsError('validation_error', 'Некорректные параметры операции.')
+    operation = uuid_value(payload['operation_id'], 'operation_id')
+    lock_site(user)
+    resource = '/api/cms/employees/' + (str(pk) + '/' if pk else '') + action
+    key = dict(user=user, method='POST', resource=resource, operation_id=operation)
+    digest = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    prior = CmsOperation.objects.filter(**key).first()
+    if prior:
+        if prior.payload_hash != digest:
+            raise CmsError('operation_payload_mismatch', 'Идентификатор операции уже использован.', 409)
+        return prior.result
+    if action == 'create':
+        client = uuid_value(payload['client_id'], 'client_id')
+        if EmployeeRecord.objects.filter(client_id=client).exists():
+            raise CmsError('employee_exists', 'Запись уже создана. Обновите список.', 409)
+        obj = EmployeeRecord.objects.create(client_id=client, draft={'fields': validate_fields(payload['fields']), 'extraBlocks': []})
+    else:
+        obj = get_employee(pk, lock=True)
+        if 'expected_revision' in payload and (type(payload['expected_revision']) is not int or payload['expected_revision'] != obj.draft_revision):
+            raise CmsError('revision_conflict', 'Запись изменена. Откройте её заново.', 409)
+        if 'expected_publication_version' in payload and (type(payload['expected_publication_version']) is not int or payload['expected_publication_version'] != obj.publication_version):
+            raise CmsError('publication_version_conflict', 'Публикация изменена. Откройте запись заново.', 409)
+        if action == 'save':
+            fields = validate_fields(payload['fields'])
+            if fields != obj.draft.get('fields', {}):
+                obj.draft = {**obj.draft, 'fields': fields}
+                obj.draft_revision += 1
+        elif action == 'publish':
+            validate_fields(obj.draft.get('fields', {}))
+            obj.published = copy.deepcopy(obj.draft)
+            obj.source_revision = obj.draft_revision
+            obj.publication_version += 1
+            obj.is_active = True
+        else:
+            obj.is_active = False
+            obj.publication_version += 1
+        obj.save()
+    result = represent(obj)
+    now = timezone.now()
+    CmsOperation.objects.create(**key, payload_hash=digest, status='completed', result=result,
+                               response_status=200, completed_at=now, expires_at=now + timedelta(days=7))
+    return result
+
+
+class EmployeeRecords(CmsAPIView):
+    def post(self, request):
+        require_editor(request.user)
+        return Response(mutate(request.user, request.data, 'create'), status=201)
+
+
+class EmployeeDetail(CmsAPIView):
+    def get(self, request, pk):
+        require_editor(request.user)
+        return Response(represent(get_employee(pk)))
+    def patch(self, request, pk):
+        require_editor(request.user)
+        return Response(mutate(request.user, request.data, 'save', pk))
+
+
+class EmployeePublish(CmsAPIView):
+    action = 'publish'
+    def post(self, request, pk):
+        require_editor(request.user)
+        return Response(mutate(request.user, request.data, self.action, pk))
+
+
+class EmployeeUnpublish(EmployeePublish):
+    action = 'unpublish'

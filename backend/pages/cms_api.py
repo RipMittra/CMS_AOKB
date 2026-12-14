@@ -165,7 +165,7 @@ class PublicResolve(CmsAPIView):
 
 class PublicLegacyPages(PublicResolve):
     def get(self, request, slug=None):
-        snapshots = PagePublication.objects.filter(is_active=True).order_by('pk')
+        snapshots = PagePublication.objects.filter(is_active=True, page__employee_record__isnull=True).order_by('pk')
         if slug is not None:
             snapshots = [p for p in snapshots if p.path.rstrip('/').split('/')[-1] == slug]
             if not snapshots:

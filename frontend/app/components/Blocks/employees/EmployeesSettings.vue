@@ -5,6 +5,7 @@ import { employeeUrl } from '../../../shared/blocks/employees.js'
 import CollectionEditor from '../../builder/settings/CollectionEditor.vue'
 import EmployeeDirectoryPicker from '../../cms/directories/employees/EmployeeDirectoryPicker.vue'
 import { useSettingsCollection } from '../../../composables/useSettingsCollection.js'
+import { apiRequest } from '../../../api/index.js'
 const props = defineProps({ settings: { type: Object, required: true } })
 const emit = defineEmits(['update-setting'])
 const settings = computed(() => props.settings)
@@ -34,11 +35,34 @@ const employees = useSettingsCollection(
   }),
 )
 const updateEmployeeItem = employees.update
+const linked = item => /^profile-[1-9][0-9]{0,9}$/.test(item.id || '')
+const linkError = ref('')
+async function detach(index, item) {
+  linkError.value = ''
+  try {
+    const data = await apiRequest('/public/employees/resolve/?ids=' + item.id.slice(8))
+    const current = data.items[0]
+    if (!current) throw new Error('Профиль снят с сайта. Удалите карточку или выберите другого сотрудника.')
+    updateSetting('items', employeeItems.value.map((row, i) => i === index ? { ...current, id: createEmployeeId() } : row))
+  } catch (error) { linkError.value = error.message }
+}
+function connect(index, employee) {
+  updateSetting('items', employeeItems.value.map((row, i) => i === index ? employee : row))
+}
 </script>
 
 <template>
 <div class="employee-settings">
-<p class="settings-description">Карточки можно заполнить без страницы специалиста. Ссылку на профиль добавьте позже; до этого «Подробнее» не отображается.</p>
+<p class="settings-description">Выбранные профили показывают актуальные опубликованные сведения. Ручные карточки сохраняют собственный текст. Состав и порядок подборки меняются после публикации этой страницы.</p>
+<label>Содержимое блока
+  <select :value="settings.displayMode || 'cards'" @change="updateSetting('displayMode', $event.target.value)">
+    <option value="cards">Подборка сотрудников</option>
+    <option value="directory">Все опубликованные сотрудники с поиском</option>
+    <option value="selected">Общая страница выбранного сотрудника</option>
+    <option v-if="settings.displayMode === 'profile'" value="profile">Полный профиль сотрудника</option>
+  </select>
+</label>
+<p v-if="linkError" role="alert">{{ linkError }}</p>
         <label for="employees-title">Заголовок раздела</label>
         <input
           id="employees-title"
@@ -57,6 +81,8 @@ const updateEmployeeItem = employees.update
           @input="updateSetting('description', $event.target.value)"
         />
 
+        <p v-if="settings.displayMode === 'profile'">Полные сведения, биографию и источник изменяйте через «Сотрудники» → «Редактировать профиль». Этот блок использует ту же общую запись.</p>
+        <template v-if="settings.displayMode !== 'directory' && settings.displayMode !== 'profile' && settings.displayMode !== 'selected'">
         <EmployeeDirectoryPicker :items="employeeItems"
           @select="employee => updateSetting('items', [...employeeItems, employee])" />
         <CollectionEditor title="Карточки сотрудников" :items="employeeItems"
@@ -64,6 +90,12 @@ const updateEmployeeItem = employees.update
           add-label="Добавить сотрудника" remove-label="Удалить сотрудника"
           @add="employees.add" @move="employees.move" @remove="employees.remove">
           <template #default="{ item, index }">
+            <template v-if="linked(item)">
+              <p>{{ item.name }} — связан с общим профилем. Сведения изменяются в разделе «Сотрудники» и обновляются после публикации профиля.</p>
+              <button type="button" @click="detach(index, item)">Сделать независимую ручную копию</button>
+            </template>
+            <template v-else>
+            <EmployeeDirectoryPicker v-if="settings.displayMode !== 'profile'" :items="employeeItems" @select="employee => connect(index, employee)" />
             <label :for="`employee-name-${index}`">ФИО</label>
             <input
               :id="`employee-name-${index}`"
@@ -100,6 +132,10 @@ const updateEmployeeItem = employees.update
               @input="updateEmployeeItem(index, 'experience', $event.target.value)"
             />
 
+            <label :for="`employee-phone-${index}`">Телефон</label>
+            <input :id="`employee-phone-${index}`" type="tel" :value="item.phone ?? ''" placeholder="+7 (4162) …" @input="updateEmployeeItem(index, 'phone', $event.target.value)" />
+            <label :for="`employee-phone-label-${index}`">Назначение телефона</label>
+            <input :id="`employee-phone-label-${index}`" :value="item.phoneLabel ?? ''" placeholder="Например, приёмная" @input="updateEmployeeItem(index, 'phoneLabel', $event.target.value)" />
             <label :for="`employee-description-${index}`">Описание</label>
             <textarea
               :id="`employee-description-${index}`"
@@ -126,8 +162,10 @@ const updateEmployeeItem = employees.update
             />
 
             <LinkPicker label="Страница специалиста (можно добавить позже)" :model-value="item.linkUrl ?? ''" @update:model-value="updateEmployeeItem(index,'linkUrl',$event)" />
+            </template>
           </template>
         </CollectionEditor>
+        </template>
       </div>
 </template>
 

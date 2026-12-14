@@ -2,91 +2,62 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import { employeeUrl } from '../../../../shared/blocks/employees.js'
+import PageRenderer from '../../../rendering/PageRenderer.vue'
+import { toEditorBlocks } from '../../../../shared/pageDocument.js'
+import RichTextEditor from '../../../ui/RichTextEditor.vue'
 
 const props = defineProps({ pageId: Number })
 const emit = defineEmits(['close', 'saved'])
 const profile = ref(null)
-const form = ref({ name: '', position: '', department: '', imageUrl: '', description: '' })
+const form = ref({ name: '', position: '', department: '', imageUrl: '', description: '', biographyHtml: '', sourceUrl: '', experience: '' })
 const baseline = ref(JSON.stringify(form.value))
 const busy = ref(false)
 const error = ref('')
 const notice = ref('')
 const pending = ref(null)
+const preview = ref(false)
 const newProfileId = crypto.randomUUID()
 const dirty = computed(() => JSON.stringify(form.value) !== baseline.value)
 const hasUnsaved = computed(() => dirty.value || Boolean(pending.value) || busy.value)
 defineExpose({ hasUnsaved: () => hasUnsaved.value })
 
-function cardBlock(document) {
-  return document.blocks.find(block => block.type === 'employees' && !block.hidden
-    && block.data?.items?.length === 1 && block.data.items[0].name?.trim())
-}
-
 function applyProfile(data) {
-  const card = cardBlock(data.draft.content)?.data.items[0]
-  if (!card || !/^\/specialists\/[^/]+\/$/.test(data.draft.draft_path)) {
-    throw new Error('В этой странице не найден профиль сотрудника.')
-  }
   profile.value = data
-  for (const key of Object.keys(form.value)) form.value[key] = card[key] || ''
+  for (const key of Object.keys(form.value)) form.value[key] = data.fields[key] || ''
   baseline.value = JSON.stringify(form.value)
 }
 
-const createParent = {
-  operation_id: crypto.randomUUID(), client_id: crypto.randomUUID(),
-  title: 'Специалисты', slug: 'specialists',
-}
-async function specialistsParent() {
-  const parents = await apiRequest('/cms/allowed-parents/')
-  const existing = parents.find(row => row.path === '/specialists/')
-  if (existing) return existing.id
-  const result = await apiRequest('/cms/pages/', { method: 'POST', body: JSON.stringify(createParent) })
-  return result.id
-}
-
 async function makeSaveRequest() {
-  const name = form.value.name.trim()
-  if (!name) throw new Error('Введите имя сотрудника.')
+  if (!form.value.name.trim()) throw new Error('Введите имя сотрудника.')
   if (form.value.imageUrl.trim() && !employeeUrl(form.value.imageUrl)) throw new Error('Проверьте ссылку на фотографию.')
-  const content = profile.value ? JSON.parse(JSON.stringify(profile.value.draft.content)) : { schemaVersion: 2, blocks: [] }
+  if (form.value.sourceUrl.trim() && !employeeUrl(form.value.sourceUrl)) throw new Error('Проверьте ссылку на источник.')
   const fields = Object.fromEntries(Object.entries(form.value).map(([key, value]) => [key, value.trim()]))
-  if (profile.value) {
-    const block = cardBlock(content)
-    block.data.items[0] = { ...block.data.items[0], ...fields }
-    const heading = content.blocks.find(row => row.id === 'employee-profile-title' && row.type === 'heading')
-    if (heading) heading.data.text = name
-    return {
-      endpoint: '/cms/pages/' + profile.value.id + '/', method: 'PATCH',
-      body: { operation_id: crypto.randomUUID(), expected_revision: profile.value.draft_revision, changes: { title: name, content } },
-    }
-  }
-  content.blocks = [
-    { id: 'employee-profile-title', type: 'heading', data: { text: name, level: 'h1' }, style: {}, responsive: {} },
-    { id: 'employee-profile-card', type: 'employees', data: { items: [{ id: newProfileId, ...fields }] }, style: {}, responsive: {} },
-  ]
-  return {
-    endpoint: '/cms/pages/', method: 'POST',
-    body: { operation_id: crypto.randomUUID(), client_id: newProfileId, title: name,
-      slug: 'profile-' + newProfileId, parent: await specialistsParent(), content },
+  return profile.value ? {
+    endpoint: '/cms/employees/' + profile.value.id + '/', method: 'PATCH',
+    body: { operation_id: crypto.randomUUID(), expected_revision: profile.value.draft_revision, fields },
+  } : {
+    endpoint: '/cms/employees/', method: 'POST',
+    body: { operation_id: crypto.randomUUID(), client_id: newProfileId, fields },
   }
 }
 
 async function run(action) {
   if (busy.value) return
+  if (action === 'unpublish' && !pending.value && !window.confirm('Снять профиль с сайта? Он исчезнет из общего списка и связанных карточек услуг и подразделений. Черновик и ручные карточки сохранятся.')) return
   busy.value = true
   error.value = ''
   notice.value = ''
   try {
     if (!pending.value) pending.value = action === 'save' ? await makeSaveRequest() : {
-      endpoint: '/cms/pages/' + profile.value.id + '/publish/', method: 'POST',
-      body: { operation_id: crypto.randomUUID(), expected_revision: profile.value.draft_revision,
+      endpoint: '/cms/employees/' + profile.value.id + '/' + (action === 'unpublish' ? 'unpublish' : 'publish') + '/', method: 'POST',
+      body: { operation_id: crypto.randomUUID(), ...(action === 'unpublish' ? {} : { expected_revision: profile.value.draft_revision }),
         expected_publication_version: profile.value.publication.version },
     }
     const { endpoint, method, body } = pending.value
     const result = await apiRequest(endpoint, { method, body: JSON.stringify(body) })
     pending.value = null
     applyProfile(result)
-    notice.value = action === 'publish' ? 'Профиль опубликован. Его можно выбрать в услуге или на странице.' : 'Черновик сохранён.'
+    notice.value = action === 'unpublish' ? 'Профиль снят с сайта и из связанных карточек. Черновик сохранён.' : action === 'publish' ? 'Профиль опубликован. Его сведения обновлены в общем списке и связанных карточках услуг и подразделений.' : 'Черновик сохранён. Публичный профиль и связанные карточки не изменились.'
     emit('saved')
   } catch (failure) {
     error.value = failure.message
@@ -109,7 +80,7 @@ onMounted(async () => {
   window.addEventListener('beforeunload', warnBeforeUnload)
   if (!props.pageId) return
   busy.value = true
-  try { applyProfile(await apiRequest('/cms/pages/' + props.pageId + '/')) }
+  try { applyProfile(await apiRequest('/cms/employees/' + props.pageId + '/')) }
   catch (failure) { error.value = failure.message }
   finally { busy.value = false }
 })
@@ -127,16 +98,23 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
         <label>Должность<input v-model="form.position" maxlength="500" /></label>
         <label>Отделение<input v-model="form.department" maxlength="500" /></label>
         <label>Ссылка на фотографию<input v-model="form.imageUrl" maxlength="2048" /></label>
+        <label>Стаж<input v-model="form.experience" maxlength="100" /></label>
         <label>О специалисте<textarea v-model="form.description" maxlength="10000" rows="4" /></label>
+        <div><p>Образование, аккредитация и квалификация</p><RichTextEditor v-model="form.biographyHtml" placeholder="Добавьте подтверждённые сведения о специалисте" /></div>
+        <label>Источник сведений<input v-model="form.sourceUrl" maxlength="2048" /></label>
         <button type="submit" :disabled="!dirty">Сохранить черновик</button>
       </fieldset>
     </form>
-    <button v-if="pending" type="button" :disabled="busy" @click="run(pending.endpoint.endsWith('/publish/') ? 'publish' : 'save')">Повторить запрос</button>
+    <button v-if="pending" type="button" :disabled="busy" @click="run(pending.endpoint.endsWith('/unpublish/') ? 'unpublish' : pending.endpoint.endsWith('/publish/') ? 'publish' : 'save')">Повторить запрос</button>
     <template v-if="profile">
+      <p>Публикация обновит полный профиль, общий список и все связанные карточки. Состав и порядок сотрудников в услугах и подразделениях меняются при отдельной публикации этих материалов. Дополнительные блоки страницы сохраняются.</p>
+      <button type="button" :disabled="hasUnsaved" @click="preview = !preview">{{ preview ? 'Закрыть предпросмотр' : 'Посмотреть сохранённый профиль' }}</button>
+      <div v-if="preview" class="profile-preview"><PageRenderer :blocks="toEditorBlocks(profile.draft.content)" /></div>
       <button type="button" :disabled="hasUnsaved || !profile.status.has_unpublished_changes && profile.publication.is_active" @click="run('publish')">
         {{ profile.publication.is_active ? 'Обновить на сайте' : 'Опубликовать профиль' }}
       </button>
       <a v-if="profile.publication.is_active" :href="profile.publication.path" target="_blank" rel="noopener">Открыть на сайте</a>
+      <button v-if="profile.publication.is_active" type="button" :disabled="hasUnsaved" @click="run('unpublish')">Снять с сайта</button>
     </template>
     <button type="button" :disabled="busy || Boolean(pending)" @click="close">К списку сотрудников</button>
   </section>

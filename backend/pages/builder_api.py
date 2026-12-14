@@ -20,14 +20,14 @@ class DemoOnly(permissions.BasePermission):
 
 
 class BuilderPageList(generics.ListCreateAPIView):
-    queryset = Page.objects.all()
+    queryset = Page.objects.filter(employee_record__isnull=True)
     serializer_class = PageSerializer
     authentication_classes = []
     permission_classes = [DemoOnly]
 
 
 class BuilderPageDetail(generics.RetrieveUpdateAPIView):
-    queryset = Page.objects.all()
+    queryset = Page.objects.filter(employee_record__isnull=True)
     serializer_class = PageSerializer
     authentication_classes = []
     permission_classes = [DemoOnly]

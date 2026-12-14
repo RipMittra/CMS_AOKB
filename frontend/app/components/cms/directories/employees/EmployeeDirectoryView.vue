@@ -62,8 +62,9 @@ onMounted(() => load())
         <p v-if="employee.state">{{ employee.state }}</p>
         <p v-if="employee.position || employee.department">{{ [employee.position, employee.department].filter(Boolean).join(' · ') }}</p>
         <div class="employee-directory-actions">
+          <a v-if="canEdit" :href="'/employee-preview?id=' + employee.employeeId" target="_blank" rel="noopener">Предпросмотр профиля</a>
           <a v-if="employee.linkUrl" :href="employee.linkUrl" target="_blank" rel="noopener">Открыть на сайте</a>
-          <button v-if="canEdit" type="button" @click="edit(employee.pageId)">Редактировать профиль</button>
+          <button v-if="canEdit" type="button" @click="edit(employee.employeeId)">Редактировать профиль</button>
         </div>
       </li>
     </ul>

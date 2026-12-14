@@ -3,6 +3,7 @@ import PageRenderer from './PageRenderer.vue'
 import { hasNews, withNews } from '../../shared/newsBlocks.js'
 import { toEditorBlocks } from '../../shared/pageDocument.js'
 const route = useRoute()
+const employeeBack = computed(() => ({path:'/specialists/',query:Object.fromEntries(['q','department','offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
 const serviceBack = computed(() => ({path:'/services/',query:Object.fromEntries(['service_q','service_category','service_location','service_offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
 const path = computed(() => route.path)
 const {data:publication,error} = await useFetch('/_cms-public/page',{
@@ -11,6 +12,9 @@ const {data:publication,error} = await useFetch('/_cms-public/page',{
 if (error.value) throw createError({statusCode:error.value.statusCode || 503,
   statusMessage:error.value.statusCode===404 ? 'Страница не найдена' : 'Страница временно недоступна'})
 const pageBlocks = computed(() => toEditorBlocks(publication.value.content))
+if (/^\/employee\/?$/.test(route.path) && !publication.value.content.blocks.some(block => block.type === 'employees' && block.data?.displayMode === 'selected')) {
+  throw createError({statusCode:503,statusMessage:'Общая страница сотрудника ожидает публикации обновлённого шаблона'})
+}
 const { data: news } = hasNews(pageBlocks.value)
   ? await useFetch('/api/public/news/', { key: 'public-news-directory', retry: 0 })
   : { data: ref(null) }
@@ -22,8 +26,9 @@ useSeoMeta({title:()=>publication.value?.seo_title || publication.value?.title,
 useHead(()=>({link:[{rel:'canonical',href:publication.value?.path || route.path}]}))
 </script>
 <template>
-  <article v-if="publication" class="published-page" :data-publication-version="publication.publication_version">
+  <article v-if="publication" class="published-page" :class="{ 'employee-profile-page': /^\/specialists\/[^/]+\/?$/.test(route.path) }" :data-publication-version="publication.publication_version">
     <NuxtLink v-if="/^\/services\/[^/]+\/?$/.test(route.path)" :to="serviceBack" class="service-back">К списку услуг</NuxtLink>
+    <NuxtLink v-if="/^\/specialists\/[^/]+\/?$/.test(route.path)" :to="employeeBack" class="service-back">Все специалисты</NuxtLink>
     <PageRenderer :blocks="blocks" />
   </article>
 </template>

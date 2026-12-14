@@ -14,6 +14,28 @@ function setup(api,initial=[page()],flush=async()=>true) {
 }
 const tick = () => new Promise(resolve => setImmediate(resolve))
 
+test('new server revision warns about retained local edits without replacing them',async()=>{
+  const local={...page(),backendId:1,backendStore:'cms-v1',draftRevision:1}
+  local.cmsBaseline=cmsFingerprint(local)
+  local.title='Local edits'
+  const remote=response({title:'Server version',slug:'draft',parent:null,seo_title:'',seo_description:'',content:{schemaVersion:2,blocks:[]}},2)
+  const state=setup({getPages:async()=>[remote]},[local])
+  assert.equal(await state.loadPagesFromBackend(),true)
+  assert.equal(state.pages.value[0].title,'Local edits')
+  assert.equal(state.pages.value[0].draftRevision,1)
+  assert.equal(state.pages.value[0].cmsConflict,true)
+})
+
+test('server deletion removes only clean cached CMS pages, retaining local recovery data',async()=>{
+  const clean={...page(),id:'clean',backendStore:'cms-v1',backendId:10}
+  clean.cmsBaseline=cmsFingerprint(clean)
+  const edited={...clean,id:'edited',backendId:11,title:'Unsaved local text'}
+  const local={...page(),id:'never-saved'}
+  const state=setup({getPages:async()=>[]},[clean,edited,local])
+  assert.equal(await state.loadPagesFromBackend(),true)
+  assert.deepEqual(state.pages.value.map(p=>p.id),['edited','never-saved'])
+})
+
 test('JSONB object key order does not make a clean document dirty',()=>{
   const a={...page(),blocks:[{id:'text',type:'text',name:'Text',settings:{title:'A',description:'B'}}]}
   const b={...page(),blocks:[{id:'text',type:'text',name:'Text',settings:{description:'B',title:'A'}}]}

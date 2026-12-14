@@ -24,7 +24,7 @@ export function createCmsBackend({ pages, currentPageId, flushLocal }, api = pag
   const saveStates = ref({}), loadError = ref('')
   const inFlight = new Map()
   const find = id => pages.value.find(p => p.id === id)
-  const state = (id,status,error='') => { saveStates.value[id] = {status,error} }
+  const state = (id,status,error='',operation='') => { saveStates.value[id] = {status,error,operation} }
   const durable = async () => { if (await flushLocal() !== true) throw new Error('Не удалось записать запрос локально. Серверный запрос не отправлен.') }
   function run(id, fn) {
     if (inFlight.has(id)) return inFlight.get(id)
@@ -40,11 +40,20 @@ export function createCmsBackend({ pages, currentPageId, flushLocal }, api = pag
       const remaining = [...remote]
       pages.value = pages.value.map(local => {
         const i = remaining.findIndex(r => (local.backendStore === 'cms-v1' && local.backendId === r.backendId) || (local.clientId && local.clientId === r.clientId))
-        if (i<0) return local
+        if (i<0) {
+          // Remove clean cached copies of server-deleted pages. Preserve local
+          // edits and pending operations for explicit recovery/export.
+          if (local.backendStore === 'cms-v1' && !local.cmsPending && local.cmsBaseline && cmsFingerprint(local) === local.cmsBaseline) return null
+          return local
+        }
         const server = remaining.splice(i,1)[0]
-        if (local.cmsPending || cmsFingerprint(local) !== local.cmsBaseline) return {...local,draftPath:server.draftPath}
+        if (local.cmsPending) return {...local,draftPath:server.draftPath}
+        if (cmsFingerprint(local) !== local.cmsBaseline) return {
+          ...local,draftPath:server.draftPath,
+          ...(server.draftRevision !== local.draftRevision ? {cmsConflict:true} : {}),
+        }
         return {...server,id:local.id}
-      }).concat(remaining)
+      }).filter(Boolean).concat(remaining)
       if (!find(currentPageId.value)) currentPageId.value = pages.value[0]?.id
       loadError.value = ''
       // Explicit recovery of exact stored operations; no speculative rebase of drafts.
@@ -108,12 +117,13 @@ export function createCmsBackend({ pages, currentPageId, flushLocal }, api = pag
       state(id,cmsFingerprint(target) === target.cmsBaseline ? 'saved' : 'pending')
       return result
     } catch (error) {
+      const failedAction = page.cmsPending?.action || action
       if (sent && error.status && error.status < 500 && ![401,403].includes(error.status) && error.code !== 'operation_in_progress') {
         delete page.cmsPending
         await flushLocal()
       }
       if (error.code === 'revision_conflict') page.cmsConflict = true
-      state(id,error.code === 'revision_conflict' ? 'conflict' : sent && (!error.status || error.status >= 500) ? 'verifying' : 'error',error.message)
+      state(id,error.code === 'revision_conflict' ? 'conflict' : sent && (!error.status || error.status >= 500) ? 'verifying' : 'error',error.message,failedAction)
       throw error
     }
   }

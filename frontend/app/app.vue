@@ -16,16 +16,3 @@ const isEditor = computed(() => ['/builder','/builder/','/builder-preview','/bui
   </UApp>
 </template>
 
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.public-site .preview-page > main > [data-render-block]) {
-    scroll-snap-type: y proximity;
-  }
-
-  .public-site > .site-header,
-  .public-site .preview-page > main > [data-render-block],
-  .public-site > .hospital-footer {
-    scroll-snap-align: start;
-  }
-}
-</style>

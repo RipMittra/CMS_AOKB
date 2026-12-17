@@ -1,11 +1,10 @@
 """Explicit publication commands and draft-free public detail."""
 import copy
 import re
-from zoneinfo import ZoneInfo
 from django.db import transaction
 from django.utils import timezone
 from rest_framework.response import Response
-from .models import Service, ServicePublication, PagePublication
+from .models import Service, ServicePublication, PagePublication, ServicePublicationPriceLink
 from .services_api import ServiceBase, payload, replay, complete, represent
 from .service_validation import obj
 from .cms_service import lock_site, uuid_value, CmsError
@@ -45,7 +44,26 @@ class ServicePublish(ServiceBase):
             values=dict(title=service.title,slug=service.slug,summary=service.summary,search_aliases=copy.deepcopy(service.search_aliases),
                 categories=groups,source_revision=service.draft_revision,publication_version=version+1,published_at=timezone.now(),
                 is_active=True,content=review['preview'],price_validity=review['price_validity'],locations=review['locations'])
-            ServicePublication.objects.update_or_create(service=service,defaults=values)
+            # Classified publications get frozen relational links, never copied
+            # from a later draft. Remove generated static prices from v2 content.
+            dynamic=bool(service.service_type)
+            values.update(price_schema_version=2 if dynamic else 1,conditions=service.conditions,
+                          service_type=service.service_type,published_nsi=service.nsi,
+                          published_code=service.nsi.code if service.nsi_id else '',
+                          frozen_variants=copy.deepcopy(represent(service)['draft']['variants']))
+            if dynamic:
+                values['content']=copy.deepcopy(values['content'])
+                values['content']['blocks']=[b for b in values['content']['blocks'] if b['id'] not in values['price_validity']]
+                values['price_validity']={}
+            publication,_=ServicePublication.objects.update_or_create(service=service,defaults=values)
+            publication.relational_price_links.all().delete()
+            if dynamic:
+                ServicePublicationPriceLink.objects.bulk_create([
+                    ServicePublicationPriceLink(publication=publication,position_id=link['position_id'],
+                        frozen_variant_ids=link['variant_ids'],frozen_variant_labels=link['variant_labels'],
+                        slot=link['slot'],order=index)
+                    for index,link in enumerate(review['frozen_price_links'])
+                ])
         elif pub and pub.is_active:
             pub.is_active=False;pub.publication_version+=1;pub.save(update_fields=['is_active','publication_version'])
         result=represent(service);complete(key,digest,result,200)
@@ -65,17 +83,27 @@ def expired_price_blocks(publication, today):
 
 def public_service(slug):
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug):raise CmsError('page_not_found','Услуга не найдена.',404)
-    pub=ServicePublication.objects.filter(slug=slug,is_active=True).first()
+    pub=ServicePublication.objects.filter(slug=slug,is_active=True).select_related('published_nsi').prefetch_related('relational_price_links').first()
     if pub is None or not pub.content.get('blocks'):raise CmsError('page_not_found','Услуга не найдена.',404)
     content=copy.deepcopy(pub.content)
-    today=timezone.localdate(timezone=ZoneInfo('Asia/Yakutsk')).isoformat()
-    expired=expired_price_blocks(pub, today)
-    content['blocks']=[node for node in content['blocks'] if node['id'] not in expired]
-    if expired:content['blocks'].append({'id':'price-needs-review','type':'text','data':{'title':'Стоимость','description':'Стоимость требует уточнения. Обратитесь в контактную службу.'},'style':{},'responsive':{}})
+    from .price_resolver import price_context, price_view, document_url
+    revision,items,today=price_context([pub])
+    prices,missing,live=price_view(pub,revision,items,today)
+    content['blocks']=[node for node in content['blocks'] if node['id'] not in pub.price_validity or node['id'] in live]
+    if pub.price_schema_version==2:
+        for price in prices:
+            content['blocks'].append({'id':price['id'],'type':'text','data':{'title':price['title'],'description':price['description']},'style':{},'responsive':{}})
+        url=document_url(revision)
+        if url and pub.conditions in ('paid','both'):
+            content['blocks'].append({'id':'current-price-document','type':'button','data':{'text':'Утверждённый прейскурант','url':url},'style':{},'responsive':{}})
+    if missing:
+        content['blocks'].append({'id':'price-needs-review','type':'text','data':{'title':'Стоимость','description':'Стоимость требует уточнения. Обратитесь в контактную службу.'},'style':{},'responsive':{}})
     # Contact removal does not rewrite the snapshot, but obsolete links are not served.
     from .contact_link_helpers import contact_fragment
     contacts=visible_contacts(PagePublication.objects.filter(path='/contacts/',is_active=True).first())
     targets={'/contacts/#'+contact_fragment(row['reference']['block_id'],row['reference']['entry_id']) for row in contacts}
     content['blocks']=[node for node in content['blocks'] if not (node['type']=='button' and node['data'].get('url','').startswith('/contacts/#') and node['data']['url'] not in targets)]
+    if not ServicePublication.objects.filter(pk=pub.pk,is_active=True,publication_version=pub.publication_version).exists():
+        raise CmsError('publication_changed','Публикация изменена. Повторите запрос.',503)
     return dict(id=str(pub.service_id),title=pub.title,path='/services/'+pub.slug+'/',content=content,seo_title=pub.title,
                 seo_description=pub.summary,publication_version=pub.publication_version,published_at=pub.published_at.isoformat())

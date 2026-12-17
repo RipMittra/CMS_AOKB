@@ -1,10 +1,19 @@
 import uuid
+from django.conf import settings
 from django.db import models
+from nsi.storage import private_source_storage
 from django.core.validators import RegexValidator
 
 
 def empty_document():
     return {'schemaVersion': 2, 'blocks': []}
+
+
+class PricePosition(models.Model):
+    """Stable identity of a tariff across revisions; does not contain a price."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')
 
 
 class PriceListRevision(models.Model):
@@ -14,16 +23,26 @@ class PriceListRevision(models.Model):
     valid_from = models.DateField(null=True, blank=True)
     valid_until = models.DateField(null=True, blank=True)
     confirmed_at = models.DateTimeField(null=True, blank=True)
+    draft_revision = models.PositiveBigIntegerField(default=1, editable=False)
+    document = models.ForeignKey('pages.MediaAsset', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    document_sha256 = models.CharField(max_length=64, blank=True)
+    confirmed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at', 'id']
-        constraints = [models.CheckConstraint(condition=models.Q(valid_until__isnull=True) | models.Q(valid_until__gte=models.F('valid_from')), name='price_revision_dates')]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(valid_until__isnull=True) | models.Q(valid_until__gte=models.F('valid_from')), name='price_revision_dates'),
+            models.CheckConstraint(condition=models.Q(draft_revision__gte=1), name='price_draft_revision_positive'),
+        ]
 
 
 class PriceItem(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     revision = models.ForeignKey(PriceListRevision, on_delete=models.PROTECT, related_name='items')
+    position = models.ForeignKey('pages.PricePosition', null=True, blank=True, on_delete=models.PROTECT, related_name='items')
+    service_type = models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])
+    nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     code = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=500)
     amount = models.DecimalField(max_digits=12, decimal_places=2)
@@ -32,7 +51,13 @@ class PriceItem(models.Model):
 
     class Meta:
         ordering = ['order', 'id']
-        constraints = [models.CheckConstraint(condition=models.Q(amount__gte=0), name='price_amount_nonnegative')]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(amount__gte=0), name='price_amount_nonnegative'),
+            models.UniqueConstraint(fields=['revision', 'position'], name='price_revision_position_unique'),
+            models.CheckConstraint(condition=(models.Q(service_type__isnull=True, nsi__isnull=True)
+                | models.Q(service_type__isnull=False, service_type='medical', nsi__isnull=False)
+                | models.Q(service_type__isnull=False, service_type='nonmedical', nsi__isnull=True)), name='price_type_nsi_consistent'),
+        ]
 
 
 class MediaAsset(models.Model):
@@ -308,6 +333,8 @@ class Service(models.Model):
     title = models.CharField(max_length=300)
     slug = models.SlugField(max_length=200, unique=True, validators=[RegexValidator(r'^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use a canonical URL segment.')])
     official_title = models.CharField(max_length=500, blank=True)
+    service_type = models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])
+    nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     summary = models.CharField(max_length=1000, blank=True)
     instructions = models.JSONField(default=list, blank=True)
     price_links = models.JSONField(default=list, blank=True)
@@ -330,6 +357,9 @@ class Service(models.Model):
             models.CheckConstraint(condition=models.Q(draft_revision__gte=1), name='service_revision_positive'),
             models.CheckConstraint(condition=models.Q(slug__regex=r'^[a-z0-9]+(?:-[a-z0-9]+)*$'), name='service_slug_canonical'),
             models.CheckConstraint(condition=models.Q(conditions__in=['unknown','oms','paid','both']), name='service_conditions_valid'),
+            models.CheckConstraint(condition=(models.Q(service_type__isnull=True, nsi__isnull=True)
+                | models.Q(service_type__isnull=False, service_type='medical', nsi__isnull=False)
+                | models.Q(service_type__isnull=False, service_type='nonmedical', nsi__isnull=True)), name='service_type_nsi_consistent'),
         ]
 
 
@@ -374,6 +404,12 @@ class ServicePublication(models.Model):
     published_at = models.DateTimeField()
     content = models.JSONField(default=empty_document)
     price_validity = models.JSONField(default=dict, blank=True)
+    price_schema_version = models.PositiveSmallIntegerField(default=1)
+    conditions = models.CharField(max_length=10, default='unknown', choices=[(x,x) for x in ('unknown','oms','paid','both')])
+    service_type = models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])
+    published_nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    published_code = models.CharField(max_length=100, blank=True)
+    frozen_variants = models.JSONField(default=list, blank=True)
     locations = models.JSONField(default=list, blank=True)
     is_active = models.BooleanField(default=True)
 
@@ -381,4 +417,146 @@ class ServicePublication(models.Model):
         ordering = ['title', 'service_id']
         constraints = [models.CheckConstraint(condition=models.Q(source_revision__gte=1), name='service_publication_source_positive'),
                        models.CheckConstraint(condition=models.Q(publication_version__gte=1), name='service_publication_version_positive'),
-                       models.CheckConstraint(condition=models.Q(slug__regex=r'^[a-z0-9]+(?:-[a-z0-9]+)*$'), name='service_publication_slug_canonical')]
+                       models.CheckConstraint(condition=models.Q(slug__regex=r'^[a-z0-9]+(?:-[a-z0-9]+)*$'), name='service_publication_slug_canonical'),
+                       models.CheckConstraint(condition=models.Q(price_schema_version__in=[1, 2]), name='service_public_price_schema_valid'),
+                       models.CheckConstraint(condition=models.Q(conditions__in=['unknown','oms','paid','both']), name='service_public_conditions_valid'),
+                       models.CheckConstraint(condition=(models.Q(service_type__isnull=True, published_nsi__isnull=True)
+                           | models.Q(service_type__isnull=False, service_type='medical', published_nsi__isnull=False)
+                           | models.Q(service_type__isnull=False, service_type='nonmedical', published_nsi__isnull=True)), name='service_public_type_nsi_valid'),
+                       models.CheckConstraint(condition=(models.Q(price_schema_version=1) | models.Q(service_type__isnull=False)), name='service_public_v2_classified')]
+
+
+
+class PriceRevisionSupersession(models.Model):
+    previous = models.OneToOneField('pages.PriceListRevision', on_delete=models.PROTECT, related_name='supersession')
+    next = models.OneToOneField('pages.PriceListRevision', on_delete=models.PROTECT, related_name='supersedes')
+    effective_from = models.DateField()
+    source_document = models.ForeignKey('pages.MediaAsset', on_delete=models.PROTECT, related_name='+')
+    source_sha256 = models.CharField(max_length=64)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=~models.Q(previous=models.F('next')), name='price_supersession_not_self'),
+        ]
+
+
+class ServicePriceLink(models.Model):
+    """Draft link. Legacy JSON remains the active source until dual-write is implemented."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    service = models.ForeignKey('pages.Service', on_delete=models.CASCADE, related_name='relational_price_links')
+    position = models.ForeignKey('pages.PricePosition', on_delete=models.PROTECT, related_name='+')
+    variants = models.ManyToManyField('pages.ServiceVariant', blank=True, related_name='+')
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        constraints = [
+            models.UniqueConstraint(fields=['service', 'position'], name='service_price_position_unique'),
+        ]
+
+
+class ServicePublicationPriceLink(models.Model):
+    """Snapshot links never point to mutable draft variants."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    publication = models.ForeignKey('pages.ServicePublication', on_delete=models.CASCADE, related_name='relational_price_links')
+    position = models.ForeignKey('pages.PricePosition', on_delete=models.PROTECT, related_name='+')
+    frozen_variant_ids = models.JSONField(default=list, blank=True)
+    frozen_variant_labels = models.JSONField(default=list, blank=True)
+    slot = models.CharField(max_length=100, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        constraints = [
+            models.UniqueConstraint(fields=['publication', 'position'], name='service_public_position_unique'),
+        ]
+
+
+class PriceImport(models.Model):
+    """Private staging data. No public reader uses this table."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    source_file = models.FileField(storage=private_source_storage, upload_to='prices/%Y/%m/', max_length=500)
+    checksum = models.CharField(max_length=64)
+    source_type = models.CharField(max_length=16, choices=[('excel', 'Excel'), ('csv', 'CSV'), ('pdf', 'PDF'), ('scanned_pdf', 'Скан PDF')])
+    status = models.CharField(max_length=16, default='uploaded', choices=[(x,x) for x in
+        ('uploaded', 'processing', 'parsed', 'matched', 'review', 'verified', 'committed', 'failed', 'cancelled')])
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+    pinned_nsi_version = models.ForeignKey('nsi.NsiDictionaryVersion', on_delete=models.PROTECT, related_name='+')
+    base_revision = models.ForeignKey('pages.PriceListRevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    target_revision = models.OneToOneField('pages.PriceListRevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    import_revision = models.PositiveBigIntegerField(default=1)
+    job_token = models.UUIDField(null=True, blank=True)
+    lease_until = models.DateTimeField(null=True, blank=True)
+    attempts = models.PositiveIntegerField(default=0)
+    progress = models.PositiveSmallIntegerField(default=0)
+    diagnostics = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(import_revision__gte=1), name='price_import_revision_positive'),
+            models.CheckConstraint(condition=models.Q(progress__lte=100), name='price_import_progress_valid'),
+            models.CheckConstraint(condition=models.Q(status__in=['uploaded', 'processing', 'parsed', 'matched', 'review', 'verified', 'committed', 'failed', 'cancelled']), name='price_import_status_valid'),
+            models.CheckConstraint(condition=(~models.Q(status='committed') | models.Q(target_revision__isnull=False)), name='price_import_committed_target'),
+        ]
+
+
+class PriceImportRow(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    price_import = models.ForeignKey('pages.PriceImport', on_delete=models.CASCADE, related_name='rows')
+    ordinal = models.PositiveIntegerField()
+    source_sheet = models.CharField(max_length=255, blank=True)
+    source_row = models.PositiveIntegerField(null=True, blank=True)
+    source_page = models.PositiveIntegerField(null=True, blank=True)
+    source_bbox = models.JSONField(null=True, blank=True)
+    raw_code = models.TextField(blank=True)
+    raw_title = models.TextField(blank=True)
+    raw_amount = models.TextField(blank=True)
+    raw_unit = models.TextField(blank=True)
+    raw_group = models.TextField(blank=True)
+    code = models.CharField(max_length=100, blank=True)
+    title = models.CharField(max_length=500, blank=True)
+    amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    unit = models.CharField(max_length=100, blank=True)
+    service_type = models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])
+    candidate_nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    selected_nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    candidate_position = models.ForeignKey('pages.PricePosition', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    selected_position = models.ForeignKey('pages.PricePosition', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    flags = models.JSONField(default=list, blank=True)
+    status = models.CharField(max_length=16, default='parsed', choices=[(x,x) for x in
+        ('parsed', 'matched', 'review', 'verified', 'excluded', 'imported')])
+    row_revision = models.PositiveBigIntegerField(default=1)
+    verified_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    verified_at = models.DateTimeField(null=True, blank=True)
+    exclusion_reason = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ['ordinal']
+        constraints = [
+            models.UniqueConstraint(fields=['price_import', 'ordinal'], name='price_import_row_ordinal_unique'),
+            models.CheckConstraint(condition=models.Q(row_revision__gte=1), name='price_import_row_revision_positive'),
+            models.CheckConstraint(condition=models.Q(ordinal__gte=1), name='price_import_ordinal_positive'),
+            models.CheckConstraint(condition=models.Q(amount__isnull=True) | models.Q(amount__gte=0), name='price_import_amount_nonnegative'),
+            models.CheckConstraint(condition=models.Q(status__in=['parsed', 'matched', 'review', 'verified', 'excluded', 'imported']), name='price_import_row_status_valid'),
+            models.CheckConstraint(condition=models.Q(service_type__isnull=True) | models.Q(service_type__in=['medical', 'nonmedical']), name='price_import_row_type_valid'),
+            models.CheckConstraint(condition=(~models.Q(status__in=['verified', 'imported']) |
+                (models.Q(verified_by__isnull=False, verified_at__isnull=False, amount__isnull=False, service_type__isnull=False)
+                 & ~models.Q(title='') & ~models.Q(code='')
+                 & (models.Q(service_type='medical', selected_nsi__isnull=False)
+                    | models.Q(service_type='nonmedical', selected_nsi__isnull=True)))), name='price_import_verified_row_valid'),
+            models.CheckConstraint(condition=(~models.Q(status='excluded') | (~models.Q(exclusion_reason='') & models.Q(verified_by__isnull=False, verified_at__isnull=False))), name='price_import_exclusion_audited'),
+        ]
+
+
+class PaidServiceList(models.Model):
+    """Independent frozen publication; imports only replace the draft."""
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    draft = models.JSONField(default=dict)
+    published = models.JSONField(null=True, blank=True)
+    revision = models.PositiveBigIntegerField(default=1)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(id=1), name='paid_service_list_singleton')]

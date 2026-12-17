@@ -1,0 +1,49 @@
+<script setup>
+const props=defineProps({snapshot:{type:Object,default:null},howTo:{type:Boolean,default:true}})
+const q=ref('')
+const {data:publication,error}=props.snapshot ? {data:computed(()=>props.snapshot),error:ref(null)} : await useFetch('/api/public/paid-services/',{key:'published-paid-services',retry:0})
+const {data:contacts}=props.howTo ? await useFetch('/api/public/contact-directory/',{key:'paid-services-public-contact',retry:0}) : {data:ref(null)}
+const contact=computed(()=>contacts.value?.blocks?.[0]?.data?.entries?.find(x=>x.inHeader) ?? contacts.value?.blocks?.[0]?.data?.entries?.[0])
+const term=computed(()=>q.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е'))
+const groups=computed(()=>{
+ const result=new Map()
+ for(const row of publication.value?.items ?? []){
+  if(term.value && ![row.code,row.title,row.group].some(x=>String(x??'').toLocaleLowerCase('ru').replaceAll('ё','е').includes(term.value)))continue
+  if(!result.has(row.group))result.set(row.group,[])
+  result.get(row.group).push(row)
+ }
+ return [...result].map(([title,items])=>({title,items}))
+})
+const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) && Number.isFinite(Number(value)) ? new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'}).format(Number(value)) : 'Требует сверки'
+</script>
+<template>
+ <section class="paid-list">
+  <aside v-if="howTo" class="how-to" aria-label="Как обратиться">
+   <h2>Как обратиться</h2>
+   <p v-if="contact"><strong>{{ contact.name }}</strong><span v-if="contact.phone"> · {{ contact.phone }}</span></p>
+   <NuxtLink to="/contacts/">Контакты и способы связи</NuxtLink>
+   <p>Порядок обращения зависит от вида помощи. Выберите инструкцию для своей ситуации; эти правила не распространяются автоматически на все услуги прейскуранта.</p>
+   <ul>
+    <li><a href="https://www.aokb28.su/hospital-patient/reception-and-treatment/poryadok-napravleniya-patsienta-na-konsultatsiyu-v-okdp-gauz-ao-amurskaya-oblastnaya-klinicheskaya-b/">Обращение во взрослую консультативную поликлинику</a></li>
+    <li><a href="https://www.aokb28.su/hospital-patient/reception-and-treatment/-poryadok-napravleniya-patsienta-na-konsultatsiyu-v-oblastnuyu-konsultativno-diagnosticheskuyu-polik/">Обращение в педиатрическое отделение</a></li>
+    <li><a href="https://www.aokb28.su/hospital-patient/hospitalization/planovaya-gospitalizatsiya-v-statsionar/">Плановая госпитализация в стационар</a></li>
+   </ul>
+  </aside>
+  <p v-if="error" role="status">Прейскурант временно недоступен.</p>
+  <template v-else-if="publication?.available || snapshot">
+   <h2>{{ publication.title || 'Прейскурант платных медицинских услуг' }}</h2>
+   <p v-if="publication.valid_from">Действует с {{ publication.valid_from }}<span v-if="publication.checked_on"> · Последняя сверка: {{ publication.checked_on }}</span></p>
+   <label>Найти по коду или названию<input v-model="q" type="search" maxlength="200" /></label>
+   <p role="status">Найдено: {{ groups.reduce((sum,g)=>sum+g.items.length,0) }}</p>
+   <details v-for="group in groups" :key="group.title" :open="term ? true : undefined">
+    <summary>{{ group.title }} <span>({{ group.items.length }})</span></summary>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Код</th><th scope="col">Наименование</th><th scope="col">Стоимость</th></tr></thead>
+     <tbody><tr v-for="row in group.items" :key="row.id"><td>{{ row.public_code || row.code }}</td><td>{{ row.title }}</td><td>{{ money(row.amount) }}</td></tr></tbody>
+    </table></div>
+   </details>
+  </template>
+ </section>
+</template>
+<style scoped>
+.paid-list{display:grid;gap:1rem;min-width:0}.how-to{padding:1.5rem;background:var(--brand-gray-light,#f4f5f7);border-radius:12px}.how-to ul{display:grid;gap:.6rem;padding-left:1.2rem}a{text-decoration:underline}label{display:grid;gap:.5rem}input{font:inherit;padding:.75rem;max-width:100%;border:1px solid #aebccd;border-radius:6px}details{border:1px solid #dbe5ec;border-radius:8px}summary{cursor:pointer;padding:1rem;font-weight:600;overflow-wrap:anywhere}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:.75rem;border-top:1px solid #dbe5ec;vertical-align:top}td:first-child{white-space:nowrap}td:last-child{white-space:nowrap;text-align:right}td:nth-child(2){min-width:12rem;overflow-wrap:anywhere}
+</style>

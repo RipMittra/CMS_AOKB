@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+from django.conf import settings
 from .models import Service, PagePublication, MedicalDepartment, ServicePublication
 from .services_api import ServiceBase, represent
 from .medical_units_api import require_editor
@@ -30,6 +31,20 @@ def assess(service):
     draft=represent(service)['draft'];checks=[];warnings=[]
     def check(code,ok,message):
         checks.append({'code':code,'ok':bool(ok),'message':message})
+    if settings.CMS_REQUIRE_CLASSIFIED_SERVICES:
+        check('classification',service.service_type in ('medical','nonmedical'),'Укажите тип услуги.')
+    if service.service_type:
+        from nsi.repository import resolve_current
+        from nsi.services.parser import normalize_code
+        from .services_api import same_classification
+        current_nsi=resolve_current(service.nsi) if service.nsi_id else None
+        check('nsi',service.service_type=='nonmedical' or (current_nsi and
+              normalize_code(current_nsi.code)==normalize_code(service.nsi.code)),
+              'Выберите действующее соответствие НСИ.')
+        check('conditions',draft['conditions']!='unknown','Укажите условия оказания услуги.')
+        check('locations',draft['locations'],'Укажите место оказания услуги.')
+        if draft['conditions'] in ('paid','both'):
+            check('prices',draft['price_links'],'Выберите действующую цену из прейскуранта.')
     check('summary',draft['summary'].strip(),'Добавьте краткое описание услуги.')
     check('category',draft['category_ids'],'Выберите хотя бы один раздел каталога.')
     def walk(nodes):
@@ -51,14 +66,22 @@ def assess(service):
             check('department_'+str(index),department and department.published_revision>0,f'Подразделение места {index} должно иметь опубликованную версию.')
     check('path',not PagePublication.objects.filter(path='/services/'+service.slug+'/',is_active=True).exists(),'Адрес услуги занят страницей CMS.')
     check('service_path',not ServicePublication.objects.filter(slug=service.slug).exclude(service=service).exists(),'Адрес закреплён за другой услугой.')
-    from .models import PriceItem
-    from .prices_api import price_current
+    from .price_resolver import resolve_draft_item
     valid_prices=[]
     if draft['price_links']:
         check('price_conditions',draft['conditions'] in ('paid','both'),'Согласуйте выбранные цены с условиями получения услуги.')
     for index,link in enumerate(draft['price_links'],1):
-        item=PriceItem.objects.select_related('revision').filter(pk=link['item_id'],revision_id=link['revision_id']).first()
-        valid=item is not None and price_current(item.revision)
+        item=resolve_draft_item(link)
+        valid=item is not None
+        if valid and service.service_type:
+            from types import SimpleNamespace
+            from .price_resolver import public_item_matches
+            frozen=SimpleNamespace(service_type=service.service_type,published_nsi_id=service.nsi_id,
+                published_nsi=service.nsi,published_code=service.nsi.code if service.nsi_id else '')
+            valid=bool(item.position_id and same_classification(service.nsi,service.service_type,item)
+                       and public_item_matches(frozen,item))
+        if valid and item.revision.document_sha256 and not service.service_type:
+            valid=False
         check('price_'+str(index),valid,f'Проверьте цену {index}: нужна подтверждённая редакция с действующим периодом.')
         if valid:valid_prices.append((link,item))
     if draft['price_links'] and draft['conditions'] in ('paid','both'):
@@ -73,7 +96,7 @@ def assess(service):
     warnings.append('Проверка заполнения не подтверждает медицинскую достоверность инструкций.')
     if draft['variants']:warnings.append('Проверьте различия условий, подготовки и стоимости каждого варианта исследования.')
     # Preview is explicitly private; it is not exposed by the public resolver.
-    blocks=[];price_validity={}
+    blocks=[];price_validity={}; frozen_price_links=[]
     def add(kind,data):blocks.append({'id':'service-preview-'+str(len(blocks)+1),'type':kind,'data':data,'style':{},'responsive':{}})
     add('heading',{'text':draft['title'],'level':'h1'})
     if draft['summary'].strip():add('text',{'title':'Об услуге','description':draft['summary']})
@@ -98,7 +121,12 @@ def assess(service):
         applies=[v['title'] for v in draft['variants'] if v['id'] in link['variant_ids']]
         amount = f'{item.amount:.2f} ₽' + (f' / {item.unit}' if item.unit else '')
         add('text',{'title':item.title,'description':amount+'. '+('Для вариантов: '+', '.join(applies) if applies else 'Для всей услуги')+f'. Прейскурант: {item.revision.title}.'})
-        add('button',{'text':'Источник стоимости','url':item.revision.source_url})
+        from .price_resolver import document_url
+        url=document_url(item.revision) or item.revision.source_url
+        add('button',{'text':'Источник стоимости','url':url})
+        if item.position_id:
+            frozen_price_links.append(dict(position_id=str(item.position_id),variant_ids=link['variant_ids'],
+                variant_labels=applies,slot=blocks[first]['id']))
         for node in blocks[first:]:price_validity[node['id']]={'from':item.revision.valid_from.isoformat(),'until':item.revision.valid_until.isoformat() if item.revision.valid_until else None}
     for instruction in draft['instructions']:
         if not instruction.get('checked_at'):continue
@@ -133,9 +161,9 @@ def assess(service):
             ref=contact['reference'];add('button',{'text':'Контакты для записи: '+contact['label'],'url':'/contacts/#'+contact_fragment(ref['block_id'],ref['entry_id'])})
     document=normalize_document({'schemaVersion':2,'blocks':blocks})
     categories=list(service.categories.order_by('id').values('id','title','order'))
-    digest=hashlib.sha256(json.dumps({'draft':draft,'contacts':contacts,'checks':checks,'preview':document,'price_validity':price_validity,'categories':categories,'locations':locations},sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest()
+    digest=hashlib.sha256(json.dumps({'draft':draft,'contacts':contacts,'checks':checks,'preview':document,'price_validity':price_validity,'frozen_price_links':frozen_price_links,'categories':categories,'locations':locations},sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest()
     return {'service_id':str(service.pk),'draft_revision':service.draft_revision,'checks_passed':all(row['ok'] for row in checks),
-            'checks':checks,'warnings':warnings,'review_fingerprint':digest,'publication_enabled':all(row['ok'] for row in checks),'preview':document,'price_validity':price_validity,'locations':locations}
+            'checks':checks,'warnings':warnings,'review_fingerprint':digest,'publication_enabled':all(row['ok'] for row in checks),'preview':document,'price_validity':price_validity,'locations':locations,'frozen_price_links':frozen_price_links}
 
 class ServiceReadiness(ServiceBase):
     def get(self,request,pk):

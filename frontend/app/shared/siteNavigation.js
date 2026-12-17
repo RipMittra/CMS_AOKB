@@ -48,7 +48,7 @@ export const navigation = [
       { title: 'Наши специалисты', to: 'https://aokb28.su/specialists/' },
     ] },
     { title: 'Документы', links: [
-      { title: 'Документы АОКБ', to: 'https://aokb28.su/documents/dokuments-aokb/' },
+      { title: 'Документы АОКБ', to: 'https://about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents/' },
       { title: 'Политика конфиденциальности', to: 'https://aokb28.su/policy/' },
     ] },
   ] },

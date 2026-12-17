@@ -8,17 +8,45 @@ from .medical_units_api import MedicalCenters, MedicalUnit, MedicalDepartmentDet
 from .medical_units_api import MedicalUnitPublish, MedicalDepartmentPublish
 from .medical_units_api import MedicalPublishedUnit, MedicalPublishedDepartment
 from .medical_units_api import MedicalDirectoryReadiness
-from .services_api import Services, ServiceDetail, ServiceCategories
+from .services_api import Services, ServiceDetail, ServiceCategories, ServicePriceOptions
 from .public_services_api import PublicServices
 from .service_readiness import ServiceReadiness, ServiceLinkOptions
 from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences
 from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, PublicEmployee
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
+from . import price_workspace_api as pw
 from .service_publication import ServicePublish, ServiceUnpublish
 from .news_api import CmsNewsDirectory, PublicNewsDirectory
 from .navigation_api import CmsNavigation, PublicNavigation
 
+from .paid_services import PaidServiceWorkspace, PublicPaidServices
+
+from .paid_service_review import PaidServiceSource, PaidServicePdf, PaidServiceNsi, PaidServiceDecisions
+
 urlpatterns = [
+    path('api/cms/paid-services/rows/<str:pk>/source/', PaidServiceSource.as_view()),
+    path('api/cms/paid-services/rows/<str:pk>/pdf/', PaidServicePdf.as_view()),
+    path('api/cms/paid-services/nsi/', PaidServiceNsi.as_view()),
+    path('api/cms/paid-services/decisions/', PaidServiceDecisions.as_view()),
+    path('api/cms/paid-services/', PaidServiceWorkspace.as_view()),
+    path('api/public/paid-services/', PublicPaidServices.as_view()),
+    path('api/cms/price-workspace/revisions/',pw.Revisions.as_view()),
+    path('api/cms/price-workspace/revisions/<uuid:pk>/',pw.Revision.as_view()),
+    path('api/cms/price-workspace/revisions/<uuid:pk>/items/',pw.Items.as_view()),
+    path('api/cms/price-workspace/revisions/<uuid:pk>/confirm/',pw.Confirm.as_view()),
+    path('api/cms/price-workspace/items/<uuid:pk>/',pw.Item.as_view()),
+    path('api/cms/price-workspace/imports/',pw.Imports.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/rows/',pw.ImportRows.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/source/',pw.ImportSource.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/pages/<int:number>/',pw.ImportPage.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/pages/<int:number>/verify/',pw.VerifyPage.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/rows/add/',pw.AddImportRow.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/retry/',pw.RetryImport.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/verify-batch/',pw.VerifyBatch.as_view()),
+    path('api/cms/price-workspace/import-rows/<uuid:pk>/review/',pw.ReviewRow.as_view()),
+    path('api/cms/price-workspace/import-rows/<uuid:pk>/preview/',pw.ImportRowPreview.as_view()),
+    path('api/cms/price-workspace/imports/<uuid:pk>/commit/',pw.CommitImport.as_view()),
+
     path('api/public/contact-directory/', PublicContactDirectory.as_view()),
     path('api/cms/employees/', EmployeeRecords.as_view(), name='cms-employees'),
     path('api/cms/employees/<int:pk>/', EmployeeDetail.as_view(), name='cms-employee'),
@@ -42,6 +70,7 @@ urlpatterns = [
     path('api/cms/service-link-options/',ServiceLinkOptions.as_view(),name='cms-service-link-options'),
     path('api/cms/employee-directory/', EmployeeDirectory.as_view(), name='cms-employee-directory'),
     path('api/public/services/', PublicServices.as_view(), name='public-services'),
+    path('api/cms/service-price-options/', ServicePriceOptions.as_view()),
     path('api/cms/services/', Services.as_view(), name='cms-services'),
     path('api/cms/services/<uuid:pk>/', ServiceDetail.as_view(), name='cms-service-detail'),
     path('api/cms/service-categories/', ServiceCategories.as_view(), name='cms-service-categories'),

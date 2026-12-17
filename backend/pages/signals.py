@@ -12,15 +12,15 @@ def create_user_groups(sender, **kwargs):
         return
 
     # Создаём группы
-    administrator, _ = Group.objects.get_or_create(
+    administrator, administrator_created = Group.objects.get_or_create(
         name='Administrator'
     )
 
-    editor, _ = Group.objects.get_or_create(
+    editor, editor_created = Group.objects.get_or_create(
         name='Editor'
     )
 
-    author, _ = Group.objects.get_or_create(
+    author, author_created = Group.objects.get_or_create(
         name='Author'
     )
 
@@ -37,7 +37,9 @@ def create_user_groups(sender, **kwargs):
     }
 
     # Администратор получает все стандартные права Page
-    administrator.permissions.set(permissions)
+    # Existing role assignments must survive schema migrations.
+    if administrator_created:
+        administrator.permissions.set(permissions)
 
     # Редактор может просматривать, создавать и изменять страницы
     editor_permissions = [

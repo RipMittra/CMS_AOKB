@@ -6,6 +6,8 @@ import {serviceDraftRequest} from '../../../../shared/serviceDraftRequests.js'
 import RichTextEditor from '../../../ui/RichTextEditor.vue'
 import PageRenderer from '../../../rendering/PageRenderer.vue'
 import ServicePricesEditor from './ServicePricesEditor.vue'
+import NsiServicePicker from '../nsi/NsiServicePicker.vue'
+import ServicePricePicker from './ServicePricePicker.vue'
 import EmployeeDirectoryPicker from '../employees/EmployeeDirectoryPicker.vue'
 import {resolveRichText} from '../../../../utils/sanitize'
 const emit=defineEmits(['close'])
@@ -17,7 +19,51 @@ const pricesBlocked=ref(false),confirmRemoval=ref(false)
 watch([id,group],()=>{confirmRemoval.value=false})
 const newCategory=ref(''),categoryPending=ref(null)
 const links=ref({contacts:[],departments:[]}),linkError=ref(''),readiness=ref(null),showPreview=ref(false)
-const groups=['Основное','Варианты и места','Подготовка','Описание','Условия','Стоимость','Источники','Проверка']
+const groups=['Основное','Оказание услуги','Дополнительно']
+const selectedNsi=ref(null), nsiCurrent=ref(false), creationSource=ref(null), creating=ref(false)
+const typeFilter=ref(''), departmentFilter=ref(''), conditionsFilter=ref(''), showFilters=ref(false)
+const offset=ref(0),nextOffset=ref(null),total=ref(0),listBusy=ref(false)
+const publicationOpen=ref(false), deletePending=ref(null), deleteConfirm=ref(false)
+let searchTimer
+function priceLabel(row){
+ const p=row.price_summary
+ if(p?.status==='oms')return 'ОМС'
+ if(p?.status!=='available')return '—'
+ return p.min===p.max ? p.min+' ₽' : p.min+'–'+p.max+' ₽'
+}
+function selectNsi(row){
+ selectedNsi.value=row;nsiCurrent.value=Boolean(row);form.value.nsi_id=row?.id??null
+ if(row){form.value.service_type='medical';form.value.official_title=row.name.slice(0,500);if(!form.value.title.trim())form.value.title=row.name.slice(0,300)}
+ else form.value.official_title=''
+ if(!id.value && creationSource.value?.type!=='manual')creationSource.value={type:'manual'}
+}
+function changeType(){
+ if(form.value.service_type==='nonmedical'){selectedNsi.value=null;form.value.nsi_id=null;nsiCurrent.value=false;form.value.official_title=''}
+ if(!id.value)creationSource.value={type:'manual'}
+}
+async function startCreate(mode,row=null){
+ await guardedLoad(null)
+ if(!form.value)return
+ creating.value=false;creationSource.value={type:mode}
+ if(mode==='price'){
+  form.value.service_type=row.service_type;form.value.nsi_id=row.nsi?.id??null;selectedNsi.value=row.nsi;nsiCurrent.value=Boolean(row.nsi)
+  form.value.title=row.title.slice(0,300);form.value.official_title=row.nsi?.name?.slice(0,500)||'';form.value.conditions='paid'
+  form.value.price_links=[{id:crypto.randomUUID(),revision_id:row.revision_id,item_id:row.id,variant_ids:[]}]
+  creationSource.value.item_id=row.id
+ }else if(mode==='nsi'){
+  form.value.service_type='medical';form.value.nsi_id=row.id;selectedNsi.value=row;nsiCurrent.value=true
+  form.value.title=row.name.slice(0,300);form.value.official_title=row.name.slice(0,500)
+  creationSource.value.nsi_id=row.id
+ }
+}
+function returnToList(){withDiscard(()=>{deleteConfirm.value=false;form.value=null;blocks.value=[];id.value=null;baseline.value='';newCategory.value='';publicationOpen.value=false;creating.value=false;creationSource.value=null;conflict.value=false;serverCopy.value=null;publication.value=null;selectedNsi.value=null;pricesBlocked.value=false})}
+function focusIssue(code){
+ if(code==='locations'||code.startsWith('contact_')||code.startsWith('department_'))group.value='Оказание услуги'
+ else if(code==='sources'||code.startsWith('instruction_')||code==='heading'||code==='description_blocks')group.value='Дополнительно'
+ else group.value='Основное'
+ publicationOpen.value=false
+}
+
 const statusFilter=ref('')
 const statusLabels={
   draft:'Черновик',
@@ -51,7 +97,7 @@ function removeStaffMember(id){
   else blocks.value=blocks.value.filter(block=>block!==staffBlock.value)
 }
 const dirty=computed(()=>fingerprint.value!==baseline.value||Boolean(newCategory.value.trim()))
-const locked=computed(()=>Boolean(publicationPending.value)||pricesBlocked.value||busy.value||Boolean(pending.value)||Boolean(categoryPending.value))
+const locked=computed(()=>Boolean(deletePending.value)||Boolean(publicationPending.value)||pricesBlocked.value||busy.value||Boolean(pending.value)||Boolean(categoryPending.value))
 const publicationIssues=computed(()=>readiness.value?.checks.filter(row=>!row.ok)||[])
 async function loadLinks(){
   linkError.value='';readiness.value=null;showPreview.value=false
@@ -67,29 +113,38 @@ async function checkReadiness(){
   try{const data=await apiRequest('/cms/services/'+id.value+'/readiness/');if(data.draft_revision!==revision.value){conflict.value=true;error.value='Черновик изменён другим сотрудником. Получите серверную версию для сравнения.'}else readiness.value=data}catch(e){error.value=e.message}finally{busy.value=false}
 }
 async function openPublication(){
-  group.value='Проверка'
+  publicationOpen.value=true
   if(!readiness.value)await checkReadiness()
   if(readiness.value)showPreview.value=true
 }
-function checkLabel(code){if(code==='prices')return 'Действующие цены выбраны';if(code==='price_coverage')return 'Стоимость указана для всех вариантов';if(code.startsWith('price_'))return 'Цена '+code.split('_')[1]+' проверена';if(code==='instructions')return 'Сведения о подготовке добавлены';if(code==='instruction_coverage')return 'Подготовка указана для всех вариантов';if(code.startsWith('instruction_'))return 'Инструкция '+code.split('_')[1]+' проверена';return ({summary:'Краткое описание заполнено',category:'Направление выбрано',conditions:'Условия указаны',referral:'Необходимость направления указана',description:'Описание заполнено',description_blocks:'Состав блоков подходит',heading:'Уровни заголовков подходят',sources:'Есть отметка проверки источника',locations:'Место оказания указано',path:'Адрес свободен в CMS',service_path:'Адрес не занят другой услугой'})[code]||(code.startsWith('contact_')?'Контакт места '+code.split('_')[1]+' актуален':code.startsWith('department_')?'Подразделение места '+code.split('_')[1]+' опубликовано':'Адрес места '+code.split('_')[1]+' указан')}
+function checkLabel(code){if(code==='prices')return 'Действующие цены выбраны';if(code==='price_coverage')return 'Стоимость указана для всех вариантов';if(code.startsWith('price_'))return 'Цена '+code.split('_')[1]+' проверена';if(code==='instructions')return 'Сведения о подготовке добавлены';if(code==='instruction_coverage')return 'Подготовка указана для всех вариантов';if(code.startsWith('instruction_'))return 'Инструкция '+code.split('_')[1]+' проверена';return ({nsi:'Соответствие НСИ проверено',summary:'Краткое описание заполнено',category:'Направление выбрано',conditions:'Условия указаны',referral:'Необходимость направления указана',description:'Описание заполнено',description_blocks:'Состав блоков подходит',heading:'Уровни заголовков подходят',sources:'Есть отметка проверки источника',locations:'Место оказания указано',path:'Адрес свободен в CMS',service_path:'Адрес не занят другой услугой'})[code]||(code.startsWith('contact_')?'Контакт места '+code.split('_')[1]+' актуален':code.startsWith('department_')?'Подразделение места '+code.split('_')[1]+' опубликовано':'Адрес места '+code.split('_')[1]+' указан')}
 function preventPreviewNavigation(event){if(event.target.closest('a'))event.preventDefault()}
-async function loadList(){
+async function loadList(start=offset.value){
   const request=++listRequest
-  const data=await apiRequest('/cms/services/?q='+encodeURIComponent(query.value.trim())+'&limit=100&publication_state='+statusFilter.value)
-  if(request!==listRequest)return
-  list.value=data.items;hasMore.value=data.has_more
+  listBusy.value=true
+  const params=new URLSearchParams({q:query.value.trim(),limit:'50',offset:String(start),publication_state:statusFilter.value,service_type:typeFilter.value,department_id:departmentFilter.value,conditions:conditionsFilter.value})
+  try{
+    const data=await apiRequest('/cms/services/?'+params)
+    if(request!==listRequest)return
+    list.value=data.items;hasMore.value=data.has_more;offset.value=start;total.value=data.total;nextOffset.value=data.next_offset
+  }catch(e){if(request===listRequest)error.value=e.message}
+  finally{if(request===listRequest)listBusy.value=false}
 }
-function hydrate(data){publication.value=data.publication;publicationReviewed.value=false;readiness.value=null;showPreview.value=false;id.value=data.id;revision.value=data.draft_revision;form.value=clone(data.draft);blocks.value=toEditorBlocks(data.draft.content);baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null}
+watch([query,statusFilter,typeFilter,departmentFilter,conditionsFilter],()=>{
+ clearTimeout(searchTimer);listRequest++;listBusy.value=true
+ searchTimer=setTimeout(()=>loadList(0),220)
+})
+function hydrate(data){publication.value=data.publication;publicationReviewed.value=false;readiness.value=null;showPreview.value=false;id.value=data.id;revision.value=data.draft_revision;form.value=clone(data.draft);selectedNsi.value=data.nsi; nsiCurrent.value=data.nsi_current;creationSource.value=null;blocks.value=toEditorBlocks(data.draft.content);baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null}
 async function guardedLoad(target){
   busy.value=true;error.value=''
   try{if(target){hydrate(await apiRequest('/cms/services/'+target+'/'))}else{
-    publication.value=null;publicationReviewed.value=false;id.value=null;revision.value=null;form.value={title:'',official_title:'',summary:'',search_aliases:[],category_ids:[],content:{schemaVersion:2,blocks:[]},conditions:'unknown',referral_required:null,age_note:'',required_documents:'',variants:[],locations:[],instructions:[],price_links:[],sources:[],review_note:''};blocks.value=[];baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null
-  }readiness.value=null;showPreview.value=false;newCategory.value='';group.value='Основное';notice.value=''}catch(e){error.value=e.message}finally{busy.value=false}
+    publication.value=null;publicationReviewed.value=false;id.value=null;revision.value=null;selectedNsi.value=null;nsiCurrent.value=false;creationSource.value=null;form.value={title:'',official_title:'',service_type:'medical',nsi_id:null,summary:'',search_aliases:[],category_ids:[],content:{schemaVersion:2,blocks:[]},conditions:'unknown',referral_required:null,age_note:'',required_documents:'',variants:[],locations:[],instructions:[],price_links:[],sources:[],review_note:''};blocks.value=[];baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null
+  }readiness.value=null;showPreview.value=false;newCategory.value='';group.value='Основное';publicationOpen.value=false;deleteConfirm.value=false;notice.value=''}catch(e){error.value=e.message}finally{busy.value=false}
 }
 function withDiscard(action){if(locked.value)return;if(dirty.value){discardAction.value=action}else action()}
 function discardAndContinue(){const action=discardAction.value;discardAction.value=null;if(action)action()}
 function requestClose(){withDiscard(()=>{form.value=null;blocks.value=[];newCategory.value='';baseline.value='';emit('close')})}
-defineExpose({requestClose,hasUnsaved:()=>dirty.value||Boolean(pending.value)||Boolean(categoryPending.value)||Boolean(publicationPending.value)})
+defineExpose({requestClose,hasUnsaved:()=>dirty.value||Boolean(pending.value)||Boolean(categoryPending.value)||Boolean(publicationPending.value)||Boolean(deletePending.value)})
 async function createCategory(){
   if(busy.value||!form.value)return
   error.value=''
@@ -114,7 +169,7 @@ function addInstruction(){if(form.value.instructions.length<20)form.value.instru
 function addLocation(){if(form.value.locations.length<20)form.value.locations.push({id:crypto.randomUUID(),department_id:null,unit_label:'',address:'',room:'',opening_hours:'',appointment_hours:'',variant_ids:[],contact_ref:null,sources:[]})}
 function addSource(){if(form.value.sources.length<20)form.value.sources.push({url:'',checked_at:null,note:''})}
 async function changePublication(publish){
-  if(busy.value||pricesBlocked.value)return
+  if(busy.value||pricesBlocked.value||deletePending.value)return
   if(!publicationPending.value){
     if(dirty.value||!id.value||locked.value)return
     if(publish&&(!readiness.value?.checks_passed||!publicationReviewed.value||!showPreview.value))return
@@ -128,11 +183,18 @@ async function changePublication(publish){
   finally{busy.value=false}
 }
 async function save(){
-  if(busy.value||!form.value||conflict.value||categoryPending.value)return
+  if(busy.value||deletePending.value||!form.value||conflict.value||categoryPending.value)return
   error.value='';notice.value=''
   if(newCategory.value.trim()){error.value='Сначала создайте направление или очистите его название.';return}
   try{
-    if(!pending.value){const draft=clone(form.value);draft.content=writeDocument(blocks.value);pending.value=serviceDraftRequest(id.value,revision.value,draft)}
+    if(!pending.value){
+      const draft=clone(form.value);draft.content=writeDocument(blocks.value)
+      if(!id.value&&!['medical','nonmedical'].includes(draft.service_type))throw new Error('Выберите тип услуги.')
+      if(draft.service_type==='medical'&&!draft.nsi_id)throw new Error('Выберите запись НСИ.')
+      if(!id.value&&creationSource.value?.type==='price'&&!draft.price_links.some(x=>x.item_id===creationSource.value.item_id))creationSource.value={type:'manual'}
+      pending.value=serviceDraftRequest(id.value,revision.value,draft)
+      if(!id.value)pending.value.body.source=creationSource.value||{type:'manual'}
+    }
     busy.value=true
     const operation=pending.value
     const data=await apiRequest(operation.endpoint,{method:operation.method,body:JSON.stringify(operation.body)})
@@ -144,31 +206,91 @@ async function save(){
     else if(pending.value)error.value='Результат сохранения неизвестен. Повторите тот же запрос кнопкой ниже; поля временно заблокированы.'
   }finally{busy.value=false}
 }
+async function deleteDraft(){
+  if(busy.value||!id.value||publication.value||dirty.value||conflict.value||pending.value||publicationPending.value||categoryPending.value||pricesBlocked.value)return
+  if(!deletePending.value)deletePending.value={endpoint:'/cms/services/'+id.value+'/',body:{operation_id:crypto.randomUUID(),expected_revision:revision.value}}
+  busy.value=true;error.value=''
+  try{
+    await apiRequest(deletePending.value.endpoint,{method:'DELETE',body:JSON.stringify(deletePending.value.body)})
+    deletePending.value=null;deleteConfirm.value=false;form.value=null;blocks.value=[];id.value=null;baseline.value='';publicationOpen.value=false
+    notice.value='Черновик удалён.';await loadList(0)
+  }catch(e){
+    error.value=e.message
+    if(e.status&&e.status<500&&![401,403].includes(e.status)&&e.code!=='operation_in_progress'){deletePending.value=null;if(e.code==='revision_conflict')conflict.value=true}
+    else error.value='Результат удаления неизвестен. Повторите тот же запрос.'
+  }finally{busy.value=false}
+}
 async function getServerCopy(){if(!id.value||busy.value)return;busy.value=true;try{serverCopy.value=await apiRequest('/cms/services/'+id.value+'/')}catch(e){error.value=e.message}finally{busy.value=false}}
-function unload(event){if(dirty.value||pending.value||categoryPending.value){event.preventDefault();event.returnValue=''}}
+function unload(event){if(dirty.value||pending.value||categoryPending.value||publicationPending.value||deletePending.value){event.preventDefault();event.returnValue=''}}
 onMounted(async()=>{window.addEventListener('beforeunload',unload);busy.value=true;try{await loadList();categories.value=(await apiRequest('/cms/service-categories/')).items}catch(e){error.value=e.message}finally{busy.value=false}await loadLinks()})
-onBeforeUnmount(()=>window.removeEventListener('beforeunload',unload))
+onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventListener('beforeunload',unload)})
 </script>
 <template><section class="service-editor" aria-label="Справочник услуг">
-  <header><div><h1>Справочник услуг</h1><p>Здесь редактируются общие записи. Компоновка страницы «Услуги» настраивается отдельно.</p></div><button type="button" :disabled="locked" @click="requestClose">Вернуться к странице</button></header>
+  <header><div><h1>Услуги</h1><p>Управление информацией для пациентов.</p></div><button type="button" :disabled="locked" @click="requestClose">Вернуться к странице</button></header>
   <p v-if="notice" role="status">{{ notice }}</p><p v-if="error" role="alert">{{ error }}</p>
   <div v-if="discardAction" class="confirmation" role="alert"><p>Есть несохранённые изменения. Продолжить без их сохранения?</p><button type="button" @click="discardAndContinue">Продолжить без сохранения</button><button type="button" @click="discardAction=null">Остаться в форме</button></div>
-  <div class="service-editor-layout"><aside>
-    <button type="button" class="primary" :disabled="locked" @click="withDiscard(()=>guardedLoad(null))">Добавить услугу</button>
-    <form @submit.prevent="async()=>{try{await loadList()}catch(e){error=e.message}}"><label>Найти услугу<input v-model="query" type="search" maxlength="200" /></label><button :disabled="locked">Найти</button></form>
-    <label>Статус<select v-model="statusFilter" :disabled="locked" @change="async()=>{try{await loadList()}catch(e){error=e.message}}"><option value="">Все услуги</option><option v-for="(label,status) in statusLabels" :key="status" :value="status">{{ label }}</option></select></label><p v-if="!list.length&&!busy">Услуги по выбранным условиям не найдены.</p><p v-if="hasMore">Показаны первые 100 записей. Уточните поиск.</p>
-    <ul><li v-for="row in list" :key="row.id"><button type="button" :aria-current="id===row.id?'true':undefined" :disabled="locked" @click="withDiscard(()=>guardedLoad(row.id))">{{ row.title }}<small v-if="row.publication_state" class="service-list-status">{{ statusLabels[row.publication_state] }}</small></button></li></ul>
-  </aside><div>
-    <p v-if="!form">Выберите услугу или добавьте новую. Сохранение черновика не публикует её.</p>
-    <template v-else>
-      <h2>{{ form.title || 'Новая услуга' }}</h2><p>{{ statusLabels[currentStatus] }}<template v-if="dirty"> · Есть несохранённые изменения</template></p>
-      <div class="service-actions"><button type="button" class="primary" :disabled="Boolean(publicationPending)||pricesBlocked||busy||categoryPending||conflict||(!dirty&&!pending)" @click="save">{{ busy?'Сохранение…':pending?'Повторить тот же запрос':'Сохранить черновик услуги' }}</button><button v-if="id" type="button" :disabled="locked||dirty||conflict" @click="openPublication">Посмотреть как пациент</button>
+  <div class="service-editor-layout">
+    <section v-if="!form" class="service-list">
+      <div class="list-tools">
+        <button type="button" class="primary" :disabled="locked" @click="creating=!creating">{{ creating?'Отмена':'+ Добавить услугу' }}</button>
+        <input v-model="query" type="search" maxlength="200" placeholder="Поиск по названию или коду" aria-label="Поиск услуг"/>
+        <select v-model="statusFilter" aria-label="Статус"><option value="">Все статусы</option><option v-for="(label,status) in statusLabels" :key="status" :value="status">{{ label }}</option></select>
+        <button type="button" @click="showFilters=!showFilters">Фильтры</button>
       </div>
-      <button v-if="group!=='Основное'" type="button" @click="group='Основное'">К основным сведениям</button><details><summary>Настройки карточки</summary><label>Раздел карточки<select v-model="group"><option v-for="name in groups.filter(name=>name!=='Проверка')" :key="name" :value="name">{{ name === 'Основное' ? 'Основные сведения' : name }}</option></select></label></details>
+      <div v-if="showFilters" class="list-tools">
+        <label>Тип<select v-model="typeFilter"><option value="">Все</option><option value="medical">Медицинские</option><option value="nonmedical">Немедицинские</option><option value="legacy">Требуют классификации</option></select></label>
+        <label>Подразделение<select v-model="departmentFilter"><option value="">Все</option><option v-for="d in links.departments" :key="d.id" :value="d.id">{{d.title}}</option></select></label>
+        <label>Условия<select v-model="conditionsFilter"><option value="">Все</option><option value="oms">ОМС</option><option value="paid">Платно</option><option value="both">ОМС и платно</option><option value="unknown">Не уточнено</option></select></label>
+      </div>
+      <div v-if="creating" class="entry">
+        <h2>Добавить услугу</h2>
+        <button type="button" @click="startCreate('manual')">Вручную</button>
+        <details><summary>Из прейскуранта</summary><ServicePricePicker @select="row=>startCreate('price',row)"/></details>
+        <details><summary>Из НСИ</summary><NsiServicePicker @update:model-value="row=>row&&startCreate('nsi',row)"/></details>
+      </div>
+      <p v-if="listBusy" role="status">Загрузка…</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Название / код</th><th>Стоимость</th><th>Статус</th></tr></thead>
+          <tbody><tr v-for="row in list" :key="row.id"><td><button class="row-title" type="button" :disabled="locked" @click="guardedLoad(row.id)">{{row.title}}</button><small>{{row.code||(!row.service_type?'Требует классификации':'')}}</small></td><td>{{priceLabel(row)}}</td><td>{{statusLabels[row.publication_state]}}</td></tr></tbody>
+        </table>
+      </div>
+      <p v-if="!list.length&&!listBusy">Услуги не найдены.</p>
+      <div class="list-tools"><button type="button" :disabled="listBusy||!offset" @click="loadList(Math.max(0,offset-50))">Назад</button><span>{{total?offset+1:0}}–{{Math.min(offset+list.length,total)}} из {{total}}</span><button type="button" :disabled="listBusy||nextOffset===null" @click="loadList(nextOffset)">Далее</button></div>
+    </section>
+    <div v-else>
+      <button type="button" :disabled="locked" @click="returnToList">← К списку услуг</button>
+      <h2>{{ form.title || 'Новая услуга' }}</h2><p>{{ statusLabels[currentStatus] }}<template v-if="dirty"> · Есть несохранённые изменения</template></p>
+      <div class="service-actions"><button type="button" class="primary" :disabled="Boolean(deletePending)||Boolean(publicationPending)||pricesBlocked||busy||categoryPending||conflict||(!dirty&&!pending&&Boolean(id))" @click="save">{{ busy?'Сохранение…':pending?'Повторить тот же запрос':'Сохранить черновик' }}</button><button v-if="id" type="button" :disabled="locked||dirty||conflict" @click="openPublication">Предпросмотр и публикация</button></div>
+      <details v-if="id&&!publication"><summary>Действия с черновиком</summary>
+        <button v-if="!deleteConfirm&&!deletePending" type="button" :disabled="locked||dirty||conflict" @click="deleteConfirm=true">Удалить черновик</button>
+        <div v-if="deleteConfirm||deletePending" class="confirmation"><p>Удалить неопубликованную услугу? Прейскурант и НСИ останутся без изменений.</p><button type="button" :disabled="busy||(!deletePending&&locked)" @click="deleteDraft">{{deletePending?'Повторить запрос':'Подтвердить удаление'}}</button><button v-if="!deletePending" type="button" @click="deleteConfirm=false">Отмена</button></div>
+      </details>
+      <nav class="form-groups" aria-label="Разделы редактора"><button v-for="name in groups" :key="name" type="button" :aria-current="group===name?'true':undefined" @click="group=name;publicationOpen=false">{{name}}</button></nav>
       <fieldset :disabled="locked">
         <template v-if="group==='Основное'">
-          <label>Название услуги<input v-model="form.title" maxlength="300" /></label>
-          <label>Краткое описание<textarea v-model="form.summary" maxlength="1000" rows="3" /></label><button type="button" @click="group='Варианты и места'">Места оказания · {{ form.locations.length }}</button><button type="button" @click="group='Стоимость'">Стоимость · {{ form.price_links.length }}</button><fieldset class="entry">
+          <label>Тип услуги<select v-model="form.service_type" @change="changeType"><option v-if="!form.service_type" :value="null">Требует классификации</option><option value="medical">Медицинская</option><option value="nonmedical">Немедицинская</option></select></label>
+          <p v-if="!form.service_type">Существующая запись. Уточните её классификацию перед переходом на новую систему.</p>
+          <details v-if="form.service_type==='medical'" :open="!selectedNsi||!nsiCurrent"><summary>НСИ: {{ selectedNsi?.code||'не выбрана' }}</summary>
+            <p v-if="selectedNsi&&!nsiCurrent" role="alert">Требуется проверка соответствия текущей версии.</p>
+            <NsiServicePicker :model-value="selectedNsi" :disabled="locked" @update:model-value="selectNsi"/>
+          </details>
+          <label>Название для пациентов<input v-model="form.title" maxlength="300" /></label>
+          <label>Краткое описание<textarea v-model="form.summary" maxlength="1000" rows="3" /></label>
+          <label>Условия оказания<select v-model="form.conditions"><option value="unknown">Не уточнено</option><option value="oms">По ОМС</option><option value="paid">Платно</option><option value="both">По ОМС и платно</option></select></label>
+<details><summary>Разделы каталога · {{ form.category_ids.length }}</summary><fieldset class="entry"><legend>Выбрать разделы</legend><label v-for="category in categories" :key="category.id" class="check-row"><input v-model="form.category_ids" type="checkbox" :value="category.id" :disabled="form.category_ids.length>=10&&!form.category_ids.includes(category.id)" />{{ category.title }}</label></fieldset>
+          <p v-if="!categories.length">Разделов каталога пока нет. Черновик можно сохранить сейчас.</p>
+          <details><summary>Создать раздел каталога</summary><label>Название раздела каталога<input v-model="newCategory" maxlength="300" /></label><button type="button" @click="createCategory">Создать и выбрать</button><p>Новый раздел будет доступен для выбора в других услугах.</p></details>
+          </details><details><summary>Другие названия услуги</summary><label v-if="!form.service_type">Прежнее официальное название<input v-model="form.official_title" maxlength="500" /></label><label>Названия для поиска — по одному на строке<textarea :value="form.search_aliases.join('\n')" rows="3" @input="form.search_aliases=$event.target.value.split('\n').map(x=>x.trim()).filter(Boolean)" /></label></details>
+
+        </template>
+        <template v-else-if="group==='Оказание услуги'">
+          <h3>Где оказывают услугу</h3>
+          <div v-for="(place,index) in form.locations" :key="place.id" class="entry"><label>Место оказания<input v-model="place.unit_label" maxlength="300" /></label><label>Подразделение<select v-model="place.department_id" @change="selectDepartment(place)"><option :value="null">Указать место вручную</option><option v-if="place.department_id&&!links.departments.some(row=>row.id===place.department_id)" :value="place.department_id">Ранее выбранное подразделение — сейчас недоступно</option><option v-for="department in links.departments" :key="department.id" :value="department.id">{{ department.title }}</option></select></label><label>Контакт для записи<select :value="place.contact_ref&&contactIndex(place)<0?'unavailable':contactIndex(place)<0?'':String(contactIndex(place))" @change="selectContact(place,$event.target.value)"><option value="">Не выбран</option><option v-if="place.contact_ref&&contactIndex(place)<0" value="unavailable" disabled>Ранее выбранный контакт — выберите актуальный</option><option v-for="(contact,contactNumber) in links.contacts" :key="contactNumber" :value="String(contactNumber)">{{ contact.label }}{{ contact.address?' · '+contact.address:'' }}</option></select></label><label>Адрес<input v-model="place.address" maxlength="500" /></label><label>Кабинет<input v-model="place.room" maxlength="100" /></label><label>{{ place.room ? 'Время работы кабинета' : 'Время работы места оказания' }}<input v-model="place.opening_hours" maxlength="500" /></label><label>График записи<input v-model="place.appointment_hours" maxlength="500" /></label>
+            <fieldset v-if="form.variants.length"><legend>Для каких вариантов</legend><p>Если ничего не выбрано, место относится ко всей услуге.</p><label v-for="variant in form.variants" :key="variant.id" class="check-row"><input v-model="place.variant_ids" type="checkbox" :value="variant.id" />{{ variant.title || 'Вариант без названия' }}</label></fieldset>
+            <button type="button" @click="form.locations.splice(index,1)">Убрать место из черновика</button>
+          </div><button type="button" :disabled="form.locations.length>=20" @click="addLocation">Добавить место оказания</button>
+          <p>Здесь доступны опубликованные подразделения и контакты. Выбор сохраняется только в черновике услуги; общие справочники не меняются.</p><p v-if="linkError" role="alert">{{ linkError }}</p><button type="button" @click="loadLinks">Обновить список связей</button>
+<fieldset class="entry">
             <legend>Кто оказывает услугу</legend>
             <ul v-if="staffItems.length">
               <li v-for="employee in staffItems" :key="employee.id">
@@ -177,31 +299,10 @@ onBeforeUnmount(()=>window.removeEventListener('beforeunload',unload))
             </ul>
             <EmployeeDirectoryPicker :items="staffItems" @select="addStaffMember" />
           </fieldset>
-          <details><summary>Разделы каталога · {{ form.category_ids.length }}</summary><fieldset class="entry"><legend>Выбрать разделы</legend><label v-for="category in categories" :key="category.id" class="check-row"><input v-model="form.category_ids" type="checkbox" :value="category.id" :disabled="form.category_ids.length>=10&&!form.category_ids.includes(category.id)" />{{ category.title }}</label></fieldset>
-          <p v-if="!categories.length">Разделов каталога пока нет. Черновик можно сохранить сейчас.</p>
-          <details><summary>Создать раздел каталога</summary><label>Название раздела каталога<input v-model="newCategory" maxlength="300" /></label><button type="button" @click="createCategory">Создать и выбрать</button><p>Новый раздел будет доступен для выбора в других услугах.</p></details>
-          </details><details><summary>Другие названия услуги</summary><label>Официальное название<input v-model="form.official_title" maxlength="500" /></label><label>Названия для поиска — по одному на строке<textarea :value="form.search_aliases.join('\n')" rows="3" @input="form.search_aliases=$event.target.value.split('\n').map(x=>x.trim()).filter(Boolean)" /></label></details>
+
         </template>
-        <template v-else-if="group==='Описание'">
-          <div v-for="block in blocks.filter(row=>row.id!==staffBlockId)" :key="block.id"><template v-if="block.type==='text'"><label>Заголовок текста<input v-model="block.settings.title" /></label><RichTextEditor v-if="!locked" :model-value="resolveRichText(block.settings.descriptionHtml,block.settings.description)" @edit="value=>block.settings.descriptionHtml=value" /></template><label v-else-if="block.type==='heading'">Подзаголовок<input v-model="block.settings.text" /></label><p v-else>Дополнительный блок «{{ block.name || block.type }}» сохраняется без изменения.</p></div>
-          <button type="button" :disabled="blocks.length>=100" @click="addText">Добавить текст описания</button>
-        </template>
-        <template v-else-if="group==='Условия'">
-          
-          <label>Требуется направление врача?<select v-model="form.referral_required"><option :value="null">Не уточнено</option><option :value="true">Да</option><option :value="false">Нет</option></select></label>
-          <label>Возраст и ограничения<textarea v-model="form.age_note" maxlength="500" /></label><label>Необходимые документы<textarea v-model="form.required_documents" maxlength="2000" /></label>
-          <p>Указывайте только подтверждённые условия. Цена не определяет возможность получения по ОМС.</p>
-        </template>
-        <template v-if="group==='Варианты и места'"><h3>Где оказывают услугу</h3>
-          <div v-for="(variant,index) in form.variants" :key="variant.id" class="entry" @input="clearInstructionChecks"><label>Название варианта<input v-model="variant.title" maxlength="300" /></label><label>Отличия<textarea v-model="variant.summary" maxlength="1000" /></label><button type="button" @click="removeVariant(index)">Убрать вариант из черновика</button></div>
-          <button type="button" :disabled="form.variants.length>=20" @click="addVariant">Добавить вариант</button>
-          <div v-for="(place,index) in form.locations" :key="place.id" class="entry"><label>Место оказания<input v-model="place.unit_label" maxlength="300" /></label><label>Подразделение<select v-model="place.department_id" @change="selectDepartment(place)"><option :value="null">Указать место вручную</option><option v-if="place.department_id&&!links.departments.some(row=>row.id===place.department_id)" :value="place.department_id">Ранее выбранное подразделение — сейчас недоступно</option><option v-for="department in links.departments" :key="department.id" :value="department.id">{{ department.title }}</option></select></label><label>Контакт для записи<select :value="place.contact_ref&&contactIndex(place)<0?'unavailable':contactIndex(place)<0?'':String(contactIndex(place))" @change="selectContact(place,$event.target.value)"><option value="">Не выбран</option><option v-if="place.contact_ref&&contactIndex(place)<0" value="unavailable" disabled>Ранее выбранный контакт — выберите актуальный</option><option v-for="(contact,contactNumber) in links.contacts" :key="contactNumber" :value="String(contactNumber)">{{ contact.label }}{{ contact.address?' · '+contact.address:'' }}</option></select></label><label>Адрес<input v-model="place.address" maxlength="500" /></label><label>Кабинет<input v-model="place.room" maxlength="100" /></label><label>{{ place.room ? 'Время работы кабинета' : 'Время работы места оказания' }}<input v-model="place.opening_hours" maxlength="500" /></label><label>График записи<input v-model="place.appointment_hours" maxlength="500" /></label>
-            <fieldset v-if="form.variants.length"><legend>Для каких вариантов</legend><p>Если ничего не выбрано, место относится ко всей услуге.</p><label v-for="variant in form.variants" :key="variant.id" class="check-row"><input v-model="place.variant_ids" type="checkbox" :value="variant.id" />{{ variant.title || 'Вариант без названия' }}</label></fieldset>
-            <button type="button" @click="form.locations.splice(index,1)">Убрать место из черновика</button>
-          </div><button type="button" :disabled="form.locations.length>=20" @click="addLocation">Добавить место оказания</button>
-          <p>Здесь доступны опубликованные подразделения и контакты. Выбор сохраняется только в черновике услуги; общие справочники не меняются.</p><p v-if="linkError" role="alert">{{ linkError }}</p><button type="button" @click="loadLinks">Обновить список связей</button>
-        </template>
-        <template v-else-if="group==='Подготовка'">
+        <template v-else>
+          <details><summary>Подготовка · {{form.instructions.length}}</summary>
           <p>Инструкции относятся к черновику этой услуги. Пустой выбор вариантов означает применимость ко всей услуге. Сведения о том, что подготовка не требуется, также должны иметь проверенный источник.</p>
           <div v-for="(instruction,index) in form.instructions" :key="instruction.id" class="entry">
             <label>Название инструкции<input v-model="instruction.title" maxlength="300" @input="instruction.checked_at=null" /></label>
@@ -213,28 +314,44 @@ onBeforeUnmount(()=>window.removeEventListener('beforeunload',unload))
           </div>
           <button type="button" :disabled="form.instructions.length>=20" @click="addInstruction">Добавить инструкцию</button>
           <p>Сохранение не публикует инструкцию. Непроверенные инструкции не включаются в предпросмотр.</p>
-        </template>
-        <template v-else-if="group==='Стоимость'"><p>Выберите позиции из общего прейскуранта.</p></template>
-        <template v-else-if="group==='Источники'">
+
+          </details>
+          <details><summary>Направление, документы и ограничения</summary>
+          <label>Требуется направление врача?<select v-model="form.referral_required"><option :value="null">Не уточнено</option><option :value="true">Да</option><option :value="false">Нет</option></select></label>
+          <label>Возраст и ограничения<textarea v-model="form.age_note" maxlength="500" /></label><label>Необходимые документы<textarea v-model="form.required_documents" maxlength="2000" /></label>
+          <p>Указывайте только подтверждённые условия. Цена не определяет возможность получения по ОМС.</p>
+
+          </details>
+          <details><summary>Варианты услуги · {{form.variants.length}}</summary>
+          <div v-for="(variant,index) in form.variants" :key="variant.id" class="entry" @input="clearInstructionChecks"><label>Название варианта<input v-model="variant.title" maxlength="300" /></label><label>Отличия<textarea v-model="variant.summary" maxlength="1000" /></label><button type="button" @click="removeVariant(index)">Убрать вариант из черновика</button></div>
+          <button type="button" :disabled="form.variants.length>=20" @click="addVariant">Добавить вариант</button>
+
+          </details>
+          <details><summary>Развёрнутое описание и дополнительные блоки</summary>
+          <div v-for="block in blocks.filter(row=>row.id!==staffBlockId)" :key="block.id"><template v-if="block.type==='text'"><label>Заголовок текста<input v-model="block.settings.title" /></label><RichTextEditor v-if="!locked" :model-value="resolveRichText(block.settings.descriptionHtml,block.settings.description)" @edit="value=>block.settings.descriptionHtml=value" /></template><label v-else-if="block.type==='heading'">Подзаголовок<input v-model="block.settings.text" /></label><p v-else>Дополнительный блок «{{ block.name || block.type }}» сохраняется без изменения.</p></div>
+          <button type="button" :disabled="blocks.length>=100" @click="addText">Добавить текст описания</button>
+
+          </details>
+          <details><summary>Источники и проверка · {{form.sources.length}}</summary>
           <div v-for="(source,index) in form.sources" :key="index" class="entry"><label>Источник на официальном сайте<input v-model="source.url" @input="source.checked_at=null" type="url" maxlength="2048" /></label><label>Что проверено<textarea v-model="source.note" maxlength="500" /></label><label class="check-row"><input type="checkbox" :checked="Boolean(source.checked_at)" @change="source.checked_at=$event.target.checked?new Date().toISOString():null" />Сведения сверены с этим источником</label><p v-if="source.checked_at">Отметка проверки: {{ new Date(source.checked_at).toLocaleDateString('ru-RU') }}</p><button type="button" @click="form.sources.splice(index,1)">Убрать источник</button></div><button type="button" :disabled="form.sources.length>=20" @click="addSource">Добавить источник</button><label>Что нужно уточнить<textarea v-model="form.review_note" maxlength="1000" /></label>
-          <p>Подготовка заполняется в отдельной вкладке. Стоимость выбирается во вкладке «Стоимость». Публикация выполняется отдельно после проверки заполнения. Не вводите цену в описание вместо позиции прейскуранта.</p>
+
+          </details>
         </template>
       </fieldset>
-      <fieldset v-if="group==='Стоимость' || group==='Условия'" :disabled="locked"><label>Условия получения<select v-model="form.conditions"><option value="unknown">Не уточнено</option><option value="oms">По ОМС</option><option value="paid">Платно</option><option value="both">По ОМС и платно</option></select></label></fieldset>
-      <ServicePricesEditor :key="id||'new-service'" v-show="group==='Стоимость'" v-model="form.price_links" :variants="form.variants" :locked="busy||Boolean(pending)||Boolean(categoryPending)||conflict" @blocked="pricesBlocked=$event" @changed="readiness=null;showPreview=false" />
-      <section v-if="group==='Проверка' && showPreview && readiness" class="service-preview" aria-label="Вид карточки для пациента">
+      <ServicePricesEditor :key="id||'new-service'" v-show="group==='Основное' && (form.conditions==='paid'||form.conditions==='both'||form.price_links.length)" v-model="form.price_links" :variants="form.variants" :service-type="form.service_type||''" :nsi-id="form.nsi_id" :locked="locked||conflict" @blocked="pricesBlocked=$event" @changed="readiness=null;showPreview=false" />
+      <section v-if="publicationOpen && showPreview && readiness" class="service-preview" aria-label="Вид карточки для пациента">
         <h3>Как увидит пациент</h3>
         <p>Показана сохранённая карточка. Ссылки работают на сайте после публикации.</p>
         <div @click.capture="preventPreviewNavigation"><PageRenderer :blocks="previewBlocks" :navigation-enabled="false" /></div>
       </section>
-      <section v-if="group==='Проверка' || publicationPending" class="service-publication">
+      <section v-if="publicationOpen || publicationPending" class="service-publication">
         <h3>Публикация</h3>
         <p>{{ publication?.active ? 'Сейчас пациентам доступна опубликованная версия.' : 'Услуга пока доступна только в CMS.' }}</p>
         <p v-if="dirty">Сохраните изменения, чтобы посмотреть обновлённую карточку.</p>
         <button v-else-if="!readiness && !publicationPending" type="button" :disabled="locked||conflict" @click="openPublication">{{ busy ? 'Готовим карточку…' : 'Загрузить карточку' }}</button>
         <template v-else-if="publicationIssues.length">
           <p>Перед публикацией нужно поправить:</p>
-          <ul><li v-for="issue in publicationIssues" :key="issue.code">{{ issue.message }}</li></ul>
+          <ul><li v-for="issue in publicationIssues" :key="issue.code">{{ issue.message }} <button type="button" @click="focusIssue(issue.code)">Исправить</button></li></ul>
         </template>
         <template v-else-if="readiness?.checks_passed && showPreview">
           <label class="check-row"><input v-model="publicationReviewed" type="checkbox" :disabled="locked||dirty" />Я проверил сведения в карточке</label>
@@ -261,12 +378,13 @@ onBeforeUnmount(()=>window.removeEventListener('beforeunload',unload))
 
 
 
-    </template>
   </div></div>
 </section></template>
 <style scoped>
-.service-editor{font:14px/1.5 Montserrat,Arial,sans-serif;color:var(--editor-ink,#313b48);background:white;padding:24px}.service-editor header{display:flex;justify-content:space-between;align-items:start;gap:20px}.service-editor h1{font-size:26px;margin:0}.service-editor h2{font-size:21px}.service-editor-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}.service-editor aside ul{list-style:none;padding:0}.service-editor aside li button{width:100%;text-align:left}.service-editor label{display:grid;gap:6px;margin:14px 0}.service-editor input,.service-editor textarea,.service-editor select{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:inherit;padding:9px;border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;background:white}.service-editor input[type=checkbox]{width:auto;flex-shrink:0}.service-editor label.check-row{display:flex;align-items:start;gap:8px}.service-editor button{font:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;background:white;color:inherit;cursor:pointer;margin:4px 4px 4px 0}.service-editor .primary{background:var(--editor-accent,#ff6f15);border-color:var(--editor-accent,#ff6f15);font-weight:600}.service-editor button:disabled{opacity:.55;cursor:default}.service-editor [aria-current]{background:#fff4e9;border-left:3px solid #ff6f15}.service-editor fieldset{border:0;padding:0;min-width:0}.service-editor .entry,.service-editor .confirmation{padding:14px;border:1px solid var(--editor-border,#dbe0e8);border-radius:8px;margin:14px 0}.service-editor .confirmation{background:#fff4e9}.service-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}.service-preview{border:1px solid var(--editor-border,#dbe0e8);padding:16px;margin:16px 0}.readiness-list{padding-left:22px}.readiness-list li{margin:8px 0}.form-groups{display:flex;flex-wrap:wrap;gap:4px}.service-editor :is(input,textarea,select,button):focus-visible{outline:2px solid #ff6f15;outline-offset:3px}@media(max-width:780px){.service-editor-layout{grid-template-columns:1fr}.service-editor{padding:14px}.service-editor header{flex-direction:column}}
+.service-editor{font:14px/1.5 Montserrat,Arial,sans-serif;color:var(--editor-ink,#313b48);background:white;padding:24px}.service-editor header{display:flex;justify-content:space-between;align-items:start;gap:20px}.service-editor h1{font-size:26px;margin:0}.service-editor h2{font-size:21px}.service-editor-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.service-editor aside ul{list-style:none;padding:0}.service-editor aside li button{width:100%;text-align:left}.service-editor label{display:grid;gap:6px;margin:14px 0}.service-editor input,.service-editor textarea,.service-editor select{min-width:0;width:100%;box-sizing:border-box;font:inherit;color:inherit;padding:9px;border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;background:white}.service-editor input[type=checkbox]{width:auto;flex-shrink:0}.service-editor label.check-row{display:flex;align-items:start;gap:8px}.service-editor button{font:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;background:white;color:inherit;cursor:pointer;margin:4px 4px 4px 0}.service-editor .primary{background:var(--editor-accent,#ff6f15);border-color:var(--editor-accent,#ff6f15);font-weight:600}.service-editor button:disabled{opacity:.55;cursor:default}.service-editor [aria-current]{background:#fff4e9;border-left:3px solid #ff6f15}.service-editor fieldset{border:0;padding:0;min-width:0}.service-editor .entry,.service-editor .confirmation{padding:14px;border:1px solid var(--editor-border,#dbe0e8);border-radius:8px;margin:14px 0}.service-editor .confirmation{background:#fff4e9}.service-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}.service-preview{border:1px solid var(--editor-border,#dbe0e8);padding:16px;margin:16px 0}.readiness-list{padding-left:22px}.readiness-list li{margin:8px 0}.form-groups{display:flex;flex-wrap:wrap;gap:4px}.service-editor :is(input,textarea,select,button):focus-visible{outline:2px solid #ff6f15;outline-offset:3px}@media(max-width:780px){.service-editor-layout{grid-template-columns:1fr}.service-editor{padding:14px}.service-editor header{flex-direction:column}}
 .service-actions{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:2;background:white;padding:8px 0}
 .service-publication{display:grid;gap:8px}.service-publication button{justify-self:start}.service-public-actions{margin-top:8px}.service-public-actions a{margin-right:12px}
 .service-list-status{display:block;color:#546171;font-size:12px;margin-top:3px}
+
+.service-list{min-width:0}.list-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.list-tools input[type=search]{flex:1;min-width:180px;width:auto}.list-tools select{width:auto;max-width:100%}.list-tools label{flex:1;min-width:160px;margin:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px;border-bottom:1px solid var(--editor-border,#dbe0e8);vertical-align:top}td small{display:block;color:#546171}td .row-title{border:0;background:transparent;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:3px}details{margin:12px 0}summary{cursor:pointer;font-weight:600}.form-groups [aria-current]{background:#fff4e9;border-color:var(--editor-accent,#ff6f15)}
 </style>

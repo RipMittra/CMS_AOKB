@@ -1,37 +1,49 @@
-from django.test import SimpleTestCase, override_settings
-from rest_framework.test import APIRequestFactory, APITestCase
-from .builder_api import DemoOnly
-from .page_document import normalize_document
+"""Security regression checks for the obsolete builder endpoints."""
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
+from django.test import override_settings
+from rest_framework.test import APITestCase
+from .models import Page
 
 
-class DemoAccessTests(SimpleTestCase):
-    @override_settings(BUILDER_DEMO_MODE=False)
-    def test_disabled(self):
-        request = APIRequestFactory().get('/api/pages/')
-        self.assertFalse(DemoOnly().has_permission(request, None))
+class BuilderAccessTests(APITestCase):
+    def setUp(self):
+        self.author = get_user_model().objects.create_user('legacy-author')
+        self.author.groups.add(Group.objects.get_or_create(name='Author')[0])
+        self.editor = get_user_model().objects.create_user('legacy-editor')
+        self.editor.groups.add(Group.objects.get_or_create(name='Editor')[0])
+        self.page = Page.objects.create(title='Secret draft', slug='secret', created_by=self.author)
+        self.detail = f'/api/pages/{self.page.pk}/'
 
-    @override_settings(BUILDER_DEMO_MODE=True, ALLOWED_HOSTS=['testserver'])
-    def test_cross_origin_denied(self):
-        request = APIRequestFactory().post('/api/pages/', HTTP_ORIGIN='https://untrusted.example')
-        self.assertFalse(DemoOnly().has_permission(request, None))
+    @override_settings(BUILDER_DEMO_MODE=True)
+    def test_anonymous_denied_even_with_stale_demo_setting(self):
+        for path in ('/api/pages/', self.detail):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 401)
+            self.assertNotContains(response, 'Secret draft', status_code=401)
+        for path in ('/api/media/', '/api/documents/'):
+            self.assertEqual(self.client.get(path).status_code, 403)
 
+    def test_role_and_ownership_checks(self):
+        other = get_user_model().objects.create_user('other')
+        self.client.force_login(other)
+        self.assertEqual(self.client.get('/api/pages/').status_code, 403)
+        other.groups.add(Group.objects.get_or_create(name='Author')[0])
+        self.assertEqual(self.client.get('/api/pages/').data, [])
+        self.assertEqual(self.client.get(self.detail).status_code, 404)
+        for user in (self.author, self.editor):
+            self.client.force_login(user)
+            response = self.client.get(self.detail)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.data, self.client.get(f'/api/cms/pages/{self.page.pk}/').data)
+            self.assertEqual(response['Cache-Control'], 'private, no-store')
 
-@override_settings(BUILDER_DEMO_MODE=True, CMS_SCHEMA_MAINTENANCE=False)
-class BuilderRoundTripTests(APITestCase):
-    @override_settings(CMS_SCHEMA_MAINTENANCE=True)
-    def test_obsolete_writes_blocked_during_maintenance(self):
-        response=self.client.post('/api/pages/',{'title':'Blocked','slug':'blocked'},format='json')
-        self.assertEqual(response.status_code,503)
-        self.assertEqual(response.json()['error']['code'],'cms_service_not_ready')
+    @override_settings(CMS_SCHEMA_MAINTENANCE=False)
+    def test_old_writes_stay_closed_without_maintenance(self):
+        self.client.force_login(self.editor)
+        self.assertEqual(self.client.post('/api/pages/', {}, format='json').status_code, 405)
+        self.assertEqual(self.client.patch(self.detail, {}, format='json').status_code, 405)
 
-    def test_save_without_admin(self):
-        document = {'blocks': [{'id':'title', 'type':'heading', 'settings':{'text':'АОКБ', 'level':'h1'}}]}
-        response = self.client.post('/api/pages/', {'title':'Тест', 'slug':'test-page', 'content':document}, format='json')
-        self.assertEqual(response.status_code, 201)
-        url = f"/api/pages/{response.data['id']}/"
-        document['blocks'].append({'id':'line', 'type':'divider', 'settings':{}})
-        self.assertEqual(self.client.patch(url, {'content':document}, format='json').status_code, 200)
-        self.assertEqual(self.client.get(url).data['content'], normalize_document(document))
-        invalid = {'blocks':[{'id':'bad', 'type':'script'}]}
-        self.assertEqual(self.client.patch(url, {'content':invalid}, format='json').status_code, 400)
-        self.assertEqual(self.client.get(url).data['content'], normalize_document(document))
+    def test_image_access_for_editor(self):
+        self.client.force_login(self.editor)
+        self.assertEqual(self.client.get('/api/media/').status_code, 200)

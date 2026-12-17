@@ -27,7 +27,7 @@ def allowed_children(parent):
     if parent == 'tabs':
         return {'section'}
     if parent == 'section':
-        return BASIC_TYPES | CONTACT_TYPES | {'employees'} | (LAYOUT_TYPES - {'card', 'catalogEntry', 'catalogDetail'})
+        return BASIC_TYPES | {'infoTiles', 'serviceCatalog'} | CONTACT_TYPES | {'employees'} | (LAYOUT_TYPES - {'card', 'catalogEntry', 'catalogDetail'})
     if parent == 'cardGroup':
         return {'card'}
     if parent == 'card':
@@ -63,7 +63,7 @@ def validate_content(content):
             block_type = node.get('type')
             if not isinstance(block_type, str) or block_type not in ALLOWED_TYPES:
                 raise ValueError('Unknown block type')
-            if block_type == 'serviceCatalog':
+            if block_type == 'serviceCatalog' and node.get('settings',{}).get('priceList') is not True:
                 service_catalogs += 1
                 if parent is not None or service_catalogs > 1:
                     raise ValueError('Only one service catalog at page root is allowed')
@@ -135,6 +135,11 @@ def validate_content(content):
                 for key in ('title', 'address', 'mapUrl', 'routeUrl')
             ):
                 raise ValueError('Invalid contact map settings')
+            if block_type == 'contactMap' and any(
+                key in settings and (not isinstance(settings[key], str) or len(settings[key]) > 2048)
+                for key in ('buttonText', 'corpusLabel', 'corpusAddress', 'hospitalLabel', 'hospitalAddress')
+            ):
+                raise ValueError('Invalid contact map labels')
             if block_type == 'table':
                 rows = node.get('settings', {}).get('rows')
                 if (not isinstance(rows, list) or not 1 <= len(rows) <= 50
@@ -154,4 +159,5 @@ def validate_content(content):
 
     walk(content['blocks'], 0)
     return content
+
 

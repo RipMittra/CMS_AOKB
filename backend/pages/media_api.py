@@ -6,7 +6,6 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.pagination import LimitOffsetPagination
 from .models import MediaAsset
-from .builder_api import DemoOnly
 
 
 class CanEditMedia(permissions.BasePermission):
@@ -81,7 +80,7 @@ class MediaListCreate(generics.ListCreateAPIView):
     queryset = MediaAsset.objects.filter(mime_type__startswith='image/').order_by('-created_at')
     serializer_class = MediaSerializer
     authentication_classes = [SessionAuthentication]
-    permission_classes = [CanEditMedia | DemoOnly]
+    permission_classes = [CanEditMedia]
     parser_classes = [MultiPartParser, FormParser]
     pagination_class = MediaPagination
 

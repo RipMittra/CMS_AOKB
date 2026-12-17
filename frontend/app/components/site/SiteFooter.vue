@@ -3,9 +3,27 @@ import { hospital } from '~/shared/siteNavigation.js'
 
 const props = defineProps({ contacts: { type: Array, required: true }, address: { type: String, required: true }, menu: { type: Array, required: true } })
 
+const contactDropdown = ref(null)
+function closeContactDropdown(event) {
+  const dropdown = contactDropdown.value
+  if (dropdown?.open && !dropdown.contains(event.target)) dropdown.open = false
+}
+function escapeContactDropdown(event) {
+  if (event.key !== 'Escape' || !contactDropdown.value?.open) return
+  contactDropdown.value.open = false
+  contactDropdown.value.querySelector('summary')?.focus({ preventScroll:true })
+}
+onMounted(() => {
+  document.addEventListener('pointerdown', closeContactDropdown)
+  document.addEventListener('keydown', escapeContactDropdown)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', closeContactDropdown)
+  document.removeEventListener('keydown', escapeContactDropdown)
+})
 const footerLinks = computed(() => [
   ...props.menu.filter(item => item.id !== 'contacts' && item.to),
-  { title: 'Документы АОКБ', to: 'https://aokb28.su/documents/dokuments-aokb/' },
+  { title: 'Документы АОКБ', to: 'https://about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
 ])
 </script>
 
@@ -41,7 +59,7 @@ const footerLinks = computed(() => [
       <section class="footer-contact-column">
         <h2>Контакты</h2>
           <p v-if="!contacts.length">Телефоны временно недоступны</p>
-        <details v-if="contacts.length" class="footer-dropdown">
+        <details v-if="contacts.length" ref="contactDropdown" class="footer-dropdown">
           <summary :aria-label="`Контактные телефоны: ${contacts[0].phone}`">
             <UIcon name="i-tabler-phone" :size="18" mode="svg" aria-hidden="true" />
             <strong>{{ contacts[0].phone }}</strong>
@@ -183,4 +201,22 @@ const footerLinks = computed(() => [
   .footer-nav, .footer-contact-column, .footer-socials { grid-area: auto; }
   .footer-contact-column { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid #697787; }
 }
+
+/* Open upwards, without changing the height of the footer. */
+.footer-dropdown[open] { z-index:12; }
+.footer-phone-list {
+  position:absolute;
+  inset-inline-start:0;
+  bottom:calc(100% + 8px);
+  z-index:12;
+  width:max-content;
+  min-width:min(100%, 240px);
+  max-width:min(100%, calc(100vw - 32px));
+  margin:0;
+  box-shadow:0 12px 30px rgb(0 0 0 / 24%);
+  overscroll-behavior:auto;
+}
+.footer-phone-list a > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.footer-dropdown[open] .footer-phone-list { animation:none; }
+
 </style>

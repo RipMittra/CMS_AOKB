@@ -4,6 +4,13 @@ import { apiRequest } from '../../api/index.js'
 const Editor = defineAsyncComponent(() => import('../builder/PageBuilderView.vue'))
 const ServiceEditor = defineAsyncComponent(() => import('./directories/services/ServiceDirectoryEditor.vue'))
 const PriceEditor = defineAsyncComponent(() => import('./directories/services/ServicePricesEditor.vue'))
+const NsiDirectory = defineAsyncComponent(() => import('./directories/nsi/NsiDirectoryEditor.vue'))
+const nsiLoaded = ref(false), nsiBusy = ref(false)
+const PageCatalogMembership = defineAsyncComponent(() => import('./directories/medical/PageCatalogMembership.vue'))
+const PaidListWorkspace = defineAsyncComponent(() => import('./directories/services/PaidListWorkspace.vue'))
+const centerMembership=ref(null), departmentMembership=ref(null), paidListEditor=ref(null)
+function editPageContent(id) { window.location.assign('/builder?editPage='+encodeURIComponent(id)) }
+
 const Employees = defineAsyncComponent(() => import('./directories/employees/EmployeeDirectoryView.vue'))
 const News = defineAsyncComponent(() => import('./directories/news/NewsDirectoryView.vue'))
 const Contacts = defineAsyncComponent(() => import('./directories/contacts/ContactDirectoryView.vue'))
@@ -49,10 +56,12 @@ async function login() {
 }
 async function logout() {
   if (navigationEditor.value?.hasUnsaved()) { activeSection.value='navigation'; error.value='Сначала сохраните изменения в меню.'; return }
+  if ([centerMembership.value,departmentMembership.value,paidListEditor.value].some(x=>x?.hasUnsaved())) { error.value='Сначала сохраните или отмените правки состава и перечня.';return }
   if (medicalDirectory.value?.hasUnsaved()) { activeSection.value='medical-directory'; error.value='Сначала сохраните или отмените правки в справочнике.'; return }
   if (contacts.value?.hasUnsaved()) { activeSection.value='contacts'; error.value='Сначала сохраните изменения в контактах.'; return }
   if (news.value?.hasUnsaved()) { activeSection.value='news'; error.value='Сначала сохраните изменения в новостях.'; return }
   if(employees.value?.hasUnsaved()){openEmployees();error.value='Сначала сохраните или закройте профиль сотрудника.';return}
+  if(nsiBusy.value){activeSection.value='nsi';error.value='Дождитесь завершения операции НСИ.';return}
   if(priceBlocked.value){openPrices();error.value='Сначала завершите операцию с прейскурантом.';return}
   if(serviceEditor.value?.hasUnsaved()){error.value='Сначала сохраните или явно отмените изменения в справочнике услуг.';openServiceDirectory();return}
   busy.value = true
@@ -66,7 +75,7 @@ async function logout() {
 <template>
   <p v-if="!ready" role="status">Проверка доступа к CMS…</p>
   <template v-else-if="account">
-    <div class="cms-shell" :class="{ 'cms-shell--compact': !sidebarOpen }">
+    <div class="cms-shell" :class="{ 'cms-shell--directories': !['pages', 'navigation'].includes(activeSection), 'cms-shell--compact': !sidebarOpen, 'cms-shell--navigation': activeSection === 'navigation' }">
       <aside class="cms-sidebar" aria-label="Разделы CMS">
         <div class="cms-brand">
           <div v-if="sidebarOpen"><strong>АОКБ</strong><span>Управление сайтом</span></div>
@@ -78,8 +87,9 @@ async function logout() {
           <button type="button" :class="{ 'cms-nav-current': activeSection==='pages' }" :aria-current="activeSection==='pages'?'page':undefined" @click="activeSection='pages'">Страницы сайта</button>
           <template v-if="['Editor','Administrator'].includes(account.role)">
             <button type="button" :aria-current="activeSection==='navigation'?'page':undefined" :class="{ 'cms-nav-current': activeSection==='navigation' }" @click="navigationLoaded=true;activeSection='navigation'">Навигация сайта</button>
-            <button type="button" :class="{ 'cms-nav-current': activeSection==='services' }" :aria-current="activeSection==='services'?'page':undefined" @click="openServiceDirectory">Услуги</button>
+            <button type="button" :class="{ 'cms-nav-current': ['services','nsi'].includes(activeSection) }" :aria-current="['services','nsi'].includes(activeSection)?'page':undefined" @click="openServiceDirectory">Услуги</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='prices' }" :aria-current="activeSection==='prices'?'page':undefined" @click="openPrices">Прейскурант</button>
+
             <button type="button" :class="{ 'cms-nav-current': activeSection==='news' }" :aria-current="activeSection==='news'?'page':undefined" @click="newsLoaded=true;activeSection='news'">Новости</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='contacts' }" :aria-current="activeSection==='contacts'?'page':undefined" @click="contactsLoaded=true;activeSection='contacts'">Контакты</button>
           </template>
@@ -98,15 +108,25 @@ async function logout() {
       </aside>
       <div class="cms-content">
         <p v-if="error" class="cms-account-error" role="alert">{{ error }}</p>
-    <div v-show="activeSection==='pages'"><slot><Editor /></slot></div>
-        <ServiceEditor v-if="directoryLoaded" v-show="activeSection==='services'" ref="serviceEditor" @close="activeSection='pages'" />
+    <div v-show="activeSection==='pages'" class="cms-pages-area" :class="{ 'cms-pages-area--active': activeSection === 'pages' }"><slot><Editor /></slot></div>
+        <section v-if="directoryLoaded" v-show="activeSection==='services'">
+          <h1>Услуги</h1><p>НСИ — нормативный справочник. Прейскурант — редакции документа и цены. Здесь готовится сопоставление и состав отдельного публичного перечня.</p>
+          <button @click="nsiLoaded=true;activeSection='nsi'">Открыть справочник НСИ</button><button @click="openPrices">Открыть редакции прейскуранта</button>
+          <PaidListWorkspace ref="paidListEditor" />
+          <PageCatalogMembership section="services" ref="departmentMembership" @edit-page="editPageContent" />
+          <details><summary>Ранее созданные карточки услуг</summary><ServiceEditor ref="serviceEditor" @close="activeSection='pages'" /></details>
+        </section>
         <Employees v-if="employeesLoaded" v-show="activeSection==='employees'" ref="employees" :can-edit="['Editor','Administrator'].includes(account.role)" />
         <News v-if="newsLoaded" v-show="activeSection==='news'" ref="news" />
         <Contacts v-if="contactsLoaded" v-show="activeSection==='contacts'" ref="contacts" />
-        <MedicalDirectory v-if="medicalDirectoryLoaded" v-show="activeSection==='medical-directory'" ref="medicalDirectory" />
+        <section v-if="medicalDirectoryLoaded" v-show="activeSection==='medical-directory'">
+          <PageCatalogMembership section="centers" ref="centerMembership" @edit-page="editPageContent" />
+          <details><summary>Общий справочник центров и отделений</summary><p>Общие записи существуют отдельно от списков страниц. Изменение общей записи не заменяет содержимое страницы автоматически.</p><MedicalDirectory ref="medicalDirectory" /></details>
+        </section>
         <NavigationEditor v-if="navigationLoaded" v-show="activeSection==='navigation'" ref="navigationEditor" />
+        <section v-if="nsiLoaded" v-show="activeSection==='nsi'"><button @click="openServiceDirectory">← К сопоставлению услуг</button><p>Полный НСИ хранит нормативные коды и названия. Его загрузка не добавляет услуги на сайт и не публикует цены.</p><NsiDirectory :can-manage="account.role==='Administrator'" @busy="nsiBusy=$event" /></section>
         <section v-if="priceLoaded" v-show="activeSection==='prices'" class="cms-prices">
-          <h1>Прейскурант</h1>
+          <h1>Прейскурант</h1><p>Здесь готовятся редакции документа и цены. Их загрузка не заменяет опубликованный перечень. Сопоставление и отдельная публикация списка находятся в разделе «Услуги».</p><button @click="openServiceDirectory">К сопоставлению и публичному перечню</button>
           <PriceEditor management :model-value="[]" :variants="[]" @blocked="priceBlocked=$event" />
         </section>
       </div>
@@ -122,7 +142,13 @@ async function logout() {
   </form>
 </template>
 <style scoped>
-.cms-shell { display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;font-family:var(--font-sans, Montserrat, Arial, sans-serif);background:var(--editor-canvas) }
+.cms-shell { display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;font-family:var(--font-sans, Montserrat, Arial, sans-serif);background:var(--editor-canvas);--aokb-ink:var(--editor-ink);--aokb-accent:var(--editor-accent);--aokb-line:var(--editor-border);--aokb-muted:var(--editor-ink-soft);--aokb-soft:var(--editor-canvas);--aokb-control-border:var(--editor-border);--aokb-field-radius:var(--editor-radius-sm);--aokb-card-radius:var(--editor-radius-md);--aokb-accent-soft:var(--editor-selected) }
+.cms-shell--directories :deep(.editor-button) { display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:8px 12px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:var(--editor-ink);font:inherit;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer }
+.cms-shell--directories :deep(.editor-button:hover:not(:disabled)) { background:var(--editor-canvas) }
+.cms-shell--directories :deep(.editor-button--primary) { background:var(--editor-accent);border-color:var(--editor-accent);color:#252d37 }
+.cms-shell--directories :deep(.editor-button--primary:hover:not(:disabled)) { background:#ff984f }
+.cms-shell--directories :deep(.editor-button:disabled) { opacity:.5;cursor:not-allowed }
+.cms-shell--directories :deep(.editor-button:focus-visible) { outline:2px solid var(--editor-focus);outline-offset:2px }
 .cms-shell--compact { grid-template-columns:72px minmax(0,1fr) }
 .cms-content { min-width:0;background:var(--editor-surface) }
 .cms-sidebar { position:sticky;top:0;align-self:start;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:24px;padding:24px 12px 16px;background:var(--editor-ink);color:var(--brand-white) }
@@ -155,5 +181,29 @@ button:hover {border-color:var(--editor-accent)}
 .cms-account button:disabled {opacity:.5;cursor:default}
 .cms-shell--compact .cms-profile {justify-content:center}
 .cms-account-error {margin:16px;padding:12px;border:1px solid var(--editor-danger);border-radius:var(--editor-radius-sm);color:var(--editor-danger)}
-.cms-prices {padding:24px;max-width:900px}
+.cms-prices {padding:24px;max-width:1280px;min-width:0}
+
+/* Only the page editor and navigation editor own a viewport. Directory and preview pages scroll normally. */
+:global(html:has(.cms-shell--navigation)),
+:global(html:has(.cms-pages-area--active .builder-page.is-editing)) { overflow:hidden; }
+.cms-shell--navigation,
+.cms-shell:has(.cms-pages-area--active .builder-page.is-editing) {
+  height:100dvh; min-height:0; overflow:hidden; grid-template-rows:minmax(0,1fr);
+}
+.cms-shell--navigation .cms-content,
+.cms-shell:has(.cms-pages-area--active .builder-page.is-editing) .cms-content {
+  display:flex; flex-direction:column; min-height:0; overflow:hidden;
+}
+.cms-shell--navigation .cms-content > *,
+.cms-shell:has(.cms-pages-area--active .builder-page.is-editing) .cms-content > * { min-height:0; }
+.cms-shell--navigation .cms-content > :deep(.navigation-editor),
+.cms-shell:has(.cms-pages-area--active .builder-page.is-editing) .cms-pages-area--active { flex:1 1 0; min-height:0; overflow:hidden; }
+.cms-account-error { flex:none; }
+@media(max-width:760px) {
+  .cms-shell--navigation:not(.cms-shell--compact),
+  .cms-shell:not(.cms-shell--compact):has(.cms-pages-area--active .builder-page.is-editing) { grid-template-rows:auto minmax(0,1fr); }
+  .cms-shell--navigation:not(.cms-shell--compact) .cms-sidebar,
+  .cms-shell:not(.cms-shell--compact):has(.cms-pages-area--active .builder-page.is-editing) .cms-sidebar { max-height:34dvh; overflow:auto; }
+}
+
 </style>

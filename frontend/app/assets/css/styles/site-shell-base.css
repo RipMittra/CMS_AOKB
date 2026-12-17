@@ -5,9 +5,10 @@
 :where(.site-shell) .container {
   width: min(
     var(--container-width),
-    calc(100% - 48px)
+    calc(100% - 2 * var(--container-gutter, 24px))
   );
   margin-inline: auto;
+  max-width: none;
 }
 
 /* =====================================
@@ -447,11 +448,11 @@
    Адаптивность: телефоны
    ===================================== */
 
+@media (max-width: 520px) {
+  :where(.site-shell) { --container-gutter: 16px; }
+}
+
 @media (max-width: 600px) {
-  /* Контейнер */
-  :where(.site-shell) .container {
-    width: calc(100% - 32px);
-  }
   /* Верхняя полоса */
   :where(.site-shell) .top-bar-content {
     min-height: 42px;

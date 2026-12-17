@@ -23,6 +23,23 @@ export function filterTiles(items, query = '', category = '') {
     (!term || [item.title,item.description].some(value => String(value ?? '').toLocaleLowerCase('ru').includes(term))))
 }
 
+// The optional list presentation uses the same inline items, not a medical directory.
+export function groupedTileList(items, query = '', category = '') {
+  const normalize = value => String(value ?? '').trim().toLocaleLowerCase('ru').replaceAll('ё', 'е')
+  const words = normalize(query).split(/\s+/).filter(Boolean)
+  const groups = new Map()
+  for (const item of items) {
+    if (!item || typeof item.title !== 'string' || !item.title.trim()) continue
+    const name = typeof item.category === 'string' ? item.category.trim() : ''
+    if (category && name !== category) continue
+    const haystack = normalize([item.title, item.description, name].join(' '))
+    if (!words.every(word => haystack.includes(word))) continue
+    if (!groups.has(name)) groups.set(name, { name, items: [] })
+    groups.get(name).items.push(item)
+  }
+  return [...groups.values()]
+}
+
 export function safeTileUrl(value, internalOnly = false) {
   if(typeof value!=='string' || /[\\\u0000-\u001f\u007f]/.test(value))return ''
   const url=value.trim()

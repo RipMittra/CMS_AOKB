@@ -34,13 +34,18 @@ class ServiceFormSessionTests(TestCase):
         self.assertEqual(Service.objects.count(),1)
 
     def test_prices_share_session_body_handling_and_require_confirmation(self):
-        data={'operation_id':str(uuid.uuid4()),'client_id':str(uuid.uuid4()),'title':'Test only',
-              'source_url':'https://aokb28.su/','valid_from':'2026-12-02',
-              'items':[{'id':str(uuid.uuid4()),'title':'Test','amount':'123.45','unit':'test'}]}
-        response=self.post('/api/cms/price-revisions/',data)
+        data={'operation_id':str(uuid.uuid4()),'title':'Test only',
+              'source_url':'https://aokb28.su/','valid_from':'2026-12-02'}
+        # An ordinary editor may read prices, but cannot create or confirm.
+        self.assertEqual(self.post('/api/cms/price-workspace/revisions/',data).status_code,403)
+        account=get_user_model().objects.get(username='form-editor')
+        account.groups.add(Group.objects.get_or_create(name='Administrator')[0])
+        self.assertEqual(self.post('/api/cms/price-revisions/',data).status_code,409)
+        response=self.post('/api/cms/price-workspace/revisions/',data)
         self.assertEqual(response.status_code,201,response.data)
         self.assertFalse(response.data['confirmed'])
-        response=self.post('/api/cms/price-revisions/'+data['client_id']+'/confirm/',
-                           {'operation_id':str(uuid.uuid4()),'verified':False})
+        revision_id=response.data['id']
+        response=self.post('/api/cms/price-workspace/revisions/'+revision_id+'/confirm/',
+                           {'operation_id':str(uuid.uuid4()),'expected_revision':1,'verified':False})
         self.assertEqual(response.status_code,400,response.data)
-        self.assertIsNone(PriceListRevision.objects.get(pk=data['client_id']).confirmed_at)
+        self.assertIsNone(PriceListRevision.objects.get(pk=revision_id).confirmed_at)

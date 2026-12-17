@@ -150,7 +150,7 @@ function getContentStyle(block) {
         </template>
       </component>
       <details v-else-if="isContainer && block.type === 'section' && settings.collapsible === true" class="content-disclosure" :open="editorMode">
-        <summary>{{ settings.title || 'Подробнее' }}</summary>
+        <summary><UIcon class="disclosure-chevron" name="i-tabler-chevron-right" :size="20" mode="svg" aria-hidden="true" /><span>{{ settings.title || 'Подробнее' }}</span></summary>
         <div class="nested-grid" :style="containerStyle">
           <RecursiveBlockNode v-for="child in children" :key="child.id" :block="child" :depth="depth + 1" :device="device" :editor-mode="editorMode" :selected-id="selectedId" :site-theme="siteTheme" :catalog-view="catalogView" />
         </div>
@@ -209,8 +209,9 @@ function getContentStyle(block) {
 .content-disclosure > .nested-grid {padding:0 16px 16px;gap:14px}
 .container {
   box-sizing: border-box;
-  width: min(1320px, calc(100% - 48px));
+  width: min(var(--container-width, 1320px), calc(100% - 2 * var(--container-gutter, 24px)));
   margin: 0 auto;
+  max-width: none;
 }
 
 .content-section {
@@ -301,7 +302,7 @@ function getContentStyle(block) {
 
 @media (max-width: 520px) {
   .container {
-    width: calc(100% - 32px);
+    width: min(var(--container-width, 1320px), calc(100% - 32px));
   }
 
   .content-section {
@@ -313,4 +314,11 @@ function getContentStyle(block) {
     padding: 0;
   }
 }
+
+.content-disclosure > summary { display:flex; align-items:center; gap:10px; list-style:none; }
+.content-disclosure > summary::-webkit-details-marker { display:none; }
+.content-disclosure > summary::marker { content:''; }
+.disclosure-chevron { flex:none; transition:transform 150ms ease; }
+.content-disclosure[open] > summary .disclosure-chevron { transform:rotate(90deg); }
+
 </style>

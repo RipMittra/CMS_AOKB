@@ -1,43 +1,15 @@
-// Initial page compositions. Directory integration is a separate explicit step.
-const heading = text => ({ type:'heading', name:'Заголовок страницы', settings:{text,level:'h1'} })
-const text = (title, description) => ({type:'text',name:title,settings:{title,description}})
-const contacts = () => ({type:'contactDirectory',name:'Контакты для записи',settings:{
-  title:'Как записаться',siteContacts:false,searchable:false,entries:[],
-}})
+// Ordinary page content; directories remain optional.
+const heading = text => ({type:'heading',name:text,settings:{text,level:'h1'}})
+const docs = title => ({type:'documents',name:title,settings:{title,items:[]}})
 export const servicePresets = {
-  servicesOverview:{
-    title:'Услуги: обзор раздела',
-    description:'Каталог опубликованных услуг с поиском и боковыми направлениями. Записи хранятся отдельно от компоновки страницы.',
-    blocks:[
-      heading('Услуги'),
-      text('О разделе','Требует заполнения: объясните, какую помощь можно найти в разделе и как уточнить условия обращения.'),
-      {type:'serviceCatalog',name:'Каталог услуг из справочника',settings:{title:'Найти услугу',source:'published_services',searchable:true,showCategories:true}},
-      text('Нужна помощь с выбором?','За уточнением порядка обращения перейдите в раздел контактов.'),
-      {type:'button',name:'Перейти к контактам',settings:{text:'Контакты больницы',url:'/contacts/'}},
-    ],
-  },
-  servicePage:{
-    title:'Страница услуги',
-    description:'Описание, место оказания, условия, подготовка и запись. Заполняйте только подтверждёнными сведениями.',
-    blocks:[
-      heading('Требует заполнения: название услуги'),
-      text('Об услуге','Требует заполнения: кратко опишите назначение услуги понятным пациенту языком.'),
-      text('Где оказывается услуга','Требует заполнения: подразделение, адрес, корпус и кабинет при наличии подтверждённых данных. Добавьте ссылку на подразделение.'),
-      text('Условия получения','Требует заполнения: порядок обращения, необходимость направления и документов, условия оплаты. Не делайте выводов об ОМС по наличию услуги в прейскуранте.'),
-      text('Подготовка','Требует заполнения: согласованная инструкция или ссылка на памятку. Если сведений нет, уточните их у ответственного сотрудника.'),
-      text('Стоимость','Требует заполнения: добавьте ссылку на действующий официальный прейскурант. Связь с отдельными позициями будет доступна на следующем этапе.'),
-      contacts(),
-    ],
-  },
-  paidServices:{
-    title:'Платные услуги: порядок обращения',
-    description:'Порядок записи, стоимость и документы. Не содержит демонстрационных цен и телефонов.',
-    blocks:[
-      heading('Платные услуги'),
-      text('Порядок обращения','Требует заполнения: согласованный порядок получения платной помощи и необходимые документы.'),
-      contacts(),
-      text('Прейскурант','Требует заполнения: ссылка на действующий официальный прейскурант, дата действия и источник. Таблица цен из справочника будет подключена отдельно.'),
-      text('Документы и правила','Требует заполнения: ссылки на актуальные правила, формы документов и сведения об условиях предоставления услуг.'),
-    ],
-  },
+  servicesOverview:{title:'Услуги и подразделения',description:'Два входа: список услуг и структура подразделений. Заполните подтверждёнными материалами.',blocks:[
+    heading('Услуги'),
+    {type:'tabs',name:'Услуги и подразделения',settings:{},children:[
+      {id:'services-list-section',type:'section',name:'Услуги',settings:{title:'Услуги'},children:[{id:'services-inline-list',type:'infoTiles',name:'Список услуг',settings:{title:'',displayMode:'list',searchable:true,filterable:true,items:[]}}]},
+      {id:'services-units-section',type:'section',name:'Подразделения',settings:{title:'Подразделения'},children:[{id:'services-unit-catalog',type:'catalog',name:'Подразделения',settings:{title:'Подразделения',preset:'departments',source:'inline',formatVersion:1,searchable:true,descriptionLabel:'Информация',collectionLabel:'Отделения'},children:[]}]},
+    ]},
+    {type:'button',name:'Платные услуги',settings:{text:'Платные услуги',url:'https://aokb28.su/hospital/price-list/index.php?ID=3098'}},
+  ]},
+  servicePage:{title:'Информация об услуге',description:'Добавьте только подтверждённые сведения о получении услуги, контакты и документы.',blocks:[]},
+  paidServices:{title:'Платные услуги',description:'Подтверждённый порядок обращения и официальный прейскурант.',blocks:[heading('Платные услуги'),docs('Прейскурант'),docs('Документы и правила')]},
 }

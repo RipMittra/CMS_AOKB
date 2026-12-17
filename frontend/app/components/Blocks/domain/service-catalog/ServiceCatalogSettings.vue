@@ -5,6 +5,8 @@ defineProps({settings:{type:Object,required:true}})
 const emit=defineEmits(['update-setting'])
 </script>
 <template><div class="service-settings">
+  <label><input type="checkbox" :checked="settings.priceList===true" @change="emit('update-setting','priceList',$event.target.checked)" /> Показывать опубликованный прейскурант платных медицинских услуг</label>
+  <p v-if="settings.priceList">Состав и цены публикуются отдельно в разделе «Услуги». Этот блок управляет размещением списка и блока «Как обратиться» на странице.</p>
   <label>Заголовок каталога<input maxlength="300" :value="settings.title" @input="emit('update-setting','title',$event.target.value)" /></label>
   <label><input type="checkbox" :checked="settings.searchable!==false" @change="emit('update-setting','searchable',$event.target.checked)" /> Показывать поиск</label>
   <label><input type="checkbox" :checked="settings.showCategories!==false" @change="emit('update-setting','showCategories',$event.target.checked)" /> Показывать направления</label>

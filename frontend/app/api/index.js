@@ -36,12 +36,12 @@ export async function apiRequest(endpoint, options = {}) {
   const method = (options.method || 'GET').toUpperCase()
 
   const headers = {
-    'Content-Type': 'application/json',
+    ...(typeof FormData !== 'undefined' && options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
     ...options.headers,
   }
 
   // CSRF-защита для изменяющих запросов
-  if (!endpoint.startsWith('/pages/') && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+  if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
     let csrfToken = getCookie('csrftoken')
 
     if (!csrfToken) {

@@ -13,7 +13,8 @@ const detailHeading = ref(null)
 const menu = ref(null)
 const detailSearch = ref('')
 const entries = computed(() => catalogEntries(props.block))
-const filtered = computed(() => entries.value.filter(row => (row.settings?.title || row.name || '').toLocaleLowerCase('ru').includes(search.value.toLocaleLowerCase('ru'))))
+const normalizeSearch = value => String(value ?? '').toLocaleLowerCase('ru').replaceAll('ё','е').trim()
+const filtered = computed(() => entries.value.filter(row => normalizeSearch([row.settings?.title,row.name,...catalogDetails(row).map(child=>child.settings?.title)].join(' ')).includes(normalizeSearch(search.value))))
 const selection = computed(() => resolveCatalogSelection(props.block, local.value ?? {
   entry:route.query[keys.value.entry], tab:route.query[keys.value.tab], detail:route.query[keys.value.detail],
 }))
@@ -22,6 +23,7 @@ provide('catalogHeadingLevel', computed(() => selection.value.detail ? 4 : 3))
 provide('catalogDepartmentTitle', computed(() => selection.value.detail?.settings?.title || ''))
 const details = computed(() => catalogDetails(entry.value))
 const filteredDetails = computed(() => details.value.filter(row => `${title(row)} ${row.settings?.unitSummary || ''}`.toLocaleLowerCase('ru').includes(detailSearch.value.trim().toLocaleLowerCase('ru'))))
+const nestedMatches = row => normalizeSearch(search.value) ? catalogDetails(row).filter(child => normalizeSearch(child.settings?.title || child.name).includes(normalizeSearch(search.value))) : []
 const descriptionLabel = computed(() => props.block.settings?.descriptionLabel || 'Описание')
 const collectionLabel = computed(() => props.block.settings?.collectionLabel || 'Записи')
 const title = row => row?.settings?.title || row?.name || 'Без названия'
@@ -84,21 +86,21 @@ function switchTab(event) {
       <nav ref="menu" tabindex="-1" class="catalog-menu" :aria-label="block.settings?.title || 'Каталог'">
         <div class="catalog-menu-title">{{ block.settings?.title || 'Каталог' }} <span>{{ entries.length }}</span></div>
         <label v-if="block.settings?.searchable !== false" class="catalog-search">Поиск по названию<input v-model="search" type="search" placeholder="Введите название" /></label>
-        <ul><li v-for="row in filtered" :key="row.id"><button type="button" :aria-current="entry?.id === row.id ? 'true' : undefined" @click="select(row.id)">{{ title(row) }}</button></li></ul>
+        <ul><li v-for="row in filtered" :key="row.id"><button type="button" :aria-current="entry?.id === row.id ? 'true' : undefined" @click="select(row.id)">{{ title(row) }}</button><ul v-if="nestedMatches(row).length"><li v-for="child in nestedMatches(row)" :key="child.id"><button type="button" @click="select(row.id,'items',child.id)">{{ title(child) }}</button></li></ul></li></ul>
         <p v-if="!filtered.length" role="status">{{ entries.length ? 'Ничего не найдено. Попробуйте другое название.' : 'Записей пока нет' }}</p>
         <button v-if="search" type="button" class="catalog-reset" @click="search = ''">Сбросить поиск</button>
       </nav>
       <div v-if="entry" class="catalog-main" :data-render-block="entry.id" :data-block-label="title(entry)">
         <button type="button" class="catalog-back catalog-mobile-back" @click="returnToEntries">← К списку: {{ block.settings?.title || 'Каталог' }}</button>
         <h2 ref="heading" tabindex="-1">{{ title(entry) }}</h2>
-        <div class="catalog-tabs" role="tablist" aria-label="Информация" @keydown="switchTab">
+        <div v-if="details.length" class="catalog-tabs" role="tablist" aria-label="Информация" @keydown="switchTab">
           <button v-for="tab in ['description','items']" :id="`${block.id}-${tab}`" :key="tab" type="button" role="tab" :data-tab="tab" :aria-label="tab === 'items' ? `${collectionLabel}: ${details.length}` : descriptionLabel" :aria-selected="selection.tab === tab" :tabindex="selection.tab === tab ? 0 : -1" :aria-controls="`${block.id}-panel`" @click="select(entry.id,tab,undefined,false)">{{ tab === 'description' ? descriptionLabel : collectionLabel }}<span v-if="tab === 'items'" class="catalog-count" aria-hidden="true">{{ details.length }}</span></button>
         </div>
         <div :id="`${block.id}-panel`" role="tabpanel" :aria-labelledby="`${block.id}-${selection.tab}`">
           <template v-if="selection.tab === 'description'">
             <p v-if="entry.settings?.unitSummary" class="catalog-summary">{{ entry.settings.unitSummary }}</p>
             <div class="catalog-body"><slot :blocks="catalogContent(entry)" /></div>
-            <p v-if="!catalogContent(entry).length">Описание пока не добавлено.</p>
+
           </template>
           <div v-else-if="selection.detail" :data-render-block="selection.detail.id" :data-block-label="title(selection.detail)">
             <button type="button" class="catalog-back" @click="select(entry.id,'items')">← {{ collectionLabel }}: к списку</button>
@@ -106,7 +108,7 @@ function switchTab(event) {
             <p v-if="selection.detail.settings?.unitSummary" class="catalog-summary">{{ selection.detail.settings.unitSummary }}</p>
             <dl v-if="selection.detail.settings?.unitHours" class="catalog-facts"><div><dt>Режим работы</dt><dd>{{ selection.detail.settings.unitHours }}</dd></div></dl>
             <div class="catalog-body"><slot :blocks="catalogContent(selection.detail)" /></div>
-            <p v-if="!catalogContent(selection.detail).length">Информация пока не добавлена.</p>
+
           </div>
           <template v-else>
             <label v-if="details.length > 5" class="catalog-search catalog-detail-search">Найти в этом списке<input v-model="detailSearch" type="search" placeholder="Название или краткое описание" /></label>

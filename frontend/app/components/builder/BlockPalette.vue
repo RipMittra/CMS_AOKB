@@ -2,7 +2,7 @@
 import { computed, ref, inject } from 'vue'
 import { getPagePresets } from '../../shared/pagePresets.js'
 import { getBlockInsertionHint } from '../../shared/editorHints.js'
-import { getAvailableBlocks } from '../../shared/blocks/palette.js'
+import { getInsertableBlocks } from '../../shared/blocks/palette.js'
 import { BLOCK_CATEGORIES, blockCategory, blockIcon, matchesBlockSearch } from '../../shared/editorDesign.js'
 import EditorHint from '../ui/EditorHint.vue'
 const emit = defineEmits(['add-block','add-preset'])
@@ -23,8 +23,8 @@ const insertionHint = computed(() => getBlockInsertionHint({
   parentTitle:paletteParentRecord.value?.settings?.title || paletteParentRecord.value?.name,
 }))
 const availableBlocks = computed(() => {
-  if (!inCatalog.value) return getAvailableBlocks()
-  return getAvailableBlocks(true).filter(block => catalogEditor.allowed(catalogEditor.paletteParent.value)?.includes(block.type)
+  if (!inCatalog.value) return getInsertableBlocks()
+  return getInsertableBlocks(true).filter(block => catalogEditor.allowed(catalogEditor.paletteParent.value)?.includes(block.type)
     && (paletteParentRecord.value?.type !== 'catalogEntry' || (itemsOnly.value ? block.type === 'catalogDetail' : block.type !== 'catalogDetail')))
 })
 const filteredGroups = computed(() => BLOCK_CATEGORIES.map(title => ({

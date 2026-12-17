@@ -1,36 +1,18 @@
-"""Local prototype API, independent of the administrative interface."""
-from django.conf import settings
+"""Authenticated compatibility reads and database health."""
 from django.db import connection
-from rest_framework import generics, permissions
+from rest_framework import permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import Page
-from .serializers import PageSerializer
+from .cms_api import CmsPages, CmsPage
 
 
-class DemoOnly(permissions.BasePermission):
-    message = 'Локальный режим конструктора отключён.'
-
-    def has_permission(self, request, view):
-        # Browser requests carry Origin; reject cross-origin writes even though
-        # this explicit local demo has no user/session authentication.
-        origin = request.headers.get('Origin')
-        expected = f'{request.scheme}://{request.get_host()}'
-        return settings.BUILDER_DEMO_MODE and (not origin or origin == expected or origin in settings.BUILDER_DEMO_ORIGINS)
+class BuilderPageList(CmsPages):
+    """Use the CMS role checks and draft contract; obsolete writes stay closed."""
+    http_method_names = ['get', 'head', 'options']
 
 
-class BuilderPageList(generics.ListCreateAPIView):
-    queryset = Page.objects.filter(employee_record__isnull=True)
-    serializer_class = PageSerializer
-    authentication_classes = []
-    permission_classes = [DemoOnly]
-
-
-class BuilderPageDetail(generics.RetrieveUpdateAPIView):
-    queryset = Page.objects.filter(employee_record__isnull=True)
-    serializer_class = PageSerializer
-    authentication_classes = []
-    permission_classes = [DemoOnly]
+class BuilderPageDetail(CmsPage):
+    http_method_names = ['get', 'head', 'options']
 
 
 class DatabaseHealth(APIView):

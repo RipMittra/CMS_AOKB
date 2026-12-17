@@ -1,11 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { tileColor, tileGrid, tileItems, tileCategories, filterTiles, safeTileUrl as safeUrl } from '../../../../shared/blocks/infoTiles.js'
+import { tileColor, tileGrid, tileItems, tileCategories, filterTiles, groupedTileList, safeTileUrl as safeUrl } from '../../../../shared/blocks/infoTiles.js'
 const props = defineProps({ settings: { type: Object, default: () => ({}) } })
 const search = ref(''), category = ref('')
 const allTiles = computed(() => tileItems(props.settings))
 const categories = computed(() => tileCategories(allTiles.value))
 const tiles = computed(() => filterTiles(allTiles.value, props.settings.searchable ? search.value : '',
+  props.settings.filterable && categories.value.includes(category.value) ? category.value : ''))
+const listMode = computed(() => props.settings.displayMode === 'list')
+const groups = computed(() => groupedTileList(allTiles.value, props.settings.searchable ? search.value : '',
   props.settings.filterable && categories.value.includes(category.value) ? category.value : ''))
 const grid = computed(() => tileGrid(props.settings))
 const icons = { calendar: '▦', document: '▤', heart: '♥', phone: '☎', location: '⌖', information: 'ⓘ', people: '♙', arrow: '➜' }
@@ -32,12 +35,28 @@ function visualType(tile) { return ['none', 'icon', 'image'].includes(tile.visua
     <h2 v-if="settings.title">{{ settings.title }}</h2>
     <p v-if="settings.description" class="section-description">{{ settings.description }}</p>
     <div class="catalog-controls">
-      <label v-if="settings.searchable">Поиск по названию и описанию <input v-model="search" type="search" /></label>
-      <label v-if="settings.filterable && categories.length">Категория
-        <select v-model="category"><option value="">Все категории</option><option v-for="name in categories" :key="name" :value="name">{{ name }}</option></select>
+      <label v-if="settings.searchable">{{ listMode ? "Поиск по списку" : "Поиск по названию и описанию" }} <input v-model="search" type="search" /></label>
+      <label v-if="settings.filterable && categories.length">{{ listMode ? "Группа" : "Категория" }}
+        <select v-model="category"><option value="">{{ listMode ? "Все группы" : "Все категории" }}</option><option v-for="name in categories" :key="name" :value="name">{{ name }}</option></select>
       </label>
     </div>
-    <div class="tile-grid" :style="{ '--tile-columns': grid.columns }">
+    <template v-if="listMode">
+      <div v-for="group in groups" :key="group.name" class="list-group">
+        <h3 v-if="group.name || groups.length > 1">{{ group.name || 'Без группы' }}</h3>
+        <ul class="group-items">
+          <li v-for="(tile, index) in group.items" :key="tile.id || index">
+            <a v-if="linkFor(tile)" :href="linkFor(tile)"
+              :target="tile.actionType === 'internal' ? undefined : '_blank'"
+              :rel="tile.actionType === 'internal' ? undefined : 'noopener noreferrer'">{{ tile.title }}</a>
+            <strong v-else>{{ tile.title }}</strong>
+            <p v-if="tile.description">{{ tile.description }}</p>
+          </li>
+        </ul>
+      </div>
+      <p v-if="!groups.length" class="empty" role="status">{{ allTiles.length ? 'Ничего не найдено. Измените запрос или группу.' : 'Информация готовится к публикации.' }}</p>
+      <button v-if="(settings.searchable && search) || (settings.filterable && category)" type="button" class="reset-list" @click="search = ''; category = ''">Сбросить поиск и фильтр</button>
+    </template>
+    <div v-else class="tile-grid" :style="{ '--tile-columns': grid.columns }">
       <article v-for="(tile, index) in tiles" :key="tile.id || index" class="tile" :style="tileStyle(tile)">
         <img v-if="visualType(tile) === 'image' && safeUrl(tile.imageUrl)" class="tile-image" :src="safeUrl(tile.imageUrl)" :alt="tile.imageAlt || ''" loading="lazy" />
         <div v-else-if="visualType(tile) === 'icon' && icons[tile.icon]" class="tile-icon" aria-hidden="true">{{ icons[tile.icon] }}</div>
@@ -49,7 +68,7 @@ function visualType(tile) { return ['none', 'icon', 'image'].includes(tile.visua
         </a>
       </article>
     </div>
-    <p v-if="!tiles.length" class="empty" role="status">{{ allTiles.length ? 'Ничего не найдено. Измените запрос или категорию.' : 'Карточки пока не добавлены.' }}</p>
+    <p v-if="!listMode && !tiles.length" class="empty" role="status">{{ allTiles.length ? 'Ничего не найдено. Измените запрос или категорию.' : 'Карточки пока не добавлены.' }}</p>
   </section>
 </template>
 
@@ -71,6 +90,14 @@ function visualType(tile) { return ['none', 'icon', 'image'].includes(tile.visua
 .size-compact .tile h3 { font-size: 18px; }
 .size-large .tile { padding: 34px; }
 .size-large .tile h3 { font-size: 24px; }
+.list-group { margin: 0 0 24px; }
+.list-group h3 { font-size: 20px; font-weight: 650; margin: 0 0 8px; overflow-wrap: anywhere; }
+.group-items { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--brand-gray, #dbe5ec); }
+.group-items li { padding: 12px 0; border-bottom: 1px solid var(--brand-gray, #dbe5ec); overflow-wrap: anywhere; }
+.group-items a { color: var(--brand-orange-dark, #a74400); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.group-items p { margin: 5px 0 0; line-height: 1.55; white-space: pre-line; }
+.reset-list { text-decoration: underline; cursor: pointer; color: var(--brand-orange-dark, #a74400); }
+.info-tiles :is(a, button, input, select):focus-visible { outline: 2px solid var(--brand-orange-dark, #a74400); outline-offset: 3px; }
 .empty { color: #667; }
 @media (max-width: 900px) { .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tile-grid { grid-template-columns: 1fr; } }

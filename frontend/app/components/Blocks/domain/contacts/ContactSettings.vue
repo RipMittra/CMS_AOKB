@@ -120,7 +120,7 @@ function suggestExtraLink(index,contact) {
   <template v-else>
     <label v-if="!directoryMode && !settings.siteContacts">Источник контактов
       <select :value="settings.contactMode ?? 'local'" @change="emit('update-setting', 'contactMode', $event.target.value)">
-        <option value="local">Записи этого блока</option>
+        <option value="local">Добавить вручную</option>
         <option value="selected">Выбрать из общего справочника</option>
       </select>
     </label>
@@ -190,7 +190,7 @@ function suggestExtraLink(index,contact) {
         </template>
         <p v-else-if="entry.linkUrl || entry.linkText" class="settings-hint">Ссылка скрыта. Адрес и подпись сохраняются при выключении.</p>
       </div>
-      <template v-if="settings.siteContacts && entry.scope !== 'department'">
+      <template v-if="settings.siteContacts && !directoryMode && entry.scope !== 'department'">
         <label><input type="checkbox" :checked="entry.inHeader" @change="updateEntry(index, 'inHeader', $event.target.checked)" /> Показывать телефоны этой записи в шапке сайта</label>
         <p v-if="entry.inHeader && (!entry.name?.trim() || !contactMethods(entry).some(method=>method.kind==='phone' && contactMethodHref(method)))" role="status">Для шапки нужны название контакта и корректный телефон.</p>
         <label><input type="checkbox" :checked="entry.inFooter !== false" @change="updateEntry(index,'inFooter',$event.target.checked)" /> Показывать телефоны в подвале сайта</label>
@@ -202,7 +202,7 @@ function suggestExtraLink(index,contact) {
     </details>
     <p v-if="search.trim()">Для изменения порядка очистите поиск.</p>
     <p v-if="!directoryMode" class="settings-hint">Изменения попадут в черновик страницы. Чтобы показать их посетителям, сохраните и отдельно опубликуйте страницу.</p>
-    <details class="site-preview"><summary>Использование контактов в шапке и подвале</summary>
+    <details v-if="!directoryMode" class="site-preview"><summary>Использование контактов в шапке и подвале</summary>
     <template v-if="!directoryMode">
     <label><input type="checkbox" :checked="settings.siteContacts" :disabled="!settings.siteContacts && !placement.canAssign" @change="setMain($event.target.checked)" /> Основные контакты сайта</label>
     <p>Эта настройка выбирает источник телефонов и адреса для шапки и подвала. Сначала сохраните черновик, затем отдельно опубликуйте страницу «Контакты», чтобы обновить сайт.</p>

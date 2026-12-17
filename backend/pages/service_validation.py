@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from .page_document import normalize_document
 
-FIELDS={'title','slug','official_title','summary','search_aliases','category_ids','content','conditions','referral_required','age_note','required_documents','sources','review_note','variants','locations','instructions','price_links'}
+FIELDS={'title','slug','official_title','summary','search_aliases','category_ids','content','conditions','referral_required','age_note','required_documents','sources','review_note','variants','locations','instructions','price_links','service_type','nsi_id'}
 def ident(value):
     if not isinstance(value,str): raise ValueError('Ожидается UUID.')
     return str(uuid.UUID(value))
@@ -37,6 +37,10 @@ def sources(value,limit=20):
 def normalize_service(value):
     obj(value,FIELDS,['title','slug','content'])
     result=copy.deepcopy(value)
+    kind=value.get('service_type'); nsi=value.get('nsi_id')
+    if kind not in (None,'medical','nonmedical') or (kind=='medical' and (type(nsi) is not int or not 1<=nsi<=9223372036854775807)) or (kind!='medical' and nsi is not None):
+        raise ValueError('Некорректная связь с НСИ.')
+    result.update(service_type=kind,nsi_id=nsi)
     for key,limit in [('title',300),('official_title',500),('summary',1000),('age_note',500),('required_documents',2000),('review_note',1000)]:
         result[key]=text(value.get(key,''),limit,key=='title')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',text(value['slug'],200)):raise ValueError('Некорректный адрес услуги.')

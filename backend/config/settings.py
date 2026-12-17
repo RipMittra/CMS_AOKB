@@ -35,10 +35,7 @@ CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.environ.get(
     'DJANGO_CSRF_TRUSTED_ORIGINS',
     'http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://127.0.0.1:3007' if DEBUG else '',
 ).split(',') if origin.strip()]
-BUILDER_DEMO_MODE = os.environ.get('BUILDER_DEMO_MODE', '0') == '1'
-BUILDER_DEMO_ORIGINS = os.environ.get('BUILDER_DEMO_ORIGINS', 'http://localhost:3001,http://127.0.0.1:3001,http://localhost:3000,http://127.0.0.1:3000').split(',')
-if BUILDER_DEMO_MODE and not DEBUG:
-    raise RuntimeError('BUILDER_DEMO_MODE requires a local debug environment')
+
 
 
 # Application definition
@@ -52,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'pages.apps.PagesConfig',
+    'nsi.apps.NsiConfig',
     'rest_framework',
 ]
 
@@ -135,8 +133,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT', str(BASE_DIR / 'media')))
+MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT', str(BASE_DIR.parent.parent / 'media')))
 MEDIA_URL = '/media/'
+# Private originals are not served from MEDIA_ROOT or any public route.
+CMS_PRIVATE_SOURCE_ROOT = Path(os.environ.get('CMS_PRIVATE_SOURCE_ROOT', str(MEDIA_ROOT.parent / 'cms-private-sources')))
 DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 
@@ -162,3 +162,6 @@ REST_FRAMEWORK = {
 # Schema preparation: only the future revision-aware CMS service may reopen writes.
 CMS_SCHEMA_MAINTENANCE = True
 MIDDLEWARE.insert(0, 'pages.middleware.CmsSchemaMaintenance')
+
+# R7: enable after the one-off reset in the isolated test environment.
+CMS_REQUIRE_CLASSIFIED_SERVICES = os.environ.get("CMS_REQUIRE_CLASSIFIED_SERVICES", "0") == "1"

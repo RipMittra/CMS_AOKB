@@ -133,9 +133,10 @@ const sliderDefaults = () => ({
 
 export function validInfoTilesSettings(settings) {
   if (!validBasicSettings(settings)) return false
+  if ('displayMode' in settings && !['tiles','list'].includes(settings.displayMode)) return false
   const string = optionalBoundedString
   if(['searchable','filterable'].some(key=>key in settings && typeof settings[key]!=='boolean'))return false
-  if('items' in settings && (!Array.isArray(settings.items) || settings.items.length>1000))return false
+  if('items' in settings && (!Array.isArray(settings.items) || settings.items.length>(settings.displayMode === 'list' ? 2000 : 1000)))return false
   return (settings.items ?? []).every(row=>row && typeof row==='object' && !Array.isArray(row) &&
     string(row,'category',200) && string(row,'actionUrl',2048))
 }

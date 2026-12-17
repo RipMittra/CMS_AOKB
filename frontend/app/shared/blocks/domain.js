@@ -59,6 +59,7 @@ export function validSiteContactsFlag(settings) {
 
 export function validContactMapSettings(settings) {
   return ['title', 'address', 'mapUrl', 'routeUrl'].every(key => boundedString(settings?.[key], 2048))
+    && ['buttonText', 'corpusLabel', 'corpusAddress', 'hospitalLabel', 'hospitalAddress'].every(key => optionalBoundedString(settings, key, 2048))
 }
 
 const define = (type, title, description, createDefaults, extra = {}) => Object.freeze({
@@ -68,7 +69,7 @@ const define = (type, title, description, createDefaults, extra = {}) => Object.
 const simpleDefaults = (title) => () => ({ title, description: '' })
 const serviceCatalogDefaults = () => ({title:'Найти услугу',source:'published_services',searchable:true,showCategories:true})
 const contactDirectoryDefaults = () => ({title:'',entries:[],siteContacts:false,searchable:true})
-const contactMapDefaults = () => ({title:'Как добраться',address:hospital.address,mapUrl:DEFAULT_MAP_EMBED_URL,routeUrl:''})
+const contactMapDefaults = () => ({title:'Как добраться',buttonText:'Найти адрес на карте',address:hospital.address,mapUrl:DEFAULT_MAP_EMBED_URL,routeUrl:''})
 export const DOMAIN_BLOCK_DEFINITIONS = Object.freeze({
   services: define('services', 'Полезные разделы', 'Карточки с быстрыми ссылками', simpleDefaults('Полезные разделы')),
   news: define('news', 'Новости', 'Блок новостей и объявлений', simpleDefaults('Новости')),
@@ -82,3 +83,4 @@ export const DOMAIN_BLOCK_DEFINITIONS = Object.freeze({
   ]), createLegacyDefaults: simpleDefaults('Новый блок'), createCompatibleSettings: contactDirectoryDefaults, compatibleName: title => title || 'Справочник контактов' }),
   contactMap: define('contactMap', 'Карта проезда', 'Встраиваемая карта и ссылка на маршрут', contactMapDefaults, { treeValidation: Object.freeze({ validate: validContactMapSettings, message: 'invalid contact map settings' }), createLegacyDefaults: simpleDefaults('Новый блок'), createCompatibleSettings: contactMapDefaults, compatibleName: title => title || 'Карта проезда' }),
 })
+

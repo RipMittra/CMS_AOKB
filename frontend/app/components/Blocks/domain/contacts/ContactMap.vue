@@ -1,48 +1,37 @@
 <script setup>
-import { mapEmbedUrl, yandexMapUrl } from '~/shared/contactLinks.js'
-
+import HospitalMap from './HospitalMap.client.vue'
+import { hospitalMapPlaces, hospitalMapUrl } from '~/shared/hospitalMap.js'
+import { safeTileUrl } from '~/shared/blocks/infoTiles.js'
 const props = defineProps({ settings: { type: Object, required: true } })
 const titleId = useId()
-const title = computed(() => props.settings.title || 'Как добраться')
-const embedUrl = computed(() => mapEmbedUrl(props.settings.mapUrl))
-const mapProvider = computed(() => embedUrl.value?.includes('openstreetmap.org') ? 'OpenStreetMap' : 'Яндекс Карты')
-const routeUrl = computed(() => yandexMapUrl(props.settings.routeUrl, 'route') ||
-  (props.settings.address ? `https://yandex.ru/maps/?text=${encodeURIComponent(props.settings.address)}` : undefined))
+const routeUrl = computed(() => safeTileUrl(props.settings.routeUrl || hospitalMapUrl))
 </script>
-
 <template>
   <section class="map-block" :aria-labelledby="titleId">
-    <div class="contact-map" :class="{ 'with-map': embedUrl }">
+    <div class="contact-map with-map">
       <div class="map-copy">
-        <h2 :id="titleId">{{ title }}</h2>
-        <p v-if="settings.address" class="map-address">
-          <span class="map-pin" aria-hidden="true">
-            <UIcon name="i-tabler-map-pin" :size="20" mode="svg" />
-          </span>
-          <span>{{ settings.address }}</span>
+        <h2 :id="titleId">{{ settings.title ?? 'Как добраться' }}</h2>
+        <p v-for="place in hospitalMapPlaces" :key="place.id" class="map-address">
+          <span class="map-pin" aria-hidden="true"><UIcon name="i-tabler-map-pin" :size="20" mode="svg" /></span>
+          <span>{{ place.name }}: {{ place.address }}</span>
         </p>
         <a v-if="routeUrl" class="map-route" :href="routeUrl" target="_blank" rel="noopener noreferrer">
-          {{ yandexMapUrl(settings.routeUrl, 'route') ? 'Построить маршрут' : 'Найти адрес на карте' }}
-          <UIcon name="i-tabler-arrow-right" :size="20" mode="svg" aria-hidden="true" />
+          {{ settings.buttonText ?? 'Найти адрес на карте' }} <UIcon name="i-tabler-arrow-right" :size="20" mode="svg" aria-hidden="true" />
         </a>
       </div>
-      <div v-if="embedUrl" class="map-surface">
-        <iframe
-          :src="embedUrl"
-          :title="`${title} — ${mapProvider}`"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-        />
+      <div class="map-surface">
+        <div class="map-canvas">
+          <ClientOnly><HospitalMap /><template #fallback><div class="map-placeholder">Загрузка карты…</div></template></ClientOnly>
+        </div>
       </div>
     </div>
   </section>
 </template>
-
 <style scoped>
 .map-block { container-type: inline-size; }
 .contact-map {
   display: grid;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid #dbe0e8;
   border-radius: 20px;
   background: radial-gradient(ellipse at 0 100%, #fff0e5, transparent 65%), #fff;
@@ -50,7 +39,7 @@ const routeUrl = computed(() => yandexMapUrl(props.settings.routeUrl, 'route') |
   box-shadow: 0 8px 24px rgb(49 59 72 / 8%);
 }
 .with-map { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-.map-copy { align-self: center; min-width: 0; padding: clamp(20px, 4vw, 48px); }
+.map-copy { align-self: center; min-width: 0; padding: clamp(24px, 3vw, 36px); }
 .map-copy::before {
   display: block;
   width: 44px;
@@ -78,14 +67,14 @@ const routeUrl = computed(() => yandexMapUrl(props.settings.routeUrl, 'route') |
 .map-surface {
   display: grid;
   min-width: 0;
-  min-height: 360px;
+  min-height: 440px;
   margin: 12px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid #dbe0e8;
   border-radius: 14px;
   background: #f4f5f7;
 }
-.map-surface iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; }
+
 .map-surface:focus-within { outline: 2px solid #a74400; }
 @media (prefers-reduced-motion: no-preference) {
   .map-route { transition: background-color 180ms ease; }
@@ -99,14 +88,20 @@ const routeUrl = computed(() => yandexMapUrl(props.settings.routeUrl, 'route') |
 }
 @container (max-width: 900px) {
   .with-map { grid-template-columns: minmax(0, 1fr); }
-  .map-copy h2 { font-size: clamp(26px, 4vw, 42px); }
-  .map-surface { min-height: 320px; }
+  .map-copy h2 { font-size: clamp(26px, 4vw, 42px); } .map-copy { padding-bottom: 20px; } .map-surface { margin-top: 0; }
+  .map-surface { min-height: 420px; }
 }
 @container (max-width: 640px) {
-  .map-surface { min-height: 260px; }
+  .map-surface { min-height: 360px; }
 }
 @media (max-width: 680px) {
   .with-map { grid-template-columns: minmax(0, 1fr); }
-  .map-surface { min-height: 260px; }
+  .map-surface { min-height: 360px; }
 }
-</style>
+
+.map-surface { position:relative; isolation:isolate; }
+
+
+.map-canvas { height:100%; min-height:inherit; } .map-placeholder { display:grid; place-items:center; min-height:inherit; } </style>
+
+

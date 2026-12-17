@@ -4,7 +4,7 @@ import { hasNews, withNews } from '../../shared/newsBlocks.js'
 import { toEditorBlocks } from '../../shared/pageDocument.js'
 const route = useRoute()
 const employeeBack = computed(() => ({path:'/specialists/',query:Object.fromEntries(['q','department','offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
-const serviceBack = computed(() => ({path:'/services/',query:Object.fromEntries(['service_q','service_category','service_location','service_offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
+const serviceBack = computed(() => ({path:'/services/',query:Object.fromEntries(['service_q','service_category','service_location','service_offset','service_conditions'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
 const path = computed(() => route.path)
 const {data:publication,error} = await useFetch('/_cms-public/page',{
   query:{path},key:`public-page:${route.path}`,retry:0,

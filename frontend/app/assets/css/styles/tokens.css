@@ -40,7 +40,8 @@
   --text-muted: #737b86;
   --border-color: #e1e4e9;
 
-  --container-width: 1180px;
+  --container-width: 1320px;
+  --container-gutter: 24px;
 }
 
 /* UI 1.3 — семантические токены редактора АОКБ.

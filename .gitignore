@@ -22,3 +22,14 @@ __pycache__/
 *.key
 /storage/
 /backend/media/
+
+# Reproducible caches and editor backup files
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.pyo
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

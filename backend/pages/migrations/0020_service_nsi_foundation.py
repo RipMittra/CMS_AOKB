@@ -1,0 +1,152 @@
+# Additive schema only. No external import or legacy data rewrite.
+import uuid
+from django.conf import settings
+from django.db import migrations, models
+from nsi.storage import private_source_storage
+
+
+class Migration(migrations.Migration):
+    dependencies = [
+        ('pages', '0019_transfer_employee_records'),
+        ('nsi', '0001_initial'),
+        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+    ]
+    operations = [
+        migrations.CreateModel(
+            name='PricePosition',
+            fields=[
+                ('id', models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=False)),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+                ('created_by', models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+            ],
+        ),
+        migrations.AddField(model_name='pricelistrevision', name='draft_revision', field=models.PositiveBigIntegerField(default=1, editable=False)),
+        migrations.AddField(model_name='pricelistrevision', name='document', field=models.ForeignKey('pages.mediaasset', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+        migrations.AddField(model_name='pricelistrevision', name='document_sha256', field=models.CharField(max_length=64, blank=True)),
+        migrations.AddField(model_name='pricelistrevision', name='confirmed_by', field=models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+        migrations.AddConstraint(model_name='pricelistrevision', constraint=models.CheckConstraint(condition=models.Q(draft_revision__gte=1), name='price_draft_revision_positive')),
+        migrations.AddField(model_name='priceitem', name='position', field=models.ForeignKey('pages.priceposition', null=True, blank=True, on_delete=models.PROTECT, related_name='items')),
+        migrations.AddField(model_name='priceitem', name='service_type', field=models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])),
+        migrations.AddField(model_name='priceitem', name='nsi', field=models.ForeignKey('nsi.nsimedicalservice', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+        migrations.AddConstraint(model_name='priceitem', constraint=models.UniqueConstraint(fields=['revision', 'position'], name='price_revision_position_unique')),
+        migrations.AddConstraint(model_name='priceitem', constraint=models.CheckConstraint(condition=models.Q(service_type__isnull=True, nsi__isnull=True) | models.Q(service_type__isnull=False, service_type='medical', nsi__isnull=False) | models.Q(service_type__isnull=False, service_type='nonmedical', nsi__isnull=True), name='price_type_nsi_consistent')),
+        migrations.AddField(model_name='service', name='service_type', field=models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])),
+        migrations.AddField(model_name='service', name='nsi', field=models.ForeignKey('nsi.nsimedicalservice', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+        migrations.AddConstraint(model_name='service', constraint=models.CheckConstraint(condition=models.Q(service_type__isnull=True, nsi__isnull=True) | models.Q(service_type__isnull=False, service_type='medical', nsi__isnull=False) | models.Q(service_type__isnull=False, service_type='nonmedical', nsi__isnull=True), name='service_type_nsi_consistent')),
+        migrations.AddField(model_name='servicepublication', name='price_schema_version', field=models.PositiveSmallIntegerField(default=1)),
+        migrations.AddField(model_name='servicepublication', name='conditions', field=models.CharField(max_length=10, default='unknown', choices=[('unknown', 'unknown'), ('oms', 'oms'), ('paid', 'paid'), ('both', 'both')])),
+        migrations.AddField(model_name='servicepublication', name='service_type', field=models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])),
+        migrations.AddField(model_name='servicepublication', name='published_nsi', field=models.ForeignKey('nsi.nsimedicalservice', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+        migrations.AddField(model_name='servicepublication', name='published_code', field=models.CharField(max_length=100, blank=True)),
+        migrations.AddField(model_name='servicepublication', name='frozen_variants', field=models.JSONField(default=list, blank=True)),
+        migrations.AddConstraint(model_name='servicepublication', constraint=models.CheckConstraint(condition=models.Q(price_schema_version__in=[1, 2]), name='service_public_price_schema_valid')),
+        migrations.AddConstraint(model_name='servicepublication', constraint=models.CheckConstraint(condition=models.Q(conditions__in=['unknown', 'oms', 'paid', 'both']), name='service_public_conditions_valid')),
+        migrations.AddConstraint(model_name='servicepublication', constraint=models.CheckConstraint(condition=models.Q(service_type__isnull=True, published_nsi__isnull=True) | models.Q(service_type__isnull=False, service_type='medical', published_nsi__isnull=False) | models.Q(service_type__isnull=False, service_type='nonmedical', published_nsi__isnull=True), name='service_public_type_nsi_valid')),
+        migrations.AddConstraint(model_name='servicepublication', constraint=models.CheckConstraint(condition=models.Q(price_schema_version=1) | models.Q(service_type__isnull=False), name='service_public_v2_classified')),
+        migrations.CreateModel(
+            name='PriceRevisionSupersession',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('previous', models.OneToOneField('pages.pricelistrevision', on_delete=models.PROTECT, related_name='supersession')),
+                ('next', models.OneToOneField('pages.pricelistrevision', on_delete=models.PROTECT, related_name='supersedes')),
+                ('effective_from', models.DateField()),
+                ('source_document', models.ForeignKey('pages.mediaasset', on_delete=models.PROTECT, related_name='+')),
+                ('source_sha256', models.CharField(max_length=64)),
+                ('actor', models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+            ],
+            options={
+                'constraints': [models.CheckConstraint(condition=~models.Q(previous=models.F('next')), name='price_supersession_not_self')],
+            },
+        ),
+        migrations.CreateModel(
+            name='ServicePriceLink',
+            fields=[
+                ('id', models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=False)),
+                ('service', models.ForeignKey('pages.service', on_delete=models.CASCADE, related_name='relational_price_links')),
+                ('position', models.ForeignKey('pages.priceposition', on_delete=models.PROTECT, related_name='+')),
+                ('variants', models.ManyToManyField('pages.servicevariant', blank=True, related_name='+')),
+                ('order', models.PositiveIntegerField(default=0)),
+            ],
+            options={
+                'ordering': ['order', 'id'],
+                'constraints': [models.UniqueConstraint(fields=['service', 'position'], name='service_price_position_unique')],
+            },
+        ),
+        migrations.CreateModel(
+            name='ServicePublicationPriceLink',
+            fields=[
+                ('id', models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=False)),
+                ('publication', models.ForeignKey('pages.servicepublication', on_delete=models.CASCADE, related_name='relational_price_links')),
+                ('position', models.ForeignKey('pages.priceposition', on_delete=models.PROTECT, related_name='+')),
+                ('frozen_variant_ids', models.JSONField(default=list, blank=True)),
+                ('frozen_variant_labels', models.JSONField(default=list, blank=True)),
+                ('slot', models.CharField(max_length=100, blank=True)),
+                ('order', models.PositiveIntegerField(default=0)),
+            ],
+            options={
+                'ordering': ['order', 'id'],
+                'constraints': [models.UniqueConstraint(fields=['publication', 'position'], name='service_public_position_unique')],
+            },
+        ),
+        migrations.CreateModel(
+            name='PriceImport',
+            fields=[
+                ('id', models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=False)),
+                ('source_file', models.FileField(storage=private_source_storage, upload_to='prices/%Y/%m/', max_length=500)),
+                ('checksum', models.CharField(max_length=64)),
+                ('source_type', models.CharField(max_length=16, choices=[('excel', 'Excel'), ('csv', 'CSV'), ('pdf', 'PDF'), ('scanned_pdf', 'Скан PDF')])),
+                ('status', models.CharField(max_length=16, default='uploaded', choices=[('uploaded', 'uploaded'), ('processing', 'processing'), ('parsed', 'parsed'), ('matched', 'matched'), ('review', 'review'), ('verified', 'verified'), ('committed', 'committed'), ('failed', 'failed'), ('cancelled', 'cancelled')])),
+                ('created_by', models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+                ('pinned_nsi_version', models.ForeignKey('nsi.nsidictionaryversion', on_delete=models.PROTECT, related_name='+')),
+                ('base_revision', models.ForeignKey('pages.pricelistrevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('target_revision', models.OneToOneField('pages.pricelistrevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('import_revision', models.PositiveBigIntegerField(default=1)),
+                ('job_token', models.UUIDField(null=True, blank=True)),
+                ('lease_until', models.DateTimeField(null=True, blank=True)),
+                ('attempts', models.PositiveIntegerField(default=0)),
+                ('progress', models.PositiveSmallIntegerField(default=0)),
+                ('diagnostics', models.JSONField(default=dict, blank=True)),
+            ],
+            options={
+                'constraints': [models.CheckConstraint(condition=models.Q(import_revision__gte=1), name='price_import_revision_positive'), models.CheckConstraint(condition=models.Q(progress__lte=100), name='price_import_progress_valid'), models.CheckConstraint(condition=models.Q(status__in=['uploaded', 'processing', 'parsed', 'matched', 'review', 'verified', 'committed', 'failed', 'cancelled']), name='price_import_status_valid'), models.CheckConstraint(condition=~models.Q(status='committed') | models.Q(target_revision__isnull=False), name='price_import_committed_target')],
+            },
+        ),
+        migrations.CreateModel(
+            name='PriceImportRow',
+            fields=[
+                ('id', models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=False)),
+                ('price_import', models.ForeignKey('pages.priceimport', on_delete=models.CASCADE, related_name='rows')),
+                ('ordinal', models.PositiveIntegerField()),
+                ('source_sheet', models.CharField(max_length=255, blank=True)),
+                ('source_row', models.PositiveIntegerField(null=True, blank=True)),
+                ('source_page', models.PositiveIntegerField(null=True, blank=True)),
+                ('source_bbox', models.JSONField(null=True, blank=True)),
+                ('raw_code', models.TextField(blank=True)),
+                ('raw_title', models.TextField(blank=True)),
+                ('raw_amount', models.TextField(blank=True)),
+                ('raw_unit', models.TextField(blank=True)),
+                ('raw_group', models.TextField(blank=True)),
+                ('code', models.CharField(max_length=100, blank=True)),
+                ('title', models.CharField(max_length=500, blank=True)),
+                ('amount', models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)),
+                ('unit', models.CharField(max_length=100, blank=True)),
+                ('service_type', models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])),
+                ('candidate_nsi', models.ForeignKey('nsi.nsimedicalservice', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('selected_nsi', models.ForeignKey('nsi.nsimedicalservice', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('candidate_position', models.ForeignKey('pages.priceposition', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('selected_position', models.ForeignKey('pages.priceposition', null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('flags', models.JSONField(default=list, blank=True)),
+                ('status', models.CharField(max_length=16, default='parsed', choices=[('parsed', 'parsed'), ('matched', 'matched'), ('review', 'review'), ('verified', 'verified'), ('excluded', 'excluded'), ('imported', 'imported')])),
+                ('row_revision', models.PositiveBigIntegerField(default=1)),
+                ('verified_by', models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='+')),
+                ('verified_at', models.DateTimeField(null=True, blank=True)),
+                ('exclusion_reason', models.TextField(blank=True)),
+            ],
+            options={
+                'ordering': ['ordinal'],
+                'constraints': [models.UniqueConstraint(fields=['price_import', 'ordinal'], name='price_import_row_ordinal_unique'), models.CheckConstraint(condition=models.Q(row_revision__gte=1), name='price_import_row_revision_positive'), models.CheckConstraint(condition=models.Q(ordinal__gte=1), name='price_import_ordinal_positive'), models.CheckConstraint(condition=models.Q(amount__isnull=True) | models.Q(amount__gte=0), name='price_import_amount_nonnegative'), models.CheckConstraint(condition=models.Q(status__in=['parsed', 'matched', 'review', 'verified', 'excluded', 'imported']), name='price_import_row_status_valid'), models.CheckConstraint(condition=models.Q(service_type__isnull=True) | models.Q(service_type__in=['medical', 'nonmedical']), name='price_import_row_type_valid'), models.CheckConstraint(condition=~models.Q(status__in=['verified', 'imported']) | models.Q(verified_by__isnull=False, verified_at__isnull=False, amount__isnull=False, service_type__isnull=False) & ~models.Q(title='') & ~models.Q(code='') & (models.Q(service_type='medical', selected_nsi__isnull=False) | models.Q(service_type='nonmedical', selected_nsi__isnull=True)), name='price_import_verified_row_valid'), models.CheckConstraint(condition=~models.Q(status='excluded') | ~models.Q(exclusion_reason='') & models.Q(verified_by__isnull=False, verified_at__isnull=False), name='price_import_exclusion_audited')],
+            },
+        ),
+    ]

@@ -11,3 +11,7 @@ media
 *.dump
 *.pem
 *.key
+
+# Demo seeding is unavailable in the Docker image.
+pages/management/commands/seed_demo.py
+pages/management/commands/seed_centers_pilot.py

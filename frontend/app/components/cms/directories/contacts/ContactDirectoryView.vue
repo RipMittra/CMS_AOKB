@@ -1,6 +1,7 @@
 <script setup>
 import { apiRequest } from '../../../../api/index.js'
 import ContactSettings from '../../../Blocks/domain/contacts/ContactSettings.vue'
+import SiteContactSelection from './SiteContactSelection.vue'
 
 const directory = ref(null)
 const settings = ref(null)
@@ -8,6 +9,7 @@ const busy = ref(false)
 const error = ref('')
 const notice = ref('')
 const dirty = computed(() => JSON.stringify(settings.value) !== JSON.stringify(directory.value?.draft?.data ?? null))
+const section = ref('directory')
 defineExpose({ hasUnsaved: () => dirty.value || busy.value })
 
 async function request(action) {
@@ -39,12 +41,17 @@ onMounted(() => request())
   <section class="contact-directory-editor">
     <h1>Контакты</h1>
     <p>Публикация обновляет общий справочник на сайте и список контактов для выбора в услугах и кнопках.</p>
+    <nav class="contact-sections" aria-label="Разделы контактов">
+      <button type="button" :aria-current="section === 'directory' ? 'page' : undefined" @click="section='directory'">Общий список</button>
+      <button type="button" :aria-current="section === 'site' ? 'page' : undefined" @click="section='site'">Шапка и подвал</button>
+    </nav>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div v-if="settings" :inert="busy">
-      <button class="editor-button" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')">Сохранить черновик</button>
+      <button class="editor-button editor-button--primary" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')">Сохранить черновик</button>
       <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')">Опубликовать справочник</button>
-      <ContactSettings type="contactDirectory" :block-id="directory.draft.id" :settings="settings" directory-mode @update-setting="updateSetting" />
+      <ContactSettings v-if="section === 'directory'" type="contactDirectory" :block-id="directory.draft.id" :settings="settings" directory-mode @update-setting="updateSetting" />
+      <SiteContactSelection v-else :settings="settings" @update-setting="updateSetting" />
     </div>
     <p v-else-if="directory">Добавьте основной справочник в редакторе страницы «Контакты», чтобы начать работу со списком.</p>
     <button v-else-if="error" class="editor-button" type="button" @click="request()">Повторить загрузку</button>
@@ -53,6 +60,9 @@ onMounted(() => request())
 </template>
 
 <style scoped>
-.contact-directory-editor { padding: 1.5rem; max-width: 60rem; }
-.editor-button { margin: .5rem .5rem .75rem 0; }
+.contact-directory-editor { padding:24px;max-width:1020px;color:var(--editor-ink);font-size:14px;line-height:1.5 }
+.contact-directory-editor h1{font-size:26px;line-height:1.25;font-weight:700;margin:0 0 8px}
+.contact-directory-editor>p{margin:0 0 16px;color:var(--editor-ink-soft)}
+.contact-directory-editor .editor-button { margin: .5rem .5rem .75rem 0; }
+.contact-sections{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.contact-sections button{padding:9px 14px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:var(--editor-ink);font:inherit;font-weight:600;cursor:pointer}.contact-sections button[aria-current]{background:var(--editor-selected);border-color:var(--editor-selected-border)}.contact-sections button:focus-visible{outline:2px solid var(--editor-focus);outline-offset:2px}@media(max-width:700px){.contact-directory-editor{padding:16px}.contact-sections button{flex:1 1 180px}}
 </style>

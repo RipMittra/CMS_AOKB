@@ -1,17 +1,20 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import CollectionEditor from '../../../builder/settings/CollectionEditor.vue'
 import LinkPicker from '../../../ui/LinkPicker.vue'
 import { useSettingsCollection } from '../../../../composables/useSettingsCollection.js'
-import { tileItems, safeTileUrl } from '../../../../shared/blocks/infoTiles.js'
+import { tileItems, tileCategories, safeTileUrl } from '../../../../shared/blocks/infoTiles.js'
 const props = defineProps({ settings: { type: Object, default: () => ({}) } })
 const emit = defineEmits(['update-setting'])
 const items = computed(() => tileItems(props.settings))
+const listMode = computed(() => props.settings.displayMode === 'list')
+const categories = computed(() => tileCategories(items.value))
+const categoryListId = useId()
 const makeId = () => typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `tile-${Date.now()}-${Math.random().toString(36).slice(2)}`
 const tiles = useSettingsCollection(
   () => items.value,
   value => emit('update-setting', 'items', value),
-  () => ({ id: makeId(), title: 'Новая плитка', description: '', actionType: 'none', actionUrl: '', visualType: 'none',
+  () => listMode.value ? { id: makeId(), title: '', category: '', description: '', actionType: 'none', actionUrl: '' } : ({ id: makeId(), title: 'Новая плитка', description: '', actionType: 'none', actionUrl: '', visualType: 'none',
     icon: 'information', imageUrl: '', imageAlt: '', backgroundColor: '#ffffff', textColor: '#23313e', accentColor: '#f56f00' }),
 )
 const updateItem = tiles.update
@@ -42,18 +45,25 @@ function isValid(tile) {
   <div class="tile-settings">
     <label>Заголовок блока <input :value="settings.title || ''" @input="emit('update-setting', 'title', $event.target.value)" /></label>
     <label>Описание блока <textarea :value="settings.description || ''" rows="3" @input="emit('update-setting', 'description', $event.target.value)" /></label>
+    <label>Представление
+      <select :value="settings.displayMode || 'tiles'" @change="emit('update-setting','displayMode',$event.target.value)">
+        <option value="tiles">Плитки</option><option value="list">Список по группам</option>
+      </select>
+    </label>
+    <datalist :id="categoryListId"><option v-for="name in categories" :key="name" :value="name" /></datalist>
     <label><input type="checkbox" :checked="settings.searchable === true" @change="emit('update-setting','searchable',$event.target.checked)" /> Включить поиск</label>
-    <label><input type="checkbox" :checked="settings.filterable === true" @change="emit('update-setting','filterable',$event.target.checked)" /> Фильтр по категориям</label>
-    <p class="note">Размер, сетка и цвета плиток находятся во вкладке «Стиль».</p>
-    <CollectionEditor title="Карточки плиток" :items="items"
-      :item-title="(tile, index) => 'Плитка ' + (index + 1) + ' · ' + (tile.title || 'Без названия')"
-      add-label="Добавить плитку" remove-label="Удалить плитку" :open-first="false"
+    <label><input type="checkbox" :checked="settings.filterable === true" @change="emit('update-setting','filterable',$event.target.checked)" /> {{ listMode ? "Фильтр по группам" : "Фильтр по категориям" }}</label>
+    <p v-if="!listMode" class="note">Размер, сетка и цвета плиток находятся во вкладке «Стиль».</p>
+    <CollectionEditor :title="listMode ? 'Записи списка' : 'Карточки плиток'" :items="items"
+      :item-title="(tile, index) => (listMode ? 'Запись ' : 'Плитка ') + (index + 1) + ' · ' + (tile.title || 'Без названия')"
+      :add-label="listMode ? 'Добавить запись' : 'Добавить плитку'" :remove-label="listMode ? 'Убрать запись из списка' : 'Удалить плитку'" :open-first="false"
       @add="tiles.add" @move="tiles.move" @remove="tiles.remove">
       <template #default="{ item: tile, index }">
-      <label>Заголовок <input :value="tile.title || ''" @input="updateItem(index, 'title', $event.target.value)" /></label>
-      <label>Категория <input :value="tile.category || ''" maxlength="200" @input="updateItem(index, 'category', $event.target.value)" /></label>
-      <button type="button" @click="duplicate(index)">Дублировать карточку</button>
-      <label>Описание <textarea :value="tile.description || ''" rows="3" @input="updateItem(index, 'description', $event.target.value)" /></label>
+      <label>{{ listMode ? "Название" : "Заголовок" }} <input :value="tile.title || ''" @input="updateItem(index, 'title', $event.target.value)" /></label>
+      <label>{{ listMode ? "Группа" : "Категория" }} <input :value="tile.category || ''" :list="listMode ? categoryListId : undefined" maxlength="200" @input="updateItem(index, 'category', $event.target.value)" /></label>
+      <button type="button" @click="duplicate(index)">{{ listMode ? "Дублировать запись" : "Дублировать карточку" }}</button>
+      <label>{{ listMode ? "Информация (необязательно)" : "Описание" }} <textarea :value="tile.description || ''" rows="3" @input="updateItem(index, 'description', $event.target.value)" /></label>
+      <template v-if="!listMode">
       <label>Оформление плитки
         <select :value="tile.visualType || 'none'" @change="updateItem(index, 'visualType', $event.target.value)">
           <option value="none">Только текст</option><option value="icon">Иконка</option><option value="image">Изображение</option>
@@ -72,7 +82,8 @@ function isValid(tile) {
         <label>Описание изображения (alt) <input :value="tile.imageAlt || ''" @input="updateItem(index, 'imageAlt', $event.target.value)" /></label>
         <p v-if="tile.imageUrl && !isSafeImage(tile.imageUrl)" class="error" role="alert">Допустимы только http(s) и локальный путь с /.</p>
       </template>
-      <label>Действие при нажатии
+      </template>
+      <label>{{ listMode ? "Ссылка (необязательно)" : "Действие при нажатии" }}
         <select :value="tile.actionType || 'none'" @change="setActionType(index, $event.target.value)">
           <option value="none">Без действия</option>
           <option value="internal">Внутренняя страница</option>
@@ -88,7 +99,7 @@ function isValid(tile) {
       <p v-if="!isValid(tile)" class="error" role="alert">Недопустимый адрес: используйте путь с / или http(s); для внутренней страницы — только путь с /.</p>
       </template>
     </CollectionEditor>
-    <p class="note">Изображения указываются по URL или локальному пути. Загрузка файлов на сервер будет добавлена отдельно.</p>
+    <p v-if="!listMode" class="note">Изображения указываются по URL или локальному пути. Загрузка файлов на сервер будет добавлена отдельно.</p>
   </div>
 </template>
 

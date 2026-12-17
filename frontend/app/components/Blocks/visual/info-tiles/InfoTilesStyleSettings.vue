@@ -21,6 +21,8 @@ function setColor(index, key, value) {
 </script>
 
 <template>
+  <p v-if="settings.displayMode === 'list'" class="hint">Список по группам использует общий стиль сайта.</p>
+  <template v-else>
   <details open>
     <summary>Сетка плиток</summary>
     <p class="hint">Базовое число колонок действует на ширине свыше 900 px. До 900 px — две колонки, до 560 px — одна. Сохранённые настройки устройств имеют приоритет на ширине свыше 900 px.</p>
@@ -54,6 +56,7 @@ function setColor(index, key, value) {
       </div>
     </details>
   </details>
+  </template>
 </template>
 
 <style scoped>

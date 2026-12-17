@@ -231,6 +231,12 @@ function openPage(item) {
   selectPage(item.id)
   editing.value = true
 }
+const membershipRoute = useRoute()
+watch([() => membershipRoute.query.editPage, pages, storageReady], ([id,items,ready]) => {
+  if (!ready || typeof id !== 'string') return
+  const found=items.find(item=>String(item.backendId)===id)
+  if (found) openPage(found)
+}, {immediate:true})
 provide('siteContactsEditor', { blocks, page })
 function addPreset(id){
   if(!page.value){structureError.value='Сначала создайте или выберите страницу.';return}
@@ -448,7 +454,7 @@ const textToolbarTarget = shallowRef(null)
 provide('builderTextToolbar', { target: textToolbarTarget, active: activeTextField })
 const {
   scaleMode, canvasHost, previewScale, deviceMode, cleanPreview,
-  previewFrame, previewUrl, previewWidth, sendPreviewState, scrollToSelectedBlock,
+  previewFrame, previewUrl, previewWidth, previewHeight, sendPreviewState, scrollToSelectedBlock,
 } = useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlock: selectBlock, openBlockPalette })
 
 function selectFromTree(id) {
@@ -739,7 +745,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
       Отмена
       </button>
     </form>
-  <div class="builder-page" v-show="editing">
+  <div class="builder-page" :class="{ 'is-editing': editing }" v-show="editing">
     <dialog ref="serverDialog" style="width:90vw;max-height:90vh;overflow:auto;padding:24px">
       <template v-if="serverPreview">
         <h2>Серверный черновик · ревизия {{ serverPreview.draft_revision }}</h2>
@@ -901,11 +907,11 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
             <label class="scale-control">Масштаб <select v-model="scaleMode"><option value="fit">Вписать</option><option value="actual">100%</option></select><span>{{ Math.round(previewScale * 100) }}%</span></label>
             <button v-if="!cleanPreview" class="editor-button editor-button--compact" type="button" :disabled="!selectedId" @click="scrollToSelectedBlock">К выбранному блоку</button>
           </div>
-          <div class="frame-stage" :style="{width:`${VIEWPORTS[deviceMode] * previewScale}px`,height:`${800 * previewScale}px`}">
+          <div class="frame-stage" :style="{width:`${VIEWPORTS[deviceMode] * previewScale}px`,height:`${previewHeight * previewScale}px`}">
           <iframe
             ref="previewFrame"
             class="page-preview-frame"
-            :style="{ width: previewWidth, height:'800px', transform:`scale(${previewScale})`, transformOrigin:'top left' }"
+            :style="{ width: previewWidth, height:`${previewHeight}px`, transform:`scale(${previewScale})`, transformOrigin:'top left' }"
             :src="previewUrl"
             title="Адаптивный предпросмотр страницы"
             @load="sendPreviewState"
@@ -1110,7 +1116,8 @@ select {
   box-shadow:0 8px 32px #313b4815;
 }
 .page-preview-frame { display:block; border:0; max-width:none; min-width:0; background:var(--editor-surface); }
-.selection-path { display:flex; align-items:center; gap:var(--editor-space-1); min-width:0; margin-bottom:var(--editor-space-2); padding:2px 0; overflow-x:auto; }
+.selection-path { display:flex; align-items:center; gap:var(--editor-space-1); min-width:0; margin-bottom:var(--editor-space-2); padding:2px 0; overflow-x:auto; scrollbar-width:none; scrollbar-gutter:auto; }
+.selection-path::-webkit-scrollbar { display:none; width:0; height:0; }
 .selection-path button { flex:0 0 auto; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .selection-path-separator { flex:0 0 auto; color:var(--editor-ink-soft); font-size:13px; }
 .settings-sidebar { scroll-padding-top:88px; }
@@ -1163,4 +1170,45 @@ select {
   .builder-header { padding:8px; }
   .workspace-view-controls { gap:6px; }
 }
+
+/* The document never scrolls while editing. Each work area owns its overflow. */
+.builder-page.is-editing {
+  display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden;
+  padding:12px;
+}
+.builder-page.is-editing > :not(.builder-layout):not(dialog) { flex-shrink:0; }
+.builder-page.is-editing > [role=status] { margin:2px 0; }
+.builder-page.is-editing .builder-layout {
+  flex:1 1 0; min-height:0; min-width:0; align-items:stretch;
+  grid-template-rows:minmax(0,1fr);
+}
+.builder-page.is-editing .sidebar {
+  position:static; top:auto; max-height:none; min-height:0;
+  scrollbar-gutter:stable;
+}
+.builder-page.is-editing .navigator-sidebar { overflow:hidden; }
+.builder-page.is-editing .navigator-content { overflow:auto; overscroll-behavior:contain; }
+.builder-page.is-editing .settings-sidebar { overflow:auto; overscroll-behavior:contain; }
+.builder-page.is-editing .workspace { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+.builder-page.is-editing .workspace > :not(.page-canvas-scroll) { flex:none; }
+.builder-page.is-editing .page-canvas-scroll { flex:1 1 0; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.builder-page.is-editing .canvas-tools { position:sticky; top:-10px; z-index:2; background:var(--editor-canvas); padding:4px 0; }
+@media (min-width:901px) and (max-width:1100px) {
+  .builder-page.is-editing .builder-layout {
+    --navigator-width:180px; --properties-width:220px;
+    grid-template-columns:var(--navigator-width) minmax(0,1fr) var(--properties-width);
+    gap:8px;
+  }
+  .builder-page.is-editing .builder-layout.no-navigator { grid-template-columns:minmax(0,1fr) var(--properties-width); }
+  .builder-page.is-editing .builder-layout.no-properties { grid-template-columns:var(--navigator-width) minmax(0,1fr); }
+  .builder-page.is-editing .builder-layout.no-navigator.no-properties { grid-template-columns:minmax(0,1fr); }
+  .builder-page.is-editing .builder-layout > :is(.sidebar,.workspace) { grid-area:auto; }
+}
+@media(max-width:900px) {
+  .builder-page.is-editing .builder-layout { display:flex; flex-direction:column; gap:8px; }
+  .builder-page.is-editing .navigator-sidebar { flex:0 1 24%; min-height:0; }
+  .builder-page.is-editing .workspace { flex:1 1 0; }
+  .builder-page.is-editing .settings-sidebar { flex:0 1 30%; min-height:0; }
+}
+
 </style>

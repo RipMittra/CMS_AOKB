@@ -17,7 +17,7 @@ const records = computed(() => (props.block.children ?? []).filter(row => row.ty
 const content = computed(() => (props.block.children ?? []).filter(row => row.type !== 'catalogDetail'))
 const contentTypes = computed(() => (editor?.allowed(props.block.id) ?? []).filter(type => !['catalogEntry','catalogDetail'].includes(type)))
 const newType = ref('text')
-const nameLabel = computed(() => isCatalog.value ? 'Название раздела' : isEntry.value ? (isCenters.value ? 'Название центра' : 'Название записи') : (isCenters.value ? 'Название отделения' : 'Название вложенной записи'))
+const nameLabel = computed(() => isCatalog.value ? 'Название раздела' : isEntry.value ? (isCenters.value ? 'Название центра' : labels.value.entry === 'подразделение' ? 'Название подразделения' : 'Название записи') : (isCenters.value || labels.value.entry === 'подразделение' ? 'Название отделения' : 'Название вложенной записи'))
 const labelOf = row => row.settings?.title || row.settings?.text || row.name || getBlockMetadata(row.type)?.title || 'Блок'
 </script>
 
@@ -25,6 +25,7 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
   <div class="catalog-settings">
     <p v-if="!editor" class="settings-description">Откройте каталог в редакторе страницы.</p>
     <template v-else>
+      <p class="settings-description">Редактируется: {{ block.settings?.title || block.name }}. Изменения относятся к черновику этой страницы и появятся на сайте после её отдельной публикации. Общий справочник не изменяется.</p>
       <div class="catalog-actions">
         <button v-if="!isCatalog" type="button" class="editor-button editor-button--compact" @click="editor.open(context.catalog.id)">{{ labels.entries }}</button>
         <button v-if="!isCatalog && !isEntry && context.entry" type="button" class="editor-button editor-button--compact" @click="editor.open(context.entry.id,'items')">{{ labels.details }}: {{ context.entry.settings?.title }}</button>
@@ -43,8 +44,14 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
         <CatalogRecordList :records="records" :noun="labels.entry" :centers="isCenters" />
       </template>
       <template v-else>
+        <aside class="settings-description">
+          <strong>{{ isEntry ? 'Образец содержания центра или подразделения' : 'Образец содержания отделения' }}</strong>
+          <p v-if="isEntry">Краткое описание → направления работы → сведения для обращения → контакты → документы → отделения.</p>
+          <p v-else>Основные сведения → направления работы → подтверждённый режим работы → сведения для обращения → контакты → сотрудники.</p>
+          <p>Заполняйте части существующими блоками ниже. Незаполненные разделы добавлять не требуется. Для сотрудников используйте выбор конкретных работников в блоке «Сотрудники» после приёмки общего справочника.</p>
+        </aside>
         <label>Краткое описание<input :value="block.settings.unitSummary || ''" maxlength="1000" @input="emit('update-setting','unitSummary',$event.target.value)" /></label>
-        <label v-if="!isEntry && (isCenters || block.settings?.directoryId)">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
+        <label v-if="!isEntry">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
         <div v-if="isEntry" class="catalog-tabs" role="group" aria-label="Содержимое записи">
           <button type="button" class="editor-button" :aria-pressed="tab === 'description'" @click="editor.open(block.id,'description')">Описание</button>
           <button type="button" class="editor-button" :aria-pressed="tab === 'items'" @click="editor.open(block.id,'items')">{{ labels.details }}</button>

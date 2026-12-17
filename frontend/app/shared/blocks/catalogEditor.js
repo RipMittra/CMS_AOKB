@@ -31,6 +31,7 @@ export function catalogAllowedChildren(blocks, parentId) {
 
 export function catalogLabels(catalog) {
   const centers = catalog?.settings?.preset === 'centers' || catalog?.name === 'Центры и отделения'
+  if (catalog?.settings?.preset === 'departments') return {entry:'подразделение',entries:'Подразделения',addEntry:'Добавить подразделение',detail:'отделение',details:'Отделения',addDetail:'Добавить отделение'}
   return centers
     ? {entry:'центр',entries:'Центры',addEntry:'Добавить центр',detail:'отделение',details:'Отделения',addDetail:'Добавить отделение'}
     : {entry:'запись',entries:'Записи',addEntry:'Добавить запись',detail:'вложенную запись',details:catalog?.settings?.collectionLabel || 'Вложенные записи',addDetail:'Добавить вложенную запись'}

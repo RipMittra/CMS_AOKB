@@ -5,6 +5,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/cms/nsi/', include('nsi.urls')),
     path('', include('pages.urls')),
 ]
 if settings.DEBUG:

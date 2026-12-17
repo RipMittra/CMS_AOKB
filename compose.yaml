@@ -1,10 +1,13 @@
 services:
-  backend:
+  backend: &backend
     build: ./backend
     volumes:
       - type: bind
-        source: ${AOKB_MEDIA_DIR:-./storage/media}
+        source: ${AOKB_MEDIA_DIR:-../media}
         target: /app/media
+      - type: bind
+        source: ${AOKB_PRIVATE_SOURCE_DIR:-../cms-private-sources}
+        target: /app/cms-private-sources
     environment:
       POSTGRES_HOST: ${POSTGRES_HOST:-host.docker.internal}
       POSTGRES_PORT: ${POSTGRES_PORT:-5432}
@@ -12,7 +15,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       MEDIA_ROOT: /app/media
-      BUILDER_DEMO_MODE: '1'
+      CMS_PRIVATE_SOURCE_ROOT: /app/cms-private-sources
+      NSI_API_TOKEN: ${NSI_API_TOKEN:-}
+      CMS_REQUIRE_CLASSIFIED_SERVICES: ${CMS_REQUIRE_CLASSIFIED_SERVICES:-0}
       DJANGO_DEBUG: '1'
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
@@ -22,6 +27,17 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  price-worker:
+    <<: *backend
+    command: [python, manage.py, process_price_imports, --loop]
+    healthcheck:
+      disable: true
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 2
   frontend:
     build: ./frontend
     ports:

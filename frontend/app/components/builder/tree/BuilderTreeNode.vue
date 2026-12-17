@@ -281,7 +281,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
   flex-shrink: 0;
 }
 
-.builder-block :deep(.block-actions--compact > summary) {
+.builder-block :deep(.block-actions--compact > .block-action-trigger) {
   width: 24px;
   min-width: 24px;
   min-height: 24px;
@@ -292,23 +292,23 @@ onUnmounted(() => titleResizeObserver?.disconnect())
 
 @media (hover: hover) and (pointer: fine) {
   .builder-block :deep(
-    .block-actions--compact > summary
+    .block-actions--compact > .block-action-trigger
   ) {
     opacity: 0;
     transition: opacity 0.12s ease;
   }
 
   .builder-block:hover :deep(
-    .block-actions--compact > summary
+    .block-actions--compact > .block-action-trigger
   ),
   .builder-block:focus-within :deep(
-    .block-actions--compact > summary
+    .block-actions--compact > .block-action-trigger
   ),
   .builder-block.selected :deep(
-    .block-actions--compact > summary
+    .block-actions--compact > .block-action-trigger
   ),
   .builder-block :deep(
-    .block-actions--compact[open] > summary
+    .block-actions--compact.is-open > .block-action-trigger
   ) {
     opacity: 1;
   }
@@ -335,7 +335,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
     width: 36px;
   }
 
-  .builder-block :deep(.block-actions--compact > summary) {
+  .builder-block :deep(.block-actions--compact > .block-action-trigger) {
     width: 36px;
     min-width: 36px;
     min-height: 36px;
@@ -347,7 +347,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
 
 @media (prefers-reduced-motion: reduce) {
   .builder-block .drag-handle,
-  .builder-block :deep(.block-actions--compact > summary) {
+  .builder-block :deep(.block-actions--compact > .block-action-trigger) {
     transition: none;
   }
 }
@@ -403,7 +403,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
   }
 
   .builder-block :deep(
-    .block-actions--compact > summary
+    .block-actions--compact > .block-action-trigger
   ) {
     width: 20px;
     min-width: 20px;

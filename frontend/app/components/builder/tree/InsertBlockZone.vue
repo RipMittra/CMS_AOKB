@@ -1,6 +1,6 @@
 <script setup>
 import { inject, computed, nextTick, ref } from 'vue'
-import { getAvailableBlocks } from '../../../shared/blocks/palette.js'
+import { getInsertableBlocks } from '../../../shared/blocks/palette.js'
 import { MAX_BLOCK_DEPTH } from '../../../shared/blocks/tree.js'
 import { getLayoutDefinition } from '../../../shared/blocks/layouts.js'
 import { BLOCK_CATEGORIES, blockCategory, blockIcon, matchesBlockSearch } from '../../../shared/editorDesign.js'
@@ -10,7 +10,7 @@ const open = ref(false), over = ref(false)
 const trigger = ref(null)
 const search = ref('')
 const searchInput = ref(null)
-const choices = computed(() => getAvailableBlocks(true).filter(b => (props.parentId ? commands.allowed(props.parentId)?.includes(b.type) : !['catalogEntry','catalogDetail'].includes(b.type)) && !(props.depth >= MAX_BLOCK_DEPTH && getLayoutDefinition(b.type))))
+const choices = computed(() => getInsertableBlocks(true).filter(b => (props.parentId ? commands.allowed(props.parentId)?.includes(b.type) : !['catalogEntry','catalogDetail'].includes(b.type)) && !(props.depth >= MAX_BLOCK_DEPTH && getLayoutDefinition(b.type))))
 const groups = computed(() => {
   const filtered = choices.value.filter(block => matchesBlockSearch(block, search.value))
   return BLOCK_CATEGORIES.map(title => ({ title, items: filtered.filter(block => blockCategory(block.type) === title) }))
@@ -58,17 +58,18 @@ function drop(event) {
   </div>
 </template>
 <style scoped>
-.insert-zone { position:relative; min-height:12px; border-radius:4px; }
+.insert-zone { position:relative; min-height:16px; border-radius:4px; }
 .insert-zone.over { background:var(--editor-selected); box-shadow:inset 0 0 0 2px var(--editor-selected-border); }
-.insert-trigger { opacity:0; position:absolute; z-index:2; top:50%; left:8px; transform:translateY(-50%); }
-.insert-zone .insert-trigger { min-height:22px; }
+.insert-trigger { opacity:0; pointer-events:none; position:absolute; top:0; left:8px; }
+.insert-zone .insert-trigger { box-sizing:border-box; width:20px; height:16px; min-height:16px; padding:0; }
 .insert-zone:hover .insert-trigger, .insert-zone:focus-within .insert-trigger,
-.is-prominent .insert-trigger, .is-open .insert-trigger { opacity:1; }
+.is-prominent .insert-trigger, .is-open .insert-trigger { opacity:1; pointer-events:auto; }
+.insert-zone.over .insert-trigger { visibility:hidden; pointer-events:none; }
 .is-prominent, .is-open { padding:4px; }
-.is-prominent .insert-trigger, .is-open .insert-trigger { position:static; transform:none; }
+.is-prominent .insert-trigger, .is-open .insert-trigger { position:static; width:auto; height:auto; min-height:28px; padding:3px 6px; }
 @media (hover:none) {
   .insert-zone { min-height:28px; }
-  .insert-trigger { opacity:1; }
+  .insert-trigger { opacity:1; pointer-events:auto; }
 }
 .insert-choices { display:grid; gap:6px; padding:var(--editor-space-2); }
 .insert-choices input { width:100%; min-width:0; padding:6px 8px; border:1px solid var(--editor-border); border-radius:var(--editor-radius-sm); }

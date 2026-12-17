@@ -37,7 +37,7 @@ export const COMPOSITE_BLOCK_DEFINITIONS = Object.freeze({
       createLegacyCoreSettings: () => ({ layout: 'grid', columns: 2, gap: 16 }),
     }),
   section: define('section', 'Секция', 'Группа блоков, расположенных в одной колонке.', 1,
-    (basic, types) => [...content(basic), ...except(types, ['card','catalogEntry','catalogDetail'])], { validateSettings: validSectionSettings }),
+    (basic, types) => ['infoTiles', 'serviceCatalog', ...content(basic), ...except(types, ['card','catalogEntry','catalogDetail'])], { validateSettings: validSectionSettings }),
   columns2: define('columns2', 'Две колонки', 'Область страницы с двумя колонками.', 2, basic => basic),
   columns3: define('columns3', 'Три колонки', 'Область страницы с тремя колонками.', 3, basic => basic),
   textImage: define('textImage', 'Текст + изображение', 'Сочетание текстового блока и изображения.', 2,

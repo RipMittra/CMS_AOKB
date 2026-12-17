@@ -1,0 +1,114 @@
+<script setup>
+import { MglMap, MglMarker, MglPopup, MglNavigationControl } from '@indoorequal/vue-maplibre-gl'
+import { setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { hospitalMapPlaces } from '~/shared/hospitalMap.js'
+import { siteContactPresentation } from '~/shared/contactDirectory.js'
+
+setWorkerUrl(workerUrl)
+const config = useRuntimeConfig()
+const published = usePublishedContacts()
+const contacts = computed(() => siteContactPresentation(published.data.value).contacts)
+const selected = ref(null)
+const failed = ref(false)
+const surface = ref(null)
+let map, observer
+let lastRightClick = null
+let canvasContainer
+function rightClick(event) {
+  if (event.button !== 2 || event.target !== map?.getCanvas()) return
+  const now = performance.now()
+  if (lastRightClick && now - lastRightClick.time <= 400
+    && Math.hypot(event.clientX - lastRightClick.x, event.clientY - lastRightClick.y) <= 8) {
+    const bounds = map.getCanvas().getBoundingClientRect()
+    map.zoomTo(map.getZoom() - 1, {
+      around: map.unproject([event.clientX - bounds.left, event.clientY - bounds.top]),
+      duration: 200,
+    })
+    lastRightClick = null
+  } else {
+    lastRightClick = { time: now, x: event.clientX, y: event.clientY }
+  }
+}
+function preventCanvasMenu(event) {
+  if (event.target === map?.getCanvas()) event.preventDefault()
+}
+const style = {
+  version: 8,
+  sources: { osm: { type: 'raster', tiles: [config.public.mapTileUrl], tileSize: 256, maxzoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors' } },
+  layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
+}
+function ready(event) {
+  map = event.map
+  failed.value = false
+  canvasContainer = map.getCanvasContainer()
+  canvasContainer.addEventListener('pointerup', rightClick)
+  canvasContainer.addEventListener('contextmenu', preventCanvasMenu)
+  observer = new ResizeObserver(() => {
+    if (!surface.value?.clientWidth || !surface.value?.clientHeight) return
+    map.resize()
+    if (!selected.value) map.fitBounds([hospitalMapPlaces[0].coordinates, hospitalMapPlaces[1].coordinates], { padding: 55, maxZoom: 17, duration: 0 })
+  })
+  observer.observe(surface.value)
+}
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  canvasContainer?.removeEventListener('pointerup', rightClick)
+  canvasContainer?.removeEventListener('contextmenu', preventCanvasMenu)
+})
+</script>
+
+<template>
+  <div ref="surface" class="hospital-map" aria-label="Карта расположения АОКБ и ОСП" @keydown.esc="selected = null">
+    <MglMap :map-style="style" :bounds="[hospitalMapPlaces[0].coordinates, hospitalMapPlaces[1].coordinates]"
+      :fit-bounds-options="{ padding: 55, maxZoom: 17 }" :scroll-zoom="false" :drag-rotate="false" :attribution-control="{ compact: false }"
+      @map:load="ready" @map:error="failed = true">
+      <MglNavigationControl position="top-left" :show-compass="false" />
+      <MglMarker v-for="place in hospitalMapPlaces" :key="place.id" :coordinates="place.coordinates">
+        <template #marker>
+          <button class="hospital-marker" type="button" :aria-label="`${place.name}: ${place.address}. Показать контакты`"
+            :aria-expanded="selected?.id === place.id" @click.stop="selected = place">
+            <UIcon name="i-tabler-map-pin" :size="24" mode="svg" aria-hidden="true" />
+          </button>
+        </template>
+      </MglMarker>
+      <template v-for="place in hospitalMapPlaces" :key="`popup-${place.id}`">
+      <MglPopup v-if="selected?.id === place.id" :coordinates="place.coordinates" :offset="24" max-width="300px" @close="selected?.id === place.id && (selected = null)">
+        <div class="hospital-popup">
+          <h3>{{ place.name }}</h3>
+          <p>{{ place.address }}</p>
+          <p class="hospital-popup-label">Общие контакты больницы</p>
+          <ul v-if="contacts.length">
+            <li v-for="contact in contacts" :key="`${contact.label}-${contact.phoneLink}`">
+              <span>{{ contact.label }}</span>
+              <a :href="`tel:${contact.phoneLink}`">{{ contact.phone }}</a>
+            </li>
+          </ul>
+          <a href="/contacts/">Все контакты больницы</a>
+        </div>
+      </MglPopup>
+      </template>
+    </MglMap>
+    <p v-if="failed" class="map-error" role="status">Не удалось загрузить часть карты. Адреса и ссылка на OpenStreetMap доступны рядом.</p>
+  </div>
+</template>
+
+<style scoped>
+.hospital-map { position:relative; width:100%; height:100%; min-height:inherit; }
+.hospital-map :deep(.maplibregl-map) { overflow:visible; }
+.hospital-map :deep(.maplibregl-canvas-container) { overflow:hidden; border-radius:14px; }
+.hospital-map :deep(.maplibregl-popup) { z-index:5; }
+.hospital-marker { display:grid; place-items:center; width:44px; height:44px; border:3px solid white; border-radius:50%; background:#a74400; color:white; box-shadow:0 2px 8px #313b4840; cursor:pointer; }
+.hospital-marker:focus-visible { outline:3px solid #313b48; outline-offset:3px; }
+.hospital-popup { padding:12px 8px; color:#313b48; font:14px/1.5 Montserrat,sans-serif; overflow-wrap:anywhere; }
+.hospital-popup h3 { margin:0 0 8px; font-size:18px; font-weight:700; }
+.hospital-popup p { margin:0 0 12px; }
+.hospital-popup-label { color:#5f6b79; }
+.hospital-popup ul { list-style:none; padding:0; margin:0 0 12px; }
+.hospital-popup li { display:grid; gap:3px; margin-bottom:10px; }
+.hospital-popup a { color:#a74400; text-decoration:underline; text-underline-offset:3px; }
+.map-error { position:absolute; bottom:35px; left:8px; right:8px; background:white; padding:8px; font-size:12px; pointer-events:none; }
+</style>
+

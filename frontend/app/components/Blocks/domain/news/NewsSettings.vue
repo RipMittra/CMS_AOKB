@@ -198,7 +198,8 @@ function pinNewsItem(index, checked) {
 </template>
 <style scoped>
 .news-order-hint { margin: 0; color: var(--aokb-muted); font-size: 12px; }
-.editor-fields { display:flex; flex-direction:column; gap:12px; }
+.editor-fields { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.editor-fields > *, .news-attachments { min-width:0; max-width:100%; box-sizing:border-box; }
 label { color:var(--aokb-ink); font-size:13px; font-weight:600; }
 input, textarea, select { box-sizing:border-box; width:100%; min-width:0; padding:10px; border:1px solid var(--aokb-control-border); border-radius:6px; color:var(--aokb-ink); background:#fff; font:inherit; }
 textarea { resize:vertical; }

@@ -65,6 +65,8 @@ const reviewDialog = ref(null)
 const reviewed = ref(null)
 const reviewBusy = ref(false)
 const reviewError = ref('')
+const publicationObstacle = ref('')
+const catalogReadiness = ref(null)
 
 // Обновление предпросмотра
 async function refreshReview() {
@@ -254,7 +256,14 @@ function addPreset(id){
 const parentChoices = ref([]), serverPreview = ref(null), serverDialog = ref(null)
 async function pageAction(action) {
   structureError.value = ''
-  try { await action() } catch (error) { structureError.value = error.message }
+  publicationObstacle.value = ''
+  try { await action() } catch (error) {
+    structureError.value = error.message
+    if (error.status === 409 && error.code?.startsWith('directory_')) {
+      publicationObstacle.value = error.message
+      await catalogReadiness.value?.showProblems()
+    }
+  }
 }
 async function assignHome() {
   if (!window.confirm('Опубликовать эту страницу как главную по адресу /? Прежняя главная, если она есть, получит адрес по своему текущему slug. При изменении адресов опубликованных потомков операция будет отклонена.')) return
@@ -694,6 +703,13 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
 
       </div>
 
+      <CatalogPublicationReadiness
+        v-if="reviewed.draft.content"
+        :blocks="toEditorBlocks(reviewed.draft.content)"
+        :scope="String(page?.id || '')"
+        @open-record="reviewDialog.close(); editing = true"
+      />
+
       <PageRenderer
         :blocks="toEditorBlocks(reviewed.draft.content)"
         :navigation-enabled="false"
@@ -838,7 +854,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
     </header>
 
     <p v-if="saveState.error" role="alert">{{ saveState.error }}. Локальное сохранение работает независимо; его состояние показано отдельно.</p>
-    <CatalogPublicationReadiness v-if="page?.permissions?.can_publish" :key="currentPageId" :blocks="blocks" :scope="currentPageId" />
+    <CatalogPublicationReadiness v-if="page?.permissions?.can_publish" :key="currentPageId" ref="catalogReadiness" :blocks="blocks" :scope="currentPageId" />
 
     <p v-if="loadError" role="status">{{ loadError }}</p>
     <p v-if="storageError" role="alert">{{ storageError }}</p>
@@ -868,6 +884,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
           <div class="workspace-view-controls" role="group" aria-label="Режим редактора">
           <button class="editor-button" type="button" @click="cleanPreview = !cleanPreview"><UIcon :name="cleanPreview ? 'i-tabler-pencil' : 'i-tabler-eye'" :size="16" mode="svg" aria-hidden="true" />{{ cleanPreview ? 'Вернуться в редактор' : 'Предпросмотр' }}</button>
       <button v-if="cleanPreview && page?.permissions?.can_publish" class="editor-button" :disabled="saveState.status === 'saving'" @click="pageAction(publishPage)">{{ page.cmsPending ? 'Проверить результат операции' : 'Сохранить и опубликовать' }}</button>
+      <p v-if="publicationObstacle" role="alert">{{ publicationObstacle }} Откройте список препятствий выше и выберите нужную карточку.</p>
           <div class="device-switch"
           role="group" aria-label="Ширина предпросмотра">
             <button v-for="device in ['desktop','tablet','mobile']" 
@@ -1205,10 +1222,10 @@ select {
   .builder-page.is-editing .builder-layout > :is(.sidebar,.workspace) { grid-area:auto; }
 }
 @media(max-width:900px) {
-  .builder-page.is-editing .builder-layout { display:flex; flex-direction:column; gap:8px; }
-  .builder-page.is-editing .navigator-sidebar { flex:0 1 24%; min-height:0; }
-  .builder-page.is-editing .workspace { flex:1 1 0; }
-  .builder-page.is-editing .settings-sidebar { flex:0 1 30%; min-height:0; }
+  .builder-page.is-editing .builder-layout { display:flex; flex-direction:column; gap:8px; overflow:auto; }
+  .builder-page.is-editing .navigator-sidebar { flex:0 0 auto; min-height:180px; max-height:40dvh; }
+  .builder-page.is-editing .workspace { flex:0 0 auto; min-height:360px; }
+  .builder-page.is-editing .settings-sidebar { flex:0 0 auto; min-height:220px; max-height:50dvh; }
 }
 
 </style>

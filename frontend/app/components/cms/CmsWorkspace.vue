@@ -21,6 +21,7 @@ const medicalDirectory = ref(null), medicalDirectoryLoaded = ref(false)
 const contacts = ref(null), contactsLoaded = ref(false)
 const news = ref(null), newsLoaded = ref(false)
 const serviceEditor=ref(null),directoryLoaded=ref(false),priceLoaded=ref(false)
+const servicesView=ref('review')
 const activeSection=ref('pages'),priceBlocked=ref(false)
 const sidebarOpen = ref(true)
 const employees = ref(null), employeesLoaded = ref(false)
@@ -112,9 +113,14 @@ async function logout() {
         <section v-if="directoryLoaded" v-show="activeSection==='services'">
           <h1>Услуги</h1><p>НСИ — нормативный справочник. Прейскурант — редакции документа и цены. Здесь готовится сопоставление и состав отдельного публичного перечня.</p>
           <button @click="nsiLoaded=true;activeSection='nsi'">Открыть справочник НСИ</button><button @click="openPrices">Открыть редакции прейскуранта</button>
-          <PaidListWorkspace ref="paidListEditor" />
-          <PageCatalogMembership section="services" ref="departmentMembership" @edit-page="editPageContent" />
-          <details><summary>Ранее созданные карточки услуг</summary><ServiceEditor ref="serviceEditor" @close="activeSection='pages'" /></details>
+          <nav class="services-views" aria-label="Рабочие разделы услуг">
+            <button type="button" :aria-current="servicesView==='review'?'page':undefined" @click="servicesView='review'">Сверка прейскуранта</button>
+            <button type="button" :aria-current="servicesView==='departments'?'page':undefined" @click="servicesView='departments'">Подразделения</button>
+            <button type="button" :aria-current="servicesView==='cards'?'page':undefined" @click="servicesView='cards'">Карточки услуг</button>
+          </nav>
+          <div v-show="servicesView==='review'"><PaidListWorkspace ref="paidListEditor" /></div>
+          <div v-show="servicesView==='departments'"><PageCatalogMembership section="services" ref="departmentMembership" @edit-page="editPageContent" /></div>
+          <div v-show="servicesView==='cards'"><ServiceEditor ref="serviceEditor" @close="activeSection='pages'" /></div>
         </section>
         <Employees v-if="employeesLoaded" v-show="activeSection==='employees'" ref="employees" :can-edit="['Editor','Administrator'].includes(account.role)" />
         <News v-if="newsLoaded" v-show="activeSection==='news'" ref="news" />
@@ -149,6 +155,9 @@ async function logout() {
 .cms-shell--directories :deep(.editor-button--primary:hover:not(:disabled)) { background:#ff984f }
 .cms-shell--directories :deep(.editor-button:disabled) { opacity:.5;cursor:not-allowed }
 .cms-shell--directories :deep(.editor-button:focus-visible) { outline:2px solid var(--editor-focus);outline-offset:2px }
+.services-views { display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;border-bottom:1px solid var(--editor-border) }
+.services-views button { padding:9px 14px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:var(--editor-ink);font:inherit;cursor:pointer }
+.services-views button[aria-current] { background:var(--editor-selected);border-color:var(--editor-selected-border);font-weight:700 }
 .cms-shell--compact { grid-template-columns:72px minmax(0,1fr) }
 .cms-content { min-width:0;background:var(--editor-surface) }
 .cms-sidebar { position:sticky;top:0;align-self:start;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:24px;padding:24px 12px 16px;background:var(--editor-ink);color:var(--brand-white) }

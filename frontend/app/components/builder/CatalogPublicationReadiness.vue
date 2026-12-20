@@ -3,8 +3,10 @@ import { computed, inject, ref, nextTick } from 'vue'
 import { apiRequest } from '../../api/index.js'
 import { writeDocument } from '../../shared/pageDocument.js'
 const props = defineProps({ blocks: { type: Array, required: true }, scope: String })
+const emit = defineEmits(['open-record'])
 const editor = inject('catalogEditor')
 const busy = ref(false), error = ref(''), result = ref(null), assessed = ref(''), problemsOnly = ref(true)
+const panel = ref(null)
 const serialized = computed(() => {
   try { return JSON.stringify(writeDocument(props.blocks)) }
   catch { return null }
@@ -34,15 +36,24 @@ async function check() {
 async function openRecord(row) {
   if (!editor?.getRecord(row.id)) { error.value = 'Запись уже удалена. Проверьте раздел заново.'; return }
   editor.open(row.id)
+  emit('open-record', row.id)
   await nextTick()
   const titleInput = document.getElementById(`record-title-${row.id}`)
   titleInput?.focus({preventScroll:true})
   titleInput?.scrollIntoView({block:'nearest',behavior:'auto'})
 }
+async function showProblems() {
+  if (!panel.value) return
+  panel.value.open = true
+  problemsOnly.value = true
+  await check()
+  panel.value.scrollIntoView({block:'start',behavior:'smooth'})
+}
+defineExpose({showProblems})
 </script>
 
 <template>
-  <details v-if="hasCatalog" class="readiness">
+  <details v-if="hasCatalog" ref="panel" class="readiness">
     <summary>Подготовка раздела к публикации<span v-if="result"> · {{ stale ? 'результат устарел' : result.blocking_count ? `требуют внимания: ${result.blocking_count}` : 'связи проверены' }}</span></summary>
     <div class="readiness-content">
       <p>Проверьте центры и отделения текущей страницы. Проверка учитывает наполнение в редакторе, включая ещё не сохранённые правки.</p>

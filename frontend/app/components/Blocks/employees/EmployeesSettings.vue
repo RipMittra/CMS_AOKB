@@ -54,6 +54,14 @@ function connect(index, employee) {
 <template>
 <div class="employee-settings">
 <p class="settings-description">Выбранные профили показывают актуальные опубликованные сведения. Ручные карточки сохраняют собственный текст. Состав и порядок подборки меняются после публикации этой страницы.</p>
+<details v-if="employeeItems.length && settings.displayMode !== 'directory' && settings.displayMode !== 'selected'" class="employee-review">
+  <summary>Проверить подборку сотрудников · {{ employeeItems.length }}</summary>
+  <ol><li v-for="(item, index) in employeeItems" :key="item.id">
+    <strong>{{ item.name || 'Без имени' }}</strong> · {{ linked(item) ? 'Связан с общим профилем' : 'Ручная карточка' }}<span v-if="item.position"> · {{ item.position }}</span>
+    <EmployeeDirectoryPicker v-if="!linked(item)" :items="employeeItems" :initial-query="item.name || ''" @select="employee => connect(index, employee)" />
+  </li></ol>
+  <p>Привязка каждой карточки подтверждается отдельно. Состав и порядок сохраняются в черновике страницы.</p>
+</details>
 <label>Содержимое блока
   <select :value="settings.displayMode || 'cards'" @change="updateSetting('displayMode', $event.target.value)">
     <option value="cards">Подборка сотрудников</option>
@@ -95,7 +103,7 @@ function connect(index, employee) {
               <button type="button" @click="detach(index, item)">Сделать независимую ручную копию</button>
             </template>
             <template v-else>
-            <EmployeeDirectoryPicker v-if="settings.displayMode !== 'profile'" :items="employeeItems" @select="employee => connect(index, employee)" />
+            <p>Для связи с общим профилем откройте «Проверить подборку сотрудников» выше и выберите эту карточку.</p>
             <label :for="`employee-name-${index}`">ФИО</label>
             <input
               :id="`employee-name-${index}`"

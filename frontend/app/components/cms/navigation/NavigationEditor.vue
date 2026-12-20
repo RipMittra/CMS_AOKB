@@ -36,6 +36,7 @@ function keyboardPan(event) {
   pan.value={x:pan.value.x+x,y:pan.value.y+y}
 }
 const active=ref(0),selection=ref({kind:'section'}),mode=ref('scheme'),zoom=ref(1),search=ref(''),preview=ref(false),collapsed=ref({})
+onMounted(() => { if (window.matchMedia('(max-width:760px)').matches) mode.value='list' })
 const section=computed(()=>menu.value[active.value]),group=computed(()=>section.value?.groups[selection.value.group])
 const item=computed(()=>selection.value.kind==='section'?section.value:selection.value.kind==='group'?group.value:group.value?.links[selection.value.index])
 const dirty=computed(()=>JSON.stringify(menu.value)!==baseline.value)

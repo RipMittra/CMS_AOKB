@@ -69,6 +69,8 @@ async function upload(event) {
 
 <style scoped>
 .media-picker { display:grid; gap:6px; }
+.media-picker, .media-picker * { min-width:0; box-sizing:border-box; }
+.media-picker input[type=file] { width:100%; max-width:100%; }
 .media-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; max-height:360px; overflow:auto; }
 .media-grid button { min-width:0; overflow-wrap:anywhere; flex-direction:column; }
 .media-grid img { width:100%; height:70px; object-fit:contain; }

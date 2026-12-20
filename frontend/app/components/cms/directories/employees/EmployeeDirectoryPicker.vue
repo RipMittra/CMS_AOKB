@@ -2,9 +2,9 @@
 import { ref } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 
-const props = defineProps({ items: { type: Array, required: true } })
+const props = defineProps({ items: { type: Array, required: true }, initialQuery: { type: String, default: '' } })
 const emit = defineEmits(['select'])
-const query = ref('')
+const query = ref(props.initialQuery)
 const results = ref(null)
 const busy = ref(false)
 const error = ref('')
@@ -25,7 +25,7 @@ async function search() {
 </script>
 
 <template>
-  <details>
+  <details @toggle="$event.target.open && props.initialQuery && results === null && search()">
     <summary>Выбрать сотрудника из списка</summary>
     <p>Выбранная карточка будет показывать опубликованные сведения общего профиля. Его публикация обновляет связанные карточки; снятие с сайта скрывает их.</p>
     <label>Имя, должность или отделение

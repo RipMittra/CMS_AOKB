@@ -15,20 +15,25 @@ function edit(pageId = null) {
 const query = ref('')
 const requestedQuery = ref('')
 const employees = ref([])
-const nextOffset = ref(null)
+const offset = ref(0)
+const total = ref(0)
+const pageSize = props.canEdit ? 20 : 50
+const summary = ref(null)
 const busy = ref(false)
+const publishing = ref(false)
 const error = ref('')
+const notice = ref('')
 
-async function load(more = false) {
+async function load(nextOffset = offset.value, term = requestedQuery.value) {
   if (busy.value) return
   busy.value = true
   error.value = ''
-  const term = more ? requestedQuery.value : query.value.trim()
   try {
-    const data = await apiRequest('/cms/employee-directory/?q=' + encodeURIComponent(term) + '&offset=' + (more ? nextOffset.value : 0) + (props.canEdit ? '&management=true' : ''))
-    employees.value = more ? [...employees.value, ...data.items] : data.items
+    const data = await apiRequest('/cms/employee-directory/?q=' + encodeURIComponent(term) + '&offset=' + nextOffset + (props.canEdit ? '&management=true' : ''))
+    employees.value = data.items
     requestedQuery.value = term
-    nextOffset.value = data.next_offset
+    offset.value = nextOffset
+    total.value = data.total
   } catch {
     error.value = 'Не удалось загрузить список сотрудников. Повторите поиск.'
   } finally {
@@ -36,26 +41,56 @@ async function load(more = false) {
   }
 }
 
-onMounted(() => load())
+async function refreshSummary() {
+  if (!props.canEdit) return
+  try { summary.value = await apiRequest('/cms/employees/bulk-publish/') }
+  catch { summary.value = null }
+}
+function search() { load(0, query.value.trim()) }
+async function publishAll() {
+  if (!summary.value?.pending || publishing.value || busy.value) return
+  const count = summary.value.pending
+  if (!window.confirm(`Записей к публикации: ${count}. Опубликовать их? Профили появятся на сайте и станут доступны в связанных карточках. Проверьте содержимое черновиков перед публикацией.`)) return
+  publishing.value = true
+  error.value = ''
+  notice.value = ''
+  try {
+    const result = await apiRequest('/cms/employees/bulk-publish/', {
+      method: 'POST', body: JSON.stringify({ operation_id: crypto.randomUUID(), expected_pending: count }),
+    })
+    notice.value = `Опубликовано профилей: ${result.published}. Состав подборок на страницах меняется при отдельной публикации этих страниц.`
+    await refreshSummary()
+    await load(offset.value)
+  } catch (failure) { error.value = failure.message || 'Не удалось опубликовать профили.' }
+  finally { publishing.value = false }
+}
+onMounted(() => { load(0, ''); refreshSummary() })
 </script>
 
 <template>
   <section class="employee-directory">
     <h1>Сотрудники</h1>
     <EmployeeProfileForm v-if="editing" ref="editor" :page-id="selectedPage"
-      @saved="load()" @close="editing=false;load()" />
+      @saved="load(offset);refreshSummary()" @close="editing=false;load(offset);refreshSummary()" />
     <template v-else>
     <p>После публикации профиль можно выбрать для услуги или страницы.</p>
     <button v-if="canEdit" type="button" class="primary" @click="edit()"><UIcon name="i-tabler-user-plus" aria-hidden="true" /> Добавить сотрудника</button>
-    <form @submit.prevent="load()">
+    <div v-if="canEdit && summary" class="publication-panel">
+      <p>В справочнике {{ summary.total }} сотрудников. Ожидают публикации или обновления: {{ summary.pending }}.</p>
+      <button type="button" :disabled="!summary.pending || publishing || busy" @click="publishAll">{{ publishing ? 'Публикация…' : 'Опубликовать все ожидающие профили' }}</button>
+      <button type="button" :disabled="publishing || busy" @click="refreshSummary">Обновить количество</button>
+    </div>
+    <p v-if="notice" role="status">{{ notice }}</p>
+    <form @submit.prevent="search">
       <label>Имя, должность или отделение
         <input v-model="query" type="search" maxlength="200" />
       </label>
-      <button type="submit" :disabled="busy"><UIcon name="i-tabler-search" aria-hidden="true" /> Найти</button>
+      <button type="submit" :disabled="busy || publishing"><UIcon name="i-tabler-search" aria-hidden="true" /> Найти</button>
     </form>
     <p v-if="busy" role="status">Загрузка профилей…</p>
-    <p v-else-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert">{{ error }}</p>
     <p v-else-if="!employees.length">{{ requestedQuery ? 'Подходящие профили не найдены.' : 'Профилей пока нет.' }}</p>
+    <p v-else>Показаны {{ offset + 1 }}–{{ Math.min(offset + pageSize, total) }} из {{ total }}.</p>
     <ul class="employee-directory-list">
       <li v-for="employee in employees" :key="employee.id">
         <strong>{{ employee.name }}</strong>
@@ -63,12 +98,16 @@ onMounted(() => load())
         <p v-if="employee.position || employee.department">{{ [employee.position, employee.department].filter(Boolean).join(' · ') }}</p>
         <div class="employee-directory-actions">
           <a v-if="canEdit" :href="'/employee-preview?id=' + employee.employeeId" target="_blank" rel="noopener">Предпросмотр профиля</a>
-          <a v-if="employee.linkUrl" :href="employee.linkUrl" target="_blank" rel="noopener">Открыть на сайте</a>
+          <a v-if="employee.is_active || !canEdit" :href="employee.linkUrl" target="_blank" rel="noopener">Открыть на сайте</a>
           <button v-if="canEdit" type="button" @click="edit(employee.employeeId)"><UIcon name="i-tabler-edit" aria-hidden="true" /> Редактировать профиль</button>
         </div>
       </li>
     </ul>
-    <button v-if="nextOffset !== null" type="button" :disabled="busy" @click="load(true)">Показать ещё</button>
+    <nav v-if="total > pageSize" class="pagination" aria-label="Страницы сотрудников">
+      <button type="button" :disabled="busy || publishing || offset === 0" @click="load(Math.max(0, offset - pageSize))">Назад</button>
+      <span>Страница {{ Math.floor(offset / pageSize) + 1 }} из {{ Math.ceil(total / pageSize) }}</span>
+      <button type="button" :disabled="busy || publishing || offset + pageSize >= total" @click="load(offset + pageSize)">Далее</button>
+    </nav>
     </template>
   </section>
 </template>
@@ -84,5 +123,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .employee-directory-list li{padding:14px 0;border-bottom:1px solid var(--editor-border,#dbe0e8)}
 a{text-decoration:underline}
 .primary{background:var(--editor-accent);border-color:var(--editor-accent);font-weight:600}
+.pagination{display:flex;align-items:center;gap:12px;margin:20px 0}.publication-panel{padding:14px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);margin:16px 0}
 @media(max-width:700px){.employee-directory{padding:16px}}
 </style>

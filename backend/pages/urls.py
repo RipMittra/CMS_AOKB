@@ -12,7 +12,7 @@ from .services_api import Services, ServiceDetail, ServiceCategories, ServicePri
 from .public_services_api import PublicServices
 from .service_readiness import ServiceReadiness, ServiceLinkOptions
 from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences
-from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, EmployeeDelete, PublicEmployee
+from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, EmployeeDelete, EmployeeBulkPublish, PublicEmployee
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
 from . import price_workspace_api as pw
 from .service_publication import ServicePublish, ServiceUnpublish, ServicePublishBatch
@@ -52,6 +52,7 @@ urlpatterns = [
 
     path('api/public/contact-directory/', PublicContactDirectory.as_view()),
     path('api/cms/employees/', EmployeeRecords.as_view(), name='cms-employees'),
+    path('api/cms/employees/bulk-publish/', EmployeeBulkPublish.as_view(), name='cms-employees-bulk-publish'),
     path('api/cms/employees/<int:pk>/', EmployeeDetail.as_view(), name='cms-employee'),
     path('api/cms/employees/<int:pk>/publish/', EmployeePublish.as_view(), name='cms-employee-publish'),
     path('api/cms/employees/<int:pk>/unpublish/', EmployeeUnpublish.as_view(), name='cms-employee-unpublish'),

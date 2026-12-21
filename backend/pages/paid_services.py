@@ -1,5 +1,6 @@
 """Draft nomenclature reconciliation and explicitly published price snapshots."""
 import copy
+import uuid
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -10,6 +11,7 @@ from rest_framework.views import APIView
 from .cms_api import CmsAPIView
 from .cms_service import CmsError, broad
 from .models import PaidServiceList
+from .service_taxonomy import category_group
 from nsi.models import NsiMedicalService, NsiDictionaryVersion
 from nsi.services.parser import normalize_code
 
@@ -110,12 +112,68 @@ class PaidServiceCatalog(CmsAPIView):
         items=row.draft.get('items',[]) if row else []
         groups={}
         for item in items:
-            name=str(item.get('group','')).split('/')[0].strip() or 'Другие услуги'
+            name=category_group(item)[0]
             groups[name]=groups.get(name,0)+1
-        return Response({'revision':row.revision if row else 0,'count':len(items),
+        query=request.query_params.get('q','').strip().casefold()
+        matching=[item for item in items if query in (' '.join(str(item.get(key,'')) for key in ('title','code','group'))).casefold()]
+        offset=max(0,int(request.query_params.get('offset',0))) if str(request.query_params.get('offset',0)).isdigit() else 0
+        visible=[dict(item,catalog_category=category_group(item)[0],catalog_group=category_group(item)[1]) for item in matching[offset:offset+50]]
+        return Response({'revision':row.revision if row else 0,'count':len(items),'matching_count':len(matching),'items':visible,
             'groups':[{'title':name,'count':count} for name,count in sorted(groups.items())],
             'published_revision':(row.catalog_published or {}).get('source_revision') if row else None,
             'published_count':len((row.catalog_published or {}).get('items',[])) if row else 0})
+
+    @transaction.atomic
+    def patch(self,request):
+        editor(request.user)
+        data=request.data
+        row=PaidServiceList.objects.select_for_update().filter(pk=1).first()
+        if not row or type(data.get('expected_revision')) is not int or data['expected_revision']!=row.revision:
+            raise CmsError('revision_conflict','Список изменился. Обновите его.',409)
+        action=data.get('action')
+        items=copy.deepcopy(row.draft.get('items',[]))
+        if action=='delete':
+            remaining=[item for item in items if str(item.get('id'))!=str(data.get('id'))]
+            if len(remaining)==len(items):raise CmsError('validation_error','Услуга не найдена.')
+            items=remaining
+        elif action in ('create','update'):
+            title=str(data.get('title','')).strip()
+            group=str(data.get('group','')).strip()
+            category=str(data.get('category','')).strip()
+            if not title or len(title)>500 or not group or not category or len(group)>300 or len(category)>300:
+                raise CmsError('validation_error','Укажите название, категорию и группу услуги.')
+            price=data.get('price')
+            if price not in (None,''):
+                try:
+                    value=Decimal(str(price))
+                    if not value.is_finite() or value<0 or value>=Decimal('10000000000'):raise ValueError()
+                    price=format(value.quantize(Decimal('.01')),'f')
+                except (InvalidOperation,ValueError):raise CmsError('validation_error','Укажите корректную цену.')
+            else:price=None
+            selected=None
+            if action=='create':
+                nsi_id=data.get('nsi_id')
+                if nsi_id:
+                    selected=NsiMedicalService.objects.filter(pk=nsi_id,is_active=True).first()
+                    if not selected or selected.name!=title or selected.code!=data.get('code'):
+                        raise CmsError('validation_error','Выберите актуальную услугу НСИ без изменения её кода и названия.')
+                item={'id':str(uuid.uuid4()),'code':selected.code if selected else str(data.get('code','')).strip(),
+                      'title':title,'nsi_id':selected.pk if selected else None,'flags':[],'decision':'include'}
+                items.append(item)
+            else:
+                item=next((x for x in items if str(x.get('id'))==str(data.get('id'))),None)
+                if not item:raise CmsError('validation_error','Услуга не найдена.')
+                if item.get('nsi_id') and (title!=item.get('title') or str(data.get('code','')).strip()!=item.get('code')):
+                    raise CmsError('validation_error','Код и название услуги НСИ менять нельзя.')
+                item['title']=title;item['code']=str(data.get('code','')).strip()
+            item['catalog_category']=category
+            item['catalog_group']=group
+            item['manual_price']=price
+        else:raise CmsError('validation_error','Неизвестное действие.')
+        row.draft={**row.draft,'items':items}
+        row.revision+=1
+        row.save(update_fields=['draft','revision'])
+        return Response({'revision':row.revision,'count':len(items)})
 
     @transaction.atomic
     def post(self,request):
@@ -132,12 +190,12 @@ class PaidServiceCatalog(CmsAPIView):
         for item in source:
             title=str(item.get('title','')).strip()
             if not title:raise CmsError('validation_error','В списке есть услуга без названия.')
-            parts=[part.strip() for part in str(item.get('group','')).split('/') if part.strip()]
+            category,group=category_group(item)
             flags=set(item.get('flags',[]))
-            price=(item.get('amount') if item.get('nsi_id') and flags<={'source_recognition_review'} else None)
+            price=item['manual_price'] if 'manual_price' in item else (item.get('amount') if item.get('nsi_id') and flags<={'source_recognition_review'} else None)
             published.append({'id':item['id'],'code':item.get('code',''),'title':title,
-                'group':parts[0] if parts else 'Другие услуги',
-                'category':' / '.join(parts[1:]) if len(parts)>1 else 'Без категории',
+                'category':category,
+                'group':group,
                 'price':price})
         row.catalog_published={'items':published,'published_at':timezone.now().isoformat(),'source_revision':row.revision}
         row.save(update_fields=['catalog_published'])

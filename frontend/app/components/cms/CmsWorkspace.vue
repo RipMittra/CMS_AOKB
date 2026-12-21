@@ -21,7 +21,7 @@ const medicalDirectory = ref(null), medicalDirectoryLoaded = ref(false)
 const contacts = ref(null), contactsLoaded = ref(false)
 const news = ref(null), newsLoaded = ref(false)
 const serviceEditor=ref(null),directoryLoaded=ref(false),priceLoaded=ref(false)
-const servicesView=ref('cards')
+const servicesView=ref('catalog')
 const activeSection=ref('pages'),priceBlocked=ref(false)
 const sidebarOpen = ref(true)
 const employees = ref(null), employeesLoaded = ref(false)
@@ -119,7 +119,7 @@ async function logout() {
           <nav class="services-views" aria-label="Рабочие разделы услуг">
             <button type="button" :aria-current="servicesView==='catalog'?'page':undefined" @click="servicesView='catalog'"><UIcon name="i-tabler-list" aria-hidden="true" /> Полный список</button>
             <button type="button" :aria-current="servicesView==='departments'?'page':undefined" @click="servicesView='departments'"><UIcon name="i-tabler-building" aria-hidden="true" /> Подразделения</button>
-            <button type="button" :aria-current="servicesView==='cards'?'page':undefined" @click="servicesView='cards'"><UIcon name="i-tabler-cards" aria-hidden="true" /> Справочник услуг</button>
+            <button type="button" :aria-current="servicesView==='cards'?'page':undefined" @click="servicesView='cards'"><UIcon name="i-tabler-cards" aria-hidden="true" /> Отдельные карточки</button>
           </nav>
           <div v-show="servicesView==='catalog'"><ServiceCatalogPublisher /></div>
           <div v-show="servicesView==='departments'"><PageCatalogMembership section="services" ref="departmentMembership" @edit-page="editPageContent" /></div>

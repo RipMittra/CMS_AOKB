@@ -1,17 +1,20 @@
 <script setup>
 const query=ref('')
 const {data,error}=await useFetch('/api/public/service-catalog/',{key:'published-service-catalog',retry:0})
-const groups=computed(()=>{
+const categories=computed(()=>{
   const search=query.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е')
-  const result=new Map()
+  const result=[]
+  const byCategory=new Map()
   for(const item of data.value?.items??[]){
     if(search&&!`${item.code} ${item.title} ${item.group} ${item.category}`.toLocaleLowerCase('ru').replaceAll('ё','е').includes(search))continue
-    if(!result.has(item.group))result.set(item.group,new Map())
-    const categories=result.get(item.group)
-    if(!categories.has(item.category))categories.set(item.category,[])
-    categories.get(item.category).push(item)
+    let category=byCategory.get(item.category)
+    if(!category){category={title:item.category,groups:[]};byCategory.set(item.category,category);result.push(category)}
+    let group=category.groups.at(-1)
+    if(!group||group.name!==item.group){group={name:item.group,items:[]};category.groups.push(group)}
+    group.items.push(item)
   }
-  return [...result].map(([title,categories])=>({title,categories:[...categories].map(([name,items])=>({name,items}))}))
+  const order=['Медицинские услуги','Клинико-диагностическая лаборатория / Бактериологическая лаборатория','Лечебно-диагностический центр','Областной перинатальный центр','ОСП «Благовещенская центральная районная поликлиника»','Услуги территориального центра медицины катастроф','Немедицинские услуги']
+  return result.sort((a,b)=>order.indexOf(a.title)-order.indexOf(b.title))
 })
 const money=value=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'}).format(Number(value))
 </script>
@@ -21,11 +24,11 @@ const money=value=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB
     <h2>Список услуг</h2>
     <label>Найти услугу<input v-model="query" type="search" maxlength="200" placeholder="Название или код" /></label>
     <p v-if="error" role="status">Список услуг временно недоступен.</p>
-    <p v-else-if="data&&!groups.length" role="status">Услуги не найдены.</p>
-    <details v-for="group in groups" :key="group.title" :open="query?true:undefined">
-      <summary>{{group.title}} <span>({{group.categories.reduce((sum,row)=>sum+row.items.length,0)}})</span></summary>
-      <div class="group-content"><section v-for="category in group.categories" :key="category.name">
-        <h3>{{category.name}}</h3>
+    <p v-else-if="data&&!categories.length" role="status">Услуги не найдены.</p>
+    <details v-for="(category,index) in categories" :key="index" :open="query?true:undefined">
+      <summary>{{category.title}} <span>({{category.groups.reduce((sum,row)=>sum+row.items.length,0)}})</span></summary>
+      <div class="group-content"><section v-for="(group,groupIndex) in category.groups" :key="groupIndex">
+        <h3>{{group.name}}</h3>
         <ul><li v-for="item in category.items" :key="item.id"><span><small v-if="item.code">{{item.code}}</small>{{item.title}}</span><strong v-if="item.price">{{money(item.price)}}</strong></li></ul>
       </section></div>
     </details>

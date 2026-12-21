@@ -4,7 +4,7 @@ import hashlib
 import json
 from datetime import timedelta
 from django.db import transaction, DatabaseError
-from django.db.models import Q
+from django.db.models import Q, F
 from django.utils import timezone
 from rest_framework.response import Response
 from .cms_api import CmsAPIView
@@ -82,11 +82,61 @@ def directory(request, management=False):
         if management:
             item['state'] = ('Черновик' if obj.published is None else 'Снят с сайта' if not obj.is_active else
                              'На сайте · есть правки' if obj.draft_revision != obj.source_revision else 'На сайте')
+            item['is_active'] = obj.is_active
         items.append(item)
     items.sort(key=lambda item: (item['name'].casefold(), item['employeeId']))
     start = int(offset)
-    return {'items': items[start:start + 50], 'departments': sorted(departments),
-            'next_offset': start + 50 if len(items) > start + 50 else None}
+    page_size = 20 if management else 50
+    return {'items': items[start:start + page_size], 'total': len(items), 'offset': start, 'departments': sorted(departments),
+            'next_offset': start + page_size if len(items) > start + page_size else None}
+
+
+def publication_summary():
+    rows = EmployeeRecord.objects.filter(VISIBLE)
+    total = rows.count()
+    pending = rows.filter(Q(published__isnull=True) | Q(is_active=False) | ~Q(draft_revision=F('source_revision'))).count()
+    return {'total': total, 'pending': pending}
+
+
+class EmployeeBulkPublish(CmsAPIView):
+    def get(self, request):
+        require_editor(request.user)
+        return Response(publication_summary())
+
+    @transaction.atomic
+    def post(self, request):
+        require_editor(request.user)
+        payload = request.data
+        if not isinstance(payload, dict) or set(payload) != {'operation_id', 'expected_pending'}:
+            raise CmsError('validation_error', 'Некорректные параметры публикации.')
+        operation = uuid_value(payload['operation_id'], 'operation_id')
+        if type(payload['expected_pending']) is not int or payload['expected_pending'] < 0:
+            raise CmsError('validation_error', 'Некорректное количество профилей.')
+        lock_site(request.user)
+        key = dict(user=request.user, method='POST', resource='/api/cms/employees/bulk-publish/', operation_id=operation)
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        prior = CmsOperation.objects.filter(**key).first()
+        if prior:
+            if prior.payload_hash != digest:
+                raise CmsError('operation_payload_mismatch', 'Идентификатор операции уже использован.', 409)
+            return Response(prior.result)
+        pending = list(EmployeeRecord.objects.select_for_update().filter(VISIBLE).filter(
+            Q(published__isnull=True) | Q(is_active=False) | ~Q(draft_revision=F('source_revision'))))
+        if len(pending) != payload['expected_pending']:
+            raise CmsError('publication_conflict', 'Список изменился. Обновите количество перед публикацией.', 409)
+        for obj in pending:
+            validate_fields(obj.draft.get('fields', {}))
+        for obj in pending:
+            obj.published = copy.deepcopy(obj.draft)
+            obj.source_revision = obj.draft_revision
+            obj.publication_version += 1
+            obj.is_active = True
+        EmployeeRecord.objects.bulk_update(pending, ['published', 'source_revision', 'publication_version', 'is_active'], batch_size=100)
+        result = {'published': len(pending), 'total': EmployeeRecord.objects.filter(VISIBLE).count()}
+        now = timezone.now()
+        CmsOperation.objects.create(**key, payload_hash=digest, status='completed', result=result,
+                                   response_status=200, completed_at=now, expires_at=now + timedelta(days=7))
+        return Response(result)
 
 
 class EmployeeDirectory(CmsAPIView):

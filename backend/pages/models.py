@@ -336,6 +336,8 @@ class Service(models.Model):
     service_type = models.CharField(max_length=12, null=True, blank=True, choices=[('medical', 'Медицинская'), ('nonmedical', 'Немедицинская')])
     nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     summary = models.CharField(max_length=1000, blank=True)
+    manual_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    manual_price_origin = models.JSONField(null=True, blank=True)
     instructions = models.JSONField(default=list, blank=True)
     price_links = models.JSONField(default=list, blank=True)
     search_aliases = models.JSONField(default=list, blank=True)
@@ -391,12 +393,22 @@ class ServiceLocation(models.Model):
     class Meta:
         ordering = ['order','id']
 
+class ServiceExcelSource(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    original_name = models.CharField(max_length=255)
+    source_file = models.FileField(storage=private_source_storage, upload_to='service-excel/')
+    rows = models.JSONField(default=list)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+
+
 class ServicePublication(models.Model):
-    """Public read storage only; publishing commands are not exposed yet."""
+    """Frozen public service data."""
     service = models.OneToOneField(Service, on_delete=models.PROTECT, related_name='publication')
     title = models.CharField(max_length=300)
     slug = models.SlugField(max_length=200, unique=True, validators=[RegexValidator(r'^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use a canonical URL segment.')])
     summary = models.CharField(max_length=1000, blank=True)
+    manual_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     search_aliases = models.JSONField(default=list, blank=True)
     categories = models.JSONField(default=list, blank=True)
     source_revision = models.PositiveBigIntegerField()
@@ -556,6 +568,7 @@ class PaidServiceList(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     draft = models.JSONField(default=dict)
     published = models.JSONField(null=True, blank=True)
+    catalog_published = models.JSONField(null=True, blank=True)
     revision = models.PositiveBigIntegerField(default=1)
 
     class Meta:

@@ -18,7 +18,7 @@ const props = defineProps({
 
 const defaultItems = []
 const storedItems = computed(() => Array.isArray(props.settings.items) ? props.settings.items : defaultItems)
-const referenceId = item => /^profile-([1-9][0-9]{0,9})$/.exec(item.id || '')?.[1]
+const referenceId = item => (Number.isInteger(item.employeeId) && item.employeeId > 0 ? String(item.employeeId) : /^profile-([1-9][0-9]{0,9})$/.exec(item.id || '')?.[1])
 const referenceIds = computed(() => props.settings.displayMode === 'profile' || props.publicItems ? '' : [...new Set(storedItems.value.map(referenceId).filter(Boolean))].join(','))
 const { data: references, error: referenceError, status: referenceStatus } = useFetch('/api/public/employees/resolve/', {
   query: computed(() => ({ ids: referenceIds.value })), immediate: Boolean(referenceIds.value),
@@ -26,8 +26,8 @@ const { data: references, error: referenceError, status: referenceStatus } = use
 })
 const items = computed(() => storedItems.value.flatMap(item => {
   if (!referenceId(item) || props.publicItems || props.settings.displayMode === 'profile') return [item]
-  const live = references.value?.items?.find(row => row.id === item.id)
-  return live && !referenceError.value ? [live] : []
+  const live = references.value?.items?.find(row => String(row.employeeId) === referenceId(item))
+  return live && !referenceError.value ? [live] : /^profile-([1-9][0-9]{0,9})$/.test(item.id || '') ? [] : [item]
 }))
 const normalizedTitle = value => String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('ru')
 function showDepartment(department) {
@@ -55,7 +55,9 @@ const initials = name => (typeof name === 'string' ? name.trim().split(/\s+/).sl
       <p v-if="storedItems[0].experience"><strong>Стаж:</strong> {{ storedItems[0].experience }}</p>
       <p v-if="storedItems[0].description">{{ storedItems[0].description }}</p>
       <TextBlock v-if="storedItems[0].biographyHtml" :settings="{ descriptionHtml: storedItems[0].biographyHtml }" />
-      <a v-if="employeeUrl(storedItems[0].sourceUrl)" :href="employeeUrl(storedItems[0].sourceUrl)" class="employee-link">Сведения на официальном сайте АОКБ</a>
+      <p v-if="storedItems[0].education"><strong>Образование:</strong> {{ storedItems[0].education }}</p>
+      <p v-if="storedItems[0].accreditation"><strong>Периодическая аккредитация:</strong> {{ storedItems[0].accreditation }}</p>
+      <p v-if="storedItems[0].qualification"><strong>Квалификационная категория:</strong> {{ storedItems[0].qualification }}</p>
     </div>
     <img v-if="employeeUrl(storedItems[0].imageUrl)" class="employee-profile-photo" :src="employeeUrl(storedItems[0].imageUrl)" :alt="storedItems[0].name" />
     <div v-else class="employee-profile-placeholder" aria-label="Фотография пока не добавлена">{{ initials(storedItems[0].name) }}</div>

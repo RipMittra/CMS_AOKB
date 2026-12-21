@@ -80,7 +80,7 @@ function review(action){return run(async()=>{
 </script>
 <template>
   <section class="nsi-directory">
-    <header><div><h1>НСИ</h1><p>Номенклатура медицинских услуг</p></div></header>
+    <header><div><h1>НСИ</h1><p>Номенклатура медицинских услуг</p><p class="nsi-context">Загрузка справочника не добавляет услуги на сайт и не публикует цены.</p></div></header>
     <p v-if="failure" role="alert" class="error">{{ failure }}</p>
     <p v-if="message" role="status">{{ message }}</p>
     <p v-if="busy" role="status">Выполняется операция…</p>
@@ -89,10 +89,10 @@ function review(action){return run(async()=>{
         <strong v-if="dictionary?.active_version">Версия {{ dictionary.active_version.version }} · {{ dictionary.selectable }} доступно для выбора</strong>
         <strong v-else>Справочник не активирован</strong>
         <div class="actions">
-          <button v-if="canManage" :disabled="busy" @click="showImport=!showImport">Импорт CSV</button>
-          <button v-if="canManage" :disabled="busy" @click="checkRemote">Проверить обновления</button>
-          <button :disabled="busy" @click="history">История</button>
-          <button v-if="canManage && dictionary?.active_version" :disabled="busy" @click="openMatches">Проверка соответствий</button>
+          <button v-if="canManage" :disabled="busy" @click="showImport=!showImport"><UIcon name="i-tabler-upload" aria-hidden="true" /> Импорт CSV</button>
+          <button v-if="canManage" :disabled="busy" @click="checkRemote"><UIcon name="i-tabler-refresh" aria-hidden="true" /> Проверить обновления</button>
+          <button :disabled="busy" @click="history"><UIcon name="i-tabler-history" aria-hidden="true" /> История</button>
+          <button v-if="canManage && dictionary?.active_version" :disabled="busy" @click="openMatches"><UIcon name="i-tabler-checklist" aria-hidden="true" /> Проверка соответствий</button>
         </div>
       </div>
       <form v-if="showImport && canManage" class="subpanel" @submit.prevent="upload">
@@ -172,11 +172,12 @@ function review(action){return run(async()=>{
   </section>
 </template>
 <style scoped>
-.nsi-directory{padding:24px;display:grid;gap:16px;color:var(--editor-ink)}
+.nsi-directory{padding:12px 24px 24px;display:grid;gap:12px;color:var(--editor-ink)}
 h1{font-size:24px;font-weight:700}h2{font-size:17px;font-weight:600}
+.nsi-directory header h1{margin:0 0 2px;font-size:22px;line-height:1.25}.nsi-directory header p{margin:0}.nsi-directory header .nsi-context{margin-top:5px;color:var(--editor-ink-soft);font-size:13px}
 .panel,.subpanel{display:grid;gap:12px;padding:16px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-lg);background:var(--editor-surface)}
 .toolbar,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.actions{justify-content:flex-start}
-input,select,button,textarea{font:inherit;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);padding:8px;background:var(--editor-surface);color:var(--editor-ink)}
+input,select,button,textarea{font:inherit;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);padding:8px;background:var(--editor-surface);color:var(--editor-ink)}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px}
 .toolbar>input{flex:1;min-width:180px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
 label{display:grid;gap:4px}.inline{display:flex;align-items:center}.table-wrap{overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--editor-border);vertical-align:top}

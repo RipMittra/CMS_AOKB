@@ -17,7 +17,7 @@ def validate_section_fields(kind, settings):
     if kind == 'serviceCatalog':
         if 'priceList' in settings and type(settings['priceList']) is not bool:
             raise ValueError('Invalid price list mode')
-        if (not string(settings,'title',300) or settings.get('source','published_services') != 'published_services'
+        if (not string(settings,'title',300) or settings.get('source','published_services') not in ('published_services','published_service_list')
                 or any(key in settings and type(settings[key]) is not bool for key in ('searchable','showCategories'))):
             raise ValueError('Invalid service catalog settings')
     if kind == 'heading':
@@ -30,7 +30,8 @@ def validate_section_fields(kind, settings):
         items = settings.get('items', [])
         limits = {'id':100, 'name':300, 'position':500, 'department':500, 'experience':100,
                   'description':10000, 'imageUrl':2048, 'linkUrl':2048,
-                  'biographyHtml':100000, 'sourceUrl':2048, 'phone':100, 'phoneLabel':200}
+                  'biographyHtml':100000, 'sourceUrl':2048, 'phone':100, 'phoneLabel':200,
+                  'education':30000, 'accreditation':30000, 'qualification':30000}
         if not isinstance(items, list) or len(items) > (2000 if settings.get('displayMode') == 'list' else 1000):
             raise ValueError('Invalid employees list')
         if settings.get('displayMode') == 'profile' and len(items) != 1:

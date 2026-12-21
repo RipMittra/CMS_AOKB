@@ -1,9 +1,18 @@
 <script setup>
 import { computed } from 'vue'
+import EmployeeDirectoryPicker from '../../../cms/directories/employees/EmployeeDirectoryPicker.vue'
 const props = defineProps({ settings: { type: Object, required: true } })
 const settings = computed(() => props.settings)
 const emit = defineEmits(['update-setting'])
 function updateSetting(key, value) { emit('update-setting', key, value) }
+const categories = computed(() => Array.isArray(settings.value.categories) ? settings.value.categories : [])
+function updateCategories(value) { updateSetting('categories', value) }
+function addCategory() { updateCategories([...categories.value, { id: crypto.randomUUID(), name: '', employees: [] }]) }
+function changeCategory(index, patch) { updateCategories(categories.value.map((row, i) => i === index ? { ...row, ...patch } : row)) }
+function addEmployee(index, employee) {
+  const rows = categories.value[index].employees || []
+  if (!rows.some(row => row.id === employee.id)) changeCategory(index, { employees: [...rows, { id: employee.id, name: employee.name }] })
+}
 </script>
 
 <template>
@@ -65,6 +74,16 @@ function updateSetting(key, value) { emit('update-setting', key, value) }
         />
 
         <h3>Доска почёта</h3>
+        <div v-for="(category, index) in categories" :key="category.id">
+          <label>Категория <input :value="category.name" maxlength="200" @input="changeCategory(index, { name: $event.target.value })" /></label>
+          <button type="button" @click="updateCategories(categories.filter((_, i) => i !== index))">Удалить категорию</button>
+          <EmployeeDirectoryPicker :items="category.employees || []" @select="addEmployee(index, $event)" />
+          <ul><li v-for="(employee, employeeIndex) in category.employees || []" :key="employee.id">
+            {{ employee.name || 'Выбранный сотрудник' }}
+            <button type="button" @click="changeCategory(index, { employees: category.employees.filter((_, i) => i !== employeeIndex) })">Убрать</button>
+          </li></ul>
+        </div>
+        <button type="button" @click="addCategory">Добавить категорию</button>
 
         <label class="demo-toggle">
           <input

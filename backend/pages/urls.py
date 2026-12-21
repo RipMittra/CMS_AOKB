@@ -12,14 +12,15 @@ from .services_api import Services, ServiceDetail, ServiceCategories, ServicePri
 from .public_services_api import PublicServices
 from .service_readiness import ServiceReadiness, ServiceLinkOptions
 from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences
-from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, PublicEmployee
+from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, EmployeeDelete, PublicEmployee
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
 from . import price_workspace_api as pw
-from .service_publication import ServicePublish, ServiceUnpublish
+from .service_publication import ServicePublish, ServiceUnpublish, ServicePublishBatch
+from .service_excel_source import ServiceExcelPrices
 from .news_api import CmsNewsDirectory, PublicNewsDirectory
 from .navigation_api import CmsNavigation, PublicNavigation
 
-from .paid_services import PaidServiceWorkspace, PublicPaidServices
+from .paid_services import PaidServiceWorkspace, PublicPaidServices, PaidServiceCatalog, PublicServiceCatalog
 
 from .paid_service_review import PaidServiceSource, PaidServicePdf, PaidServiceNsi, PaidServiceDecisions
 
@@ -29,6 +30,8 @@ urlpatterns = [
     path('api/cms/paid-services/nsi/', PaidServiceNsi.as_view()),
     path('api/cms/paid-services/decisions/', PaidServiceDecisions.as_view()),
     path('api/cms/paid-services/', PaidServiceWorkspace.as_view()),
+    path('api/cms/service-catalog/publish/', PaidServiceCatalog.as_view()),
+    path('api/public/service-catalog/', PublicServiceCatalog.as_view()),
     path('api/public/paid-services/', PublicPaidServices.as_view()),
     path('api/cms/price-workspace/revisions/',pw.Revisions.as_view()),
     path('api/cms/price-workspace/revisions/<uuid:pk>/',pw.Revision.as_view()),
@@ -52,6 +55,7 @@ urlpatterns = [
     path('api/cms/employees/<int:pk>/', EmployeeDetail.as_view(), name='cms-employee'),
     path('api/cms/employees/<int:pk>/publish/', EmployeePublish.as_view(), name='cms-employee-publish'),
     path('api/cms/employees/<int:pk>/unpublish/', EmployeeUnpublish.as_view(), name='cms-employee-unpublish'),
+    path('api/cms/employees/<int:pk>/delete/', EmployeeDelete.as_view(), name='cms-employee-delete'),
     path('api/public/employees/by-slug/', PublicEmployee.as_view(), name='public-employee-slug'),
     path('api/public/employees/<int:pk>/', PublicEmployee.as_view(), name='public-employee'),
     path('api/public/employees/', PublicEmployeeDirectory.as_view(), name='public-employees'),
@@ -61,6 +65,8 @@ urlpatterns = [
     path('api/cms/contact-directory/', CmsContactDirectory.as_view(), name='cms-contact-directory'),
     path('api/cms/news/', CmsNewsDirectory.as_view(), name='cms-news'),
     path('api/public/news/', PublicNewsDirectory.as_view(), name='public-news'),
+    path('api/cms/services/publish-batch/',ServicePublishBatch.as_view(),name='cms-service-publish-batch'),
+    path('api/cms/services/excel-prices/',ServiceExcelPrices.as_view(),name='cms-service-excel-prices'),
     path('api/cms/services/<uuid:pk>/publish/',ServicePublish.as_view(),name='cms-service-publish'),
     path('api/cms/services/<uuid:pk>/unpublish/',ServiceUnpublish.as_view(),name='cms-service-unpublish'),
     path('api/cms/price-revisions/',PriceRevisions.as_view(),name='cms-price-revisions'),

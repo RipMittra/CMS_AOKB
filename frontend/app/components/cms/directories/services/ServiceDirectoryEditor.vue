@@ -13,6 +13,8 @@ import {resolveRichText} from '../../../../utils/sanitize'
 const emit=defineEmits(['close'])
 const clone=value=>JSON.parse(JSON.stringify(value))
 const list=ref([]),categories=ref([]),query=ref(''),hasMore=ref(false),form=ref(null),blocks=ref([]),id=ref(null),revision=ref(null),baseline=ref('')
+const selectedServiceIds=ref([]),batchIssues=ref([])
+const excelSource=ref(null),excelMatches=ref([]),excelBusy=ref(false),excelError=ref('')
 const busy=ref(false),notice=ref(''),error=ref(''),group=ref('Основное'),pending=ref(null),conflict=ref(false),serverCopy=ref(null),discardAction=ref(null)
 const publication=ref(null),publicationPending=ref(null),publicationReviewed=ref(false)
 const pricesBlocked=ref(false),confirmRemoval=ref(false)
@@ -117,6 +119,38 @@ async function openPublication(){
   if(!readiness.value)await checkReadiness()
   if(readiness.value)showPreview.value=true
 }
+async function publishSimply(){
+  await checkReadiness()
+  if(readiness.value?.checks_passed)await changePublication(true)
+  else publicationOpen.value=true
+}
+function selectVisibleServices(){
+ const next=list.value.filter(row=>row.publication_state!=='published').map(row=>row.id)
+ selectedServiceIds.value=[...new Set([...selectedServiceIds.value,...next])].slice(0,100)
+ batchIssues.value=[]
+}
+async function loadExcelPrices(){
+ excelBusy.value=true;excelError.value=''
+ try{const result=await apiRequest('/cms/services/excel-prices/'+(id.value?'?service_id='+encodeURIComponent(id.value):''));excelSource.value=result.source;excelMatches.value=result.matches}
+ catch(e){excelError.value=e.message}finally{excelBusy.value=false}
+}
+async function uploadExcel(event){
+ const file=event.target.files?.[0]
+ if(!file)return
+ excelBusy.value=true;excelError.value=''
+ try{const data=new FormData();data.append('file',file);await apiRequest('/cms/services/excel-prices/',{method:'POST',body:data});await loadExcelPrices()}
+ catch(e){excelError.value=e.message}finally{excelBusy.value=false;event.target.value=''}
+}
+function useExcelPrice(row){form.value.manual_price=row.amount;notice.value='Цена перенесена из совпадающей строки Excel. Сохраните услугу.'}
+async function publishSelectedServices(){
+ if(!selectedServiceIds.value.length||busy.value)return
+ busy.value=true;error.value='';notice.value='';batchIssues.value=[]
+ try{
+  const result=await apiRequest('/cms/services/publish-batch/',{method:'POST',body:JSON.stringify({operation_id:crypto.randomUUID(),ids:selectedServiceIds.value})})
+  selectedServiceIds.value=[];notice.value=`Опубликовано услуг: ${result.published}.`;await loadList()
+ }catch(e){batchIssues.value=e.details?.issues??[];error.value=batchIssues.value.length?'Исправьте сведения указанных услуг.':e.message}
+ finally{busy.value=false}
+}
 function checkLabel(code){if(code==='prices')return 'Действующие цены выбраны';if(code==='price_coverage')return 'Стоимость указана для всех вариантов';if(code.startsWith('price_'))return 'Цена '+code.split('_')[1]+' проверена';if(code==='instructions')return 'Сведения о подготовке добавлены';if(code==='instruction_coverage')return 'Подготовка указана для всех вариантов';if(code.startsWith('instruction_'))return 'Инструкция '+code.split('_')[1]+' проверена';return ({nsi:'Соответствие НСИ проверено',summary:'Краткое описание заполнено',category:'Направление выбрано',conditions:'Условия указаны',referral:'Необходимость направления указана',description:'Описание заполнено',description_blocks:'Состав блоков подходит',heading:'Уровни заголовков подходят',sources:'Есть отметка проверки источника',locations:'Место оказания указано',path:'Адрес свободен в CMS',service_path:'Адрес не занят другой услугой'})[code]||(code.startsWith('contact_')?'Контакт места '+code.split('_')[1]+' актуален':code.startsWith('department_')?'Подразделение места '+code.split('_')[1]+' опубликовано':'Адрес места '+code.split('_')[1]+' указан')}
 function preventPreviewNavigation(event){if(event.target.closest('a'))event.preventDefault()}
 async function loadList(start=offset.value){
@@ -134,11 +168,11 @@ watch([query,statusFilter,typeFilter,departmentFilter,conditionsFilter],()=>{
  clearTimeout(searchTimer);listRequest++;listBusy.value=true
  searchTimer=setTimeout(()=>loadList(0),220)
 })
-function hydrate(data){publication.value=data.publication;publicationReviewed.value=false;readiness.value=null;showPreview.value=false;id.value=data.id;revision.value=data.draft_revision;form.value=clone(data.draft);selectedNsi.value=data.nsi; nsiCurrent.value=data.nsi_current;creationSource.value=null;blocks.value=toEditorBlocks(data.draft.content);baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null}
+function hydrate(data){publication.value=data.publication;publicationReviewed.value=false;readiness.value=null;showPreview.value=false;id.value=data.id;revision.value=data.draft_revision;form.value=clone(data.draft);selectedNsi.value=data.nsi; nsiCurrent.value=data.nsi_current;creationSource.value=null;blocks.value=toEditorBlocks(data.draft.content);baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null;void loadExcelPrices()}
 async function guardedLoad(target){
   busy.value=true;error.value=''
   try{if(target){hydrate(await apiRequest('/cms/services/'+target+'/'))}else{
-    publication.value=null;publicationReviewed.value=false;id.value=null;revision.value=null;selectedNsi.value=null;nsiCurrent.value=false;creationSource.value=null;form.value={title:'',official_title:'',service_type:'medical',nsi_id:null,summary:'',search_aliases:[],category_ids:[],content:{schemaVersion:2,blocks:[]},conditions:'unknown',referral_required:null,age_note:'',required_documents:'',variants:[],locations:[],instructions:[],price_links:[],sources:[],review_note:''};blocks.value=[];baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null
+    publication.value=null;publicationReviewed.value=false;id.value=null;revision.value=null;selectedNsi.value=null;nsiCurrent.value=false;creationSource.value=null;form.value={title:'',official_title:'',service_type:'nonmedical',nsi_id:null,summary:'',manual_price:null,search_aliases:[],category_ids:[],content:{schemaVersion:2,blocks:[]},conditions:'unknown',referral_required:null,age_note:'',required_documents:'',variants:[],locations:[],instructions:[],price_links:[],sources:[],review_note:''};blocks.value=[];baseline.value=fingerprint.value;conflict.value=false;serverCopy.value=null
   }readiness.value=null;showPreview.value=false;newCategory.value='';group.value='Основное';publicationOpen.value=false;deleteConfirm.value=false;notice.value=''}catch(e){error.value=e.message}finally{busy.value=false}
 }
 function withDiscard(action){if(locked.value)return;if(dirty.value){discardAction.value=action}else action()}
@@ -172,7 +206,7 @@ async function changePublication(publish){
   if(busy.value||pricesBlocked.value||deletePending.value)return
   if(!publicationPending.value){
     if(dirty.value||!id.value||locked.value)return
-    if(publish&&(!readiness.value?.checks_passed||!publicationReviewed.value||!showPreview.value))return
+    if(publish&&!readiness.value?.checks_passed)return
     publicationPending.value={endpoint:'/cms/services/'+id.value+(publish?'/publish/':'/unpublish/'),body:{operation_id:crypto.randomUUID(),expected_publication_version:publication.value?.version||0,...(publish?{expected_revision:revision.value,review_fingerprint:readiness.value.review_fingerprint}:{})}}
   }
   busy.value=true;error.value=''
@@ -237,6 +271,8 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
         <select v-model="statusFilter" aria-label="Статус"><option value="">Все статусы</option><option v-for="(label,status) in statusLabels" :key="status" :value="status">{{ label }}</option></select>
         <button type="button" @click="showFilters=!showFilters">Фильтры</button>
       </div>
+      <div class="list-tools"><button type="button" :disabled="locked||!list.length" @click="selectVisibleServices">Выбрать услуги на странице</button><button type="button" :disabled="locked||!selectedServiceIds.length" @click="publishSelectedServices">Опубликовать выбранные ({{selectedServiceIds.length}})</button><button v-if="selectedServiceIds.length" type="button" @click="selectedServiceIds=[]">Снять выбор</button></div>
+      <ul v-if="batchIssues.length" class="readiness-list"><li v-for="issue in batchIssues" :key="issue.id">{{issue.title}}: {{issue.messages.join('; ')}}</li></ul>
       <div v-if="showFilters" class="list-tools">
         <label>Тип<select v-model="typeFilter"><option value="">Все</option><option value="medical">Медицинские</option><option value="nonmedical">Немедицинские</option><option value="legacy">Требуют классификации</option></select></label>
         <label>Подразделение<select v-model="departmentFilter"><option value="">Все</option><option v-for="d in links.departments" :key="d.id" :value="d.id">{{d.title}}</option></select></label>
@@ -244,14 +280,13 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
       </div>
       <div v-if="creating" class="entry">
         <h2>Добавить услугу</h2>
-        <button type="button" @click="startCreate('manual')">Вручную</button>
-        <details><summary>Из прейскуранта</summary><ServicePricePicker @select="row=>startCreate('price',row)"/></details>
-        <details><summary>Из НСИ</summary><NsiServicePicker @update:model-value="row=>row&&startCreate('nsi',row)"/></details>
+        <button type="button" @click="startCreate('manual')">Добавить вручную</button>
+        <details><summary>Выбрать из НСИ</summary><NsiServicePicker @update:model-value="row=>row&&startCreate('nsi',row)"/></details>
       </div>
       <p v-if="listBusy" role="status">Загрузка…</p>
       <div class="table-wrap">
-        <table><thead><tr><th>Название / код</th><th>Стоимость</th><th>Статус</th></tr></thead>
-          <tbody><tr v-for="row in list" :key="row.id"><td><button class="row-title" type="button" :disabled="locked" @click="guardedLoad(row.id)">{{row.title}}</button><small>{{row.code||(!row.service_type?'Требует классификации':'')}}</small></td><td>{{priceLabel(row)}}</td><td>{{statusLabels[row.publication_state]}}</td></tr></tbody>
+        <table><thead><tr><th>Выбор</th><th>Название / код</th><th>Стоимость</th><th>Статус</th></tr></thead>
+          <tbody><tr v-for="row in list" :key="row.id"><td><input v-model="selectedServiceIds" type="checkbox" :value="row.id" :disabled="locked||selectedServiceIds.length>=100&&!selectedServiceIds.includes(row.id)" :aria-label="'Выбрать услугу: '+row.title" /></td><td><button class="row-title" type="button" :disabled="locked" @click="guardedLoad(row.id)">{{row.title}}</button><small>{{row.code||(!row.service_type?'Требует классификации':'')}}</small></td><td>{{priceLabel(row)}}</td><td>{{statusLabels[row.publication_state]}}</td></tr></tbody>
         </table>
       </div>
       <p v-if="!list.length&&!listBusy">Услуги не найдены.</p>
@@ -260,7 +295,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
     <div v-else>
       <button type="button" :disabled="locked" @click="returnToList">← К списку услуг</button>
       <h2>{{ form.title || 'Новая услуга' }}</h2><p>{{ statusLabels[currentStatus] }}<template v-if="dirty"> · Есть несохранённые изменения</template></p>
-      <div class="service-actions"><button type="button" class="primary" :disabled="Boolean(deletePending)||Boolean(publicationPending)||pricesBlocked||busy||categoryPending||conflict||(!dirty&&!pending&&Boolean(id))" @click="save">{{ busy?'Сохранение…':pending?'Повторить тот же запрос':'Сохранить черновик' }}</button><button v-if="id" type="button" :disabled="locked||dirty||conflict" @click="openPublication">Предпросмотр и публикация</button></div>
+      <div class="service-actions"><button type="button" class="primary" :disabled="Boolean(deletePending)||Boolean(publicationPending)||pricesBlocked||busy||categoryPending||conflict||(!dirty&&!pending&&Boolean(id))" @click="save">{{ busy?'Сохранение…':pending?'Повторить тот же запрос':'Сохранить черновик' }}</button><button v-if="id" type="button" :disabled="locked||dirty||conflict" @click="publishSimply">{{publication?.active?'Обновить на сайте':'Опубликовать услугу'}}</button></div>
       <details v-if="id&&!publication"><summary>Действия с черновиком</summary>
         <button v-if="!deleteConfirm&&!deletePending" type="button" :disabled="locked||dirty||conflict" @click="deleteConfirm=true">Удалить черновик</button>
         <div v-if="deleteConfirm||deletePending" class="confirmation"><p>Удалить неопубликованную услугу? Прейскурант и НСИ останутся без изменений.</p><button type="button" :disabled="busy||(!deletePending&&locked)" @click="deleteDraft">{{deletePending?'Повторить запрос':'Подтвердить удаление'}}</button><button v-if="!deletePending" type="button" @click="deleteConfirm=false">Отмена</button></div>
@@ -275,6 +310,17 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
             <NsiServicePicker :model-value="selectedNsi" :disabled="locked" @update:model-value="selectNsi"/>
           </details>
           <label>Название для пациентов<input v-model="form.title" maxlength="300" /></label>
+          <label>Цена, ₽ (необязательно)<input v-model="form.manual_price" type="number" min="0" step="0.01" inputmode="decimal" :disabled="form.price_links.length>0" placeholder="Без цены" /></label>
+          <p v-if="form.price_links.length">Цена берётся из выбранной позиции прейскуранта. Удалите связь, чтобы ввести цену вручную.</p>
+          <details class="entry"><summary>Цена из Excel (необязательно)</summary>
+            <p v-if="excelSource">Загружен: {{excelSource.name}} · {{excelSource.count}} строк</p>
+            <label>Загрузить новый Excel или CSV<input type="file" accept=".xlsx,.csv" :disabled="excelBusy||locked" @change="uploadExcel" /></label>
+            <p v-if="excelError" role="alert">{{excelError}}</p>
+            <p v-if="excelBusy" role="status">Читаем файл…</p>
+            <p v-if="!id">Сначала сохраните услугу, чтобы подобрать совпадающую строку.</p>
+            <p v-else-if="excelSource&&!excelMatches.length&&!excelBusy">Совпадений кода и названия НСИ нет. Можно указать цену вручную или оставить её пустой.</p>
+            <div v-for="row in excelMatches" :key="row.ordinal" class="excel-match"><span>{{row.code}} · {{row.title}} · {{row.amount}} ₽</span><button type="button" :disabled="locked||form.price_links.length>0" @click="useExcelPrice(row)">Взять цену</button></div>
+          </details>
           <label>Краткое описание<textarea v-model="form.summary" maxlength="1000" rows="3" /></label>
           <label>Условия оказания<select v-model="form.conditions"><option value="unknown">Не уточнено</option><option value="oms">По ОМС</option><option value="paid">Платно</option><option value="both">По ОМС и платно</option></select></label>
 <details><summary>Разделы каталога · {{ form.category_ids.length }}</summary><fieldset class="entry"><legend>Выбрать разделы</legend><label v-for="category in categories" :key="category.id" class="check-row"><input v-model="form.category_ids" type="checkbox" :value="category.id" :disabled="form.category_ids.length>=10&&!form.category_ids.includes(category.id)" />{{ category.title }}</label></fieldset>
@@ -338,7 +384,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
           </details>
         </template>
       </fieldset>
-      <ServicePricesEditor :key="id||'new-service'" v-show="group==='Основное' && (form.conditions==='paid'||form.conditions==='both'||form.price_links.length)" v-model="form.price_links" :variants="form.variants" :service-type="form.service_type||''" :nsi-id="form.nsi_id" :locked="locked||conflict" @blocked="pricesBlocked=$event" @changed="readiness=null;showPreview=false" />
+      <details v-show="group==='Основное'" class="entry"><summary>Цена из Excel прейскуранта (необязательно)</summary><ServicePricesEditor :key="id||'new-service'" v-model="form.price_links" :variants="form.variants" :service-type="form.service_type||''" :nsi-id="form.nsi_id" :locked="locked||conflict||form.manual_price!==null&&form.manual_price!==''" @blocked="pricesBlocked=$event" @changed="readiness=null;showPreview=false" /></details>
       <section v-if="publicationOpen && showPreview && readiness" class="service-preview" aria-label="Вид карточки для пациента">
         <h3>Как увидит пациент</h3>
         <p>Показана сохранённая карточка. Ссылки работают на сайте после публикации.</p>
@@ -354,8 +400,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
           <ul><li v-for="issue in publicationIssues" :key="issue.code">{{ issue.message }} <button type="button" @click="focusIssue(issue.code)">Исправить</button></li></ul>
         </template>
         <template v-else-if="readiness?.checks_passed && showPreview">
-          <label class="check-row"><input v-model="publicationReviewed" type="checkbox" :disabled="locked||dirty" />Я проверил сведения в карточке</label>
-          <button type="button" class="primary" :disabled="locked||dirty||!publicationReviewed" @click="changePublication(true)">{{ publication?.active ? 'Обновить на сайте' : 'Показать на сайте' }}</button>
+          <button type="button" class="primary" :disabled="locked||dirty" @click="changePublication(true)">{{ publication?.active ? 'Обновить на сайте' : 'Показать на сайте' }}</button>
         </template>
         <details v-if="readiness"><summary>Что проверила CMS</summary>
           <ul class="readiness-list"><li v-for="check in readiness.checks" :key="check.code">{{ check.ok ? checkLabel(check.code) : check.message }}</li></ul>
@@ -387,4 +432,5 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
 .service-list-status{display:block;color:#546171;font-size:12px;margin-top:3px}
 
 .service-list{min-width:0}.list-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.list-tools input[type=search]{flex:1;min-width:180px;width:auto}.list-tools select{width:auto;max-width:100%}.list-tools label{flex:1;min-width:160px;margin:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px;border-bottom:1px solid var(--editor-border,#dbe0e8);vertical-align:top}td small{display:block;color:#546171}td .row-title{border:0;background:transparent;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-underline-offset:3px}details{margin:12px 0}summary{cursor:pointer;font-weight:600}.form-groups [aria-current]{background:#fff4e9;border-color:var(--editor-accent,#ff6f15)}
+.excel-match{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid var(--editor-border)}
 </style>

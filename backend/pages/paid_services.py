@@ -50,7 +50,9 @@ class PaidServiceWorkspace(CmsAPIView):
     def get(self,request):
         editor(request.user)
         row=PaidServiceList.objects.filter(pk=1).first()
-        return Response(dict(revision=row.revision if row else 0,draft=row.draft if row else {},has_publication=bool(row and row.published)))
+        draft=copy.deepcopy(row.draft) if row else {}
+        draft['nsi_version_validated']=NsiDictionaryVersion.objects.filter(pk=draft.get('nsi_version'),status='validated').exists()
+        return Response(dict(revision=row.revision if row else 0,draft=draft,has_publication=bool(row and row.published)))
 
     @transaction.atomic
     def post(self,request):
@@ -97,7 +99,60 @@ class PaidServiceWorkspace(CmsAPIView):
             row.published=frozen
         else:raise CmsError('validation_error','Неизвестное действие.')
         row.draft=draft;row.revision+=1;row.save()
-        return Response(dict(revision=row.revision,draft=row.draft,has_publication=bool(row.published)))
+        response_draft=copy.deepcopy(row.draft)
+        response_draft['nsi_version_validated']=NsiDictionaryVersion.objects.filter(pk=response_draft.get('nsi_version'),status='validated').exists()
+        return Response(dict(revision=row.revision,draft=response_draft,has_publication=bool(row.published)))
+
+class PaidServiceCatalog(CmsAPIView):
+    def get(self,request):
+        editor(request.user)
+        row=PaidServiceList.objects.filter(pk=1).first()
+        items=row.draft.get('items',[]) if row else []
+        groups={}
+        for item in items:
+            name=str(item.get('group','')).split('/')[0].strip() or 'Другие услуги'
+            groups[name]=groups.get(name,0)+1
+        return Response({'revision':row.revision if row else 0,'count':len(items),
+            'groups':[{'title':name,'count':count} for name,count in sorted(groups.items())],
+            'published_revision':(row.catalog_published or {}).get('source_revision') if row else None,
+            'published_count':len((row.catalog_published or {}).get('items',[])) if row else 0})
+
+    @transaction.atomic
+    def post(self,request):
+        editor(request.user)
+        data=request.data
+        if not isinstance(data,dict) or set(data)!={'expected_revision'} or type(data['expected_revision']) is not int:
+            raise CmsError('validation_error','Обновите список перед публикацией.')
+        row=PaidServiceList.objects.select_for_update().filter(pk=1).first()
+        if not row or row.revision!=data['expected_revision']:
+            raise CmsError('revision_conflict','Список изменился. Обновите его перед публикацией.',409)
+        source=row.draft.get('items',[])
+        if not source:raise CmsError('validation_error','Список услуг пуст.')
+        published=[]
+        for item in source:
+            title=str(item.get('title','')).strip()
+            if not title:raise CmsError('validation_error','В списке есть услуга без названия.')
+            parts=[part.strip() for part in str(item.get('group','')).split('/') if part.strip()]
+            flags=set(item.get('flags',[]))
+            price=(item.get('amount') if item.get('nsi_id') and flags<={'source_recognition_review'} else None)
+            published.append({'id':item['id'],'code':item.get('code',''),'title':title,
+                'group':parts[0] if parts else 'Другие услуги',
+                'category':' / '.join(parts[1:]) if len(parts)>1 else 'Без категории',
+                'price':price})
+        row.catalog_published={'items':published,'published_at':timezone.now().isoformat(),'source_revision':row.revision}
+        row.save(update_fields=['catalog_published'])
+        return Response({'count':len(published),'with_price':sum(bool(item['price']) for item in published)})
+
+
+class PublicServiceCatalog(APIView):
+    authentication_classes=[]
+    permission_classes=[]
+    def get(self,request):
+        snapshot=PaidServiceList.objects.filter(pk=1).values_list('catalog_published',flat=True).first()
+        response=Response(snapshot or {'items':[],'published_at':None})
+        response['Cache-Control']='no-store'
+        return response
+
 
 class PublicPaidServices(APIView):
     authentication_classes=[]

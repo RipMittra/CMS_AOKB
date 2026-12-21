@@ -80,7 +80,7 @@ onMounted(load)
         <option v-for="row in centers" :key="row.id" :value="row.id">{{ row.title }}</option>
       </select>
     </label>
-    <button class="editor-button" type="button" :disabled="busy || dirty" @click="add('center')">Добавить центр</button>
+    <button class="editor-button" type="button" :disabled="busy || dirty" @click="add('center')"><UIcon name="i-tabler-plus" aria-hidden="true" /> Добавить центр</button>
     </div>
     <div v-if="center" class="directory-picker">
     <label v-if="center">Отделение
@@ -89,7 +89,7 @@ onMounted(load)
         <option v-for="row in departments" :key="row.id" :value="row.id">{{ row.title }}</option>
       </select>
     </label>
-    <button v-if="center" class="editor-button" type="button" :disabled="busy || dirty" @click="add('department')">Добавить отделение</button>
+    <button v-if="center" class="editor-button" type="button" :disabled="busy || dirty" @click="add('department')"><UIcon name="i-tabler-plus" aria-hidden="true" /> Добавить отделение</button>
     </div>
     </section>
     <form v-if="form" class="directory-card" @submit.prevent="save">
@@ -98,7 +98,7 @@ onMounted(load)
         <label>Название <input v-model="form.title" maxlength="300" required /></label>
         <label>Краткое описание <textarea v-model="form.summary" maxlength="1000" /></label>
         <label v-if="record.kind === 'department'">График работы <input v-model="form.hours" maxlength="500" /></label>
-        <button class="editor-button editor-button--primary" type="submit" :disabled="!form.title.trim() || (!dirty && Boolean(record.id))">Сохранить черновик</button>
+        <button class="editor-button editor-button--primary" type="submit" :disabled="!form.title.trim() || (!dirty && Boolean(record.id))"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
         <button v-if="dirty || !record.id" class="editor-button" type="button" @click="record.id ? select(record) : (form = null, record = null)">Отменить правки</button>
       </fieldset>
     </form>

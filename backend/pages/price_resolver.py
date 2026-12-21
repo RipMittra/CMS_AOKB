@@ -99,10 +99,9 @@ def price_view(publication, revision, items, today):
         prices = [dict(id=b['id'],title=b['data']['title'],description=b['data']['description'])
                   for b in publication.content.get('blocks',[]) if b['type']=='text' and b['id'] in live]
         return prices, bool(set(validity)-live) or (publication.conditions in ('paid','both') and not prices), live
-    if publication.conditions not in ('paid','both'):
-        return [],False,set()
     result=[]; missing=False
     links=list(publication.relational_price_links.all())
+    if not links:return [],False,set()
     for link in links:
         item=items.get(link.position_id)
         if not public_item_matches(publication,item):

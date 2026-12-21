@@ -39,6 +39,13 @@ const categories = computed(() => {
   if (Array.isArray(configured) && configured.length) return configured
   return settings.value.showDemoEmployees ? demoCategories : []
 })
+const honorIds = computed(() => [...new Set(categories.value.flatMap(category => (category.employees || []).map(employee => /^profile-([1-9][0-9]*)$/.exec(employee.id || '')?.[1]).filter(Boolean)))].join(','))
+const { data: honorProfiles } = useFetch('/api/public/employees/resolve/', {
+  query: computed(() => ({ ids: honorIds.value })),
+  watch: [honorIds],
+  immediate: Boolean(honorIds.value),
+  retry: 0,
+})
 
 const activeCategoryId = ref(null)
 const activeEmployeeIndex = ref(0)
@@ -72,7 +79,11 @@ const activeCategoryIndex = computed(() => {
 
 const employees = computed(() => {
   const configured = activeCategory.value?.employees
-  if (Array.isArray(configured) && configured.length) return configured
+  if (Array.isArray(configured) && configured.length) return configured.flatMap(employee => {
+    if (!/^profile-([1-9][0-9]*)$/.test(employee.id || '')) return [employee]
+    const live = honorProfiles.value?.items?.find(profile => profile.id === employee.id)
+    return live ? [{ ...live, photo: live.imageUrl }] : []
+  })
   if (activeCategory.value && settings.value.showDemoEmployees) {
     return demoEmployees[activeCategoryIndex.value % demoEmployees.length]
   }

@@ -77,7 +77,7 @@ onMounted(()=>request())
   </div>
 </div>
 <template v-if="section"><nav class="section-tabs" aria-label="Разделы сайта"><button v-for="(row,i) in menu" :key="row.id" :aria-pressed="active===i" @click="chooseSection(i)">{{title(i)}}{{row.hidden?' · скрыт':''}}</button></nav>
-<div class="workspace" :inert="busy"><div class="canvas-shell"><div class="canvas-toolbar"><div class="actions"><button :aria-pressed="mode==='scheme'" @click="mode='scheme';resetView()">Схема</button><button :aria-pressed="mode==='list'" @click="mode='list'">Список</button></div><div v-if="mode==='scheme'" class="actions"><button aria-label="Уменьшить" :disabled="zoom<=.6" @click="zoom=Math.max(.6,zoom-.1)">−</button><span>{{Math.round(zoom*100)}}%</span><button aria-label="Увеличить" :disabled="zoom>=1.5" @click="zoom=Math.min(1.5,zoom+.1)">+</button><button @click="resetView()" title="Сбросить положение и масштаб">100%</button></div></div>
+<div class="workspace" :inert="busy"><div class="canvas-shell"><div class="canvas-toolbar"><div class="actions"><button :aria-pressed="mode==='scheme'" @click="mode='scheme';resetView()">Схема</button><button :aria-pressed="mode==='list'" @click="mode='list'">Список</button></div><div v-if="mode==='scheme'" class="zoom-actions" role="group" aria-label="Масштаб схемы"><button type="button" aria-label="Уменьшить масштаб" title="Уменьшить масштаб" :disabled="zoom<=.6" @click="zoom=Math.max(.6,zoom-.1)">−</button><output class="zoom-value" aria-live="off">{{Math.round(zoom*100)}}%</output><button type="button" aria-label="Увеличить масштаб" title="Увеличить масштаб" :disabled="zoom>=1.5" @click="zoom=Math.min(1.5,zoom+.1)">+</button><button class="zoom-reset" type="button" @click="resetView()" title="Сбросить положение и масштаб" aria-label="Сбросить положение и масштаб"><UIcon name="i-tabler-refresh" aria-hidden="true" /></button></div></div>
 <div v-if="mode==='scheme'" class="canvas-hint">Перетащите свободную область мышью · стрелки клавиатуры · Home — сброс</div>
 <div ref="canvas" class="canvas" :class="[mode,{dragging}]" :tabindex="mode==='scheme'?0:undefined" aria-label="Рабочая область навигации"
   @pointerdown="startPan" @pointermove="movePan" @pointerup="endPan" @pointercancel="endPan" @lostpointercapture="endPan" @keydown="keyboardPan">
@@ -97,6 +97,7 @@ onMounted(()=>request())
 .workspace { flex:1 1 0; min-height:0; min-width:0; align-items:stretch; grid-template-columns:minmax(0,1fr) minmax(240px, min(320px,32%)); gap:12px; }
 .canvas-shell { display:flex; flex-direction:column; min-width:0; min-height:0; }
 .canvas-toolbar,.canvas-hint { flex:none; }
+.zoom-actions{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}.zoom-actions button{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border-radius:var(--editor-radius-sm)}.zoom-value{min-width:50px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.zoom-actions .zoom-reset{margin-left:4px}
 .canvas-hint { color:var(--editor-ink-soft); font-size:12px; padding:0 12px 8px; }
 .canvas { flex:1 1 0; height:auto; min-height:0; min-width:0; }
 .canvas.scheme { overflow:hidden; cursor:grab; touch-action:none; }

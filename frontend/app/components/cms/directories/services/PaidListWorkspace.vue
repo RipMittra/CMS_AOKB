@@ -16,12 +16,30 @@ const groups=computed(()=>[...new Set(items.value.map(x=>x.group))])
 const issues=computed(()=>Object.keys(flagNames).filter(key=>items.value.some(x=>(x.flags??[]).includes(key))))
 const filtered=computed(()=>items.value.filter(x=>(filter.value==='all'||x.decision===filter.value)&&(!group.value||(group.value==='__empty'?!x.group:x.group===group.value))&&(!flag.value||(flag.value==='only_recognition'?onlyRecognition(x):(x.flags??[]).includes(flag.value)))&&(!q.value||normalize([x.code,x.public_code,x.title,x.nsi_name,x.group].join(' ')).includes(normalize(q.value)))))
 const visible=computed(()=>filtered.value.slice(offset.value,offset.value+50))
+const eligible=computed(()=>filtered.value.filter(row=>row.decision==='pending'&&onlyRecognition(row)))
+const remainingEligible=computed(()=>eligible.value.filter(row=>!selectedIds.value.includes(row.id)))
+const publicationIssues=computed(()=>{
+ const issues=[]
+ if(!items.value.length)issues.push('Загрузите исходные строки прейскуранта.')
+ const pending=items.value.filter(row=>row.decision==='pending').length
+ if(pending)issues.push(`Примите решение по ${pending} строкам.`)
+ if(!items.value.some(row=>row.decision==='include'))issues.push('В перечне должна быть хотя бы одна включённая услуга.')
+ if(items.value.some(row=>row.decision==='include'&&row.flags?.length&&!row.reviewed))issues.push('Подтвердите включённые строки с замечаниями.')
+ if(!draft.value.nsi_version_validated)issues.push('Примите рабочую версию НСИ.')
+ if(!draft.value.valid_from)issues.push('Укажите подтверждённую дату действия.')
+ if(!draft.value.checked_on)issues.push('Укажите дату сверки с документом.')
+ if(!draft.value.approval_note?.trim())issues.push('Укажите реквизиты утверждения.')
+ if(metadataDirty.value)issues.push('Сохраните изменения реквизитов.')
+ return issues
+})
 const metadataDirty=computed(()=>Object.keys(metadata.value).some(k=>metadata.value[k]!==String(draft.value[k]??'')))
 const revisionQuery=computed(()=>'?revision='+state.value?.revision)
 const decisionsUrl=computed(()=>'/api/cms/paid-services/decisions/'+revisionQuery.value)
 const pdfBase=computed(()=>editing.value?'/api/cms/paid-services/rows/'+encodeURIComponent(editing.value.id)+'/pdf/'+revisionQuery.value:'')
 const pdfUrl=computed(()=>pdfBase.value&&shownPdfPage.value?pdfBase.value+'&page='+encodeURIComponent(shownPdfPage.value):'')
-watch([q,filter,group,flag],()=>{offset.value=0;selectedIds.value=[];batchVerified.value=false})
+watch([q,filter,group,flag],()=>{offset.value=0})
+function selectEligible(){selectedIds.value=[...selectedIds.value,...remainingEligible.value.slice(0,100-selectedIds.value.length).map(row=>row.id)];batchVerified.value=false}
+function clearSelection(){selectedIds.value=[];batchVerified.value=false}
 defineExpose({hasUnsaved:()=>busy.value||Boolean(editing.value)||metadataDirty.value})
 async function load(){
  if(state.value&&(editing.value||metadataDirty.value)){error.value='Сначала сохраните или явно отмените текущие правки.';return}
@@ -67,13 +85,12 @@ onMounted(load)
 </script>
 <template><section class="paid-workspace"><fieldset :disabled="busy">
  <h2>Сверка НСИ и прейскуранта</h2>
- <p>Проверяйте строки по группам и замечаниям. Оригиналы Excel/PDF сохраняются отдельно от исправлений. Первичный и повторный приём остаются разными строками. Сохранение решений не публикует список или цены.</p>
+ <p class="workspace-hint">Сверяйте строки с Excel и PDF. Сохранённые решения остаются в черновике до публикации.</p>
  <p v-if="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
- <button type="button" :disabled="!!editing||metadataDirty" @click="load">Загрузить сохранённый черновик</button>
+ <button type="button" :disabled="!!editing||metadataDirty" @click="load"><UIcon name="i-tabler-refresh" aria-hidden="true" /> Загрузить черновик</button>
  <p v-if="state&&!items.length">Исходные файлы ещё не загружены в этот черновик.</p>
  <template v-if="items.length">
-  <p>НСИ {{draft.nsi_version_name}} · Всего {{items.length}} · Ожидают решения {{items.filter(x=>x.decision==='pending').length}} · Включены {{items.filter(x=>x.decision==='include').length}} · Исключены {{items.filter(x=>x.decision==='exclude').length}}</p>
-  <a :href="decisionsUrl">Выгрузить актуальную ведомость решений CSV</a>
+  <div class="review-summary"><span>НСИ {{draft.nsi_version_name}}</span><span>Всего <strong>{{items.length}}</strong></span><span>Ожидают <strong>{{items.filter(x=>x.decision==='pending').length}}</strong></span><span>Включены <strong>{{items.filter(x=>x.decision==='include').length}}</strong></span><span>Исключены <strong>{{items.filter(x=>x.decision==='exclude').length}}</strong></span><a :href="decisionsUrl" title="Выгрузить ведомость решений CSV" aria-label="Выгрузить ведомость решений CSV"><UIcon name="i-tabler-download" aria-hidden="true" /> CSV</a></div>
   <details><summary>Реквизиты редакции и даты</summary>
    <p>Дата загрузки не подтверждает дату действия или дату содержательной сверки. Заполните только сведения, подтверждённые документом.</p>
    <label>Подтверждённая дата действия<input v-model="metadata.valid_from" type="date" /></label>
@@ -113,23 +130,32 @@ onMounted(load)
   <p role="status">В подборке {{filtered.length}}; показаны {{filtered.length?offset+1:0}}–{{Math.min(offset+50,filtered.length)}}.</p>
   <details><summary>Принять выбранные строки после сверки ({{selectedIds.length}})</summary>
    <p>Доступно только для однозначных совпадений кода и названия без иных замечаний, кроме распознавания. Выберите строки чекбоксами ниже. Дубли и расхождения требуют индивидуального решения.</p>
+   <div class="batch-toolbar"><button type="button" :disabled="!!editing||!remainingEligible.length||selectedIds.length>=100" @click="selectEligible"><UIcon name="i-tabler-checklist" aria-hidden="true" /> Выбрать до 100 подходящих</button><button type="button" :disabled="!selectedIds.length" @click="clearSelection">Снять выбор</button><span>Подходят в подборке: {{eligible.length}} · Выбрано: {{selectedIds.length}} из 100</span></div>
    <label>Общее основание сверки<textarea v-model="batchReason" maxlength="2000" /></label><label><input v-model="batchVerified" type="checkbox" /> Я сверил(а) каждую выбранную строку с исходным Excel и PDF</label>
    <button :disabled="!!editing||!selectedIds.length||!batchVerified||!batchReason.trim()" @click="action({action:'review_batch',ids:selectedIds,source_verified:true,reason:batchReason})">Сохранить принятие выбранных строк</button>
   </details>
-  <article v-for="row in visible" :key="row.id">
-   <label v-if="onlyRecognition(row)"><input v-model="selectedIds" type="checkbox" :value="row.id" /> Выбрать для принятия после сверки</label>
-   <strong>{{row.code||'Код не указан'}} · {{row.title}}</strong><p>{{row.group||'Группа не указана'}} · {{row.amount||'Сумма требует исправления'}} {{row.amount?'₽':''}}</p>
-   <p>Состояние: {{({pending:'Ожидает решения',include:'Включена в черновой перечень',exclude:'Исключена из перечня'})[row.decision]}}</p>
-   <p>{{(row.flags??[]).map(x=>flagNames[x]||'Требуется сверка').join('; ')}}</p><p v-if="row.nsi_name">НСИ: {{row.public_code||row.code}} · {{row.nsi_name}}</p><p>Excel: строка {{row.source_row}} · PDF: {{row.source_page||'страница не указана'}}</p>
-   <p v-if="row.reason">Решение: {{row.reason}}</p><button :disabled="!!editing" @click="begin(row)">Сверить строку и оригинал</button>
+  <article v-for="row in visible" :key="row.id" class="review-row">
+   <div class="review-row-main"><label v-if="row.decision==='pending'&&onlyRecognition(row)" class="review-select" :title="'Выбрать для принятия после сверки: '+row.title"><input v-model="selectedIds" type="checkbox" :value="row.id" :disabled="selectedIds.length>=100&&!selectedIds.includes(row.id)" :aria-label="'Выбрать для принятия после сверки: '+row.title" @change="batchVerified=false" /></label><strong>{{row.code||'Код не указан'}} · {{row.title}}</strong><button class="review-open" type="button" :disabled="!!editing" :title="'Сверить строку и оригинал: '+row.title" :aria-label="'Сверить строку и оригинал: '+row.title" @click="begin(row)"><UIcon name="i-tabler-arrow-right" aria-hidden="true" /></button></div>
+   <div class="review-row-meta"><span>{{row.group||'Группа не указана'}}</span><span>{{row.amount||'Сумма требует исправления'}} {{row.amount?'₽':''}}</span><span class="decision" :class="'decision--'+row.decision">{{({pending:'Ожидает решения',include:'Включена',exclude:'Исключена'})[row.decision]}}</span><span>Excel {{row.source_row}} · PDF {{row.source_page||'—'}}</span></div>
+   <p v-if="row.flags?.length" class="review-row-note">{{(row.flags??[]).map(x=>flagNames[x]||'Требуется сверка').join('; ')}}</p><p v-if="row.nsi_name" class="review-row-note">НСИ: {{row.public_code||row.code}} · {{row.nsi_name}}</p><p v-if="row.reason" class="review-row-note">Решение: {{row.reason}}</p>
   </article>
   <nav aria-label="Страницы очереди сверки"><button :disabled="offset===0||!!editing" @click="offset-=50">Назад</button><button :disabled="offset+50>=filtered.length||!!editing" @click="offset+=50">Далее</button></nav>
-  <button @click="showPreview=!showPreview">{{showPreview?'Скрыть':'Показать'}} черновой вид не исключённых позиций</button>
+  <button @click="showPreview=!showPreview"><UIcon :name="showPreview?'i-tabler-eye-off':'i-tabler-eye'" aria-hidden="true" /> {{showPreview?'Скрыть':'Показать'}} черновой вид</button>
   <p v-if="showPreview">Это рабочий просмотр, включая строки, которые ещё ожидают решения. Он не подтверждает их готовность к публикации.</p>
   <PaidPriceList v-if="showPreview" :how-to="false" :snapshot="{...draft,items:items.filter(x=>x.decision!=='exclude')}" />
-  <details><summary>Отдельная публикация списка</summary><p>Все спорные строки должны иметь решение. Версия НСИ, дата действия, дата сверки и реквизиты утверждения должны быть приняты. Дата импорта не подставляется. Публикация изменяет цены только отдельным действием.</p><button :disabled="!!editing||metadataDirty||items.some(x=>x.decision==='pending')||!draft.valid_from||!draft.checked_on||!draft.approval_note" @click="action({action:'publish',verified:true})">Опубликовать проверенную редакцию перечня</button></details>
+  <details open><summary>Готовность к публикации перечня</summary><p>Публикация перечня не изменяет цены в прейскуранте и не публикует карточки услуг.</p><ul v-if="publicationIssues.length" class="publication-issues"><li v-for="issue in publicationIssues" :key="issue">{{issue}}</li></ul><p v-else role="status">Условия публикации выполнены. Подтвердите сверку перед публикацией.</p><button :disabled="!!editing||publicationIssues.length>0" @click="action({action:'publish',verified:true})">Опубликовать проверенную редакцию перечня</button></details>
  </template>
 </fieldset></section></template>
 <style scoped>
 .paid-workspace{display:grid;gap:1rem;padding:1.5rem;min-width:0}fieldset{border:0;min-width:0;padding:0}label{display:grid;gap:.4rem;margin:.75rem 0}label:has(input[type=checkbox]){display:flex;align-items:flex-start}input,textarea,select,button{font:inherit;padding:.6rem;border:1px solid #aebccd;border-radius:6px;max-width:100%}input:not([type=checkbox]),textarea,select{width:100%;box-sizing:border-box}article,details,.review{padding:1rem;margin:1rem 0;border:1px solid #dbe5ec;border-radius:8px;overflow-wrap:anywhere}summary{cursor:pointer}button{cursor:pointer;margin:.25rem}textarea{min-height:5rem}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}.source-table{overflow:auto;max-height:24rem}table{border-collapse:collapse;min-width:70rem}th,td{padding:.5rem;border:1px solid #dbe5ec;text-align:left;vertical-align:top;max-width:22rem}.selected-source{background:#fff1df}.pdf-page{display:block;width:100%;max-width:1000px;height:auto;margin:1rem 0}.nsi-result{display:block;width:100%;text-align:left}.review{background:var(--editor-canvas,#f7f8fa)}
+.paid-workspace :is(input,textarea,select,button){border-color:var(--editor-border);border-radius:var(--editor-radius-sm);color:var(--editor-ink);background:var(--editor-surface)}
+.paid-workspace :is(article,details,.review),.paid-workspace :is(th,td){border-color:var(--editor-border)}
+.paid-workspace button:focus-visible,.paid-workspace :is(input,textarea,select,summary):focus-visible{outline:2px solid var(--editor-focus);outline-offset:2px}
+.paid-workspace button:disabled{opacity:.5;cursor:default}
+.batch-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.batch-toolbar span{color:var(--editor-ink-soft);font-size:12px}.publication-issues{margin:8px 0;padding-left:22px;color:var(--editor-danger)}
+.paid-workspace{gap:10px;padding:16px 24px;font-size:14px;line-height:1.45}.paid-workspace h2{margin:0;font-size:20px}.paid-workspace h3{font-size:16px}.paid-workspace p{margin:4px 0}.workspace-hint{max-width:76ch;color:var(--editor-ink-soft)}
+.paid-workspace :is(input,textarea,select,button){min-height:36px;padding:7px 10px}.paid-workspace button{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:2px}.paid-workspace .filters{gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.paid-workspace .filters label{margin:0}
+.review-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:10px 12px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-canvas)}.review-summary a{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
+.paid-workspace .review-row{padding:10px 12px;margin:4px 0;border-radius:var(--editor-radius-sm)}.review-row-main{display:flex;align-items:center;gap:8px;min-width:0}.review-row-main strong{flex:1;min-width:0;line-height:1.35}.paid-workspace .review-select{margin:0}.review-select input{margin:0}.paid-workspace .review-open{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;min-height:34px;padding:4px;margin:0}.review-row-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 0;color:var(--editor-ink-soft);font-size:12px}.paid-workspace .review-row-note{margin:3px 0 0;color:var(--editor-ink-soft);font-size:12px}.decision{font-weight:600}.decision--include{color:#26734c}.decision--exclude{color:var(--editor-danger)}
+@media(max-width:720px){.paid-workspace{padding:12px}.review-summary a{margin-left:0}}
 </style>

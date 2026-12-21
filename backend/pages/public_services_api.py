@@ -67,6 +67,9 @@ class PublicServices(APIView):
                     # Reject a mixed snapshot if a concurrent publish replaced the links.
                     return Response({'error':'Каталог обновился. Повторите запрос.'},status=503)
                 amounts,missing,_=price_view(pub,revision,prices,today)
+                if pub.manual_price is not None and not amounts:
+                    amounts=[{'id':'manual','title':'Стоимость','description':f'{pub.manual_price:.2f} ₽'}]
+                    missing=False
                 page.append(dict(id=str(pub.service_id),title=pub.title,summary=pub.summary,
                                  path='/services/'+pub.slug+'/',categories=valid_groups(pub.categories),
                                  conditions=pub.conditions,prices=amounts,price_missing=missing))

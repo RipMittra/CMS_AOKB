@@ -1,5 +1,6 @@
 <script setup>
 import PaidPriceList from './PaidPriceList.vue'
+import PublishedServiceList from './PublishedServiceList.vue'
 const props=defineProps({settings:{type:Object,required:true},blockId:String})
 const route=useRoute(),router=useRouter(),navigation=inject('pageBlockNavigation',null)
 const local=ref({q:'',category:'',location:'',conditions:'',offset:0}),search=ref(''),showPlace=ref(false)
@@ -23,7 +24,8 @@ function select(q,category,offset=0,location=params.value.location,conditions=pa
 }
 </script>
 <template>
-<PaidPriceList v-if="settings.priceList === true" />
+<PublishedServiceList v-if="settings.source === 'published_service_list'" />
+<PaidPriceList v-else-if="settings.priceList === true" />
 <template v-else><section class="services-catalog" :aria-busy="status==='pending'">
   <h2 v-if="settings.title">{{ settings.title }}</h2>
   <form v-if="settings.searchable!==false" class="service-search" @submit.prevent="select(search.trim(),params.category)"><label>Поиск услуги<input v-model="search" type="search" maxlength="200" placeholder="Название, сокращение или код" /></label><button type="submit">Найти</button></form>
@@ -74,7 +76,6 @@ function select(q,category,offset=0,location=params.value.location,conditions=pa
           <strong>Стоимость</strong>
           <p v-for="price in service.prices" :key="price.id">{{ price.title }} — {{ price.description }}</p>
         </div>
-        <p v-if="params.conditions!=='oms' && service.conditions!=='oms' && (service.price_missing || (!service.prices?.length && ['paid','both'].includes(service.conditions)))">Стоимость необходимо уточнить.</p>
       </li></ul>
       <p v-if="data?.price_document_url && params.conditions!=='oms'"><a class="price-list-link" :href="data.price_document_url">Утверждённый прейскурант (PDF)</a></p>
       <div class="service-pagination"><button v-if="params.offset" type="button" @click="select(params.q,params.category,Math.max(0,params.offset-50))">Предыдущие</button><button v-if="data?.next_offset!==null && data?.next_offset!==undefined" type="button" @click="select(params.q,params.category,data.next_offset)">Следующие</button></div>

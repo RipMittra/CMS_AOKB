@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
   <div ref="surface" class="hospital-map" aria-label="Карта расположения АОКБ и ОСП" @keydown.esc="selected = null">
     <MglMap :map-style="style" :bounds="[hospitalMapPlaces[0].coordinates, hospitalMapPlaces[1].coordinates]"
       :fit-bounds-options="{ padding: 55, maxZoom: 17 }" :scroll-zoom="false" :drag-rotate="false" :attribution-control="{ compact: false }"
-      @map:load="ready" @map:error="failed = true">
+      @map:load="ready" @map:error="failed = true" @map:movestart="selected = null">
       <MglNavigationControl position="top-left" :show-compass="false" />
       <MglMarker v-for="place in hospitalMapPlaces" :key="place.id" :coordinates="place.coordinates">
         <template #marker>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .hospital-map { position:relative; width:100%; height:100%; min-height:inherit; }
 .hospital-map :deep(.maplibregl-map) { overflow:visible; }
-.hospital-map :deep(.maplibregl-canvas-container) { overflow:hidden; border-radius:14px; }
+.hospital-map :deep(.maplibregl-canvas-container) { position:absolute; inset:0; overflow:hidden; border-radius:14px; }
 .hospital-map :deep(.maplibregl-popup) { z-index:5; }
 .hospital-marker { display:grid; place-items:center; width:44px; height:44px; border:3px solid white; border-radius:50%; background:#a74400; color:white; box-shadow:0 2px 8px #313b4840; cursor:pointer; }
 .hospital-marker:focus-visible { outline:3px solid #313b48; outline-offset:3px; }

@@ -23,7 +23,7 @@ onBeforeUnmount(() => {
 })
 const footerLinks = computed(() => [
   ...props.menu.filter(item => item.id !== 'contacts' && item.to),
-  { title: 'Документы АОКБ', to: 'https://about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
+  { title: 'Документы АОКБ', to: 'http://localhost:3002/about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
 ])
 </script>
 
@@ -202,18 +202,14 @@ const footerLinks = computed(() => [
   .footer-contact-column { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid #697787; }
 }
 
-/* Open upwards, without changing the height of the footer. */
-.footer-dropdown[open] { z-index:12; }
+/* Keep expanded contacts inside the footer's normal document flow. */
+.footer-dropdown:not([open]) .footer-phone-list { display:none; }
 .footer-phone-list {
-  position:absolute;
-  inset-inline-start:0;
-  bottom:calc(100% + 8px);
-  z-index:12;
-  width:max-content;
-  min-width:min(100%, 240px);
-  max-width:min(100%, calc(100vw - 32px));
-  margin:0;
-  box-shadow:0 12px 30px rgb(0 0 0 / 24%);
+  position:static;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:8px 0 0;
   overscroll-behavior:auto;
 }
 .footer-phone-list a > span:last-child { min-width:0; overflow-wrap:anywhere; }

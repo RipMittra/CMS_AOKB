@@ -42,8 +42,8 @@ onMounted(() => request())
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div v-if="directory" :inert="busy">
-      <button class="editor-button" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')">Сохранить черновик</button>
-      <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')">Опубликовать список</button>
+      <div class="news-actions"><button class="editor-button" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
+      <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать список</button></div>
       <NewsSettings :settings="{ items }" directory-mode @update-setting="updateSetting" />
     </div>
     <button v-else-if="error" class="editor-button" type="button" @click="request()">Повторить загрузку</button>
@@ -52,6 +52,10 @@ onMounted(() => request())
 </template>
 
 <style scoped>
-.news-directory { padding: 1.5rem; max-width: 60rem; }
-.editor-button { margin: .5rem .5rem .75rem 0; }
+.news-directory { box-sizing:border-box; padding:20px 24px; max-width:1040px; min-width:0; color:var(--editor-ink);font-size:14px;line-height:1.45 }
+.news-directory h1{margin:0 0 4px;font-size:22px;line-height:1.25}.news-directory > p{margin:0 0 14px;color:var(--editor-ink-soft)}
+.news-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.news-actions .editor-button{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0}
+.news-directory :deep(:is(input,textarea,select,button):focus-visible),.news-directory .editor-button:focus-visible { outline:2px solid var(--editor-focus);outline-offset:2px }
+.news-directory :deep(:is(input,textarea,select)) { max-width:100%;border-color:var(--editor-border);border-radius:var(--editor-radius-sm) }
+@media(max-width:700px){.news-directory{padding:16px}}
 </style>

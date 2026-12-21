@@ -4,6 +4,7 @@ import hashlib
 import json
 from datetime import timedelta
 from django.db import transaction, DatabaseError
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework.response import Response
 from .cms_api import CmsAPIView
@@ -12,7 +13,8 @@ from .medical_units_api import require_editor
 from .models import EmployeeRecord, CmsOperation
 from .section_fields import validate_section_fields
 
-FIELDS = {'name', 'position', 'department', 'imageUrl', 'description', 'biographyHtml', 'sourceUrl', 'experience'}
+FIELDS = {'name', 'position', 'department', 'imageUrl', 'description', 'biographyHtml', 'sourceUrl', 'experience', 'education', 'accreditation', 'qualification'}
+VISIBLE = Q(draft__deleted__isnull=True) | Q(draft__deleted=False)
 
 
 def profile_card(document):
@@ -52,7 +54,7 @@ def public_card(obj, data):
 
 def get_employee(pk, lock=False):
     query = EmployeeRecord.objects.select_for_update() if lock else EmployeeRecord.objects
-    obj = query.filter(pk=pk).first()
+    obj = query.filter(VISIBLE, pk=pk).first()
     if obj is None:
         raise CmsError('employee_not_found', 'Сотрудник не найден.', 404)
     return obj
@@ -64,7 +66,7 @@ def directory(request, management=False):
     offset = request.query_params.get('offset', '0')
     if len(q) > 200 or len(department) > 500 or not offset.isascii() or not offset.isdecimal() or len(offset) > 5:
         raise CmsError('validation_error', 'Некорректный запрос списка сотрудников.')
-    query = EmployeeRecord.objects.all() if management else EmployeeRecord.objects.filter(is_active=True, published__isnull=False)
+    query = EmployeeRecord.objects.filter(VISIBLE) if management else EmployeeRecord.objects.filter(VISIBLE, is_active=True, published__isnull=False)
     items, departments = [], set()
     for obj in query.iterator(chunk_size=100):
         data = obj.draft if management else obj.published
@@ -109,7 +111,7 @@ class PublicEmployeeReferences(CmsAPIView):
         ids = raw.split(',') if raw else []
         if len(ids) > 1000 or any(not value.isascii() or not value.isdecimal() or len(value) > 10 or int(value) < 1 for value in ids):
             raise CmsError('validation_error', 'Некорректный список сотрудников.')
-        rows = EmployeeRecord.objects.filter(pk__in=[int(value) for value in ids], is_active=True, published__isnull=False)
+        rows = EmployeeRecord.objects.filter(VISIBLE, pk__in=[int(value) for value in ids], is_active=True, published__isnull=False)
         return Response({'items': [public_card(obj, obj.published) for obj in rows.iterator(chunk_size=100)]})
 
 
@@ -118,9 +120,9 @@ class PublicEmployee(CmsAPIView):
     def get(self, request, pk=None):
         if pk is None:
             slug = request.query_params.get('slug', '')
-            obj = EmployeeRecord.objects.filter(source_page__slug=slug, is_active=True, published__isnull=False).first()
+            obj = EmployeeRecord.objects.filter(VISIBLE, source_page__slug=slug, is_active=True, published__isnull=False).first()
         else:
-            obj = EmployeeRecord.objects.filter(pk=pk, is_active=True, published__isnull=False).first()
+            obj = EmployeeRecord.objects.filter(VISIBLE, pk=pk, is_active=True, published__isnull=False).first()
         if obj is None:
             raise CmsError('employee_not_found', 'Профиль не опубликован или снят с сайта.', 404)
         return Response({'id': obj.pk, 'name': obj.published.get('fields', {}).get('name', ''),
@@ -144,7 +146,7 @@ def mutate(user, payload, action, pk=None):
         raise CmsError('validation_error', 'Ожидается JSON-объект.')
     required = {'operation_id'} | ({'client_id', 'fields'} if action == 'create' else
                {'expected_revision', 'fields'} if action == 'save' else
-               {'expected_revision', 'expected_publication_version'} if action == 'publish' else {'expected_publication_version'})
+               {'expected_revision', 'expected_publication_version'} if action in ('publish', 'delete') else {'expected_publication_version'})
     if set(payload) != required:
         raise CmsError('validation_error', 'Некорректные параметры операции.')
     operation = uuid_value(payload['operation_id'], 'operation_id')
@@ -179,6 +181,11 @@ def mutate(user, payload, action, pk=None):
             obj.source_revision = obj.draft_revision
             obj.publication_version += 1
             obj.is_active = True
+        elif action == 'delete':
+            obj.draft = {**obj.draft, 'deleted': True}
+            obj.draft_revision += 1
+            obj.is_active = False
+            obj.publication_version += 1
         else:
             obj.is_active = False
             obj.publication_version += 1
@@ -214,3 +221,7 @@ class EmployeePublish(CmsAPIView):
 
 class EmployeeUnpublish(EmployeePublish):
     action = 'unpublish'
+
+
+class EmployeeDelete(EmployeePublish):
+    action = 'delete'

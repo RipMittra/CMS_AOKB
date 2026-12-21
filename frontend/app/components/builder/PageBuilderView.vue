@@ -67,6 +67,7 @@ const reviewBusy = ref(false)
 const reviewError = ref('')
 const publicationObstacle = ref('')
 const catalogReadiness = ref(null)
+const reviewReadiness = ref(null)
 
 // Обновление предпросмотра
 async function refreshReview() {
@@ -96,6 +97,23 @@ async function reviewPage(item) {
     reviewed.value = await getServerDraft()
   } catch (error) {
     reviewError.value = error.message
+  } finally {
+    reviewBusy.value = false
+  }
+}
+
+async function publishFromReview() {
+  if (!reviewed.value || !page.value) return
+  reviewBusy.value = true
+  reviewError.value = ''
+  try {
+    await publishReviewedPage(page.value.id, reviewed.value)
+    reviewDialog.value.close()
+  } catch (error) {
+    reviewError.value = error.message
+    if (error.status === 409 && error.code?.startsWith('directory_')) {
+      await reviewReadiness.value?.showProblems()
+    }
   } finally {
     reviewBusy.value = false
   }
@@ -163,6 +181,12 @@ async function publishFromMenu(item) {
   } catch (error) {
     deletionMessage.value =
       error.message || 'Не удалось опубликовать страницу.'
+    if (error.status === 409 && error.code?.startsWith('directory_')) {
+      deleting.value = false
+      await reviewPage(item)
+      reviewError.value = error.message
+      await reviewReadiness.value?.showProblems()
+    }
   } finally {
     deleting.value = false
   }
@@ -452,6 +476,12 @@ provide('catalogEditor', {
 const navigatorView = ref('structure')
 const navigatorVisible = ref(true)
 const propertiesVisible = ref(true)
+onMounted(() => {
+  if (window.matchMedia('(max-width:900px)').matches) {
+    navigatorVisible.value = false
+    propertiesVisible.value = false
+  }
+})
 const canvasExpanded = ref(false)
 const showNavigator = computed(() => navigatorVisible.value && !canvasExpanded.value && !cleanPreview.value)
 const showProperties = computed(() => propertiesVisible.value && !canvasExpanded.value && !cleanPreview.value)
@@ -700,11 +730,13 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
         >
           Открыть редактор
         </button>
+        <button v-if="reviewed.permissions?.can_publish" class="editor-button editor-button--primary" :disabled="reviewBusy || !!page?.cmsPending" @click="publishFromReview">Опубликовать сохранённый черновик</button>
 
       </div>
 
       <CatalogPublicationReadiness
         v-if="reviewed.draft.content"
+        ref="reviewReadiness"
         :blocks="toEditorBlocks(reviewed.draft.content)"
         :scope="String(page?.id || '')"
         @open-record="reviewDialog.close(); editing = true"

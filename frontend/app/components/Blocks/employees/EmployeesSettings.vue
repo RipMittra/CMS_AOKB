@@ -36,6 +36,7 @@ const employees = useSettingsCollection(
 )
 const updateEmployeeItem = employees.update
 const linked = item => /^profile-[1-9][0-9]{0,9}$/.test(item.id || '')
+const manualCount = computed(() => employeeItems.value.filter(item => !linked(item)).length)
 const linkError = ref('')
 async function detach(index, item) {
   linkError.value = ''
@@ -55,7 +56,7 @@ function connect(index, employee) {
 <div class="employee-settings">
 <p class="settings-description">Выбранные профили показывают актуальные опубликованные сведения. Ручные карточки сохраняют собственный текст. Состав и порядок подборки меняются после публикации этой страницы.</p>
 <details v-if="employeeItems.length && settings.displayMode !== 'directory' && settings.displayMode !== 'selected'" class="employee-review">
-  <summary>Проверить подборку сотрудников · {{ employeeItems.length }}</summary>
+  <summary>Проверить подборку сотрудников · {{ manualCount }} ручных из {{ employeeItems.length }}</summary>
   <ol><li v-for="(item, index) in employeeItems" :key="item.id">
     <strong>{{ item.name || 'Без имени' }}</strong> · {{ linked(item) ? 'Связан с общим профилем' : 'Ручная карточка' }}<span v-if="item.position"> · {{ item.position }}</span>
     <EmployeeDirectoryPicker v-if="!linked(item)" :items="employeeItems" :initial-query="item.name || ''" @select="employee => connect(index, employee)" />
@@ -182,6 +183,12 @@ function connect(index, employee) {
 .employee-settings label { color: var(--aokb-ink); font-size: 13px; font-weight: 600; }
 .employee-settings input, .employee-settings textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--aokb-control-border); border-radius: 6px; color: var(--aokb-ink); background: #fff; font: inherit; }
 .employee-settings textarea { resize: vertical; }
+.employee-review { min-width:0;padding:12px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-md); }
+.employee-review summary { cursor:pointer;font-weight:600; }
+.employee-review ol { display:grid;gap:8px;max-height:40dvh;overflow:auto;margin:12px 0;padding-left:28px; }
+.employee-review li { padding:8px;border-bottom:1px solid var(--editor-border);overflow-wrap:anywhere; }
+.employee-review :deep(details) { margin-top:8px; }
+.employee-review :deep(input) { box-sizing:border-box;max-width:100%; }
 .employee-editor-image {
   display: block;
   width: 100%;

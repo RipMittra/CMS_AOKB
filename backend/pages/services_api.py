@@ -21,7 +21,7 @@ from .medical_units_api import require_editor
 from .models import Service, ServiceCategory, ServiceVariant, ServiceLocation, MedicalDepartment, CmsOperation, PagePublication, ServicePublication
 from .service_validation import normalize_service, obj, text, FIELDS
 
-SCALARS=['title','slug','official_title','summary','search_aliases','content','conditions','referral_required','age_note','required_documents','sources','review_note','instructions','price_links']
+SCALARS=['title','slug','official_title','summary','manual_price','manual_price_origin','search_aliases','content','conditions','referral_required','age_note','required_documents','sources','review_note','instructions','price_links']
 def nsi_data(row):
     value=represent_nsi(row)
     if value.get('date_out'): value['date_out']=value['date_out'].isoformat()
@@ -98,6 +98,7 @@ def source_defaults(raw, source):
 
 def represent(service):
     draft={key:copy.deepcopy(getattr(service,key)) for key in SCALARS}
+    draft['manual_price']=str(draft['manual_price']) if draft['manual_price'] is not None else None
     draft['service_type']=service.service_type
     draft['nsi_id']=service.nsi_id
     draft['category_ids']=sorted(str(x) for x in service.categories.values_list('id',flat=True))
@@ -160,6 +161,17 @@ def persist(service,draft):
         draft['official_title']=nsi.name[:500]
     elif nsi_id is not None:
         raise CmsError('nsi_required','НСИ используется только для медицинских услуг.')
+    origin=draft['manual_price_origin']
+    if origin:
+        from .models import ServiceExcelSource
+        from .service_excel_source import title_key
+        source=ServiceExcelSource.objects.filter(pk=origin['source_id']).first()
+        item=next((row for row in source.rows if row['ordinal']==origin['ordinal']),None) if source else None
+        if not (nsi and item and not item['flags'] and item['amount'] is not None
+                and normalize_code(item['code'])==normalize_code(nsi.code)
+                and title_key(item['title'])==title_key(nsi.name)
+                and str(draft['manual_price'])==str(item['amount'])):
+            raise CmsError('price_source_mismatch','Цена не совпадает с выбранной строкой Excel и НСИ.')
     old_links={link['id']:link for link in service.price_links}
     resolved=[]; positions=set()
     for link in draft['price_links']:
@@ -306,9 +318,12 @@ class Services(ServiceBase):
             valid=[prices[link.get('item_id')].amount for link in row.price_links
                    if isinstance(link,dict) and isinstance(link.get('item_id'),str) and link.get('item_id') in prices
                    and str(originals[link['item_id']].revision_id)==link.get('revision_id') and (not row.service_type or same_classification(row.nsi,row.service_type,prices[link['item_id']]))]
-            available=bool(valid) and len(valid)==len(row.price_links) and row.conditions in ('paid','both')
-            summary=dict(status='available' if available else 'oms' if row.conditions=='oms' else 'missing',
-                min=format(min(valid),'.2f') if available else None,max=format(max(valid),'.2f') if available else None,count=len(valid) if available else 0,currency='RUB')
+            available=bool(valid) and len(valid)==len(row.price_links)
+            if row.manual_price is not None:
+                summary=dict(status='available',min=format(row.manual_price,'.2f'),max=format(row.manual_price,'.2f'),count=1,currency='RUB')
+            else:
+                summary=dict(status='available' if available else 'oms' if row.conditions=='oms' else 'missing',
+                    min=format(min(valid),'.2f') if available else None,max=format(max(valid),'.2f') if available else None,count=len(valid) if available else 0,currency='RUB')
             codes={prices[link['item_id']].code for link in row.price_links if isinstance(link,dict) and isinstance(link.get('item_id'),str) and link['item_id'] in prices and prices[link['item_id']].code}
             code=row.nsi.code if row.nsi_id else next(iter(codes)) if len(codes)==1 else ''
             items.append(dict(id=str(row.pk),title=row.title,slug=row.slug,draft_revision=row.draft_revision,

@@ -41,7 +41,7 @@ class ServicePublish(ServiceBase):
             if PagePublication.objects.filter(path='/services/'+service.slug+'/').exists():raise CmsError('path_conflict','Адрес занят страницей CMS.',409)
             if pub and pub.slug!=service.slug:raise CmsError('path_locked','Адрес услуги закреплён.',409)
             groups=[{'id':str(row.id),'title':row.title} for row in service.categories.order_by('order','title','id')]
-            values=dict(title=service.title,slug=service.slug,summary=service.summary,search_aliases=copy.deepcopy(service.search_aliases),
+            values=dict(title=service.title,slug=service.slug,summary=service.summary,manual_price=service.manual_price,search_aliases=copy.deepcopy(service.search_aliases),
                 categories=groups,source_revision=service.draft_revision,publication_version=version+1,published_at=timezone.now(),
                 is_active=True,content=review['preview'],price_validity=review['price_validity'],locations=review['locations'])
             # Classified publications get frozen relational links, never copied
@@ -72,6 +72,60 @@ class ServicePublish(ServiceBase):
 
 class ServiceUnpublish(ServicePublish):
     publish=False
+
+
+class ServicePublishBatch(ServiceBase):
+    """Publish the current saved service drafts in one explicit operation."""
+
+    @transaction.atomic
+    def post(self, request):
+        require_editor(request.user)
+        data=payload(request)
+        obj(data, {'operation_id','ids'}, ['operation_id','ids'])
+        operation=uuid_value(data['operation_id'],'operation_id')
+        ids=data['ids']
+        if not isinstance(ids,list) or not 1<=len(ids)<=100 or len(set(ids))!=len(ids):
+            raise CmsError('validation_error','Выберите от одной до ста услуг.')
+        selected=[uuid_value(value,'id') for value in ids]
+        _,user=lock_site(request.user);require_editor(user)
+        key,digest,old=replay(user,'POST','/api/cms/services/publish-batch/',operation,data)
+        if old is not None:return Response(old)
+        services=list(Service.objects.select_for_update().filter(pk__in=selected).select_related('nsi'))
+        if len(services)!=len(selected):raise CmsError('service_not_found','Одна из выбранных услуг не найдена.',404)
+        by_id={str(row.pk):row for row in services}
+        prepared=[];issues=[]
+        for service_id in selected:
+            service=by_id[service_id]
+            review=assess(service)
+            failures=[row['message'] for row in review['checks'] if not row['ok']]
+            pub=ServicePublication.objects.select_for_update().filter(service=service).first()
+            if pub and pub.slug!=service.slug:failures.append('Адрес опубликованной услуги закреплён.')
+            if PagePublication.objects.filter(path='/services/'+service.slug+'/').exists():failures.append('Адрес занят страницей CMS.')
+            if failures:issues.append({'id':service_id,'title':service.title,'messages':failures})
+            else:prepared.append((service,review,pub))
+        if issues:
+            raise CmsError('not_ready','Некоторые услуги пока нельзя опубликовать.',409,details={'issues':issues})
+        for service,review,pub in prepared:
+            version=pub.publication_version if pub else 0
+            groups=[{'id':str(row.id),'title':row.title} for row in service.categories.order_by('order','title','id')]
+            values=dict(title=service.title,slug=service.slug,summary=service.summary,manual_price=service.manual_price,
+                search_aliases=copy.deepcopy(service.search_aliases),categories=groups,source_revision=service.draft_revision,
+                publication_version=version+1,published_at=timezone.now(),is_active=True,
+                content=copy.deepcopy(review['preview']),price_validity={},locations=review['locations'],
+                price_schema_version=2,conditions=service.conditions,service_type=service.service_type,
+                published_nsi=service.nsi,published_code=service.nsi.code if service.nsi_id else '',
+                frozen_variants=copy.deepcopy(represent(service)['draft']['variants']))
+            publication,_=ServicePublication.objects.update_or_create(service=service,defaults=values)
+            publication.relational_price_links.all().delete()
+            ServicePublicationPriceLink.objects.bulk_create([
+                ServicePublicationPriceLink(publication=publication,position_id=link['position_id'],
+                    frozen_variant_ids=link['variant_ids'],frozen_variant_labels=link['variant_labels'],
+                    slot=link['slot'],order=index)
+                for index,link in enumerate(review['frozen_price_links'])
+            ])
+        result={'published':len(prepared),'issues':[]}
+        complete(key,digest,result,200)
+        return Response(result)
 
 
 def expired_price_blocks(publication, today):

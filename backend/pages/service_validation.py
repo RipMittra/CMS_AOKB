@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from .page_document import normalize_document
 
-FIELDS={'title','slug','official_title','summary','search_aliases','category_ids','content','conditions','referral_required','age_note','required_documents','sources','review_note','variants','locations','instructions','price_links','service_type','nsi_id'}
+FIELDS={'title','slug','official_title','summary','manual_price','manual_price_origin','search_aliases','category_ids','content','conditions','referral_required','age_note','required_documents','sources','review_note','variants','locations','instructions','price_links','service_type','nsi_id'}
 def ident(value):
     if not isinstance(value,str): raise ValueError('Ожидается UUID.')
     return str(uuid.UUID(value))
@@ -45,6 +45,24 @@ def normalize_service(value):
         result[key]=text(value.get(key,''),limit,key=='title')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',text(value['slug'],200)):raise ValueError('Некорректный адрес услуги.')
     result['slug']=value['slug']
+    manual_price=value.get('manual_price')
+    if manual_price in ('',None):result['manual_price']=None
+    else:
+        from decimal import Decimal, InvalidOperation
+        try:amount=Decimal(str(manual_price))
+        except (InvalidOperation,TypeError,ValueError):raise ValueError('Укажите корректную цену.')
+        if not amount.is_finite() or amount<0 or amount>=Decimal('10000000000') or amount.as_tuple().exponent < -2:
+            raise ValueError('Укажите корректную цену.')
+        result['manual_price']=amount
+    if result['manual_price'] is not None and value.get('price_links'):
+        raise ValueError('Выберите один источник цены: вручную или из прейскуранта.')
+    origin=value.get('manual_price_origin')
+    if origin is not None:
+        obj(origin,{'source_id','ordinal'},['source_id','ordinal'])
+        if result['manual_price'] is None or type(origin['ordinal']) is not int or origin['ordinal']<1:
+            raise ValueError('Некорректная ссылка на строку Excel.')
+        result['manual_price_origin']={'source_id':ident(origin['source_id']),'ordinal':origin['ordinal']}
+    else:result['manual_price_origin']=None
     if result.get('conditions','unknown') not in ('unknown','oms','paid','both'):raise ValueError('Некорректные условия получения.')
     result.setdefault('conditions','unknown')
     referral=value.get('referral_required')

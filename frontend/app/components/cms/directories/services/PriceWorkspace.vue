@@ -173,8 +173,8 @@ onUnmounted(()=>clearInterval(poll))
  <section class="price-workspace">
   <header><div><h2>Прейскурант</h2><p>Цены из утверждённых документов АОКБ</p></div>
     <div class="actions">
-      <button v-if="canWrite" class="primary" :disabled="disabled||dirty" @click="showMeta('new')">Новая редакция</button>
-      <button :disabled="disabled||dirty" @click="showImports">Импорт и история</button>
+      <button v-if="canWrite" class="primary" :disabled="disabled||dirty" @click="showMeta('new')"><UIcon name="i-tabler-plus" aria-hidden="true" /> Новая редакция</button>
+      <button :disabled="disabled||dirty" @click="showImports"><UIcon name="i-tabler-history" aria-hidden="true" /> Импорт и история</button>
     </div>
   </header>
   <p v-if="error" class="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
@@ -187,7 +187,7 @@ onUnmounted(()=>clearInterval(poll))
       <option v-for="r in revisions" :key="r.id" :value="r.id">{{r.title}} · {{r.current?'Действует':r.confirmed?'Подтверждена':'Черновик'}}</option>
     </select></label>
     <button v-if="revNext!==null" :disabled="disabled||dirty" @click="action(()=>loadRevisions(revNext,true))">Ещё редакции</button>
-    <button :disabled="disabled||dirty" @click="action(async()=>{await loadRevisions();await loadItems()})">Обновить</button>
+    <button :disabled="disabled||dirty" @click="action(async()=>{await loadRevisions();await loadItems()})"><UIcon name="i-tabler-refresh" aria-hidden="true" /> Обновить</button>
    </div>
    <template v-if="rev">
     <div class="revision">
@@ -202,8 +202,8 @@ onUnmounted(()=>clearInterval(poll))
     <div class="actions">
      <label class="grow">Поиск<input v-model="q" maxlength="200" placeholder="Название, код или ID НСИ" :disabled="disabled||dirty" @keyup.enter="action(()=>loadItems())"></label>
      <label>Тип<select v-model="kind" :disabled="disabled||dirty" @change="action(()=>loadItems())"><option value="">Все</option><option value="medical">Медицинские</option><option value="nonmedical">Немедицинские</option><option value="legacy">Требуют уточнения</option></select></label>
-     <button :disabled="disabled||dirty" @click="action(()=>loadItems())">Найти</button>
-     <button v-if="editable" class="primary" :disabled="disabled||dirty" @click="openItem()">+ Добавить</button>
+     <button :disabled="disabled||dirty" @click="action(()=>loadItems())"><UIcon name="i-tabler-search" aria-hidden="true" /> Найти</button>
+     <button v-if="editable" class="primary" :disabled="disabled||dirty" @click="openItem()"><UIcon name="i-tabler-plus" aria-hidden="true" /> Добавить</button>
     </div>
     <div class="table-wrap"><table><thead><tr><th>Название</th><th>ID НСИ</th><th>Код услуги</th><th>Стоимость, ₽</th></tr></thead>
      <tbody><tr v-for="i in items" :key="i.id">
@@ -214,7 +214,7 @@ onUnmounted(()=>clearInterval(poll))
    </template>
   </template>
   <template v-if="panel==='imports'">
-   <div class="actions"><h3>Импорт прейскуранта</h3><button v-if="canWrite" :disabled="disabled" @click="showUpload">Загрузить Excel / CSV / PDF</button><button :disabled="disabled" @click="close">К прейскуранту</button></div>
+   <div class="actions"><h3>Импорт прейскуранта</h3><button v-if="canWrite" :disabled="disabled" @click="showUpload">Загрузить Excel / CSV</button><button :disabled="disabled" @click="close">К прейскуранту</button></div>
    <table><thead><tr><th>Импорт</th><th>Строки</th><th>Осталось проверить</th></tr></thead><tbody><tr v-for="j in jobs" :key="j.id"><td><button class="link" :disabled="disabled" @click="selectJob(j)">{{j.filename||j.source_type}} · {{j.status}}</button></td><td>{{j.total}}</td><td>{{j.remaining}}</td></tr></tbody></table>
    <button v-if="jobsNext!==null" :disabled="disabled" @click="action(()=>loadJobs(jobsNext))">Ещё импорты</button>
   </template>
@@ -246,10 +246,8 @@ onUnmounted(()=>clearInterval(poll))
   </template>
   <section v-if="panel==='upload'" class="form">
    <h3>Загрузка прейскуранта</h3><p>Поддерживаются XLSX, UTF-8 CSV и PDF до 20 МиБ. Скан распознаётся локально; результат обязательно сверяется с оригиналом.</p>
-   <fieldset :disabled="disabled"><label>Документ<input type="file" accept=".xlsx,.csv,.pdf" @change="file=$event.target.files[0]||null"></label>
+   <fieldset :disabled="disabled"><label>Excel или CSV<input type="file" accept=".xlsx,.csv" @change="file=$event.target.files[0]||null"></label>
     <label>Предыдущая редакция для сопоставления<select v-model="baseId"><option value="">Первый импорт / без сравнения</option><option v-for="r in revisions.filter(r=>r.confirmed)" :key="r.id" :value="r.id">{{r.title}}</option></select></label>
-    <label>Утверждённый PDF для сверки<select v-model="approvedDoc"><option :value="null">Выбрать позднее</option><option v-for="d in docs" :key="d.id" :value="d.id">{{d.original_name}}</option></select></label>
-    <a v-if="approvedDoc&&docs.find(d=>d.id===approvedDoc)" :href="docs.find(d=>d.id===approvedDoc).url" target="_blank" rel="noopener noreferrer">Открыть PDF</a>
     <button v-if="docsNext!==null" @click="action(()=>loadDocs(docsNext))">Ещё документы</button>
     <div class="actions"><button class="primary" :disabled="!file" @click="upload">Обработать</button><button @click="close">Отмена</button></div>
    </fieldset>
@@ -260,7 +258,6 @@ onUnmounted(()=>clearInterval(poll))
     <label>Название<input v-model="form.title" maxlength="300"></label>
     <label>Официальный источник (HTTPS АОКБ)<input v-model="form.source_url" type="url" maxlength="2048"></label>
     <div class="actions"><label>Начало действия<input v-model="form.valid_from" type="date"></label><label>Окончание действия<input v-model="form.valid_until" type="date"></label></div>
-    <label>Утверждённый PDF из медиатеки<select v-model="form.document_id" :disabled="panel==='commit'&&!!job?.diagnostics.approved_document_id"><option :value="null">Выбрать позднее (до подтверждения)</option><option v-if="form.document_id&&!docs.some(d=>d.id===form.document_id)" :value="form.document_id">Ранее выбранный PDF #{{form.document_id}}</option><option v-for="d in docs" :key="d.id" :value="d.id">{{d.original_name}}</option></select></label>
     <button v-if="docsNext!==null" @click="action(()=>loadDocs(docsNext))">Ещё документы</button>
     <label v-if="panel==='commit'" class="check"><input v-model="verified" type="checkbox">Все включённые позиции и полнота документа проверены</label>
     <div class="actions"><button class="primary" :disabled="!form.title.trim()||(panel==='commit'&&!verified)" @click="saveMeta">Сохранить</button><button @click="close">Отмена</button></div>
@@ -310,10 +307,12 @@ h2,h3,p{margin:0}header p,.revision p,small{color:var(--editor-muted,#667085)}sm
 .grow{flex:1;min-width:180px}.revision,.form,.original{padding:14px;border:1px solid var(--editor-border,#dbe0e8);border-radius:8px}
 .form,fieldset,label{display:grid;gap:8px}fieldset{border:0;padding:0;min-width:0}.check{display:flex;align-items:start}
 button,input:not([type=checkbox]),select{font:inherit;color:inherit;background:var(--editor-surface,#fff);border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;padding:8px;box-sizing:border-box;min-width:0}
-button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--editor-accent,#ff6f15);border-color:var(--editor-accent,#ff6f15);font-weight:600}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:var(--editor-accent,#ff6f15);border-color:var(--editor-accent,#ff6f15);font-weight:600}
 .link{border:0;padding:0;background:transparent;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid var(--editor-border,#dbe0e8);padding:10px 8px;vertical-align:top}th{font-weight:600}.money{white-space:nowrap;font-variant-numeric:tabular-nums}.error{color:#b42318}
 .pdf-preview{display:block;width:100%;height:auto}.page-view{position:relative;width:100%;line-height:0}.page-view img{width:100%;height:auto}.row-marker{position:absolute;border:2px solid #d97706;background:#ffb00022;box-sizing:border-box;pointer-events:none}
 .review-source{display:grid;gap:8px;align-content:start;min-width:0}.row-fragment{border:1px solid var(--editor-border,#dbe0e8);margin:8px 0}.review-form h3{grid-column:1/-1}
+.price-workspace :is(button,input,select):focus-visible{outline:2px solid var(--editor-focus);outline-offset:2px}
+.price-workspace .primary{border-radius:var(--editor-radius-sm);color:var(--editor-ink)}
 @media(min-width:1000px){.review-form{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.review-form fieldset{align-content:start}}
 </style>

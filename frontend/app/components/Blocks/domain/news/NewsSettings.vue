@@ -51,7 +51,7 @@ function pinNewsItem(index, checked) {
 </script>
 
 <template>
-      <div class="editor-fields">
+      <div class="editor-fields" :class="{ 'news-directory-fields': directoryMode }">
         <template v-if="!directoryMode">
           <label>Что показывать
             <select :value="settings.newsMode ?? 'latest'" @change="updateSetting('newsMode', $event.target.value)">
@@ -217,4 +217,18 @@ textarea { resize:vertical; }
 .employee-editor-image.image-cover { object-fit: cover; }
 .pin-option { display: flex; align-items: center; gap: 8px; }
 .pin-option input { width: auto; margin: 0; }
+.news-directory-fields{gap:10px}
+.news-directory-fields :deep(.collection-editor){gap:8px}
+.news-directory-fields :deep(.collection-editor > h3){margin:0;font-size:17px;line-height:1.3}
+.news-directory-fields :deep(.collection-editor > .aokb-item-group){margin:0;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);overflow:hidden}
+.news-directory-fields :deep(.collection-editor > .aokb-item-group > summary){padding:11px 14px;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer;background:var(--editor-surface)}
+.news-directory-fields :deep(.collection-editor > .aokb-item-group[open] > summary){border-bottom:1px solid var(--editor-border);background:var(--editor-canvas)}
+.news-directory-fields :deep(.collection-editor .aokb-item-body){display:grid;gap:8px;padding:14px}
+.news-directory-fields :deep(.collection-editor .aokb-item-body > label){margin:3px 0 0}
+.news-directory-fields :deep(.collection-editor .aokb-item-body > input){min-height:38px}
+.news-directory-fields :deep(.collection-editor .aokb-item-body > .news-attachments){margin:4px 0;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm)}
+.news-directory-fields :deep(.collection-editor .aokb-item-body > .news-attachments > summary){padding:10px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.news-directory-fields .news-attachments .editor-fields{padding:10px 12px;gap:8px}
+.news-directory-fields .employee-editor-image{max-height:300px;aspect-ratio:16/9}
+.news-directory-fields :deep(.collection-add){margin-top:4px}
 </style>

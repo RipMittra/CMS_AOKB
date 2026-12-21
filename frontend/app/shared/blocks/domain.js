@@ -6,7 +6,7 @@ import { DEFAULT_MAP_EMBED_URL } from '../contactLinks.js'
 const string = optionalBoundedString
 export function validServiceCatalogSettings(settings) {
   if (!validBasicSettings(settings)) return false
-  return string(settings,'title',300) && (!('source' in settings)||settings.source==='published_services') && ['searchable','showCategories'].every(key=>!(key in settings)||typeof settings[key]==='boolean')
+  return string(settings,'title',300) && (!('source' in settings)||['published_services','published_service_list'].includes(settings.source)) && ['searchable','showCategories'].every(key=>!(key in settings)||typeof settings[key]==='boolean')
 }
 
 export function validEmployeesSettings(settings) {
@@ -15,7 +15,7 @@ export function validEmployeesSettings(settings) {
     const items='items' in settings ? settings.items : []
     if(!Array.isArray(items) || items.length>1000)return false
     if(settings.displayMode==='profile' && items.length!==1)return false
-    const limits={id:100,name:300,position:500,department:500,experience:100,description:10000,imageUrl:2048,linkUrl:2048,biographyHtml:100000,sourceUrl:2048,phone:100,phoneLabel:200}
+    const limits={id:100,name:300,position:500,department:500,experience:100,description:10000,imageUrl:2048,linkUrl:2048,biographyHtml:100000,sourceUrl:2048,phone:100,phoneLabel:200,education:30000,accreditation:30000,qualification:30000}
     return items.every(row=>row && typeof row==='object' && !Array.isArray(row) && Object.entries(limits).every(([key,max])=>string(row,key,max)))
 
 }

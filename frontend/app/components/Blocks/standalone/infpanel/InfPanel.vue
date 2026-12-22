@@ -112,11 +112,19 @@ const canAutoplay = computed(
     !reducedMotion.value,
 )
 
-const appealImage = computed(() => settings.value.appealImage?.trim() || '/images/appeal-image.png')
+const appealUrl = computed(() => {
+  const value = settings.value.appealUrl
+  if (typeof value !== 'string') return ''
 
-const isExternalAppeal = computed(() => {
-  const url = settings.value.appealUrl
-  return typeof url === 'string' && /^(https?:)?\/\//i.test(url.trim())
+  try {
+    const url = new URL(value.trim())
+    const isPosForm = url.origin === 'https://pos.gosuslugi.ru' &&
+      !url.username && !url.password &&
+      ['/form', '/form/'].includes(url.pathname)
+    return isPosForm ? url.href : ''
+  } catch {
+    return ''
+  }
 })
 
 const telHref = computed(() => {
@@ -233,10 +241,6 @@ watch(intervalMs, bumpAutoplay)
 watch(canAutoplay, bumpAutoplay)
 
 watch(activeEmployee, () => (photoFailed.value = false))
-watch(
-  appealImage,
-  () => (appealImageFailed.value = false),
-)
 
 // --- visibility + prefers-reduced-motion
 let motionMql = null
@@ -477,18 +481,17 @@ onBeforeUnmount(() => {
 
       <!-- Электронные обращения -->
       <div
-        v-if="settings.appealUrl || settings.appealImage"
+        v-if="appealUrl"
         class="appeal-banner"
         :class="{ 'appeal-banner-text-only': appealImageFailed }"
       >
         <div class="appeal-copy">
-          <h2>Недовольны работой поликлиники?</h2>
+          <h2>Подать обращение в электронной форме</h2>
           <a
-            v-if="settings.appealUrl"
             class="appeal-action"
-            :href="settings.appealUrl"
-            :target="isExternalAppeal ? '_blank' : undefined"
-            :rel="isExternalAppeal ? 'noopener noreferrer' : undefined"
+            :href="appealUrl"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Написать о проблеме
           </a>
@@ -496,9 +499,8 @@ onBeforeUnmount(() => {
 
         <div v-if="!appealImageFailed" class="appeal-media">
           <img
-            :key="appealImage"
             class="appeal-image"
-            :src="appealImage"
+            src="/images/appeal-image.png"
             alt="Госуслуги. Решаем вместе"
             loading="lazy"
             decoding="async"

@@ -44,7 +44,7 @@ function closeContacts(event) {
       </button>
       <span class="accessibility-hint" aria-hidden="true">{{ accessibilityLabel }}</span>
     </div>
-    <NuxtLink :to="paidServicesUrl" external class="header-paid">Платные услуги</NuxtLink>
+    <NuxtLink :to="paidServicesUrl" class="header-paid">Платные услуги</NuxtLink>
   </div>
 </div></header></template>
 

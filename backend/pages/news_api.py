@@ -43,7 +43,7 @@ def validate_items(items):
     limits = {
         'id': 160, 'title': 300, 'category': 200, 'date': 32, 'time': 32,
         'description': 10000, 'descriptionHtml': 30000, 'image': 2048,
-        'linkUrl': 2048, 'imageFit': 16,
+        'linkUrl': 2048, 'imageFit': 16, 'bodyHtml': 120000,
     }
     for item in items:
         if not isinstance(item, dict) or set(item) - limits.keys() - {'pinned'}:

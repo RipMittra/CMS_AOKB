@@ -5,7 +5,7 @@ import LinkPicker from '~/components/ui/LinkPicker.vue'
 import CollectionEditor from '../../../builder/settings/CollectionEditor.vue'
 import MediaPicker from '../../../builder/settings/MediaPicker.vue'
 import { useSettingsCollection } from '../../../../composables/useSettingsCollection.js'
-import { defaultNewsItems, newsArchiveUrl } from '~/shared/news.js'
+import { defaultNewsItems, localNewsArchive } from '~/shared/news.js'
 import { resolveRichText } from '~/utils/sanitize'
 const props = defineProps({ settings: { type: Object, required: true }, directoryMode: Boolean })
 const emit = defineEmits(['update-setting'])
@@ -56,6 +56,7 @@ function pinNewsItem(index, checked) {
           <label>Что показывать
             <select :value="settings.newsMode ?? 'latest'" @change="updateSetting('newsMode', $event.target.value)">
               <option value="latest">Последние новости</option>
+              <option value="archive">Все новости карточками</option>
               <option value="selected">Выбрать новости</option>
             </select>
           </label>
@@ -72,7 +73,7 @@ function pinNewsItem(index, checked) {
             </p>
           </div>
         </template>
-        <CollectionEditor v-if="directoryMode || (settings.newsMode !== 'selected' && !Array.isArray(published?.items))" title="Карточки новостей" :items="newsItems"
+        <CollectionEditor v-if="directoryMode || ((!settings.newsMode || settings.newsMode === 'latest') && !Array.isArray(published?.items))" title="Карточки новостей" :items="newsItems"
           :item-title="(item, index) => item.title || 'Новость ' + (index + 1)"
           add-label="Добавить новость" remove-label="Удалить новость"
           exclusive :open-first="false" @add="news.add" @move="news.move" @remove="news.remove">
@@ -105,6 +106,17 @@ function pinNewsItem(index, checked) {
               :model-value="item.descriptionHtml ?? resolveRichText(undefined, item.description)"
               @edit="(value, group) => updateNewsItem(index, 'descriptionHtml', value, group)"
             />
+
+            <template v-if="directoryMode">
+              <div :id="`news-body-${index}`">Полный текст новости</div>
+              <RichTextEditor
+                v-if="open"
+                :aria-labelledby="`news-body-${index}`"
+                min-height="12rem"
+                :model-value="item.bodyHtml ?? ''"
+                @edit="(value, group) => updateNewsItem(index, 'bodyHtml', value, group)"
+              />
+            </template>
 
             <details class="aokb-item-group news-attachments">
               <summary class="aokb-item-summary">Категория, время и закрепление</summary>
@@ -188,7 +200,7 @@ function pinNewsItem(index, checked) {
               />
             </details>
     
-            <LinkPicker label="Ссылка на все новости" :model-value="settings.archiveUrl || newsArchiveUrl"
+            <LinkPicker label="Ссылка на все новости" :model-value="settings.archiveUrl || localNewsArchive"
               @update:model-value="updateSetting('archiveUrl', $event)" />
           </div>
         </details>

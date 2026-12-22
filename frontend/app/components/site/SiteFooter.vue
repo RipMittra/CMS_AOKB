@@ -87,7 +87,6 @@ const footerLinks = computed(() => [
 
     <div class="footer-legal">
       <div class="container footer-legal-inner">
-        <NuxtLink to="https://aokb28.su/policy/" external>Политика конфиденциальности</NuxtLink>
         <span>© {{ new Date().getFullYear() }} {{ hospital.name }}</span>
       </div>
     </div>

@@ -9,7 +9,7 @@ export const contacts = [
   { label: 'Платные услуги', phone: '+7 (914) 550-03-23', phoneLink: '+79145500323' },
   { label: 'Горячая линия', phone: '+7 (914) 041-50-66', phoneLink: '+79140415066' },
 ]
-export const paidServicesUrl = 'https://aokb28.su/hospital//'
+export const paidServicesUrl = '/services/'
 export const sectionOverviewPaths = {
   patients: '/patients/',
   specialists: '/for-specialists/',
@@ -22,34 +22,28 @@ export const sectionMaterialPaths = {
   history: '/about/demo-16/',
 }
 export const navigation = [
-  { id: 'patients', title: 'Пациентам', to: 'https://aokb28.su/hospital-patient/', groups: [
+  { id: 'patients', title: 'Пациентам', to: sectionOverviewPaths.patients, groups: [
     { title: 'Приём и лечение', links: [
       { title: 'Как обратиться в консультативную поликлинику', to: sectionMaterialPaths.consultation, publishedOnly: true },
       { title: 'Плановое поступление в стационар', to: sectionMaterialPaths.admission, publishedOnly: true },
-      { title: 'Как попасть на приём', to: 'https://aokb28.su/hospital-patient/reception-and-treatment/' },
-      { title: 'Госпитализация от А до Я', to: 'https://aokb28.su/hospital-patient/hospitalization/' },
     ] },
     { title: 'Сервисы', links: [
       { title: 'Запись через Регистратуру28', to: 'https://xn--28-6kcanlw5ddbimco.xn--p1ai/' },
       { title: 'Контакты больницы', to: '/contacts' },
     ] },
   ] },
-  { id: 'specialists', title: 'Специалистам', to: 'https://aokb28.su/dlya-spetsialistov/', groups: [
+  { id: 'specialists', title: 'Специалистам', to: sectionOverviewPaths.specialists, groups: [
     { title: 'Работа и развитие', links: [
-      { title: 'Вакансии', to: 'https://aokb28.su/vakansii/' },
-      { title: 'Клинические рекомендации', to: 'https://aokb28.su/documents/clinical-guidelines/', localPath: sectionMaterialPaths.guidelines },
+      { title: 'Клинические рекомендации', to: sectionMaterialPaths.guidelines, publishedOnly: true },
       { title: 'Корпоративный портал «Медикс»', to: 'https://korp-portal.amurokb.ru/' },
     ] },
   ] },
-  { id: 'about', title: 'О больнице', to: 'https://aokb28.su/about-hospital/', groups: [
+  { id: 'about', title: 'О больнице', to: sectionOverviewPaths.about, groups: [
     { title: 'Наша больница', links: [
       { title: 'Начало истории областной больницы', to: sectionMaterialPaths.history, publishedOnly: true },
-      { title: 'Руководство', to: 'https://aokb28.su/about/managment/' },
-      { title: 'Наши специалисты', to: 'https://aokb28.su/specialists/' },
     ] },
     { title: 'Документы', links: [
-      { title: 'Документы АОКБ', to: 'https://about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents/' },
-      { title: 'Политика конфиденциальности', to: 'https://aokb28.su/policy/' },
+      { title: 'Документы АОКБ', to: '/about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
     ] },
   ] },
   { id: 'services', title: 'Услуги', to: '/services' },

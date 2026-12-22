@@ -1,6 +1,6 @@
 <script setup>
 import PageRenderer from './PageRenderer.vue'
-import { hasNews, withNews } from '../../shared/newsBlocks.js'
+import { hasNews, homeNewsItems, withNews } from '../../shared/newsBlocks.js'
 import { toEditorBlocks } from '../../shared/pageDocument.js'
 const route = useRoute()
 const employeeBack = computed(() => ({path:'/specialists/',query:Object.fromEntries(['q','department','offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
@@ -18,7 +18,7 @@ if (/^\/employee\/?$/.test(route.path) && !publication.value.content.blocks.some
 const { data: news } = hasNews(pageBlocks.value)
   ? await useFetch('/api/public/news/', { key: 'public-news-directory', retry: 0 })
   : { data: ref(null) }
-const blocks = computed(() => withNews(pageBlocks.value, news.value?.items))
+const blocks = computed(() => withNews(pageBlocks.value, news.value?.items, route.path === '/' ? homeNewsItems(pageBlocks.value) : null))
 useSeoMeta({title:()=>publication.value?.seo_title || publication.value?.title,
   description:()=>publication.value?.seo_description || '',
   ogTitle:()=>publication.value?.seo_title || publication.value?.title,

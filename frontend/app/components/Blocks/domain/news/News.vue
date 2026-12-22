@@ -3,56 +3,32 @@ import { computed, ref, useId, watch, nextTick, onMounted, onBeforeUnmount } fro
 import { NuxtLink } from '#components'
 import SafeImage from '../../../ui/SafeImage.vue'
 import RichTextContent from '../../../ui/RichTextContent.vue'
-import { defaultNewsItems, newsArchiveUrl } from '~/shared/news.js'
+import { defaultNewsItems, newsArchiveUrl, localNewsArchive, newsLink, newsPublication } from '~/shared/news.js'
 
-const props = defineProps({ settings: { type: Object, default: () => ({}) } })
-
-function newsLink(value) {
-  const url = typeof value === 'string' ? value.trim() : ''
-  return /^(?:https?:\/\/[^/\s]+|\/(?![\/\\]))/i.test(url) && !/[\u0000-\u001f\u007f\\]/.test(url)
-    ? url
-    : undefined
-}
-
-const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-})
-
-function formatDate(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return ''
-  const date = new Date(value)
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
-    ? dateFormatter.format(date)
-    : ''
-}
-
-function publication(item) {
-  const dateLabel = formatDate(item.date)
-  const time = typeof item.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)
-    ? item.time
-    : ''
-  return {
-    dateLabel: dateLabel ? [dateLabel, time].filter(Boolean).join(', ') : '',
-    datetime: dateLabel ? item.date + (time ? 'T' + time : '') : undefined,
-    publicationOrder: dateLabel ? item.date + 'T' + (time || '00:00') : '',
-  }
-}
+const props = defineProps({ settings: { type: Object, default: () => ({}) }, archive: Boolean, draftPreview: Boolean })
+const emit = defineEmits(['open-article'])
+const isArchive = computed(() => props.archive || props.settings.newsMode === 'archive')
 
 const newsItems = computed(() => (Array.isArray(props.settings.items) ? props.settings.items : defaultNewsItems)
   .filter(item => item && typeof item === 'object')
-  .map(item => ({ ...item, href: newsLink(item.linkUrl), ...publication(item) })))
+  .map(item => ({ ...item, href: newsLink(item.articleUrl || item.linkUrl), ...newsPublication(item) })))
 const pinned = computed(() => newsItems.value.find(item => item.pinned === true))
 const ordered = computed(() => [...newsItems.value].sort((a, b) =>
   Number(b === pinned.value) - Number(a === pinned.value) ||
   b.publicationOrder.localeCompare(a.publicationOrder),
 ))
-const featured = computed(() => ordered.value.slice(0, 3))
-const additional = computed(() => ordered.value.slice(3))
+const featured = computed(() => isArchive.value ? ordered.value : ordered.value.slice(0, 3))
+const additional = computed(() => isArchive.value ? [] : ordered.value.slice(3))
 const groups = computed(() => [
   { id: 'latest', items: featured.value },
   { id: 'previous', items: additional.value },
 ].filter(group => group.items.length))
-const archiveUrl = computed(() => newsLink(props.settings.archiveUrl) || newsArchiveUrl)
+const archiveUrl = computed(() => {
+  const url = newsLink(props.settings.archiveUrl)
+  return !url || /^https?:\/\/(?:www\.)?aokb28\.su\/news\/?$/i.test(url) || url === newsArchiveUrl
+    ? localNewsArchive
+    : url
+})
 
 const carousel = ref(null)
 const carouselId = useId()
@@ -97,8 +73,9 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 <template>
   <section class="news-block">
     <header class="news-header">
-      <h2>{{ settings.title || 'Новости и объявления' }}</h2>
-      <NuxtLink :to="archiveUrl" class="archive-link">
+      <h1 v-if="isArchive">{{ settings.title || 'Все новости' }}</h1>
+      <h2 v-else>{{ settings.title || 'Новости и объявления' }}</h2>
+      <NuxtLink v-if="!isArchive" :to="archiveUrl" class="archive-link">
         Все новости
         <UIcon name="i-tabler-arrow-right" :size="20" aria-hidden="true" />
       </NuxtLink>
@@ -144,17 +121,22 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
             <time v-if="item.dateLabel" :datetime="item.datetime">{{ item.dateLabel }}</time>
             <span v-if="item.category" class="card-category">{{ item.category }}</span>
           </div>
-          <h3>{{ item.title || 'Новость' }}</h3>
+          <component :is="isArchive ? 'h2' : 'h3'">{{ item.title || 'Новость' }}</component>
           <RichTextContent v-if="item.descriptionHtml || item.description" class="card-description" :html="item.descriptionHtml" :plain="item.description" />
         </div>
-        <NuxtLink v-if="item.href" :to="item.href" class="card-link" :aria-label="`Подробнее: ${item.title || 'Новость'}`">
+        <button v-if="draftPreview" type="button" class="card-link"
+          :aria-label="`Подробнее: ${item.title || 'Новость'}`" @click="emit('open-article', item)">
+          Подробнее
+          <UIcon name="i-tabler-arrow-right" :size="18" aria-hidden="true" />
+        </button>
+        <NuxtLink v-else-if="item.href" :to="item.href" class="card-link" :aria-label="`Подробнее: ${item.title || 'Новость'}`">
           Подробнее
           <UIcon name="i-tabler-arrow-right" :size="18" aria-hidden="true" />
         </NuxtLink>
       </article>
       </div>
     </section>
-    <p v-if="!featured.length">Добавьте новости в настройках блока.</p>
+    <p v-if="!featured.length">{{ isArchive ? 'Новостей пока нет.' : 'Добавьте новости в настройках блока.' }}</p>
   </section>
 </template>
 
@@ -169,7 +151,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 }
 
 .news-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-h2 { margin: 0; font-size: clamp(26px, 4cqi, 42px); font-weight: 700; line-height: 1.15; }
+.news-header :is(h1, h2) { margin: 0; font-size: clamp(26px, 4cqi, 42px); font-weight: 700; line-height: 1.15; }
 .section-description { max-width: 68ch; margin-block: 12px 22px; }
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block: 20px; }
 .news-card {
@@ -184,7 +166,7 @@ h2 { margin: 0; font-size: clamp(26px, 4cqi, 42px); font-weight: 700; line-heigh
 .news-card-pinned { border-block-start-color: var(--news-accent); }
 .news-card:focus-within { box-shadow: 0 4px 16px #313b4814; }
 .card-copy { flex: 1; padding: 16px 18px; }
-.card-copy h3 { margin: 0 0 8px; font-size: clamp(18px, 2.1cqi, 25px); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.card-copy :is(h2, h3) { margin: 0 0 8px; font-size: clamp(18px, 2.1cqi, 25px); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-end: 10px; }
 time { color: var(--news-muted); font-size: 13px; }
 .card-category { padding: 3px 8px; border-radius: 5px; background: #fff0e5; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
@@ -227,6 +209,7 @@ time { color: var(--news-muted); font-size: 13px; }
   font-weight: 700;
   text-decoration: none;
 }
+button.card-link { border: 0; border-block-start: 1px solid var(--news-border); background: transparent; cursor: pointer; }
 .card-link:is(:hover, :focus-visible) { background: #fff0e5; text-decoration: underline; }
 .carousel-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block: 24px 12px; }
 .carousel-header h3 { margin: 0; font-size: 22px; }
@@ -258,7 +241,7 @@ time { color: var(--news-muted); font-size: 13px; }
 .news-carousel > .news-card { scroll-snap-align: start; }
 .news-carousel .card-media { aspect-ratio: 16 / 9; }
 .news-carousel .card-copy { padding: 12px 14px; }
-.news-carousel .card-copy h3 { font-size: 18px; }
+.news-carousel .card-copy :is(h2, h3) { font-size: 18px; }
 .news-carousel .card-meta { gap: 4px 8px; margin-block-end: 8px; }
 .news-carousel .card-description { font-size: 13px; }
 .news-carousel .card-link { padding-inline: 14px; font-size: 13px; }

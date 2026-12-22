@@ -65,7 +65,7 @@ export const perinatalCenterBlocks = [
             "name": "Информация на официальном сайте",
             "settings": {
               "text": "Информация на официальном сайте",
-              "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/"
+              "url": ""
             }
           },
           {
@@ -120,7 +120,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/ba5b713b5590c173f6bd.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kondratenko-alla-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-1",
@@ -130,7 +130,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0a473d618f8092ad85b9.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kushnaryev-artur-vladimirovich/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-2",
@@ -140,7 +140,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b86e52bb8f7f256ebdda.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/lushnikova-anastasiya-pavlovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-3",
@@ -150,7 +150,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/9adb5cce491136c77864.png",
-                      "linkUrl": "https://aokb28.su/specialists/golubtsova-oksana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-4",
@@ -160,7 +160,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/cc0cd4ddd1214196c9c5.png",
-                      "linkUrl": "https://aokb28.su/specialists/vasina-oksana-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-5",
@@ -170,7 +170,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2838cbb4ea7ac5bd7ff7.png",
-                      "linkUrl": "https://aokb28.su/specialists/kazak-tatyana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-6",
@@ -180,7 +180,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/1ba061b92b20fef4a2bc.png",
-                      "linkUrl": "https://aokb28.su/specialists/ryabukhina-svetlana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-7",
@@ -190,7 +190,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/54694f8c88d432eb4504.png",
-                      "linkUrl": "https://aokb28.su/specialists/salivon-olesya-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-1-8",
@@ -200,7 +200,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/ff9fe5a0732359dac151.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/vladykina-anna-borisovna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -211,7 +211,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-otdelenie/"
+                  "url": ""
                 }
               }
             ]
@@ -250,7 +250,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/cc49d355206a832ce123.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/filatov-sergey-alekseevich/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-2-1",
@@ -260,7 +260,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/mengileva-olga-sergeevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -271,7 +271,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskiy-distantsionnyy-konsultativnyy-tsentr/"
+                  "url": ""
                 }
               }
             ]
@@ -337,7 +337,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/4013407a712f62d1d341.png",
-                      "linkUrl": "https://aokb28.su/specialists/kora-valentina-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-1",
@@ -347,7 +347,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/rogovchenko-darya-andreevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-2",
@@ -357,7 +357,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2df92d8503aa2f17ff04.png",
-                      "linkUrl": "https://aokb28.su/specialists/kutko-yana-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-3",
@@ -367,7 +367,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/aa424b318a126e3b5e70.png",
-                      "linkUrl": "https://aokb28.su/specialists/ryzhova-anastasiya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-4",
@@ -377,7 +377,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2a2a3090000f0e168e45.png",
-                      "linkUrl": "https://aokb28.su/specialists/lebedeva-kristina-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-5",
@@ -387,7 +387,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/4aaf791483693fca8ca2.png",
-                      "linkUrl": "https://aokb28.su/specialists/kuznetsova-yana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-6",
@@ -397,7 +397,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/a37b76a6ea4eb88966b8.png",
-                      "linkUrl": "https://aokb28.su/specialists/shapkarina-susanna-gagikovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-7",
@@ -407,7 +407,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/khelemendik-diana-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-8",
@@ -417,7 +417,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/9baf09a88da13784a1e3.png",
-                      "linkUrl": "https://aokb28.su/specialists/perevalova-kristina-robertovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-9",
@@ -427,7 +427,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/164359d7f40a341e14ad.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/piralieva-karina-magamedovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-10",
@@ -437,7 +437,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/senatorova-anna-ivanovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-11",
@@ -447,7 +447,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/cad02232a9e1f84df1ba.png",
-                      "linkUrl": "https://aokb28.su/specialists/sviridenko-valeriya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-12",
@@ -457,7 +457,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/21513bae683595f2148d.png",
-                      "linkUrl": "https://aokb28.su/specialists/kryuchkova-zhanna-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-13",
@@ -467,7 +467,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/a056761f5482de457edd.png",
-                      "linkUrl": "https://aokb28.su/specialists/kniga-alina-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-14",
@@ -477,7 +477,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/ezhova-ekaterina-konstantinovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-15",
@@ -487,7 +487,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/912f8c103b8e859861c9.png",
-                      "linkUrl": "https://aokb28.su/specialists/borodulina-mariya-petrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-16",
@@ -497,7 +497,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/de8e522e257297391d42.png",
-                      "linkUrl": "https://aokb28.su/specialists/fyedorova-olga-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-17",
@@ -507,7 +507,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/pestereva-ekaterina-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-18",
@@ -517,7 +517,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2c75dfffaa2299a10155.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/ovsyankina-tatyana-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-19",
@@ -527,7 +527,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/9f52ef486b3a4a1a8a0a.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/molodyanova-anastasiya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-20",
@@ -537,7 +537,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/463132c4cd3287593e28.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/malyar-svetlana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-21",
@@ -547,7 +547,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/3c2ea95f84648f31e86c.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/malkova-olga-vitalevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-3-22",
@@ -557,7 +557,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/20e349aa3cfc0a3af512.png",
-                      "linkUrl": "https://aokb28.su/specialists/anikina-viktoriya-vasilevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -568,7 +568,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-otdelenie-patologii-beremennosti/"
+                  "url": ""
                 }
               }
             ]
@@ -625,7 +625,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/610df768276b0ee72f4e.png",
-                      "linkUrl": "https://aokb28.su/specialists/shenberg-olga-andreevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-1",
@@ -635,7 +635,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/yavorskaya-viktoriya-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-2",
@@ -645,7 +645,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/ivanova-anastasiya-dmitrievna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-3",
@@ -655,7 +655,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d7b1498a9b769c74a892.png",
-                      "linkUrl": "https://aokb28.su/specialists/terskaya-alina-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-4",
@@ -665,7 +665,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/05fe9b1ddedfbf013bc0.png",
-                      "linkUrl": "https://aokb28.su/specialists/alzamanova-sabina-gasan-kyzy/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-5",
@@ -675,7 +675,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/cbde08db6458adbc33d5.png",
-                      "linkUrl": "https://aokb28.su/specialists/kolodeeva-nina-andreevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-6",
@@ -685,7 +685,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b5232dda1f4346b115b3.png",
-                      "linkUrl": "https://aokb28.su/specialists/kositsyna-nelli-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-7",
@@ -695,7 +695,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/7097f3cfcb7bf57714cb.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kozlova-yuliya-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-8",
@@ -705,7 +705,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/a5691ef299ed10439687.png",
-                      "linkUrl": "https://aokb28.su/specialists/yust-larisa-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-9",
@@ -715,7 +715,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/cdf84207e9230957c393.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/beryeza-kristina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-10",
@@ -725,7 +725,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/7df762c98dc96c46f2cf.png",
-                      "linkUrl": "https://aokb28.su/specialists/surova-lidiya-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-11",
@@ -735,7 +735,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/885e8ff13563f041bc57.png",
-                      "linkUrl": "https://aokb28.su/specialists/lazareva-svetlana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-12",
@@ -745,7 +745,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/3cea541afe2ab7318833.png",
-                      "linkUrl": "https://aokb28.su/specialists/katanaeva-tatyana-anatolevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-13",
@@ -755,7 +755,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b95cb0d8c926324ae9a9.png",
-                      "linkUrl": "https://aokb28.su/specialists/dubovaya-vitalina-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-14",
@@ -765,7 +765,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d82c39f74157003bd25b.png",
-                      "linkUrl": "https://aokb28.su/specialists/kovalevskaya-olga-anatolevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-15",
@@ -775,7 +775,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e864e697d9f434b95e95.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/sychugova-oksana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-4-16",
@@ -785,7 +785,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/f5dd3f6e1735e48de5a3.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/bilko-aleksandr-vasilevich/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -796,7 +796,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/rodilnoe-otdelenie/"
+                  "url": ""
                 }
               }
             ]
@@ -826,7 +826,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kazakova-tatyana-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-5-1",
@@ -836,7 +836,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/ponomareva-elena-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-5-2",
@@ -846,7 +846,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/shulyak-elvira-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-5-3",
@@ -856,7 +856,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/501ceba704cc51c0aea7.png",
-                      "linkUrl": "https://aokb28.su/specialists/shcherbina-anastasiya-eduardovna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -867,7 +867,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/operatsionnyy-blok/"
+                  "url": ""
                 }
               }
             ]
@@ -924,7 +924,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/9ba331cd5b0f56f61887.png",
-                      "linkUrl": "https://aokb28.su/specialists/krutel-aleksandra-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-1",
@@ -934,7 +934,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/67f7f093ea4e4ec388b4.png",
-                      "linkUrl": "https://aokb28.su/specialists/avdeeva-natalya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-2",
@@ -944,7 +944,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c00925dd111eaf8268dc.png",
-                      "linkUrl": "https://aokb28.su/specialists/gridina-anastasiya-borisovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-3",
@@ -954,7 +954,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e922361b14b56e53c9ad.png",
-                      "linkUrl": "https://aokb28.su/specialists/zhilkina-valentina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-4",
@@ -964,7 +964,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/novikova-natalya-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-5",
@@ -974,7 +974,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2a6d9b8dc37e7e1120a9.png",
-                      "linkUrl": "https://aokb28.su/specialists/savchenko-oksana-petrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-6",
@@ -984,7 +984,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c4ce87b0f329b37cccc0.png",
-                      "linkUrl": "https://aokb28.su/specialists/kharlap-anastasiya-igorevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-7",
@@ -994,7 +994,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0633f412d0867b3942c2.png",
-                      "linkUrl": "https://aokb28.su/specialists/shirokalova-alyena-andreevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-8",
@@ -1004,7 +1004,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/6f6982680c6ac89f0cab.png",
-                      "linkUrl": "https://aokb28.su/specialists/buynova-oksana-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-9",
@@ -1014,7 +1014,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/71fdbe6fee26136e5b38.png",
-                      "linkUrl": "https://aokb28.su/specialists/zharikova-svetlana-mikhaylovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-10",
@@ -1024,7 +1024,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/834d106cccaa2c545a6e.png",
-                      "linkUrl": "https://aokb28.su/specialists/zenina-irina-petrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-11",
@@ -1034,7 +1034,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0227279eaaf86e5f5cc0.png",
-                      "linkUrl": "https://aokb28.su/specialists/ivanova-valentina-gennadevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-12",
@@ -1044,7 +1044,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/a9e949dab16124041c1e.png",
-                      "linkUrl": "https://aokb28.su/specialists/lopareva-valeriya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-13",
@@ -1054,7 +1054,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/efd485fa06fd23e0e32b.png",
-                      "linkUrl": "https://aokb28.su/specialists/malyshko-aleksandra-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-14",
@@ -1064,7 +1064,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/f12417422629805813a3.png",
-                      "linkUrl": "https://aokb28.su/specialists/redko-yana-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-6-15",
@@ -1074,7 +1074,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/135a45f8fb27ecefc43e.png",
-                      "linkUrl": "https://aokb28.su/specialists/gritskikh-darya-pavlovna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -1085,7 +1085,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-ultrazvukovoy-diagnostiki-oblastnogo-perinatalnogo-tsentra/"
+                  "url": ""
                 }
               }
             ]
@@ -1151,7 +1151,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c540f875ab9173e96e69.png",
-                      "linkUrl": "https://aokb28.su/specialists/peda-kristina-igorevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-1",
@@ -1161,7 +1161,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/lyang-olga-iosifovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-2",
@@ -1171,7 +1171,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/khodzhaeva-elena-leonidovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-3",
@@ -1181,7 +1181,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/7fea7737070aa81c4a0d.png",
-                      "linkUrl": "https://aokb28.su/specialists/safonova-elena-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-4",
@@ -1191,7 +1191,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b7854c897dc233a43f2d.png",
-                      "linkUrl": "https://aokb28.su/specialists/mukhutdinova-darya-aleksandrovna-/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-5",
@@ -1201,7 +1201,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/6b100d5d5b47717fcfc4.png",
-                      "linkUrl": "https://aokb28.su/specialists/shkola-anastasiya-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-6",
@@ -1211,7 +1211,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e5919322771399100882.png",
-                      "linkUrl": "https://aokb28.su/specialists/khodarchenko-yuliya-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-7",
@@ -1221,7 +1221,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/fc480e508d57e25e47a4.png",
-                      "linkUrl": "https://aokb28.su/specialists/stoyanova-elena-pavlovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-8",
@@ -1231,7 +1231,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/bf2963134332ef607dcc.png",
-                      "linkUrl": "https://aokb28.su/specialists/polevaeva-tatyana-vasilevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-9",
@@ -1241,7 +1241,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/8db7707ba6f0f7f53e97.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/volkova-elena-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-10",
@@ -1251,7 +1251,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kubyshkina-diana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-11",
@@ -1261,7 +1261,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0229b5b1e7ad89bc4b75.png",
-                      "linkUrl": "https://aokb28.su/specialists/zinabadinova-irina-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-12",
@@ -1271,7 +1271,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/74cb34d5a6336bcde554.png",
-                      "linkUrl": "https://aokb28.su/specialists/grekhneva-olga-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-13",
@@ -1281,7 +1281,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/bed3d7432dba0f007534.png",
-                      "linkUrl": "https://aokb28.su/specialists/volobueva-viktoriya-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-14",
@@ -1291,7 +1291,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/798f6a752f59ea5115cb.png",
-                      "linkUrl": "https://aokb28.su/specialists/averyanova-elena-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-15",
@@ -1301,7 +1301,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c8515cd5a5d30838cea9.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/makhnonosova-olga-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-16",
@@ -1311,7 +1311,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kurilovskaya-elena-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-7-17",
@@ -1321,7 +1321,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/64f6e9474e709de670b7.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/elizova-svetlana-nikolaevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -1332,7 +1332,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/akusherskoe-observatsionnoe-otdelenie/"
+                  "url": ""
                 }
               }
             ]
@@ -1389,7 +1389,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/5c1d2d842d5765140e87.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kostromina-nina-olegovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-1",
@@ -1399,7 +1399,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/shevtsova-natalya-leonidovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-2",
@@ -1409,7 +1409,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/dzhumaeva-nigora-fakhriddinovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-3",
@@ -1419,7 +1419,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/druzhinina-aleksandra-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-4",
@@ -1429,7 +1429,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/erofeeva-alina-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-5",
@@ -1439,7 +1439,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/601fed9676450062576c.png",
-                      "linkUrl": "https://aokb28.su/specialists/shenberg-yuliya-borisovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-6",
@@ -1449,7 +1449,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e869cd56cbcf626a721a.png",
-                      "linkUrl": "https://aokb28.su/specialists/ushakova-sofya-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-7",
@@ -1459,7 +1459,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kuznetsov-ilya-sergeevich/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-8",
@@ -1469,7 +1469,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/a26a12b19c7464c3d283.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/pishchulina-tatyana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-9",
@@ -1479,7 +1479,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/latyuk-natalya-georgievna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-10",
@@ -1489,7 +1489,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/6e23b0687118e5d603e1.png",
-                      "linkUrl": "https://aokb28.su/specialists/besedina-tatyana-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-11",
@@ -1499,7 +1499,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c2c17703b662af033b7c.png",
-                      "linkUrl": "https://aokb28.su/specialists/yadykina-natalya-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-12",
@@ -1509,7 +1509,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b890ce32b845a6504d0e.png",
-                      "linkUrl": "https://aokb28.su/specialists/subocheva-tatyana-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-13",
@@ -1519,7 +1519,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/214819cae417c9756a3c.png",
-                      "linkUrl": "https://aokb28.su/specialists/podlesnaya-natalya-anatolevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-14",
@@ -1529,7 +1529,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/nosova-tatyana-ivanovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-15",
@@ -1539,7 +1539,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/bef04b0f7031f92ddd1a.png",
-                      "linkUrl": "https://aokb28.su/specialists/miroshnik-elena-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-16",
@@ -1549,7 +1549,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d0b9b5b63de9ff31ad26.png",
-                      "linkUrl": "https://aokb28.su/specialists/gavrilenko-natalya-ivanovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-17",
@@ -1559,7 +1559,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c886df0168660ab41c8c.png",
-                      "linkUrl": "https://aokb28.su/specialists/bezrodnaya-yuliya-ivanovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-8-18",
@@ -1569,7 +1569,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/799ad5e0c36d577d6556.png",
-                      "linkUrl": "https://aokb28.su/specialists/aksenova-lyudmila-anatolevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -1580,7 +1580,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-novorozhdennykh/"
+                  "url": ""
                 }
               }
             ]
@@ -1655,7 +1655,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/3d3eaeb1c309df646216.png",
-                      "linkUrl": "https://aokb28.su/specialists/pisarenko-elena-gennadevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-1",
@@ -1665,7 +1665,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/snegireva-anastasiya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-2",
@@ -1675,7 +1675,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/be56424ef2e079a11d51.png",
-                      "linkUrl": "https://aokb28.su/specialists/shulkevich-natalya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-3",
@@ -1685,7 +1685,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/namakonova-veronika-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-4",
@@ -1695,7 +1695,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/f4fd57dfd4dc852ac1e9.png",
-                      "linkUrl": "https://aokb28.su/specialists/gayday-olga-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-5",
@@ -1705,7 +1705,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/paderina-natalya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-6",
@@ -1715,7 +1715,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/bb10efd2e8817bba6367.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/onoprienko-yana-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-7",
@@ -1725,7 +1725,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/fe76269c43ce779407ce.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/mozharova-yuliya-andreevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-8",
@@ -1735,7 +1735,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/08320dd5f354a6167390.png",
-                      "linkUrl": "https://aokb28.su/specialists/khudyakova-irina-valerevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-9",
@@ -1745,7 +1745,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d3d32575e9142d43e61a.png",
-                      "linkUrl": "https://aokb28.su/specialists/khramenkova-natalya-gennadevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-10",
@@ -1755,7 +1755,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d0dbc8f35a152aa2f567.png",
-                      "linkUrl": "https://aokb28.su/specialists/timoshenko-anastasiya-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-11",
@@ -1765,7 +1765,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/31b3038717b9c7d97b18.png",
-                      "linkUrl": "https://aokb28.su/specialists/sazonova-irina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-12",
@@ -1775,7 +1775,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c3346244ac9a73387676.png",
-                      "linkUrl": "https://aokb28.su/specialists/pryadko-olga-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-13",
@@ -1785,7 +1785,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/2054e697a3ad2df5d7a9.png",
-                      "linkUrl": "https://aokb28.su/specialists/popova-zoya-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-14",
@@ -1795,7 +1795,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/de46606f219e942df101.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kolomiets-oksana-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-15",
@@ -1805,7 +1805,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/66ea8bd7ca2666d71e06.png",
-                      "linkUrl": "https://aokb28.su/specialists/mansurova-alina-grigorevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-16",
@@ -1815,7 +1815,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0a2c2319592da53d580a.png",
-                      "linkUrl": "https://aokb28.su/specialists/mamaeva-olga-anatolevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-17",
@@ -1825,7 +1825,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/malakhova-elena-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-18",
@@ -1835,7 +1835,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/446589c49299512b343f.png",
-                      "linkUrl": "https://aokb28.su/specialists/kudryashyeva-kseniya-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-19",
@@ -1845,7 +1845,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/c741b4d7edafa7812002.png",
-                      "linkUrl": "https://aokb28.su/specialists/kolyusheva-evgeniya-gennadevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-20",
@@ -1855,7 +1855,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0aee7cfae8c11d0a1a9a.png",
-                      "linkUrl": "https://aokb28.su/specialists/kantatovskaya-svetlana-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-21",
@@ -1865,7 +1865,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0534082b021a7957ae82.png",
-                      "linkUrl": "https://aokb28.su/specialists/dyachenko-tatyana-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-22",
@@ -1875,7 +1875,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/9bb1bd6fa7ec99155859.png",
-                      "linkUrl": "https://aokb28.su/specialists/doroshenko-oksana-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-23",
@@ -1885,7 +1885,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/3f94f4e622353f0fd167.png",
-                      "linkUrl": "https://aokb28.su/specialists/bukhanova-tatyana-igorevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-24",
@@ -1895,7 +1895,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/097f7c7343fc0f9c145b.png",
-                      "linkUrl": "https://aokb28.su/specialists/abakumova-oksana-sergeevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-25",
@@ -1905,7 +1905,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/28e2c9c83975c2c9d335.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/kozlova-tatyana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-26",
@@ -1915,7 +1915,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/5d5b90685807a31848b9.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/zharkova-liliya-nikolaevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-9-27",
@@ -1925,7 +1925,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e9790c383873d1e60e2c.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/bobro-elena-valerevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -1936,7 +1936,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-patologii-novorozhdennykh-i-nedonoshennykh-detey/"
+                  "url": ""
                 }
               }
             ]
@@ -1966,7 +1966,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/05929298fdecaf340373.png",
-                      "linkUrl": "https://aokb28.su/specialists/sultani-yuliya-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-10-1",
@@ -1976,7 +1976,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/ca07f08534ddf55668a5.png",
-                      "linkUrl": "https://aokb28.su/specialists/voronovich-olga-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-10-2",
@@ -1986,7 +1986,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/df9af791f3e5d39e1916.png",
-                      "linkUrl": "https://aokb28.su/specialists/dragomeretskaya-olga-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-10-3",
@@ -1996,7 +1996,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kalugina-angelina-dmitrievna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -2007,7 +2007,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/tsentralizovannyy-molochnyy-blok/"
+                  "url": ""
                 }
               }
             ]
@@ -2150,7 +2150,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/4ac35ae4e020c9b5634e.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/lapteva-irina-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-1",
@@ -2160,7 +2160,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/71bf52cd98f811b4adc1.png",
-                      "linkUrl": "https://aokb28.su/specialists/anokhina-irina-alekseevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-2",
@@ -2170,7 +2170,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/firsova-svetlana-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-3",
@@ -2180,7 +2180,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/88edf5ee530bec444615.png",
-                      "linkUrl": "https://aokb28.su/specialists/meresina-anastasiya-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-4",
@@ -2190,7 +2190,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/kovtun-alina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-5",
@@ -2200,7 +2200,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b0e525c5c53fef7c8af7.png",
-                      "linkUrl": "https://aokb28.su/specialists/shuklina-natalya-anatolevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-6",
@@ -2210,7 +2210,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0960b9785e04f6c646b6.png",
-                      "linkUrl": "https://aokb28.su/specialists/serdyuk-gulnara-gadzhiali-kyzy/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-7",
@@ -2220,7 +2220,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/74c4caabea9e000de295.png",
-                      "linkUrl": "https://aokb28.su/specialists/kuznetsova-irina-vasilevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-8",
@@ -2230,7 +2230,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/d545d8c0999457a82a99.png",
-                      "linkUrl": "https://aokb28.su/specialists/kiridon-larisa-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-9",
@@ -2240,7 +2240,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/7441c988ffaa39be0e01.png",
-                      "linkUrl": "https://aokb28.su/specialists/babkina-galina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-10",
@@ -2250,7 +2250,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/1368d640eb49af52afea.png",
-                      "linkUrl": "https://aokb28.su/specialists/zvereva-svetlana-gennadevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-11",
@@ -2260,7 +2260,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "",
-                      "linkUrl": "https://aokb28.su/specialists/akulich-tatyana-viktorovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-12",
@@ -2270,7 +2270,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/666735a9a0f2165e07b7.png",
-                      "linkUrl": "https://aokb28.su/specialists/kakhidze-rada-avtandilovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-13",
@@ -2280,7 +2280,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/42768b4d97d78809d2e0.png",
-                      "linkUrl": "https://aokb28.su/specialists/klyuka-olga-mikhaylovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-14",
@@ -2290,7 +2290,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/b8f2464a0ac351073967.png",
-                      "linkUrl": "https://aokb28.su/specialists/vtorov-mikhail-olegovich/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-15",
@@ -2300,7 +2300,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e5a8342d0794ce2a6ce2.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/zhuravleva-anna-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-16",
@@ -2310,7 +2310,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/e9bada0064d37140942b.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/zendel-irina-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-11-17",
@@ -2320,7 +2320,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/1f779bc5d6df2aa4f9b2.png",
-                      "linkUrl": "https://aokb28.su/specialists/patrusheva-olga-vladimirovna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -2331,7 +2331,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/zhenskaya-konsultatsiya-per/"
+                  "url": ""
                 }
               }
             ]
@@ -2428,7 +2428,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/55fd6e9fe4912f60ed73.png",
-                      "linkUrl": "https://aokb28.su/specialists/rodkina-yuliya-olegovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-12-1",
@@ -2438,7 +2438,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/878145b86f7e482b066d.png",
-                      "linkUrl": "https://aokb28.su/specialists/kalenkovich-elena-yurevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-12-2",
@@ -2448,7 +2448,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/39ec6aa89cb2c51cdc3a.png",
-                      "linkUrl": "https://aokb28.su/specialists/sayapina-olga-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-12-3",
@@ -2458,7 +2458,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/8904707e086946f19fce.png",
-                      "linkUrl": "https://aokb28.su/specialists/emelyanova-natalya-aleksandrovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-12-4",
@@ -2468,7 +2468,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/4d19f0a1ce188ab566ad.png",
-                      "linkUrl": "https://aokb28.su/specialists/bozhok-elena-evgenevna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-12-5",
@@ -2478,7 +2478,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/765a834e9211c093987a.png",
-                      "linkUrl": "https://aokb28.su/specialists/kopytova-olesya-borisovna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -2489,7 +2489,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/otdelenie-vspomogatelnykh-reproduktivnykh-tekhnologiy/"
+                  "url": ""
                 }
               }
             ]
@@ -2518,7 +2518,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/ff17ab87109557ce07e5.jpg",
-                      "linkUrl": "https://aokb28.su/specialists/gaydarova-olga-vladimirovna/"
+                      "linkUrl": ""
                     },
                     {
                       "id": "perinatal-person-13-1",
@@ -2528,7 +2528,7 @@ export const perinatalCenterBlocks = [
                       "experience": "",
                       "description": "",
                       "imageUrl": "/images/perinatal/0d342a6286cb4d47e6c5.png",
-                      "linkUrl": "https://aokb28.su/specialists/rumak-viktoriya-nikolaevna/"
+                      "linkUrl": ""
                     }
                   ]
                 }
@@ -2539,7 +2539,7 @@ export const perinatalCenterBlocks = [
                 "name": "Информация на официальном сайте",
                 "settings": {
                   "text": "Информация на официальном сайте",
-                  "url": "https://aokb28.su/hospital/centers/perinatalnyy-centr/obshchebolnichnyy-personal-perinatalnogo-tsentra/"
+                  "url": ""
                 }
               }
             ]

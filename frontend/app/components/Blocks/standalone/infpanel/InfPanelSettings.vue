@@ -49,29 +49,16 @@ function addEmployee(index, employee) {
 
         <h3>Электронные обращения</h3>
 
-        <label for="appeal-image">URL изображения баннера</label>
-
-        <input
-          id="appeal-image"
-          :value="settings.appealImage ?? ''"
-          type="text"
-          placeholder="/images/appeal-image.png"
-          @input="updateSetting('appealImage', $event.target.value)"
-        />
-
-        <img
-          :src="settings.appealImage || '/images/appeal-image.png'"
-          alt="Предпросмотр баннера электронных обращений"
-        />
-
-        <label for="appeal-url">Ссылка на форму обращения</label>
+        <label for="appeal-url">Ссылка на форму обращения Госуслуг</label>
         <input
           id="appeal-url"
           :value="settings.appealUrl ?? ''"
           type="url"
-          placeholder="https://..."
+          placeholder="https://pos.gosuslugi.ru/form?opaId=225826"
+          aria-describedby="appeal-url-hint"
           @input="updateSetting('appealUrl', $event.target.value)"
         />
+        <small id="appeal-url-hint">Укажите адрес формы ПОС. Баннер со ссылкой появится после публикации главной страницы.</small>
 
         <h3>Доска почёта</h3>
         <div v-for="(category, index) in categories" :key="category.id">

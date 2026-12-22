@@ -1,9 +1,16 @@
 <script setup>
 import { apiRequest } from '../../../../api/index.js'
 import NewsSettings from '../../../Blocks/domain/news/NewsSettings.vue'
+import News from '../../../Blocks/domain/news/News.vue'
+import NewsArticle from '../../../Blocks/domain/news/NewsArticle.vue'
+import { linkNewsPages } from '~/shared/news.js'
 
+const preview = ref(false)
+const previewSection = ref(null)
+const selectedArticle = ref(null)
 const directory = ref(null)
 const items = ref([])
+const previewItems = computed(() => linkNewsPages(items.value))
 const busy = ref(false)
 const error = ref('')
 const notice = ref('')
@@ -32,19 +39,38 @@ function updateSetting(key, value) {
   if (key === 'items') items.value = value
 }
 
+async function openPreviewArticle(item) {
+  selectedArticle.value = item
+  await nextTick()
+  previewSection.value?.focus({ preventScroll: true })
+  previewSection.value?.scrollIntoView({ block: 'start' })
+}
+
 onMounted(() => request())
 </script>
 
 <template>
   <section class="news-directory">
     <h1>Новости</h1>
-    <p>Публикация обновляет список новостей на главной странице.</p>
+    <p>Публикация обновляет блоки новостей, страницу «Все новости» и отдельные страницы новостей.</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div v-if="directory" :inert="busy">
       <div class="news-actions"><button class="editor-button" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
       <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать список</button></div>
-      <NewsSettings :settings="{ items }" directory-mode @update-setting="updateSetting" />
+      <button class="editor-button" type="button" @click="preview = !preview; selectedArticle = null">
+        {{ preview ? 'Вернуться к редактированию' : 'Предпросмотр архива' }}
+      </button>
+      <section v-if="preview" ref="previewSection" tabindex="-1" class="news-preview" aria-label="Предпросмотр новостей">
+        <p>Предпросмотр черновика</p>
+        <NewsArticle v-if="selectedArticle" :item="selectedArticle">
+          <template #back>
+            <button type="button" class="editor-button" @click="openPreviewArticle(null)">Все новости</button>
+          </template>
+        </NewsArticle>
+        <News v-else archive draft-preview :settings="{ items: previewItems }" @open-article="openPreviewArticle" />
+      </section>
+      <NewsSettings v-else :settings="{ items }" directory-mode @update-setting="updateSetting" />
     </div>
     <button v-else-if="error" class="editor-button" type="button" @click="request()">Повторить загрузку</button>
     <p v-if="busy" role="status">Подождите…</p>

@@ -1,20 +1,23 @@
 <script setup>
 const query=ref('')
 const {data,error}=await useFetch('/api/public/service-catalog/',{key:'published-service-catalog',retry:0})
+const searchKey=value=>String(value??'').trim().toLocaleLowerCase('ru').replaceAll('ё','е')
+const categoryKey=value=>searchKey(value).replace(/[^а-яa-z0-9]/g,'')
 const categories=computed(()=>{
-  const search=query.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е')
+  const search=searchKey(query.value)
   const result=[]
   const byCategory=new Map()
   for(const item of data.value?.items??[]){
-    if(search&&!`${item.code} ${item.title} ${item.group} ${item.category}`.toLocaleLowerCase('ru').replaceAll('ё','е').includes(search))continue
+    if(search&&!searchKey(`${item.code} ${item.title} ${item.group} ${item.category}`).includes(search))continue
     let category=byCategory.get(item.category)
-    if(!category){category={title:item.category,groups:[]};byCategory.set(item.category,category);result.push(category)}
-    let group=category.groups.at(-1)
-    if(!group||group.name!==item.group){group={name:item.group,items:[]};category.groups.push(group)}
+    if(!category){category={title:item.category,groups:[],byGroup:new Map()};byCategory.set(item.category,category);result.push(category)}
+    let group=category.byGroup.get(item.group)
+    if(!group){group={name:item.group,items:[]};category.byGroup.set(item.group,group);category.groups.push(group)}
     group.items.push(item)
   }
   const order=['Медицинские услуги','Клинико-диагностическая лаборатория / Бактериологическая лаборатория','Лечебно-диагностический центр','Областной перинатальный центр','ОСП «Благовещенская центральная районная поликлиника»','Услуги территориального центра медицины катастроф','Немедицинские услуги']
-  return result.sort((a,b)=>order.indexOf(a.title)-order.indexOf(b.title))
+  const ranks=new Map(order.map((title,index)=>[categoryKey(title),index]))
+  return result.sort((a,b)=>(ranks.get(categoryKey(a.title))??order.length)-(ranks.get(categoryKey(b.title))??order.length))
 })
 const money=value=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'}).format(Number(value))
 </script>
@@ -29,7 +32,7 @@ const money=value=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB
       <summary>{{category.title}} <span>({{category.groups.reduce((sum,row)=>sum+row.items.length,0)}})</span></summary>
       <div class="group-content"><section v-for="(group,groupIndex) in category.groups" :key="groupIndex">
         <h3>{{group.name}}</h3>
-        <ul><li v-for="item in category.items" :key="item.id"><span><small v-if="item.code">{{item.code}}</small>{{item.title}}</span><strong v-if="item.price">{{money(item.price)}}</strong></li></ul>
+        <ul><li v-for="item in group.items" :key="item.id"><span><small v-if="item.code">{{item.code}}</small>{{item.title}}</span><strong v-if="item.price != null && item.price !== ''">{{money(item.price)}}</strong></li></ul>
       </section></div>
     </details>
   </section>

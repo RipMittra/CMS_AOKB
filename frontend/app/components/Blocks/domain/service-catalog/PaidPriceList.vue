@@ -1,4 +1,6 @@
 <script setup>
+import PublishedServiceList from './PublishedServiceList.vue'
+
 const props=defineProps({snapshot:{type:Object,default:null},howTo:{type:Boolean,default:true}})
 const q=ref('')
 const {data:publication,error}=props.snapshot ? {data:computed(()=>props.snapshot),error:ref(null)} : await useFetch('/api/public/paid-services/',{key:'published-paid-services',retry:0})
@@ -22,12 +24,19 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
    <h2>Как обратиться</h2>
    <p v-if="contact"><strong>{{ contact.name }}</strong><span v-if="contact.phone"> · {{ contact.phone }}</span></p>
    <NuxtLink to="/contacts/">Контакты и способы связи</NuxtLink>
-   <p>Порядок обращения зависит от вида помощи. Выберите инструкцию для своей ситуации; эти правила не распространяются автоматически на все услуги прейскуранта.</p>
-   <ul>
-    <li><a href="https://www.aokb28.su/hospital-patient/reception-and-treatment/poryadok-napravleniya-patsienta-na-konsultatsiyu-v-okdp-gauz-ao-amurskaya-oblastnaya-klinicheskaya-b/">Обращение во взрослую консультативную поликлинику</a></li>
-    <li><a href="https://www.aokb28.su/hospital-patient/reception-and-treatment/-poryadok-napravleniya-patsienta-na-konsultatsiyu-v-oblastnuyu-konsultativno-diagnosticheskuyu-polik/">Обращение в педиатрическое отделение</a></li>
-    <li><a href="https://www.aokb28.su/hospital-patient/hospitalization/planovaya-gospitalizatsiya-v-statsionar/">Плановая госпитализация в стационар</a></li>
-   </ul>
+   <p>Для записи на платную услугу уточните порядок обращения по контактам больницы.</p>
+   <details>
+    <summary>Обращение во взрослую консультативную поликлинику</summary>
+    <p>Направление оформляет врач медицинской организации по месту жительства через электронную регистратуру. Возьмите направление и путёвку, документ, удостоверяющий личность, полис ОМС и результаты обследований.</p>
+   </details>
+   <details>
+    <summary>Обращение в педиатрическое отделение</summary>
+    <p>Запись по направлению оформляет врач через электронную регистратуру. Для приёма нужны направление, свидетельство о рождении или паспорт ребёнка, документ законного представителя или доверенность для сопровождающего, полис ОМС и справка об отсутствии контактов с инфекционными больными. Для ребёнка с инвалидностью нужна справка об инвалидности.</p>
+   </details>
+   <details>
+    <summary>Плановая госпитализация в стационар</summary>
+    <p>Решение о госпитализации принимают специалисты областной консультативной поликлиники после очной или дистанционной консультации при наличии показаний. Дату госпитализации и список документов уточните в больнице.</p>
+   </details>
   </aside>
   <p v-if="error" role="status">Прейскурант временно недоступен.</p>
   <template v-else-if="publication?.available || snapshot">
@@ -42,6 +51,7 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
     </table></div>
    </details>
   </template>
+  <PublishedServiceList v-else-if="publication?.available === false" />
  </section>
 </template>
 <style scoped>

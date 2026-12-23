@@ -1,10 +1,15 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import { computed, ref, watch } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import { directoryRecord, localUnitChanges } from '../../../../shared/blocks/medicalDirectory.js'
 import DirectorySourceInfo from './DirectorySourceInfo.vue'
 const props = defineProps({ block: { type: Object, required: true }, disabled: Boolean })
 const record = ref(null), pending = ref(null), busy = ref(false), error = ref(''), notice = ref('')
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const storageBlocked = ref(false)
 const endpoint = computed(() => '/cms/medical-' + (props.block.type === 'catalogEntry' ? 'centers/' : 'departments/') + props.block.settings.directoryId + '/')
 const storageKey = () => 'aokb-unit-publish-' + (localStorage.getItem('aokb-cms-user') || 'session') + '-' + endpoint.value
@@ -43,7 +48,7 @@ async function publish() {
     let request = pending.value
     if (!request) {
       if (!record.value) throw new Error('Сначала просмотрите сохранённую запись.')
-      request = { operation_id: crypto.randomUUID(), expected_revision: record.value.draft_revision, expected_published_revision: record.value.published_revision }
+      request = { operation_id: createUuid(), expected_revision: record.value.draft_revision, expected_published_revision: record.value.published_revision }
       // Persist the exact request before sending; a retry must publish the same version.
       localStorage.setItem(key, JSON.stringify(request))
       pending.value = request
@@ -83,7 +88,7 @@ async function publish() {
       <p>Результат публикации ещё не подтверждён. Повторите прежний запрос, чтобы узнать результат без новой публикации.</p>
       <button type="button" class="editor-button" :disabled="busy || disabled" @click="publish">Повторить запрос публикации</button>
     </template>
-    <p v-if="error" role="alert">{{ error }}</p><p v-if="notice" role="status">{{ notice }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
   </section>
 </template>
 

@@ -12,28 +12,27 @@ const router = useRouter()
 const activeQuery = computed(() => navigation?.enabled.value ? route.query : local.value)
 const value = key => typeof activeQuery.value[key] === 'string' ? activeQuery.value[key] : ''
 const query = ref(value('q'))
-const department = ref(value('department'))
-const parameters = computed(() => ({ q: value('q'), department: value('department'), offset: value('offset') || '0', ...(draftPreview.value ? { management: 'true' } : {}) }))
+const parameters = computed(() => ({ q: value('q'), offset: value('offset') || '0', ...(draftPreview.value ? { management: 'true' } : {}) }))
 const endpoint = computed(() => draftPreview.value ? '/api/cms/employee-directory/' : '/api/public/employees/')
 const { data, error, status, refresh } = await useFetch(endpoint, {
   query: parameters, retry: 0,
 })
-watch(activeQuery, () => { query.value = value('q'); department.value = value('department') })
+watch(activeQuery, () => { query.value = value('q') })
 const settings = computed(() => ({ items: (data.value?.items || []).map(item => ({
-  ...item, linkUrl: draftPreview.value ? '/employee-preview?id=' + item.employeeId : '/employee/?' + new URLSearchParams({ id: String(item.employeeId), q: parameters.value.q, department: parameters.value.department, offset: parameters.value.offset }).toString(),
+  ...item, linkUrl: draftPreview.value ? '/employee-preview?id=' + item.employeeId : '/employee/?' + new URLSearchParams({ id: String(item.employeeId), q: parameters.value.q, offset: parameters.value.offset }).toString(),
 })) }))
 function search(reset = false) {
   const next = reset ? {} : {
     ...(query.value.trim() ? { q: query.value.trim() } : {}),
-    ...(department.value ? { department: department.value } : {}),
   }
   select(next)
 }
 function select(next) {
   if (!navigation?.enabled.value) { local.value = next; return }
-  router.push({ path: route.path, query: next })
+  const { q, department, offset, ...rest } = route.query
+  router.push({ path: route.path, query: { ...rest, ...next } })
 }
-function changePage(offset) { select({ ...activeQuery.value, offset: String(offset) }) }
+function changePage(offset) { select({ ...(value('q') ? { q: value('q') } : {}), offset: String(offset) }) }
 </script>
 
 <template>
@@ -46,12 +45,6 @@ function changePage(offset) { select({ ...activeQuery.value, offset: String(offs
       <label>ФИО, должность или подразделение
         <input v-model="query" type="search" maxlength="200" />
       </label>
-      <label>Подразделение
-        <select v-model="department">
-          <option value="">Все подразделения</option>
-          <option v-for="unit in data?.departments || []" :key="unit" :value="unit">{{ unit }}</option>
-        </select>
-      </label>
       <button type="submit">Найти</button>
       <button type="button" @click="search(true)">Сбросить</button>
     </form>
@@ -62,7 +55,7 @@ function changePage(offset) { select({ ...activeQuery.value, offset: String(offs
     </div>
     <template v-else>
       <Employees v-if="data?.items?.length" :settings="settings" public-items />
-      <p v-else role="status">{{ value('q') || value('department') || value('offset') ? 'Специалисты не найдены. Измените условия поиска.' : 'Профили специалистов пока не опубликованы.' }}</p>
+      <p v-else role="status">{{ value('q') || value('offset') ? 'Специалисты не найдены. Измените условия поиска.' : 'Профили специалистов пока не опубликованы.' }}</p>
       <nav class="specialists-pagination" aria-label="Страницы списка специалистов">
         <button v-if="Number(parameters.offset) > 0" type="button" @click="changePage(Math.max(0, Number(parameters.offset) - 50))">Предыдущая страница</button>
         <button v-if="data?.next_offset != null" type="button" @click="changePage(data.next_offset)">Следующая страница</button>
@@ -72,12 +65,12 @@ function changePage(offset) { select({ ...activeQuery.value, offset: String(offs
 </template>
 
 <style scoped>
-.specialists-page{max-width:1200px;margin:0 auto;padding:24px;color:var(--brand-graphite,#313b48)}
+.specialists-page{width:100%;min-width:0;margin:0;padding:0;text-align:left;color:var(--brand-graphite,#313b48)}
 h1{font-size:2rem;margin:0 0 16px}
 .specialists-search{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0}
-label{display:grid;gap:6px;max-width:100%;flex:1 1 260px}
-input,select,button{min-height:44px;padding:10px 12px;border:1px solid var(--brand-gray,#dbe0e8);border-radius:6px;background:white;color:inherit;font:inherit;max-width:100%}
-button{cursor:pointer}button[type=submit]{background:var(--brand-orange,#ff6f15)}
+label{display:grid;gap:6px;max-width:100%;min-width:0;flex:1 1 100%}
+input,button{min-height:44px;padding:10px 12px;border:1px solid var(--brand-gray,#dbe0e8);border-radius:6px;background:white;color:inherit;font:inherit;max-width:100%}
+input{width:100%;min-width:0}button{cursor:pointer}button[type=submit]{background:var(--brand-orange,#ff6f15)}
 .specialists-pagination{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px}
 a{color:var(--brand-orange-dark,#a74400);text-decoration:underline}
 </style>

@@ -1,8 +1,13 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import {apiRequest} from '../../../../api/index.js'
 const props=defineProps({section:{type:String,default:'centers'}})
 const emit=defineEmits(['edit-page'])
 const page=ref(null),doc=ref(null),catalogId=ref(''),entryId=ref(''),error=ref(''),notice=ref(''),busy=ref(false),original=ref(''),sourceSection=ref('services'),sourcePage=ref(null),sourceEntryId=ref(''),sourceDetailId=ref('')
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 function catalogs(nodes){return (nodes??[]).flatMap(b=>[...(b.type==='catalog'?[b]:[]),...catalogs(b.children)])}
 const roots=computed(()=>catalogs(doc.value?.blocks))
 const catalog=computed(()=>roots.value.find(x=>x.id===catalogId.value)??roots.value[0])
@@ -16,19 +21,19 @@ const sourceDetails=computed(()=>(sourceEntry.value?.children??[]).filter(row=>r
 defineExpose({hasUnsaved:()=>busy.value||dirty.value})
 async function run(fn){busy.value=true;error.value='';notice.value='';try{await fn()}catch(e){error.value=e.message}finally{busy.value=false}}
 function load(){return run(async()=>{if(dirty.value)throw Error('Сначала сохраните состав или отмените правки.');const list=await apiRequest('/cms/pages/');const foundPage=list.find(x=>x.draft.draft_path==='/'+props.section+'/');if(!foundPage)throw Error('Страница раздела не найдена.');const content=structuredClone(foundPage.draft.content);page.value=foundPage;doc.value=content;original.value=JSON.stringify(content);catalogId.value=roots.value[0]?.id||'';entryId.value='';sourceSection.value=props.section;sourcePage.value=foundPage;sourceEntryId.value='';sourceDetailId.value=''})}
-function save(){return run(async()=>{const response=await apiRequest('/cms/pages/'+page.value.id+'/',{method:'PATCH',body:JSON.stringify({operation_id:crypto.randomUUID(),expected_revision:page.value.draft_revision,changes:{content:doc.value}})});const content=structuredClone(response.draft.content);page.value=response;doc.value=content;original.value=JSON.stringify(content);notice.value='Состав сохранён в черновике страницы. Общий справочник, публикация и меню не изменены.'})}
-function add(parent,type,title){parent.children??=[];parent.children.push({id:crypto.randomUUID(),type,name:title,data:{title},style:{},responsive:{},children:[]})}
+function save(){return run(async()=>{const response=await apiRequest('/cms/pages/'+page.value.id+'/',{method:'PATCH',body:JSON.stringify({operation_id:createUuid(),expected_revision:page.value.draft_revision,changes:{content:doc.value}})});const content=structuredClone(response.draft.content);page.value=response;doc.value=content;original.value=JSON.stringify(content);notice.value='Состав сохранён в черновике страницы. Общий справочник, публикация и меню не изменены.'})}
+function add(parent,type,title){parent.children??=[];parent.children.push({id:createUuid(),type,name:title,data:{title},style:{},responsive:{},children:[]})}
 function move(parent,row,delta){const list=parent.children,index=list.indexOf(row),other=index+delta;if(other>=0&&other<list.length)[list[index],list[other]]=[list[other],list[index]]}
 function rename(row,event){row.data.title=event.target.value;row.name=row.data.title}
 function remove(parent,row){parent.children=parent.children.filter(x=>x!==row)}
 async function loadSource(){await run(async()=>{const list=await apiRequest('/cms/pages/');sourcePage.value=list.find(row=>row.draft.draft_path==='/'+sourceSection.value+'/')??null;sourceEntryId.value='';sourceDetailId.value='';if(!sourcePage.value)throw Error('Список источника не найден.')})}
-function chooseSource(){const selected=sourceDetailId.value?sourceDetails.value.find(row=>row.id===sourceDetailId.value):sourceEntry.value;const parent=sourceDetailId.value?entry.value:catalog.value;if(!selected||!parent){error.value='Выберите запись и место для её добавления.';return}const copy=structuredClone(selected);function ids(nodes){for(const row of nodes){row.id=crypto.randomUUID();if(row.data){for(const key of ['directoryId','directoryRevision','directoryPublishedRevision'])delete row.data[key]}ids(row.children??[])}}ids([copy]);parent.children??=[];parent.children.push(copy);notice.value='Копия добавлена в черновик страницы. Список источника не изменён.'}
+function chooseSource(){const selected=sourceDetailId.value?sourceDetails.value.find(row=>row.id===sourceDetailId.value):sourceEntry.value;const parent=sourceDetailId.value?entry.value:catalog.value;if(!selected||!parent){error.value='Выберите запись и место для её добавления.';return}const copy=structuredClone(selected);function ids(nodes){for(const row of nodes){row.id=createUuid();if(row.data){for(const key of ['directoryId','directoryRevision','directoryPublishedRevision'])delete row.data[key]}ids(row.children??[])}}ids([copy]);parent.children??=[];parent.children.push(copy);notice.value='Копия добавлена в черновик страницы. Список источника не изменён.'}
 onMounted(load)
 </script>
 <template><section class="membership"><fieldset :disabled="busy" style="border:0;min-width:0;padding:0">
  <h2>{{section==='centers'?'Состав центров и отделений':'Состав подразделений страницы «Услуги»'}}</h2>
  <p class="membership-hint">Состав и порядок черновика страницы. Содержимое карточек редактируется в конструкторе. Удаление из списка не удаляет запись справочника.</p>
- <p v-if="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
+ <p v-if="error" role="alert" class="cms-context-error">{{error}}</p>
  <div class="membership-toolbar"><button :disabled="busy||dirty" @click="load"><UIcon name="i-tabler-refresh" aria-hidden="true" /> Загрузить состав</button></div>
  <template v-if="catalog">
   <label>Список страницы<select v-model="catalogId"><option v-for="root in roots" :key="root.id" :value="root.id">{{root.data.title||root.name}}</option></select></label>

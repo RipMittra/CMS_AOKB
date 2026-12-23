@@ -1,3 +1,4 @@
+import { apiErrorMessage } from '../shared/notificationQueue.js'
 const API_BASE_URL = '/api'
 
 // Получение значения cookie
@@ -58,6 +59,9 @@ export async function apiRequest(endpoint, options = {}) {
     method,
     credentials: 'include',
     headers,
+  }).catch(error => {
+    if (error.name === 'AbortError') throw error
+    throw new Error('Не удалось установить соединение с сервером.')
   })
 
   // Обработка пустого ответа
@@ -68,10 +72,7 @@ export async function apiRequest(endpoint, options = {}) {
   const data = await response.json().catch(() => null)
 
   if (!response.ok) {
-    const message =
-      data?.error?.message || data?.detail ||
-      data?.message ||
-      `Ошибка API: ${response.status}`
+    const message = apiErrorMessage(response.status, data)
 
     const error = new Error(message)
     error.status = response.status

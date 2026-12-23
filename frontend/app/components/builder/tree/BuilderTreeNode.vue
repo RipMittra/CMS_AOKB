@@ -7,8 +7,9 @@ import { findBlock } from '../../../shared/blocks/tree.js'
 import { catalogLabels } from '../../../shared/blocks/catalogEditor.js'
 import { blockIcon } from '../../../shared/editorDesign.js'
 import { EDITOR_TOOLTIPS } from '../../../shared/editorHints.js'
-const props = defineProps({ block: { type: Object, required: true }, index: Number, siblings: Array, selectedId: [String, Number], depth: { type: Number, default: 0 }, disabled: Boolean })
-const emit = defineEmits(['select','move','duplicate','visibility','lock','remove'])
+const props = defineProps({ block: { type: Object, required: true }, index: Number, siblings: Array, selectedId: [String, Number], depth: { type: Number, default: 0 }, disabled: Boolean, bulkMode: Boolean, bulkIds: Array, eligibleIds: Array })
+const emit = defineEmits(['select','move','duplicate','visibility','lock','remove','bulk-toggle'])
+function choose() { if (props.bulkMode) { if (props.eligibleIds?.includes(props.block.id)) emit('bulk-toggle', props.block.id) } else emit('select', props.block.id) }
 const catalogEditor = inject('catalogEditor',null)
 const typeLabel = computed(() => {
   const catalog = catalogEditor?.catalogFor(props.block.id)
@@ -58,7 +59,7 @@ watch(displayTitle, async () => { await nextTick(); updateTitleClipping() })
 onUnmounted(() => titleResizeObserver?.disconnect())
 </script>
 <template>
-  <article ref="row" class="builder-block" :class="{ selected: selectedId === block.id, 'block-hidden': block.hidden, 'block-locked': block.locked }" @click="emit('select', block.id)">
+  <article ref="row" class="builder-block" :class="{ selected: bulkMode ? bulkIds?.includes(block.id) : selectedId === block.id, 'block-hidden': block.hidden, 'block-locked': block.locked }" @click="choose()">
     <button v-if="getLayoutDefinition(block.type)" type="button" class="editor-button editor-button--compact editor-button--quiet editor-button--icon compact-tree-control collapse-toggle" :aria-expanded="!collapsed" :aria-label="collapsed ? 'Раскрыть контейнер' : 'Свернуть контейнер'" @click.stop="collapsed = !collapsed"><UIcon :name="collapsed ? 'i-tabler-chevron-right' : 'i-tabler-chevron-down'" :size="14" mode="svg" aria-hidden="true" /></button>
     <span
       v-else
@@ -66,7 +67,8 @@ onUnmounted(() => titleResizeObserver?.disconnect())
       aria-hidden="true"
     ></span>
 
-    <UTooltip :text="EDITOR_TOOLTIPS.dragHandle">
+    <input v-if="bulkMode" type="checkbox" :checked="bulkIds?.includes(block.id)" :disabled="!eligibleIds?.includes(block.id)" :aria-label="`Выбрать блок: ${displayTitle}`" @click.stop @change="choose()" />
+    <UTooltip v-else :text="EDITOR_TOOLTIPS.dragHandle">
       <button
         type="button"
         class="editor-button editor-button--compact
@@ -82,7 +84,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
             block.id
           )
         "
-        @click.stop="emit('select', block.id)"
+        @click.stop="choose()"
       >
         <UIcon
           :name="blockIcon(block.type)"
@@ -95,7 +97,7 @@ onUnmounted(() => titleResizeObserver?.disconnect())
 
 
     <UTooltip :text="displayTitle" :disabled="!titleIsClipped">
-      <button type="button" lang="ru" class="block-info" :aria-pressed="selectedId === block.id" @click.stop="emit('select', block.id)">
+      <button type="button" lang="ru" class="block-info" :aria-pressed="selectedId === block.id" @click.stop="choose()">
         <strong ref="titleElement" class="block-type">{{ displayTitle }}</strong>
         <span v-if="summary" class="block-summary">{{ typeLabel }}</span>
       </button>
@@ -103,14 +105,14 @@ onUnmounted(() => titleResizeObserver?.disconnect())
     <span v-if="getLayoutDefinition(block.type) && children.length" class="state-indicator" :title="`Вложенных блоков: ${children.length}`" :aria-label="`Вложенных блоков: ${children.length}`">{{ children.length }}</span>
     <span v-if="block.hidden" class="state-indicator" title="Скрыт" role="img" aria-label="Скрыт"><UIcon name="i-tabler-eye-off" :size="14" mode="svg" aria-hidden="true" /></span>
     <span v-if="block.locked" class="state-indicator" title="Заблокирован" role="img" aria-label="Заблокирован"><UIcon name="i-tabler-lock" :size="14" mode="svg" aria-hidden="true" /></span>
-    <BlockActions compact :block="block" :disabled="disabled"
+    <BlockActions v-if="!bulkMode" compact :block="block" :disabled="disabled"
       :can-move-up="index > 0 && !siblings[index - 1]?.locked"
       :can-move-down="index < siblings.length - 1 && !siblings[index + 1]?.locked"
       @move="(id, direction) => emit('move', id, direction)" @duplicate="emit('duplicate', $event)"
       @visibility="emit('visibility', $event)" @lock="emit('lock', $event)" @remove="emit('remove', $event)" />
   </article>
   <div v-if="getLayoutDefinition(block.type)" v-show="!collapsed" class="nested-children">
-    <BuilderTree :blocks="children" :parent-id="block.id" :disabled="disabled || block.locked" :selected-id="selectedId" :depth="depth + 1" @select="emit('select', $event)" @move="(id, direction) => emit('move', id, direction)" @duplicate="emit('duplicate', $event)" @visibility="emit('visibility', $event)" @lock="emit('lock', $event)" @remove="emit('remove', $event)" />
+    <BuilderTree :blocks="children" :parent-id="block.id" :disabled="disabled || block.locked" :selected-id="selectedId" :bulk-mode="bulkMode" :bulk-ids="bulkIds" :eligible-ids="eligibleIds" @bulk-toggle="emit('bulk-toggle',$event)" :depth="depth + 1" @select="emit('select', $event)" @move="(id, direction) => emit('move', id, direction)" @duplicate="emit('duplicate', $event)" @visibility="emit('visibility', $event)" @lock="emit('lock', $event)" @remove="emit('remove', $event)" />
   </div>
 </template>
 

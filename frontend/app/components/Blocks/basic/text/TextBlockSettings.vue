@@ -17,12 +17,20 @@ const title = computed({
   set: v => update('title', v),
 })
 
+const accent = computed({
+  get: () => props.settings.accent ?? (props.settings.presentation === 'lead'),
+  set: v => update('accent', v),
+})
+
 const content = computed(() => props.settings.descriptionHtml ?? resolveRichText(undefined, props.settings.description))
 
 </script>
 
 <template>
   <div class="settings-root">
+    <SettingsField label="Оформление">
+      <label class="accent-toggle"><input v-model="accent" type="checkbox" /> Акцентное оформление</label>
+    </SettingsField>
     <SettingsField label="Заголовок блока">
       <input v-model="title" type="text" placeholder="Введите заголовок" class="settings-input" />
     </SettingsField>
@@ -37,6 +45,7 @@ const content = computed(() => props.settings.descriptionHtml ?? resolveRichText
 </template>
 
 <style scoped>
+.accent-toggle { display: flex; align-items: center; gap: 8px; }
 .settings-root { min-width: 0; }
 .settings-text-editor {
   min-width: 0;

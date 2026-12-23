@@ -1,7 +1,11 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import {apiRequest} from '../../../../api/index.js'
 import PaidPriceList from '../../../Blocks/domain/service-catalog/PaidPriceList.vue'
 const state=ref(null),error=ref(''),notice=ref(''),busy=ref(false),q=ref(''),filter=ref('pending'),group=ref(''),flag=ref(''),offset=ref(0)
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const editing=ref(null),selected=ref(null),reason=ref(''),showPreview=ref(false),source=ref(null),sourceVerified=ref(false)
 const pdfPage=ref(''),shownPdfPage=ref(''),pdfError=ref(false),nsiQuery=ref(''),nsiItems=ref([]),nsiOffset=ref(0),nsiNext=ref(null),nsiBusy=ref(false),nsiError=ref('')
 let nsiSearchToken=0
@@ -86,7 +90,7 @@ onMounted(load)
 <template><section class="paid-workspace"><fieldset :disabled="busy">
  <h2>Сверка НСИ и прейскуранта</h2>
  <p class="workspace-hint">Сверяйте строки с Excel и PDF. Сохранённые решения остаются в черновике до публикации.</p>
- <p v-if="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
+ <p v-if="error" role="alert" class="cms-context-error">{{error}}</p>
  <button type="button" :disabled="!!editing||metadataDirty" @click="load"><UIcon name="i-tabler-refresh" aria-hidden="true" /> Загрузить черновик</button>
  <p v-if="state&&!items.length">Исходные файлы ещё не загружены в этот черновик.</p>
  <template v-if="items.length">
@@ -111,7 +115,7 @@ onMounted(load)
    <label>Номер страницы PDF<input v-model="pdfPage" type="text" inputmode="numeric" /></label><button @click="showPdf">Показать страницу</button>
    <p>Показывается целая страница оригинала; автоматическая подсветка строки не выполняется. При необходимости укажите другую страницу вручную.</p>
    <a :href="pdfBase+'&download=1'">Скачать исходный PDF для сверки</a>
-   <p v-if="pdfError" role="alert">Не удалось загрузить страницу. Проверьте номер или откройте исходный PDF.</p>
+   <p v-if="pdfError" role="alert" class="cms-context-error">Не удалось загрузить страницу. Проверьте номер или откройте исходный PDF.</p>
    <img v-if="pdfUrl" :key="pdfUrl" :src="pdfUrl" :alt="'Исходный прейскурант, страница '+shownPdfPage" class="pdf-page" @error="pdfError=true" />
    <details v-if="editing.review_history?.length"><summary>История решений этой строки</summary><ol><li v-for="(record,i) in editing.review_history" :key="i">{{record.at}} · {{record.after?.decision==='include'?'Включить':'Исключить'}} · {{record.after?.reason}}</li></ol></details>
    <h4>Подтверждённые значения для перечня</h4>
@@ -119,7 +123,7 @@ onMounted(load)
    <p>Правка здесь сохраняется в черновике строки. Исходная строка Excel и оригинал PDF не изменяются.</p>
    <h4>Соответствие в НСИ {{draft.nsi_version_name}}</h4>
    <p v-if="selected"><strong>{{selected.code}} · {{selected.name}}</strong> <button @click="selected=null">Изменить сопоставление</button></p>
-   <template v-else><label>Найти в версии НСИ этого черновика<input v-model="nsiQuery" maxlength="200" @keydown.enter.prevent="searchNsi(0)" /></label><button :disabled="nsiBusy" @click="searchNsi(0)">Найти запись</button><p v-if="nsiError" role="alert">{{nsiError}}</p><p v-if="nsiBusy" role="status">Поиск…</p>
+   <template v-else><label>Найти в версии НСИ этого черновика<input v-model="nsiQuery" maxlength="200" @keydown.enter.prevent="searchNsi(0)" /></label><button :disabled="nsiBusy" @click="searchNsi(0)">Найти запись</button><p v-if="nsiError" role="alert" class="cms-context-error">{{nsiError}}</p><p v-if="nsiBusy" role="status">Поиск…</p>
     <button v-for="row in nsiItems" :key="row.id" class="nsi-result" @click="selected=row">{{row.code}} · {{row.name}}</button><button :disabled="nsiBusy||nsiOffset===0" @click="searchNsi(Math.max(0,nsiOffset-20))">Предыдущие записи НСИ</button><button :disabled="nsiBusy||nsiNext===null" @click="searchNsi(nsiNext)">Следующие записи НСИ</button>
    </template>
    <label>Причина решения / основание исправления<textarea v-model="reason" maxlength="2000" /></label>

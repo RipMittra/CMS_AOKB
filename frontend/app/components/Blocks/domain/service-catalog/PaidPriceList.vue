@@ -21,10 +21,10 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
 <template>
  <section class="paid-list">
   <aside v-if="howTo" class="how-to" aria-label="Как обратиться">
-   <h2>Как обратиться</h2>
-   <p v-if="contact"><strong>{{ contact.name }}</strong><span v-if="contact.phone"> · {{ contact.phone }}</span></p>
-   <NuxtLink to="/contacts/">Контакты и способы связи</NuxtLink>
-   <p>Для записи на платную услугу уточните порядок обращения по контактам больницы.</p>
+   <h2 class="contact-heading"><UIcon name="i-tabler-phone-call" mode="svg" aria-hidden="true" />Как обратиться</h2>
+   <p v-if="contact" class="contact-phone"><strong>{{ contact.name }}</strong><span v-if="contact.phone">{{ contact.phone }}</span></p>
+   <NuxtLink class="contact-link" to="/contacts/">Контакты и способы связи <UIcon name="i-tabler-arrow-right" mode="svg" aria-hidden="true" /></NuxtLink>
+   <p class="contact-note">Для записи на платную услугу уточните порядок обращения по контактам больницы.</p>
    <details>
     <summary>Обращение во взрослую консультативную поликлинику</summary>
     <p>Направление оформляет врач медицинской организации по месту жительства через электронную регистратуру. Возьмите направление и путёвку, документ, удостоверяющий личность, полис ОМС и результаты обследований.</p>
@@ -56,4 +56,15 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
 </template>
 <style scoped>
 .paid-list{display:grid;gap:1rem;min-width:0}.how-to{padding:1.5rem;background:var(--brand-gray-light,#f4f5f7);border-radius:12px}.how-to ul{display:grid;gap:.6rem;padding-left:1.2rem}a{text-decoration:underline}label{display:grid;gap:.5rem}input{font:inherit;padding:.75rem;max-width:100%;border:1px solid #aebccd;border-radius:6px}details{border:1px solid #dbe5ec;border-radius:8px}summary{cursor:pointer;padding:1rem;font-weight:600;overflow-wrap:anywhere}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:.75rem;border-top:1px solid #dbe5ec;vertical-align:top}td:first-child{white-space:nowrap}td:last-child{white-space:nowrap;text-align:right}td:nth-child(2){min-width:12rem;overflow-wrap:anywhere}
+
+.how-to{display:grid;gap:12px;padding:clamp(16px,2.5vw,28px);border-inline-start:3px solid var(--brand-orange);color:var(--brand-graphite);min-width:0}
+.how-to .contact-heading{display:flex;align-items:center;gap:12px;margin:0;font-size:24px;font-weight:700;line-height:1.3}
+.contact-heading svg{width:36px;height:36px;padding:8px;box-sizing:border-box;background:#ffe8d6;color:var(--brand-graphite);border-radius:8px;flex:none}
+.how-to .contact-phone{display:grid;gap:4px;margin:0}.contact-phone strong{font-size:14px}.contact-phone span{font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.how-to .contact-link{display:inline-flex;align-items:center;gap:10px;justify-self:start;background:var(--brand-orange);color:var(--brand-graphite-dark);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;max-width:100%;box-sizing:border-box}.contact-link:hover{background:#ff873d}.contact-link svg{flex:none;width:18px;height:18px}
+.how-to .contact-note{margin:0 0 4px;line-height:1.6}
+.how-to details{background:var(--brand-white);border-color:var(--brand-gray);min-width:0}.how-to details[open]{border-color:var(--brand-orange)}
+.paid-list > details > summary,.how-to summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:14px 16px;line-height:1.5}.paid-list summary::-webkit-details-marker{display:none}.paid-list summary::after{content:'';width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px;color:var(--brand-orange-dark)}.paid-list details[open]>summary::after{transform:rotate(45deg)}
+.how-to details>p{margin:0;padding:14px 16px 18px;border-top:1px solid var(--brand-gray);line-height:1.65;overflow-wrap:anywhere}.how-to summary:hover{background:#fff4e9}.paid-list :is(summary,a,input):focus-visible{outline:2px solid var(--brand-orange);outline-offset:3px}
+.paid-list > details > summary{background:var(--brand-gray-light);border-radius:7px}.paid-list > details[open] > summary{background:var(--brand-graphite);color:white;border-radius:7px 7px 0 0}.paid-list > details[open] > summary::after{color:#ff9b59}
 </style>

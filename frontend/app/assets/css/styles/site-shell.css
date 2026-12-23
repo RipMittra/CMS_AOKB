@@ -493,3 +493,8 @@
   .site-shell .nav-content > :first-child::after { left:0; }
   .site-shell .nav-content > :last-child::after { right:0; }
 }
+
+@media (min-width:801px) {
+  .site-shell .nav-content > .nav-link {flex:1 1 0;justify-content:center;padding-inline:12px;min-width:0;}
+  .site-shell .nav-content > .nav-link::after {left:12px;right:12px;transform-origin:center;}
+}

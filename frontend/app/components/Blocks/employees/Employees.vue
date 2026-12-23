@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { employeeUrl } from '../../../shared/blocks/employees.js'
 import { phoneHref } from '../../../shared/contactLinks.js'
 import EmployeeCatalog from './EmployeeCatalog.vue'
@@ -16,8 +16,10 @@ const props = defineProps({
   },
 })
 
+const photoFailed = ref(false)
 const defaultItems = []
 const storedItems = computed(() => Array.isArray(props.settings.items) ? props.settings.items : defaultItems)
+watch(() => storedItems.value[0]?.imageUrl, () => { photoFailed.value = false })
 const referenceId = item => (Number.isInteger(item.employeeId) && item.employeeId > 0 ? String(item.employeeId) : /^profile-([1-9][0-9]{0,9})$/.exec(item.id || '')?.[1])
 const referenceIds = computed(() => props.settings.displayMode === 'profile' || props.publicItems ? '' : [...new Set(storedItems.value.map(referenceId).filter(Boolean))].join(','))
 const { data: references, error: referenceError, status: referenceStatus } = useFetch('/api/public/employees/resolve/', {
@@ -50,17 +52,23 @@ const initials = name => (typeof name === 'string' ? name.trim().split(/\s+/).sl
   <EmployeeCatalog v-else-if="settings.displayMode === 'directory'" :settings="settings" />
   <section v-else-if="settings.displayMode === 'profile' && storedItems[0]" class="employee-profile">
     <div class="employee-profile-text">
-      <p v-if="storedItems[0].position"><strong>Должность:</strong> {{ storedItems[0].position }}</p>
-      <p v-if="storedItems[0].department"><strong>Подразделение:</strong> {{ storedItems[0].department }}</p>
-      <p v-if="storedItems[0].experience"><strong>Стаж:</strong> {{ storedItems[0].experience }}</p>
-      <p v-if="storedItems[0].description">{{ storedItems[0].description }}</p>
-      <TextBlock v-if="storedItems[0].biographyHtml" :settings="{ descriptionHtml: storedItems[0].biographyHtml }" />
-      <p v-if="storedItems[0].education"><strong>Образование:</strong> {{ storedItems[0].education }}</p>
-      <p v-if="storedItems[0].accreditation"><strong>Периодическая аккредитация:</strong> {{ storedItems[0].accreditation }}</p>
-      <p v-if="storedItems[0].qualification"><strong>Квалификационная категория:</strong> {{ storedItems[0].qualification }}</p>
+      <div v-if="storedItems[0].position || storedItems[0].department || storedItems[0].experience" class="profile-summary">
+        <p v-if="storedItems[0].position" class="profile-position"><strong>Должность</strong>{{ storedItems[0].position }}</p>
+        <p v-if="storedItems[0].department"><strong>Подразделение</strong>{{ storedItems[0].department }}</p>
+        <p v-if="storedItems[0].experience"><strong>Стаж</strong>{{ storedItems[0].experience }}</p>
+      </div>
+      <div v-if="storedItems[0].description || storedItems[0].biographyHtml" class="profile-detail">
+        <p v-if="storedItems[0].description">{{ storedItems[0].description }}</p>
+        <TextBlock v-if="storedItems[0].biographyHtml" :settings="{ descriptionHtml: storedItems[0].biographyHtml }" />
+      </div>
+      <div v-if="storedItems[0].education" class="profile-detail"><strong>Образование</strong><p>{{ storedItems[0].education }}</p></div>
+      <div v-if="storedItems[0].accreditation" class="profile-detail"><strong>Периодическая аккредитация</strong><p>{{ storedItems[0].accreditation }}</p></div>
+      <div v-if="storedItems[0].qualification" class="profile-detail"><strong>Квалификационная категория</strong><p>{{ storedItems[0].qualification }}</p></div>
     </div>
-    <img v-if="employeeUrl(storedItems[0].imageUrl)" class="employee-profile-photo" :src="employeeUrl(storedItems[0].imageUrl)" :alt="storedItems[0].name" />
-    <div v-else class="employee-profile-placeholder" aria-label="Фотография пока не добавлена">{{ initials(storedItems[0].name) }}</div>
+    <div class="employee-profile-media">
+      <img v-if="employeeUrl(storedItems[0].imageUrl) && !photoFailed" @error="photoFailed = true" class="employee-profile-photo" :src="employeeUrl(storedItems[0].imageUrl)" :alt="storedItems[0].name" />
+      <div v-else class="employee-profile-placeholder" aria-label="Фотография пока не добавлена">{{ initials(storedItems[0].name) }}</div>
+    </div>
   </section>
   <section v-else class="employees-block" :class="{'employee-compact': settings.presentation === 'people'}">
     <component :is="`h${headingLevel}`" v-if="settings.title" class="employees-heading">{{ settings.title }}</component>
@@ -105,11 +113,19 @@ const initials = name => (typeof name === 'string' ? name.trim().split(/\s+/).sl
 </template>
 
 <style scoped>
-.employee-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,38%);gap:24px;align-items:start}
-.employee-profile-text{min-width:0;line-height:1.6}.employee-profile-text>p{margin:0 0 12px}
-.employee-profile-photo{width:100%;height:auto;max-height:650px;object-fit:contain;object-position:top}
-.employee-profile-placeholder{padding:60px 20px;text-align:center;background:var(--brand-gray,#dbe0e8);font-size:3rem}
-@media(max-width:640px){.employee-profile{grid-template-columns:1fr}.employee-profile-photo,.employee-profile-placeholder{grid-row:1;max-width:320px;justify-self:center}}
+.employee-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:start;container-type:inline-size}
+.employee-profile-text{display:grid;gap:14px;min-width:0;line-height:1.6;overflow-wrap:anywhere;text-align:left;color:var(--brand-graphite,#313b48)}
+.profile-summary{display:grid;gap:12px;padding:20px 24px;border-inline-start:4px solid var(--brand-orange,#ff6f15);border-radius:10px;background:var(--brand-gray-light,#f4f5f7)}
+.profile-summary p,.profile-detail p{margin:0;white-space:pre-line}
+.profile-summary strong,.profile-detail strong{display:block;font-size:.875rem;font-weight:650;margin-bottom:4px;color:var(--brand-graphite,#313b48)}
+.profile-summary .profile-position{font-size:1.125rem;font-weight:600}
+.profile-detail{padding:16px 20px;border:1px solid var(--brand-gray,#dbe0e8);border-radius:10px;background:var(--brand-white,#fff)}
+.profile-detail>strong{display:flex;align-items:baseline;gap:10px;font-size:1rem;margin-bottom:8px}
+.profile-detail>strong::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--brand-orange,#ff6f15);align-self:center}
+.employee-profile-media{box-sizing:border-box;position:relative;width:100%;max-width:320px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;justify-self:end;background:var(--brand-gray-light,#f4f5f7)}
+.employee-profile-media .employee-profile-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;object-fit:cover;object-position:center 25%}
+.employee-profile-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;font-weight:600;color:var(--brand-graphite,#313b48);border-top:4px solid var(--brand-orange,#ff6f15)}
+@media(max-width:700px){.employee-profile{grid-template-columns:minmax(0,1fr);gap:20px}.employee-profile-media{grid-row:1;justify-self:center}.profile-summary,.profile-detail{padding:16px}}
 .employees-block {container-type:inline-size}
 .employees-heading {
   margin: 0 0 10px;

@@ -1,20 +1,26 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useConfirmDialog } from "~/composables/useConfirmDialog.js"
+const { ask: confirmAction } = useConfirmDialog()
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import {apiRequest} from '../../../../api/index.js'
 import NsiServicePicker from '../nsi/NsiServicePicker.vue'
 const state=ref(null),busy=ref(false),error=ref(''),notice=ref(''),query=ref(''),offset=ref(0),editing=ref(null),nsi=ref(null)
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const blank=()=>({id:null,nsi_id:null,code:'',title:'',group:'',category:'',price:''})
 async function load(){busy.value=true;error.value='';try{state.value=await apiRequest('/cms/service-catalog/publish/?q='+encodeURIComponent(query.value)+'&offset='+offset.value)}catch(e){error.value=e.message}finally{busy.value=false}}
 function edit(item){editing.value={id:item.id,nsi_id:item.nsi_id,code:item.code??'',title:item.title??'',group:item.catalog_group??'',category:item.catalog_category??'',price:item.manual_price??item.amount??''}}
 function chooseNsi(item){if(!item)return;nsi.value=item;editing.value={...blank(),nsi_id:item.id,code:item.code,title:item.name}}
 async function save(){busy.value=true;error.value='';try{await apiRequest('/cms/service-catalog/publish/',{method:'PATCH',body:JSON.stringify({...editing.value,action:editing.value.id?'update':'create',expected_revision:state.value.revision})});editing.value=null;nsi.value=null;notice.value='Черновик сохранён. Для обновления сайта опубликуйте список.';await load()}catch(e){error.value=e.message}finally{busy.value=false}}
-async function remove(){if(!editing.value?.id||!confirm('Удалить услугу из чернового списка?'))return;busy.value=true;error.value='';try{await apiRequest('/cms/service-catalog/publish/',{method:'PATCH',body:JSON.stringify({action:'delete',id:editing.value.id,expected_revision:state.value.revision})});editing.value=null;await load()}catch(e){error.value=e.message}finally{busy.value=false}}
+async function remove(){if(!editing.value?.id||!await confirmAction('Удалить услугу из чернового списка?'))return;busy.value=true;error.value='';try{await apiRequest('/cms/service-catalog/publish/',{method:'PATCH',body:JSON.stringify({action:'delete',id:editing.value.id,expected_revision:state.value.revision})});editing.value=null;await load()}catch(e){error.value=e.message}finally{busy.value=false}}
 async function publish(){if(!state.value?.count||busy.value)return;busy.value=true;error.value='';notice.value='';try{const result=await apiRequest('/cms/service-catalog/publish/',{method:'POST',body:JSON.stringify({expected_revision:state.value.revision})});notice.value=`Опубликовано ${result.count} услуг; цены показаны у ${result.with_price} однозначно сопоставленных строк.`;await load()}catch(e){error.value=e.message}finally{busy.value=false}}
 onMounted(load)
 </script>
 <template><section class="catalog-publisher">
   <h2>Полный список услуг</h2>
   <p>Редактируйте полный список услуг. Цена вводится вручную и может оставаться пустой. Публикация выполняется отдельно.</p>
-  <p v-if="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
+  <p v-if="error" role="alert" class="cms-context-error">{{error}}</p>
   <template v-if="state"><div class="catalog-summary"><strong>{{state.count}} услуг</strong><span>{{state.groups.length}} категорий</span><span v-if="state.published_revision===state.revision">Текущий список опубликован</span><span v-else-if="state.published_count">На сайте: {{state.published_count}} услуг из прежнего снимка</span></div>
     <details><summary>Посмотреть категории</summary><ul><li v-for="group in state.groups" :key="group.title">{{group.title}} — {{group.count}}</li></ul></details>
     <div class="catalog-actions"><button type="button" @click="editing=blank();nsi=null">Добавить вручную</button><button type="button" @click="nsi={};editing=null">Выбрать из НСИ</button><button type="button" :disabled="busy||!state.count||state.published_revision===state.revision" @click="publish"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать полный список</button></div>

@@ -42,3 +42,18 @@
 .preview-page td, .preview-page th {
   padding: 14px 16px
 }
+
+/* Standard CMS headings share one scale independently of editorial presets. */
+.preview-page .custom-heading--standard {margin:0;line-height:1.2;font-weight:700;}
+.preview-page h1.custom-heading--standard {font-size:clamp(26px,3vw,32px);}
+.preview-page h2.custom-heading--standard {font-size:clamp(22px,2.5vw,26px);}
+.preview-page h3.custom-heading--standard {font-size:clamp(19px,2vw,22px);font-weight:600;}
+.preview-page h4.custom-heading--standard {font-size:18px;font-weight:600;}
+.preview-page h5.custom-heading--standard {font-size:16px;}
+.preview-page h6.custom-heading--standard {font-size:14px;}
+.preview-page main > .content-section.standard-heading {padding-block:12px;}
+.preview-page main > .content-section.standard-heading + .content-section {padding-top:12px;}
+.preview-page :is(.hero-arrow,.slider-arrow,.carousel-arrow,.organizations__controls button) {display:grid;place-items:center;padding:0;}
+.preview-page :is(.hero-arrow,.slider-arrow,.carousel-arrow,.organizations__controls button) svg {display:block;flex:none;}
+.preview-page :is(.hero-arrow,.slider-arrow,.carousel-arrow,.organizations__controls button):focus-visible {outline:2px solid var(--brand-orange,#ff6f15);outline-offset:3px;}
+.preview-page .organizations__controls button:not(:disabled):hover {background:#fff0e5;border-color:var(--brand-orange,#ff6f15);}

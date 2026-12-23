@@ -31,7 +31,7 @@ const services = computed(() => readServiceItems(props.settings).map(item => ({
         <span v-if="item.icon" class="card-icon" aria-hidden="true">{{ item.icon }}</span>
         <h3>{{ item.title || 'Раздел' }}</h3>
         <p v-if="item.text">{{ item.text }}</p>
-        <span v-if="item.href" class="card-arrow" aria-hidden="true">→</span>
+        <span v-if="item.href" class="card-arrow" aria-hidden="true"><UIcon name="i-tabler-arrow-right" mode="svg" :size="16" aria-hidden="true" /></span>
       </component>
     </div>
   </section>

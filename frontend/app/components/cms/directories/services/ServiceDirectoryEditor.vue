@@ -1,4 +1,7 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue'
 import {apiRequest} from '../../../../api/index.js'
 import {toEditorBlocks,writeDocument} from '../../../../shared/pageDocument.js'
@@ -16,6 +19,8 @@ const list=ref([]),categories=ref([]),query=ref(''),hasMore=ref(false),form=ref(
 const selectedServiceIds=ref([]),batchIssues=ref([])
 const excelSource=ref(null),excelMatches=ref([]),excelBusy=ref(false),excelError=ref('')
 const busy=ref(false),notice=ref(''),error=ref(''),group=ref('Основное'),pending=ref(null),conflict=ref(false),serverCopy=ref(null),discardAction=ref(null)
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const publication=ref(null),publicationPending=ref(null),publicationReviewed=ref(false)
 const pricesBlocked=ref(false),confirmRemoval=ref(false)
 watch([id,group],()=>{confirmRemoval.value=false})
@@ -50,7 +55,7 @@ async function startCreate(mode,row=null){
  if(mode==='price'){
   form.value.service_type=row.service_type;form.value.nsi_id=row.nsi?.id??null;selectedNsi.value=row.nsi;nsiCurrent.value=Boolean(row.nsi)
   form.value.title=row.title.slice(0,300);form.value.official_title=row.nsi?.name?.slice(0,500)||'';form.value.conditions='paid'
-  form.value.price_links=[{id:crypto.randomUUID(),revision_id:row.revision_id,item_id:row.id,variant_ids:[]}]
+  form.value.price_links=[{id:createUuid(),revision_id:row.revision_id,item_id:row.id,variant_ids:[]}]
   creationSource.value.item_id=row.id
  }else if(mode==='nsi'){
   form.value.service_type='medical';form.value.nsi_id=row.id;selectedNsi.value=row;nsiCurrent.value=true
@@ -146,7 +151,7 @@ async function publishSelectedServices(){
  if(!selectedServiceIds.value.length||busy.value)return
  busy.value=true;error.value='';notice.value='';batchIssues.value=[]
  try{
-  const result=await apiRequest('/cms/services/publish-batch/',{method:'POST',body:JSON.stringify({operation_id:crypto.randomUUID(),ids:selectedServiceIds.value})})
+  const result=await apiRequest('/cms/services/publish-batch/',{method:'POST',body:JSON.stringify({operation_id:createUuid(),ids:selectedServiceIds.value})})
   selectedServiceIds.value=[];notice.value=`Опубликовано услуг: ${result.published}.`;await loadList()
  }catch(e){batchIssues.value=e.details?.issues??[];error.value=batchIssues.value.length?'Исправьте сведения указанных услуг.':e.message}
  finally{busy.value=false}
@@ -185,7 +190,7 @@ async function createCategory(){
   const existing=categories.value.find(row=>row.title.trim().toLocaleLowerCase('ru')===newCategory.value.trim().toLocaleLowerCase('ru'))
   if(!categoryPending.value && form.value.category_ids.length>=10 && (!existing || !form.value.category_ids.includes(existing.id))){error.value='Уже выбрано десять направлений. Сначала снимите лишнюю отметку.';return}
   if(!categoryPending.value && existing){form.value.category_ids=[...new Set([...form.value.category_ids,existing.id])];newCategory.value='';notice.value='Выбрано уже существующее направление. Сохраните услугу, чтобы закрепить выбор.';return}
-  if(!categoryPending.value){if(!newCategory.value.trim()){error.value='Укажите название направления.';return}const client=crypto.randomUUID();categoryPending.value={operation_id:crypto.randomUUID(),client_id:client,title:newCategory.value.trim(),slug:'category-'+client}}
+  if(!categoryPending.value){if(!newCategory.value.trim()){error.value='Укажите название направления.';return}const client=createUuid();categoryPending.value={operation_id:createUuid(),client_id:client,title:newCategory.value.trim(),slug:'category-'+client}}
   busy.value=true
   try{
     const category=await apiRequest('/cms/service-categories/',{method:'POST',body:JSON.stringify(categoryPending.value)})
@@ -195,19 +200,19 @@ async function createCategory(){
   }catch(e){if(e.status&&e.status<500){categoryPending.value=null;error.value=e.message}else error.value='Результат создания направления неизвестен. Повторите тот же запрос кнопкой ниже.'}
   finally{busy.value=false}
 }
-function addText(){blocks.value.push({id:crypto.randomUUID(),type:'text',name:'Описание услуги',settings:{title:'',descriptionHtml:'<p></p>'}})}
+function addText(){blocks.value.push({id:createUuid(),type:'text',name:'Описание услуги',settings:{title:'',descriptionHtml:'<p></p>'}})}
 function clearInstructionChecks(){for(const instruction of form.value.instructions)instruction.checked_at=null}
-function addVariant(){if(form.value.variants.length<20){clearInstructionChecks();form.value.variants.push({id:crypto.randomUUID(),title:'',summary:''})}}
+function addVariant(){if(form.value.variants.length<20){clearInstructionChecks();form.value.variants.push({id:createUuid(),title:'',summary:''})}}
 function removeVariant(index){const removed=form.value.variants[index].id;if([...form.value.instructions,...form.value.price_links].some(row=>row.variant_ids.includes(removed))){error.value='Сначала измените применимость инструкций и цен, использующих этот вариант.';return}clearInstructionChecks();form.value.variants.splice(index,1);for(const place of form.value.locations)place.variant_ids=place.variant_ids.filter(value=>value!==removed)}
-function addInstruction(){if(form.value.instructions.length<20)form.value.instructions.push({id:crypto.randomUUID(),title:'',url:'',summary:'',variant_ids:[],checked_at:null})}
-function addLocation(){if(form.value.locations.length<20)form.value.locations.push({id:crypto.randomUUID(),department_id:null,unit_label:'',address:'',room:'',opening_hours:'',appointment_hours:'',variant_ids:[],contact_ref:null,sources:[]})}
+function addInstruction(){if(form.value.instructions.length<20)form.value.instructions.push({id:createUuid(),title:'',url:'',summary:'',variant_ids:[],checked_at:null})}
+function addLocation(){if(form.value.locations.length<20)form.value.locations.push({id:createUuid(),department_id:null,unit_label:'',address:'',room:'',opening_hours:'',appointment_hours:'',variant_ids:[],contact_ref:null,sources:[]})}
 function addSource(){if(form.value.sources.length<20)form.value.sources.push({url:'',checked_at:null,note:''})}
 async function changePublication(publish){
   if(busy.value||pricesBlocked.value||deletePending.value)return
   if(!publicationPending.value){
     if(dirty.value||!id.value||locked.value)return
     if(publish&&!readiness.value?.checks_passed)return
-    publicationPending.value={endpoint:'/cms/services/'+id.value+(publish?'/publish/':'/unpublish/'),body:{operation_id:crypto.randomUUID(),expected_publication_version:publication.value?.version||0,...(publish?{expected_revision:revision.value,review_fingerprint:readiness.value.review_fingerprint}:{})}}
+    publicationPending.value={endpoint:'/cms/services/'+id.value+(publish?'/publish/':'/unpublish/'),body:{operation_id:createUuid(),expected_publication_version:publication.value?.version||0,...(publish?{expected_revision:revision.value,review_fingerprint:readiness.value.review_fingerprint}:{})}}
   }
   busy.value=true;error.value=''
   try{const request=publicationPending.value;const data=await apiRequest(request.endpoint,{method:'POST',body:JSON.stringify(request.body)});hydrate(data);publicationPending.value=null;notice.value=data.publication?.active?'Услуга опубликована.':'Услуга снята с публикации.'
@@ -242,7 +247,7 @@ async function save(){
 }
 async function deleteDraft(){
   if(busy.value||!id.value||publication.value||dirty.value||conflict.value||pending.value||publicationPending.value||categoryPending.value||pricesBlocked.value)return
-  if(!deletePending.value)deletePending.value={endpoint:'/cms/services/'+id.value+'/',body:{operation_id:crypto.randomUUID(),expected_revision:revision.value}}
+  if(!deletePending.value)deletePending.value={endpoint:'/cms/services/'+id.value+'/',body:{operation_id:createUuid(),expected_revision:revision.value}}
   busy.value=true;error.value=''
   try{
     await apiRequest(deletePending.value.endpoint,{method:'DELETE',body:JSON.stringify(deletePending.value.body)})
@@ -261,7 +266,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
 </script>
 <template><section class="service-editor" aria-label="Справочник услуг">
   <header><div><h1>Услуги</h1><p>Управление информацией для пациентов.</p></div><button type="button" :disabled="locked" @click="requestClose">Вернуться к странице</button></header>
-  <p v-if="notice" role="status">{{ notice }}</p><p v-if="error" role="alert">{{ error }}</p>
+  <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
   <div v-if="discardAction" class="confirmation" role="alert"><p>Есть несохранённые изменения. Продолжить без их сохранения?</p><button type="button" @click="discardAndContinue">Продолжить без сохранения</button><button type="button" @click="discardAction=null">Остаться в форме</button></div>
   <div class="service-editor-layout">
     <section v-if="!form" class="service-list">
@@ -306,7 +311,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
           <label>Тип услуги<select v-model="form.service_type" @change="changeType"><option v-if="!form.service_type" :value="null">Требует классификации</option><option value="medical">Медицинская</option><option value="nonmedical">Немедицинская</option></select></label>
           <p v-if="!form.service_type">Существующая запись. Уточните её классификацию перед переходом на новую систему.</p>
           <details v-if="form.service_type==='medical'" :open="!selectedNsi||!nsiCurrent"><summary>НСИ: {{ selectedNsi?.code||'не выбрана' }}</summary>
-            <p v-if="selectedNsi&&!nsiCurrent" role="alert">Требуется проверка соответствия текущей версии.</p>
+            <p v-if="selectedNsi&&!nsiCurrent" role="alert" class="cms-context-error">Требуется проверка соответствия текущей версии.</p>
             <NsiServicePicker :model-value="selectedNsi" :disabled="locked" @update:model-value="selectNsi"/>
           </details>
           <label>Название для пациентов<input v-model="form.title" maxlength="300" /></label>
@@ -315,7 +320,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
           <details class="entry"><summary>Цена из Excel (необязательно)</summary>
             <p v-if="excelSource">Загружен: {{excelSource.name}} · {{excelSource.count}} строк</p>
             <label>Загрузить новый Excel или CSV<input type="file" accept=".xlsx,.csv" :disabled="excelBusy||locked" @change="uploadExcel" /></label>
-            <p v-if="excelError" role="alert">{{excelError}}</p>
+            <p v-if="excelError" role="alert" class="cms-context-error">{{excelError}}</p>
             <p v-if="excelBusy" role="status">Читаем файл…</p>
             <p v-if="!id">Сначала сохраните услугу, чтобы подобрать совпадающую строку.</p>
             <p v-else-if="excelSource&&!excelMatches.length&&!excelBusy">Совпадений кода и названия НСИ нет. Можно указать цену вручную или оставить её пустой.</p>
@@ -335,7 +340,7 @@ onBeforeUnmount(()=>{clearTimeout(searchTimer);listRequest++;window.removeEventL
             <fieldset v-if="form.variants.length"><legend>Для каких вариантов</legend><p>Если ничего не выбрано, место относится ко всей услуге.</p><label v-for="variant in form.variants" :key="variant.id" class="check-row"><input v-model="place.variant_ids" type="checkbox" :value="variant.id" />{{ variant.title || 'Вариант без названия' }}</label></fieldset>
             <button type="button" @click="form.locations.splice(index,1)">Убрать место из черновика</button>
           </div><button type="button" :disabled="form.locations.length>=20" @click="addLocation">Добавить место оказания</button>
-          <p>Здесь доступны опубликованные подразделения и контакты. Выбор сохраняется только в черновике услуги; общие справочники не меняются.</p><p v-if="linkError" role="alert">{{ linkError }}</p><button type="button" @click="loadLinks">Обновить список связей</button>
+          <p>Здесь доступны опубликованные подразделения и контакты. Выбор сохраняется только в черновике услуги; общие справочники не меняются.</p><p v-if="linkError" role="alert" class="cms-context-error">{{ linkError }}</p><button type="button" @click="loadLinks">Обновить список связей</button>
 <fieldset class="entry">
             <legend>Кто оказывает услугу</legend>
             <ul v-if="staffItems.length">

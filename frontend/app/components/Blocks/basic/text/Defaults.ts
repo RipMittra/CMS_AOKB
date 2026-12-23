@@ -6,4 +6,4 @@ export const textBlockDefaults = {
   align: 'left' as 'left' | 'center' | 'right',
 }
 
-export type TextBlockSettings = typeof textBlockDefaults & { description?: string }
+export type TextBlockSettings = typeof textBlockDefaults & { description?: string; presentation?: string; accent?: boolean }

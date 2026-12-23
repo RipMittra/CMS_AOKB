@@ -55,11 +55,12 @@ const intervalSeconds = computed(() => {
   return Number.isFinite(value) && value > 0 ? value : 5
 })
 
-function goTo(index) {
+function goTo(index, resetTimer = true) {
   const count = slides.value.length
   if (!count) return
 
   currentIndex.value = (index + count) % count
+  if (resetTimer) startAutoplay()
 }
 
 function previousSlide() {
@@ -88,7 +89,7 @@ function startAutoplay() {
   }
 
   autoplayTimer = setInterval(() => {
-    nextSlide()
+    goTo(currentIndex.value + 1, false)
   }, intervalSeconds.value * 1000)
 }
 
@@ -181,7 +182,7 @@ onUnmounted(stopAutoplay)
           aria-label="Предыдущий слайд"
           @click="previousSlide"
         >
-          ‹
+          <UIcon name="i-tabler-chevron-left" mode="svg" :size="20" aria-hidden="true" />
         </button>
 
         <button
@@ -190,7 +191,7 @@ onUnmounted(stopAutoplay)
           aria-label="Следующий слайд"
           @click="nextSlide"
         >
-          ›
+          <UIcon name="i-tabler-chevron-right" mode="svg" :size="20" aria-hidden="true" />
         </button>
       </template>
     </div>

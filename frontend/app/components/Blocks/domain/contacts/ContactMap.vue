@@ -28,7 +28,8 @@ const routeUrl = computed(() => safeTileUrl(props.settings.routeUrl || hospitalM
   </section>
 </template>
 <style scoped>
-.map-block { container-type: inline-size; }
+.map-block { container-type: inline-size; position: relative; }
+.map-block:has(.maplibregl-popup) { z-index: 25; }
 .contact-map {
   display: grid;
   overflow: visible;
@@ -100,6 +101,7 @@ const routeUrl = computed(() => safeTileUrl(props.settings.routeUrl || hospitalM
 }
 
 .map-surface { position:relative; isolation:isolate; }
+.map-surface:has(.maplibregl-popup) { z-index: 1; }
 
 
 .map-canvas { height:100%; min-height:inherit; } .map-placeholder { display:grid; place-items:center; min-height:inherit; } </style>

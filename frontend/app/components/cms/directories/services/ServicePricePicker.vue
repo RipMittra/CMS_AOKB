@@ -1,9 +1,11 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 const props=defineProps({ disabled:Boolean, serviceType:{type:String,default:''}, nsiId:{type:Number,default:null}, excluded:{type:Array,default:()=>[]} })
 const emit=defineEmits(['select'])
 const q=ref(''), items=ref([]), loading=ref(false), error=ref(''), offset=ref(0), next=ref(null)
+useTransportErrorSource(error)
 let timer, sequence=0
 async function load(start=0){
   const token=++sequence
@@ -28,7 +30,7 @@ onBeforeUnmount(()=>{clearTimeout(timer);sequence++})
   <div class="price-picker">
     <label>Поиск в действующем прейскуранте<input v-model="q" :disabled="disabled" type="search" maxlength="200" placeholder="Название или код"/></label>
     <p v-if="loading" role="status">Загрузка…</p>
-    <p v-else-if="error" role="alert">{{ error }} <button type="button" @click="load(offset)">Повторить</button></p>
+    <p v-else-if="error" role="alert" class="cms-context-error">{{ error }} <button type="button" @click="load(offset)">Повторить</button></p>
     <p v-else-if="!items.length">Подходящих действующих позиций нет.</p>
     <div v-else class="price-options">
       <button v-for="row in items" :key="row.id" type="button" :disabled="disabled||excluded.includes(row.id)" @click="emit('select',row)">

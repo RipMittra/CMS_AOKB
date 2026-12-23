@@ -1,12 +1,15 @@
 <script setup>
+import { useConfirmDialog } from "~/composables/useConfirmDialog.js"
+const { ask: confirmAction } = useConfirmDialog()
+import { useNotifications, useNotificationSource, useTransportErrorSource } from "~/composables/useNotifications.js"
 import { computed, ref, shallowRef, watch, onMounted, provide, inject, nextTick } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useBuilderPreview } from './composables/useBuilderPreview.js'
 import { useBuilderSelection } from './composables/useBuilderSelection.js'
 import { useBuilderShortcuts } from './composables/useBuilderShortcuts.js'
 import { usePageImportExport } from './composables/usePageImportExport.js'
+import { selectableBlocks, toggleSubtree, removeSelectedBlocks } from '../../shared/blocks/bulkSelection.js'
 import BuilderTree from './tree/BuilderTree.vue'
-import CatalogPublicationReadiness from './CatalogPublicationReadiness.vue'
 import { findBlock, getMoveDestinations, validateBlockTree } from '../../shared/blocks/tree.js'
 
 import BlockPalette from './BlockPalette.vue'
@@ -57,6 +60,7 @@ const {
 } = usePageBuilder()
 
 const structureError = ref('')
+useTransportErrorSource(structureError)
 const editing = ref(false)
 const pageSearch = ref('')
 const listingReady = ref(false)
@@ -66,8 +70,8 @@ const reviewed = ref(null)
 const reviewBusy = ref(false)
 const reviewError = ref('')
 const publicationObstacle = ref('')
-const catalogReadiness = ref(null)
-const reviewReadiness = ref(null)
+const notify = useNotifications()
+watch(currentPageId, () => { publicationObstacle.value = '' })
 
 // Обновление предпросмотра
 async function refreshReview() {
@@ -112,7 +116,7 @@ async function publishFromReview() {
   } catch (error) {
     reviewError.value = error.message
     if (error.status === 409 && error.code?.startsWith('directory_')) {
-      await reviewReadiness.value?.showProblems()
+      notify.error(error.message || 'Публикация заблокирована: проверьте связи каталога.')
     }
   } finally {
     reviewBusy.value = false
@@ -165,7 +169,7 @@ async function publishFromMenu(item) {
         '\n\nНа этом устройстве есть несохранённые на сервере правки. Они не будут опубликованы.'
     }
 
-    if (!window.confirm(message)) {
+    if (!await confirmAction(message)) {
       return
     }
 
@@ -185,7 +189,7 @@ async function publishFromMenu(item) {
       deleting.value = false
       await reviewPage(item)
       reviewError.value = error.message
-      await reviewReadiness.value?.showProblems()
+      notify.error(error.message || 'Публикация заблокирована: проверьте связи каталога.')
     }
   } finally {
     deleting.value = false
@@ -228,14 +232,14 @@ async function managePage(item, action) {
   deleting.value = true
   try {
     if (action === 'home') await assignHome()
-    else if (window.confirm('Снять страницу «' + item.title + '» с публикации?')) await pageAction(unpublishPage)
+    else if (await confirmAction('Снять страницу «' + item.title + '» с публикации?')) await pageAction(unpublishPage)
     deletionMessage.value = structureError.value
   } finally { deleting.value = false }
 }
 const deleting = ref(false)
 const deletionMessage = ref('')
 async function confirmDeletion(item) {
-  if (deleting.value || !window.confirm('Удалить страницу «' + item.title + '» ' +
+  if (deleting.value || !await confirmAction('Удалить страницу «' + item.title + '» ' +
       (item.backendId ? 'из CMS и с этого устройства' : 'с этого устройства') + '? Отменить удаление нельзя.')) return
   deleting.value = true
   try {
@@ -263,6 +267,9 @@ watch([() => membershipRoute.query.editPage, pages, storageReady], ([id,items,re
   const found=items.find(item=>String(item.backendId)===id)
   if (found) openPage(found)
 }, {immediate:true})
+const previewEmployeeId = ref('')
+provide('previewEmployeeId', previewEmployeeId)
+watch(currentPageId, () => { previewEmployeeId.value = '' })
 provide('siteContactsEditor', { blocks, page })
 function addPreset(id){
   if(!page.value){structureError.value='Сначала создайте или выберите страницу.';return}
@@ -285,25 +292,25 @@ async function pageAction(action) {
     structureError.value = error.message
     if (error.status === 409 && error.code?.startsWith('directory_')) {
       publicationObstacle.value = error.message
-      await catalogReadiness.value?.showProblems()
+      notify.error(error.message || 'Публикация заблокирована: проверьте связи каталога.')
     }
   }
 }
 async function assignHome() {
-  if (!window.confirm('Опубликовать эту страницу как главную по адресу /? Прежняя главная, если она есть, получит адрес по своему текущему slug. При изменении адресов опубликованных потомков операция будет отклонена.')) return
+  if (!await confirmAction('Опубликовать эту страницу как главную по адресу /? Прежняя главная, если она есть, получит адрес по своему текущему slug. При изменении адресов опубликованных потомков операция будет отклонена.')) return
   await pageAction(setHomePage)
 }
 async function openServerPreview() {
   await pageAction(async () => { serverPreview.value = await getServerDraft(); await nextTick(); serverDialog.value.showModal() })
 }
 async function useServerVersion() {
-  if (!window.confirm('Текущая локальная версия будет экспортирована в JSON, затем заменена серверной. Продолжить?')) return
+  if (!await confirmAction('Текущая локальная версия будет экспортирована в JSON, затем заменена серверной. Продолжить?')) return
   exportPage()
   await pageAction(acceptServerDraft)
   serverDialog.value.close()
 }
 async function importLegacyDrafts() {
-  if (!window.confirm('Скопировать прежние общие черновики в текущую учётную запись? Исходные документы сохранятся.')) return
+  if (!await confirmAction('Скопировать прежние общие черновики в текущую учётную запись? Исходные документы сохранятся.')) return
   await pageAction(async () => {
     const db = createDraftDatabase(await openDraftDatabase(globalThis.indexedDB,'aokb-builder-drafts'))
     let old
@@ -494,13 +501,14 @@ provide('builderTextToolbar', { target: textToolbarTarget, active: activeTextFie
 const {
   scaleMode, canvasHost, previewScale, deviceMode, cleanPreview,
   previewFrame, previewUrl, previewWidth, previewHeight, sendPreviewState, scrollToSelectedBlock,
-} = useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlock: selectBlock, openBlockPalette })
+} = useBuilderPreview({ blocks, selectedId, catalogView, previewEmployeeId, onSelectBlock: selectBlock, openBlockPalette })
 
 function selectFromTree(id) {
   selectBlock(id)
   scrollToSelectedBlock()
 }
 const notice = ref('')
+useNotificationSource(notice, "info")
 const { importInput, pendingImport, exportPage, importPage, confirmImport } = usePageImportExport({
   page, blocks, currentPageId, selectedId, structureError, notice, runCommand,
 })
@@ -617,6 +625,23 @@ function duplicateBlock(id) {
   const copy = runCommand(() => duplicateDocumentBlock(id))
   if (copy) selectedId.value = copy.id
 }
+const bulkMode = ref(false)
+const bulkIds = ref([])
+const bulkDialog = ref(null)
+const eligibleIds = computed(() => selectableBlocks(blocks.value))
+function exitBulk() { bulkMode.value = false; bulkIds.value = [] }
+watch([currentPageId, editing], exitBulk)
+watch(eligibleIds, ids => { bulkIds.value = bulkIds.value.filter(id => ids.includes(id)) })
+function toggleBulk(id) { bulkIds.value = toggleSubtree(blocks.value, bulkIds.value, id) }
+function confirmBulk() {
+  if (!bulkIds.value.length || !storageReady.value) return
+  runCommand(() => { blocks.value = removeSelectedBlocks(blocks.value, bulkIds.value) })
+  if (structureError.value) { bulkDialog.value?.close(); return }
+  bulkDialog.value?.close()
+  exitBulk()
+  clearMissingSelection()
+  notice.value = 'Блоки удалены из черновика. Действие можно отменить.'
+}
 function removeBlock(id) {
   runCommand(() => removeDocumentBlock(id))
   clearMissingSelection()
@@ -633,8 +658,8 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
       <button class="editor-button editor-button--primary" :disabled="!listingReady || !storageReady" @click="createPage">Добавить страницу</button>
     </header>
     <label>Поиск по названию <input v-model="pageSearch" type="search" /></label>
-    <p v-if="loadError" role="alert">{{ loadError }}</p>
-    <p v-if="storageError" role="alert">{{ storageError }}</p>
+    <p v-if="loadError" role="alert" class="cms-context-error">{{ loadError }}</p>
+    <p v-if="storageError" role="alert" class="cms-context-error">{{ storageError }}</p>
     <p v-if="!listingReady" role="status">Загружаем страницы…</p>
     <p v-else-if="!filteredPages.length">Страницы не найдены.</p>
     <ul v-else><li v-for="item in visiblePages" :key="item.id">
@@ -695,7 +720,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
       Загружаем черновик с сервера…
     </p>
 
-    <p v-if="reviewError" role="alert">
+    <p v-if="reviewError" role="alert" class="cms-context-error">
       {{ reviewError }}
     </p>
 
@@ -734,13 +759,6 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
 
       </div>
 
-      <CatalogPublicationReadiness
-        v-if="reviewed.draft.content"
-        ref="reviewReadiness"
-        :blocks="toEditorBlocks(reviewed.draft.content)"
-        :scope="String(page?.id || '')"
-        @open-record="reviewDialog.close(); editing = true"
-      />
 
       <PageRenderer
         :blocks="toEditorBlocks(reviewed.draft.content)"
@@ -767,7 +785,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
         <label>Описание для поиска <textarea v-model="form.seoDescription" maxlength="500" /></label>
       </div>
       <p>Сохранится черновик всей страницы. Посетители увидят изменения после публикации.</p>
-      <p v-if="propertyError" role="alert">{{ propertyError }}</p>
+      <p v-if="propertyError" role="alert" class="cms-context-error">{{ propertyError }}</p>
       </div><footer><button class="editor-button editor-button--primary">Сохранить черновик</button>
       <button class="editor-button" type="button" @click="propertiesDialog.close()">Закрыть</button></footer>
     </fieldset></form>
@@ -817,7 +835,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
           <p>Блок будет добавлен в конец выбранного места.</p>
         </template>
         <p v-else>На этой странице нет другого подходящего места для этого блока.</p>
-        <p v-if="structureError" role="alert">{{ structureError }}</p>
+        <p v-if="structureError" role="alert" class="cms-context-error">{{ structureError }}</p>
         <div class="move-dialog-actions">
           <button type="button" class="editor-button" @click="moveDialog.close()">Отмена</button>
           <button v-if="moveTargets.length" type="submit" class="editor-button editor-button--primary" :disabled="destination === ''">Переместить</button>
@@ -841,7 +859,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
       Отмена
     </button>
     </div>
-    <p v-if="notice" role="status">{{ notice }}</p>
+    
     <div v-if="page?.cmsConflict && editing" class="server-version-notice" role="status">
       <p>На сервере сохранена другая версия страницы. Сейчас показана локальная копия; ваши правки сохранены. Сравните версии перед продолжением.</p>
       <button type="button" class="editor-button" @click="openServerPreview">Сравнить с сервером</button>
@@ -876,7 +894,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
           <button type="button" class="editor-button" @click="importLegacyDrafts">Импортировать прежние черновики</button>
           <button type="button" class="editor-button" @click="exportPage(); extraActions.open = false; extraActions.querySelector('summary').focus()">Экспорт JSON</button>
           <button type="button" class="editor-button" @click="importInput.click(); extraActions.open = false; extraActions.querySelector('summary').focus()">Импорт JSON</button>
-          <RouterLink to="/preview" target="_blank" class="editor-button" @click="extraActions.open = false; extraActions.querySelector('summary').focus()">Предпросмотр в новой вкладке</RouterLink>
+          <RouterLink :to="{ path: '/preview', query: { page: currentPageId, ...(previewEmployeeId ? { employeePreviewId: previewEmployeeId } : {}) } }" target="_blank" class="editor-button" @click="extraActions.open = false; extraActions.querySelector('summary').focus()">Предпросмотр в новой вкладке</RouterLink>
         </div>
       </details>
       <input ref="importInput" type="file" hidden accept=".json,application/json" @change="importPage" />
@@ -885,12 +903,11 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
       </div>
     </header>
 
-    <p v-if="saveState.error" role="alert">{{ saveState.error }}. Локальное сохранение работает независимо; его состояние показано отдельно.</p>
-    <CatalogPublicationReadiness v-if="page?.permissions?.can_publish" :key="currentPageId" ref="catalogReadiness" :blocks="blocks" :scope="currentPageId" />
+    <p v-if="saveState.error" role="alert" class="cms-context-error">{{ saveState.error }}. Локальное сохранение работает независимо; его состояние показано отдельно.</p>
 
     <p v-if="loadError" role="status">{{ loadError }}</p>
-    <p v-if="storageError" role="alert">{{ storageError }}</p>
-    <p v-if="structureError" role="alert">Не удалось выполнить действие: {{ structureError }}</p>
+    <p v-if="storageError" role="alert" class="cms-context-error">{{ storageError }}</p>
+    <p v-if="structureError" role="alert" class="cms-context-error">Не удалось выполнить действие: {{ structureError }}</p>
     <div class="builder-layout" :inert="!storageReady" :class="{ 'no-navigator': !showNavigator, 'no-properties': !showProperties }">
       <aside id="builder-navigator" v-show="showNavigator" class="sidebar navigator-sidebar" aria-label="Блоки страницы">
         <div class="navigator-switch" role="group" aria-label="Левая панель">
@@ -898,7 +915,19 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
           <button class="editor-button editor-button--compact" type="button" :aria-pressed="navigatorView === 'library'" @click="navigatorView = 'library'"><UIcon name="i-tabler-books" :size="15" mode="svg" aria-hidden="true" />Библиотека</button>
         </div>
         <div v-show="navigatorView === 'structure'" class="navigator-content">
-          <BuilderTree :blocks="blocks" :selected-id="selectedId" @select="selectFromTree" @move="moveBlockById" @duplicate="duplicateBlock" @visibility="toggleVisibility" @lock="toggleLock" @remove="removeBlock" />
+          <div class="bulk-toolbar">
+            <button type="button" class="editor-button editor-button--compact" :aria-pressed="bulkMode" @click="bulkMode ? exitBulk() : bulkMode = true">{{ bulkMode ? 'Отменить выбор' : 'Выбрать блоки' }}</button>
+            <template v-if="bulkMode">
+              <button type="button" class="editor-button editor-button--compact" :disabled="!eligibleIds.length" @click="bulkIds = bulkIds.length === eligibleIds.length ? [] : [...eligibleIds]">{{ bulkIds.length === eligibleIds.length ? 'Снять выбор' : 'Выбрать все' }}</button>
+              <button type="button" class="editor-button editor-button--compact" :disabled="!bulkIds.length" @click="bulkDialog?.showModal()">Удалить ({{ bulkIds.length }})</button>
+            </template>
+          </div>
+          <dialog ref="bulkDialog" class="bulk-delete-dialog" @cancel="bulkDialog?.close()">
+            <h2>Удалить выбранные блоки?</h2>
+            <p>Выбрано: {{ bulkIds.length }}. Вложенные блоки также будут удалены из черновика. Действие можно отменить.</p>
+            <div class="bulk-toolbar"><button autofocus type="button" class="editor-button" @click="bulkDialog?.close()">Отмена</button><button type="button" class="editor-button editor-button--primary" @click="confirmBulk">Удалить</button></div>
+          </dialog>
+          <BuilderTree :blocks="blocks" :selected-id="selectedId" :bulk-mode="bulkMode" :bulk-ids="bulkIds" :eligible-ids="eligibleIds" @bulk-toggle="toggleBulk" @select="selectFromTree" @move="moveBlockById" @duplicate="duplicateBlock" @visibility="toggleVisibility" @lock="toggleLock" @remove="removeBlock" />
         </div>
         <div v-show="navigatorView === 'library'" class="navigator-content">
           <BlockPalette @add-block="addBlock" @add-preset="addPreset" />
@@ -916,7 +945,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
           <div class="workspace-view-controls" role="group" aria-label="Режим редактора">
           <button class="editor-button" type="button" @click="cleanPreview = !cleanPreview"><UIcon :name="cleanPreview ? 'i-tabler-pencil' : 'i-tabler-eye'" :size="16" mode="svg" aria-hidden="true" />{{ cleanPreview ? 'Вернуться в редактор' : 'Предпросмотр' }}</button>
       <button v-if="cleanPreview && page?.permissions?.can_publish" class="editor-button" :disabled="saveState.status === 'saving'" @click="pageAction(publishPage)">{{ page.cmsPending ? 'Проверить результат операции' : 'Сохранить и опубликовать' }}</button>
-      <p v-if="publicationObstacle" role="alert">{{ publicationObstacle }} Откройте список препятствий выше и выберите нужную карточку.</p>
+      <p v-if="publicationObstacle" role="alert" class="cms-context-error">{{ publicationObstacle }}</p>
           <div class="device-switch"
           role="group" aria-label="Ширина предпросмотра">
             <button v-for="device in ['desktop','tablet','mobile']" 
@@ -1260,4 +1289,10 @@ select {
   .builder-page.is-editing .settings-sidebar { flex:0 0 auto; min-height:220px; max-height:50dvh; }
 }
 
+</style>
+
+<style scoped>
+.bulk-toolbar { display:flex; flex-wrap:wrap; gap:6px; padding:6px; }
+.bulk-delete-dialog { margin:auto; max-width:min(440px,90vw); padding:24px; border:1px solid var(--editor-border); border-radius:12px; background:white; color:#26323e; }
+.bulk-delete-dialog::backdrop { background:#18222c80; }
 </style>

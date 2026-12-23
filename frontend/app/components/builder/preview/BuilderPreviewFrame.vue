@@ -1,7 +1,9 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch, provide } from 'vue'
 import PageRenderer from '~/components/rendering/PageRenderer.vue'import SiteShell from '~/components/site/SiteShell.vue'
 
+const previewEmployeeId = ref('')
+provide('previewEmployeeId', previewEmployeeId)
 const blocks = ref([])
 const previewBlocks = useNewsPreviewBlocks(blocks)
 const selectedId = ref(null)
@@ -20,6 +22,7 @@ function onMessage(event) {
   if (data?.channel !== channel) return
   if (data.type === 'state' && Array.isArray(data.blocks)) {
     blocks.value = data.blocks
+    previewEmployeeId.value = data.previewEmployeeId || ''
     selectedId.value = data.selectedId
     catalogView.value = data.catalogView ?? null
     cleanPreview.value = data.cleanPreview === true

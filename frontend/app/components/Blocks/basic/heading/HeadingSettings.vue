@@ -52,7 +52,10 @@ const pageH1Count = computed(() => {
     <input v-else :id="`block-setting-${field.key}`" type="text" :value="settings[field.key] ?? ''"
       :placeholder="field.placeholder" :maxlength="field.maxLength" @input="emit('update-setting', field.key, $event.target.value)" />
   </SettingsField>
-  <p class="settings-description">Текст задаётся для этой страницы. Оформление определяется стилем сайта. Изменения появятся на сайте после публикации страницы.</p>
+  <SettingsField label="Индивидуальное оформление">
+    <label class="heading-toggle"><input type="checkbox" :checked="settings.customHeadingStyle === true" @change="emit('update-setting', 'customHeadingStyle', $event.target.checked)" /> Использовать индивидуальные размеры и отступы</label>
+  </SettingsField>
+  <p class="settings-description">Текст задаётся для этой страницы. По умолчанию размер и отступы определяются уровнем заголовка. Для собственных размеров включите индивидуальное оформление и задайте значения в настройках внешнего вида. Изменения появятся на сайте после публикации страницы.</p>
   <p v-if="!settings.text?.trim()" class="settings-description" role="status">Введите текст заголовка. Пустой заголовок не отображается на сайте.</p>
   <p v-if="pageH1Count === 0" class="settings-description" role="status">Среди блоков страницы не найден H1. Проверьте, есть ли главный заголовок в шаблоне страницы, прежде чем назначать его здесь.</p>
   <p v-if="pageH1Count > 1" class="settings-description" role="status">
@@ -61,7 +64,7 @@ const pageH1Count = computed(() => {
 </template>
 
 <style scoped>
-input, select {
+input:not([type="checkbox"]), select {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -72,6 +75,7 @@ input, select {
   background: #fff;
   font: inherit;
 }
+.heading-toggle { display: flex; align-items: center; gap: 8px; }
 .settings-description {
   color: #64788a;
   font-size: 12px;

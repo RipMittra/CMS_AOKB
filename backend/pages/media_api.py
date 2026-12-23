@@ -1,11 +1,16 @@
 import uuid
 from io import BytesIO
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework import serializers, generics, permissions
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.pagination import LimitOffsetPagination
 from .models import MediaAsset
+
+
+MAX_IMAGE_PIXELS = 25_000_000
+MAX_WEBP_DIMENSION = 16_383
 
 
 class CanEditMedia(permissions.BasePermission):
@@ -22,7 +27,7 @@ def inspect_image(upload):
         with Image.open(BytesIO(raw)) as image:
             if image.format not in {'PNG', 'JPEG', 'WEBP'}:
                 raise serializers.ValidationError('Разрешены PNG, JPEG и WebP.')
-            if image.width * image.height > 25_000_000:
+            if image.width * image.height > MAX_IMAGE_PIXELS:
                 raise serializers.ValidationError('Максимальное разрешение — 25 мегапикселей.')
             metadata = (image.format, image.width, image.height)
             image.verify()
@@ -31,6 +36,41 @@ def inspect_image(upload):
     finally:
         upload.seek(0)
     return metadata
+
+
+def convert_to_webp(upload):
+    try:
+        with Image.open(upload) as source, BytesIO() as output:
+            if max(source.size) > MAX_WEBP_DIMENSION:
+                raise serializers.ValidationError('Ширина и высота изображения для WebP не могут превышать 16 383 пикселя.')
+
+            options = {'lossless': source.format == 'PNG', 'quality': 85}
+            if source.mode in {'RGB', 'RGBA', 'P'} and source.info.get('icc_profile'):
+                options['icc_profile'] = source.info['icc_profile']
+
+            if getattr(source, 'is_animated', False):
+                first_frame = int(source.info.get('default_image', False))
+                frame_count = source.n_frames - first_frame
+                if source.width * source.height * frame_count > MAX_IMAGE_PIXELS:
+                    raise serializers.ValidationError('Суммарное разрешение кадров PNG не должно превышать 25 мегапикселей.')
+
+                frames = []
+                durations = []
+                for index in range(first_frame, source.n_frames):
+                    source.seek(index)
+                    frames.append(source.convert('RGBA'))
+                    durations.append(round(source.info['duration']))
+                image = frames[0]
+                if frame_count > 1:
+                    options.update(save_all=True, append_images=frames[1:], duration=durations,
+                                   loop=source.info.get('loop', 0))
+            else:
+                image = ImageOps.exif_transpose(source)
+
+            image.save(output, format='WEBP', **options)
+            return SimpleUploadedFile(upload.name, output.getvalue(), content_type='image/webp'), image.size
+    except (OSError, ValueError, Image.DecompressionBombError) as error:
+        raise serializers.ValidationError('Не удалось преобразовать изображение в WebP.') from error
 
 
 class MediaSerializer(serializers.ModelSerializer):
@@ -46,16 +86,16 @@ class MediaSerializer(serializers.ModelSerializer):
         return obj.file.url
 
     def validate_file(self, upload):
-        self.image_metadata = inspect_image(upload)
+        fmt, width, height = inspect_image(upload)
+        if fmt != 'WEBP':
+            upload, (width, height) = convert_to_webp(upload)
+        self.image_dimensions = width, height
         return upload
 
     def create(self, validated_data):
-        upload = validated_data['file']
-        original_name = upload.name
-        fmt, width, height = self.image_metadata
-        extension = {'JPEG':'jpg', 'PNG':'png', 'WEBP':'webp'}[fmt]
-        mime_type = f'image/{"jpeg" if fmt == "JPEG" else fmt.lower()}'
-        return self.store(validated_data, original_name, extension, mime_type, width, height)
+        original_name = validated_data['file'].name
+        width, height = self.image_dimensions
+        return self.store(validated_data, original_name, 'webp', 'image/webp', width, height)
 
     def store(self, validated_data, original_name, extension, mime_type, width, height):
         upload = validated_data['file']

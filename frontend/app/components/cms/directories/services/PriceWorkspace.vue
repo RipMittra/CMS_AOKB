@@ -1,4 +1,7 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import NsiServicePicker from '../nsi/NsiServicePicker.vue'
@@ -9,6 +12,8 @@ const api='/cms/price-workspace/'
 const revisions=ref([]), rev=ref(null), items=ref([]), total=ref(0), offset=ref(0), next=ref(null)
 const revOffset=ref(0),revNext=ref(null), canWrite=ref(false),canConfirm=ref(false)
 const q=ref(''),kind=ref(''),busy=ref(false),error=ref(''),notice=ref(''),pending=ref(null)
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const panel=ref(''),form=ref(null),nsi=ref(null),mode=ref('nsi'),verified=ref(false)
 const jobs=ref([]),jobsNext=ref(null),job=ref(null),jobRows=ref([]),jobOffset=ref(0),jobNext=ref(null),jobFilter=ref('pending')
 const file=ref(null),baseId=ref(''),docs=ref([]),docsNext=ref(null)
@@ -64,7 +69,7 @@ function setType(){nsi.value=null;changed()}
 function pick(v){nsi.value=v;if(v&&mode.value==='nsi')form.value.title=v.name;changed()}
 function fields(){return {...form.value,nsi_id:form.value.service_type==='medical'?nsi.value?.id||null:null,amount:String(form.value.amount).trim().replace(',','.')}}
 function enqueue(path,method,body,after){
- pending.value={path,method,body:{operation_id:crypto.randomUUID(),...body},after};send()
+ pending.value={path,method,body:{operation_id:createUuid(),...body},after};send()
 }
 async function send(){
  if(busy.value||props.locked||!pending.value)return
@@ -177,7 +182,7 @@ onUnmounted(()=>clearInterval(poll))
       <button :disabled="disabled||dirty" @click="showImports"><UIcon name="i-tabler-history" aria-hidden="true" /> Импорт и история</button>
     </div>
   </header>
-  <p v-if="error" class="error" role="alert">{{error}}</p><p v-if="notice" role="status">{{notice}}</p>
+  <p v-if="error" class="error cms-context-error" role="alert">{{error}}</p>
   <p v-if="busy" role="status">Обработка…</p>
   <button v-if="pending" :disabled="busy||locked" @click="send">Повторить тот же запрос</button>
   <template v-if="!job && !['imports','upload'].includes(panel)">
@@ -222,7 +227,7 @@ onUnmounted(()=>clearInterval(poll))
    <div class="revision"><div><h3>Проверка импорта</h3><p>{{job.total-job.remaining}} из {{job.total}} обработано · {{job.diagnostics.matched_codes}} кодов найдено</p><a :href="'/api/cms/price-workspace/imports/'+job.id+'/source/'">Скачать исходный файл</a></div>
    <div class="actions"><button :disabled="disabled||dirty" @click="showImports">История</button><button v-if="canWrite&&job.status==='review'" :disabled="disabled||dirty||job.remaining!==0||!allPagesVerified" class="primary" @click="showCommit">Создать черновую редакцию</button></div></div>
    <div v-if="processing" class="form"><p>PDF ожидает обработки или распознаётся: {{job.progress}}%</p><progress :value="job.progress" max="100"></progress><button :disabled="disabled" @click="action(()=>loadJobRows())">Обновить статус</button><small>Если прогресс не меняется, проверьте запуск price-worker.</small></div>
-   <div v-else-if="job.status==='failed'" class="form"><p role="alert">{{job.diagnostics.processing_error||'Обработка не завершена.'}}</p><button v-if="canWrite" :disabled="disabled" @click="retryImport">Повторить обработку</button></div>
+   <div v-else-if="job.status==='failed'" class="form"><p role="alert" class="cms-context-error">{{job.diagnostics.processing_error||'Обработка не завершена.'}}</p><button v-if="canWrite" :disabled="disabled" @click="retryImport">Повторить обработку</button></div>
    <template v-else>
    <div v-if="pdfJob&&pageInfos.length" class="form">
     <strong>Сверка полноты PDF: {{pageInfos.filter(p=>p.reviewed).length}} из {{pageInfos.length}} страниц</strong>

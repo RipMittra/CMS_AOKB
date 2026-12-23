@@ -61,6 +61,8 @@ provide('pageBlockNavigation', {
   background: white;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size:16px;
+  text-align: left;
+  min-width: 0;
   line-height: 1.6;
 }
 </style>

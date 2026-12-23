@@ -112,7 +112,7 @@ function switchTab(event) {
           </div>
           <template v-else>
             <label v-if="details.length > 5" class="catalog-search catalog-detail-search">Найти в этом списке<input v-model="detailSearch" type="search" placeholder="Название или краткое описание" /></label>
-            <ul class="catalog-details"><li v-for="detail in filteredDetails" :key="detail.id"><button type="button" @click="select(entry.id,'items',detail.id)"><span class="catalog-detail-title">{{ title(detail) }}<span aria-hidden="true">→</span></span><span v-if="detail.settings?.unitSummary" class="catalog-detail-summary">{{ detail.settings.unitSummary }}</span><span v-if="detail.settings?.unitHours" class="catalog-detail-hours">Режим работы: {{ detail.settings.unitHours }}</span></button></li></ul>
+            <ul class="catalog-details"><li v-for="detail in filteredDetails" :key="detail.id"><button type="button" @click="select(entry.id,'items',detail.id)"><span class="catalog-detail-title">{{ title(detail) }}<span aria-hidden="true"><UIcon name="i-tabler-arrow-right" mode="svg" :size="16" aria-hidden="true" /></span></span><span v-if="detail.settings?.unitSummary" class="catalog-detail-summary">{{ detail.settings.unitSummary }}</span><span v-if="detail.settings?.unitHours" class="catalog-detail-hours">Режим работы: {{ detail.settings.unitHours }}</span></button></li></ul>
             <p v-if="details.length && !filteredDetails.length" role="status">По вашему запросу ничего не найдено.</p>
             <button v-if="detailSearch" type="button" class="catalog-back" @click="detailSearch = ''">Показать весь список</button>
             <p v-if="!details.length">{{ collectionLabel }} пока не добавлены.</p>

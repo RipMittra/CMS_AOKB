@@ -1,5 +1,7 @@
 <script setup>
-import { computed } from 'vue'
+import { createUuid } from '../../../shared/cryptoCompat.js'
+import { computed, inject } from 'vue'
+import EmployeePreviewPicker from './EmployeePreviewPicker.vue'
 import LinkPicker from '../../ui/LinkPicker.vue'
 import { employeeUrl } from '../../../shared/blocks/employees.js'
 import CollectionEditor from '../../builder/settings/CollectionEditor.vue'
@@ -10,6 +12,7 @@ const props = defineProps({ settings: { type: Object, required: true } })
 const emit = defineEmits(['update-setting'])
 const settings = computed(() => props.settings)
 function updateSetting(key, value) { emit('update-setting', key, value) }
+const previewEmployeeId = inject('previewEmployeeId', null)
 const defaultEmployeeItems = []
 
 const employeeItems = computed(() => {
@@ -18,12 +21,7 @@ const employeeItems = computed(() => {
     : defaultEmployeeItems
 })
 
-function createEmployeeId() {
-  return typeof crypto !== 'undefined' &&
-    typeof crypto.randomUUID === 'function'
-    ? crypto.randomUUID()
-    : `employee-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
-}
+function createEmployeeId() { return createUuid() }
 
 const employees = useSettingsCollection(
   () => employeeItems.value,
@@ -72,6 +70,8 @@ function connect(index, employee) {
   </select>
 </label>
 <p v-if="linkError" role="alert">{{ linkError }}</p>
+        <EmployeePreviewPicker v-if="settings.displayMode === 'selected' && previewEmployeeId !== null" />
+        <template v-if="settings.displayMode !== 'selected'">
         <label for="employees-title">Заголовок раздела</label>
         <input
           id="employees-title"
@@ -90,6 +90,7 @@ function connect(index, employee) {
           @input="updateSetting('description', $event.target.value)"
         />
 
+        </template>
         <p v-if="settings.displayMode === 'profile'">Полные сведения, биографию и источник изменяйте через «Сотрудники» → «Редактировать профиль». Этот блок использует ту же общую запись.</p>
         <template v-if="settings.displayMode !== 'directory' && settings.displayMode !== 'profile' && settings.displayMode !== 'selected'">
         <EmployeeDirectoryPicker :items="employeeItems"

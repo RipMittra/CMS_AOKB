@@ -15,7 +15,7 @@ onMounted(() => load(0))
     <template v-else>
       <label>Медицинская услуга<input v-model="q" :disabled="disabled" maxlength="200" placeholder="Название, код или ID НСИ"></label>
       <p v-if="loading" role="status">Поиск…</p>
-      <p v-else-if="error" role="alert">{{ error }}</p>
+      <p v-else-if="error" role="alert" class="cms-context-error">{{ error }}</p>
       <p v-else-if="!version">Справочник НСИ ещё не активирован.</p>
       <p v-else-if="!items.length">Ничего не найдено.</p>
       <div v-else class="results">

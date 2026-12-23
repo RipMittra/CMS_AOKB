@@ -1,4 +1,9 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useConfirmDialog } from "~/composables/useConfirmDialog.js"
+const { ask: confirmAction } = useConfirmDialog()
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import { onMounted, ref } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import EmployeeProfileForm from './EmployeeProfileForm.vue'
@@ -22,7 +27,9 @@ const summary = ref(null)
 const busy = ref(false)
 const publishing = ref(false)
 const error = ref('')
+useTransportErrorSource(error)
 const notice = ref('')
+useNotificationSource(notice, "info")
 
 async function load(nextOffset = offset.value, term = requestedQuery.value) {
   if (busy.value) return
@@ -50,13 +57,13 @@ function search() { load(0, query.value.trim()) }
 async function publishAll() {
   if (!summary.value?.pending || publishing.value || busy.value) return
   const count = summary.value.pending
-  if (!window.confirm(`Записей к публикации: ${count}. Опубликовать их? Профили появятся на сайте и станут доступны в связанных карточках. Проверьте содержимое черновиков перед публикацией.`)) return
+  if (!await confirmAction(`Записей к публикации: ${count}. Опубликовать их? Профили появятся на сайте и станут доступны в связанных карточках. Проверьте содержимое черновиков перед публикацией.`)) return
   publishing.value = true
   error.value = ''
   notice.value = ''
   try {
     const result = await apiRequest('/cms/employees/bulk-publish/', {
-      method: 'POST', body: JSON.stringify({ operation_id: crypto.randomUUID(), expected_pending: count }),
+      method: 'POST', body: JSON.stringify({ operation_id: createUuid(), expected_pending: count }),
     })
     notice.value = `Опубликовано профилей: ${result.published}. Состав подборок на страницах меняется при отдельной публикации этих страниц.`
     await refreshSummary()
@@ -80,7 +87,7 @@ onMounted(() => { load(0, ''); refreshSummary() })
       <button type="button" :disabled="!summary.pending || publishing || busy" @click="publishAll">{{ publishing ? 'Публикация…' : 'Опубликовать все ожидающие профили' }}</button>
       <button type="button" :disabled="publishing || busy" @click="refreshSummary">Обновить количество</button>
     </div>
-    <p v-if="notice" role="status">{{ notice }}</p>
+
     <form @submit.prevent="search">
       <label>Имя, должность или отделение
         <input v-model="query" type="search" maxlength="200" />
@@ -88,7 +95,7 @@ onMounted(() => { load(0, ''); refreshSummary() })
       <button type="submit" :disabled="busy || publishing"><UIcon name="i-tabler-search" aria-hidden="true" /> Найти</button>
     </form>
     <p v-if="busy" role="status">Загрузка профилей…</p>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
     <p v-else-if="!employees.length">{{ requestedQuery ? 'Подходящие профили не найдены.' : 'Профилей пока нет.' }}</p>
     <p v-else>Показаны {{ offset + 1 }}–{{ Math.min(offset + pageSize, total) }} из {{ total }}.</p>
     <ul class="employee-directory-list">
@@ -120,9 +127,13 @@ label{display:grid;gap:5px}
 input,button{box-sizing:border-box;max-width:100%;padding:8px 12px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:inherit;font:inherit}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--editor-focus);outline-offset:2px}
 .employee-directory-list{list-style:none;padding:0}
-.employee-directory-list li{padding:14px 0;border-bottom:1px solid var(--editor-border,#dbe0e8)}
+.employee-directory-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--editor-border,#dbe0e8)}
 a{text-decoration:underline}
 .primary{background:var(--editor-accent);border-color:var(--editor-accent);font-weight:600}
 .pagination{display:flex;align-items:center;gap:12px;margin:20px 0}.publication-panel{padding:14px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);margin:16px 0}
 @media(max-width:700px){.employee-directory{padding:16px}}
+.employee-directory-list li > :is(strong,p){grid-column:1;margin:0;overflow-wrap:anywhere}
+.employee-directory-list li > p{font-size:.875em;color:var(--editor-ink-soft)}
+.employee-directory-list .employee-directory-actions{grid-column:2;grid-row:1 / span 3;align-self:center;justify-content:flex-end;align-items:center;margin:0;gap:8px;max-width:22rem}
+@media(max-width:850px){.employee-directory-list li{display:block}.employee-directory-list .employee-directory-actions{justify-content:flex-start;margin-top:6px}}
 </style>

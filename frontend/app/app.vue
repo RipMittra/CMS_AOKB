@@ -1,5 +1,7 @@
 <!-- app.vue -->
 <script setup>
+import ConfirmDialogHost from './components/ui/ConfirmDialogHost.vue'
+import NotificationHost from './components/ui/NotificationHost.vue'
 import SiteShell from './components/site/SiteShell.vue'
 
 const route = useRoute()
@@ -9,6 +11,7 @@ const isEditor = computed(() => ['/builder','/builder/','/builder-preview','/bui
 <template>
   <UApp>
     <NuxtRouteAnnouncer />
+    <ClientOnly><NotificationHost /><ConfirmDialogHost /></ClientOnly>
     <NuxtPage v-if="isEditor" />
     <SiteShell v-else class="public-site">
       <NuxtPage />

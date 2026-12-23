@@ -1,4 +1,6 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import {ref,watch,computed,onBeforeUnmount} from 'vue'
 import {apiRequest} from '../../../../api/index.js'
 import PriceWorkspace from './PriceWorkspace.vue'
@@ -6,6 +8,7 @@ import ServicePricePicker from './ServicePricePicker.vue'
 const props=defineProps({modelValue:{type:Array,required:true},variants:{type:Array,required:true},locked:Boolean,management:Boolean,serviceType:{type:String,default:''},nsiId:{type:Number,default:null}})
 const emit=defineEmits(['update:modelValue','blocked','changed'])
 const busy=ref(false),error=ref(''),options=ref({}),showPicker=ref(false)
+useTransportErrorSource(error)
 const disabled=computed(()=>props.locked||busy.value)
 let sequence=0
 async function load(){
@@ -25,7 +28,7 @@ watch(busy,v=>{if(!props.management)emit('blocked',v)},{flush:'sync'})
 onBeforeUnmount(()=>{sequence++;if(!props.management)emit('blocked',false)})
 function add(item){
  if(props.modelValue.some(row=>row.item_id===item.id||options.value[row.item_id]?.position_id===item.position_id)||props.modelValue.length>=100)return
- emit('update:modelValue',[...props.modelValue,{id:crypto.randomUUID(),revision_id:item.revision_id,item_id:item.id,variant_ids:[]}])
+ emit('update:modelValue',[...props.modelValue,{id:createUuid(),revision_id:item.revision_id,item_id:item.id,variant_ids:[]}])
  showPicker.value=false;emit('changed')
 }
 function remove(index){emit('update:modelValue',props.modelValue.filter((_,i)=>i!==index));emit('changed')}
@@ -39,7 +42,7 @@ function applicability(index,id,checked){
   <PriceWorkspace v-if="management" :locked="locked" @blocked="emit('blocked',$event)" @changed="emit('changed')"/>
   <section v-else class="service-prices">
     <h3>Стоимость из прейскуранта</h3>
-    <p v-if="error" role="alert">{{ error }} <button type="button" @click="load">Повторить</button></p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }} <button type="button" @click="load">Повторить</button></p>
     <p v-if="busy" role="status">Загрузка связанных цен…</p>
     <p v-if="!modelValue.length">Ценовые позиции не выбраны.</p>
     <div v-for="(link,index) in modelValue" :key="link.id" class="price-entry">

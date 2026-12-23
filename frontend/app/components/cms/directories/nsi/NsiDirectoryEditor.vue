@@ -1,4 +1,5 @@
 <script setup>
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import { ref, onMounted, watch } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import { useNsiSearch } from './useNsiSearch.js'
@@ -8,6 +9,7 @@ const emit = defineEmits(['busy'])
 const { q,status,items,total,offset,nextOffset,loading,error,load,pageSize } = useNsiSearch({initialStatus:'all'})
 const dictionary = ref(null), versions = ref([]), versionNext = ref(null)
 const busy = ref(false), failure = ref(''), message = ref('')
+useNotificationSource(message, "info")
 const showImport = ref(false), showHistory = ref(false), file = ref(null), number = ref('')
 const comparison = ref(null), selectedVersion = ref(null), confirmed = ref(false), remote = ref(null)
 const showMatches = ref(false), matches = ref([]), matchNext = ref(null), selectedMatch = ref(null)
@@ -81,8 +83,8 @@ function review(action){return run(async()=>{
 <template>
   <section class="nsi-directory">
     <header><div><h1>НСИ</h1><p>Номенклатура медицинских услуг</p><p class="nsi-context">Загрузка справочника не добавляет услуги на сайт и не публикует цены.</p></div></header>
-    <p v-if="failure" role="alert" class="error">{{ failure }}</p>
-    <p v-if="message" role="status">{{ message }}</p>
+    <p v-if="failure" role="alert" class="error cms-context-error">{{ failure }}</p>
+    
     <p v-if="busy" role="status">Выполняется операция…</p>
     <div class="panel">
       <div class="toolbar">
@@ -149,7 +151,7 @@ function review(action){return run(async()=>{
           <option value="all">Все записи</option><option value="selectable">Действующие</option><option value="inactive">Недоступные</option>
         </select>
       </div>
-      <p v-if="loading" role="status">Загрузка…</p><p v-else-if="error" role="alert">{{ error }}</p>
+      <p v-if="loading" role="status">Загрузка…</p><p v-else-if="error" role="alert" class="cms-context-error">{{ error }}</p>
       <p v-else-if="!items.length">Записи не найдены.</p>
       <div v-else class="table-wrap">
         <table><thead><tr><th>Код услуги</th><th>Наименование</th><th>Актуальность</th></tr></thead>

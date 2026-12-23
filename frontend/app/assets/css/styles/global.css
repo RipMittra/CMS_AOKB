@@ -30,3 +30,35 @@ body {
     animation: none!important
   }
 }
+
+/* Shared native select appearance; retain browser keyboard and form semantics. */
+select:not([multiple]):not([size]), select[size="1"] {
+  appearance:none !important;
+  box-sizing:border-box;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:40px !important;
+  padding:8px 36px 8px 12px !important;
+  border:1px solid var(--editor-border,#dbe0e8) !important;
+  border-radius:6px !important;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23313b48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px !important;
+  color:#313b48 !important;
+  font-family:inherit;
+  text-overflow:ellipsis;
+  color-scheme:light;
+  cursor:pointer;
+}
+select:focus-visible {outline:2px solid var(--brand-orange,#ff6f15) !important;outline-offset:2px;}
+select:disabled {opacity:.55;cursor:not-allowed;}
+select option {color:#313b48;background:#fff;}
+/* Enhanced picker where the browser supports customizable native selects. */
+@supports (appearance:base-select) {
+  select:not([multiple]):not([size]), select[size="1"] {appearance:base-select !important;}
+  select:not([multiple]):not([size])::picker(select), select[size="1"]::picker(select) {
+    appearance:base-select;max-height:min(320px,50vh);max-width: min(calc(100vw - 24px), 640px);overflow:auto;
+    border:1px solid #dbe0e8;border-radius:8px;background:white;color:#313b48;
+  }
+  select::picker-icon {display:none;}
+  select option {padding:8px 12px;white-space:normal;overflow-wrap:anywhere;}
+  select option:checked {background:#fff0e5;}
+}

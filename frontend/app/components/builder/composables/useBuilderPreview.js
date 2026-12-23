@@ -2,7 +2,7 @@ import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { VIEWPORTS } from '../../../shared/blockStyles.js'
 import { findBlock } from '../../../shared/blocks/tree.js'
 
-export function useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlock, openBlockPalette }) {
+export function useBuilderPreview({ blocks, selectedId, catalogView, previewEmployeeId = ref(''), onSelectBlock, openBlockPalette }) {
   const scaleMode = ref('fit')
   const canvasHost = ref(null)
   const canvasWidth = ref(800)
@@ -52,6 +52,7 @@ export function useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlo
       selectedId: selectedId.value,
       catalogView: catalogView.value ? {...catalogView.value} : null,
       cleanPreview: cleanPreview.value,
+      previewEmployeeId: previewEmployeeId.value,
     }, window.location.origin)
   }
   function onPreviewMessage(event) {
@@ -70,7 +71,7 @@ export function useBuilderPreview({ blocks, selectedId, catalogView, onSelectBlo
     }, window.location.origin)
   }
 
-  watch([visibleBlocks, selectedId, cleanPreview, catalogView], sendPreviewState, { deep: true, flush: 'post' })
+  watch([visibleBlocks, selectedId, cleanPreview, catalogView, previewEmployeeId], sendPreviewState, { deep: true, flush: 'post' })
   onMounted(() => window.addEventListener('message', onPreviewMessage))
   onUnmounted(() => window.removeEventListener('message', onPreviewMessage))
 

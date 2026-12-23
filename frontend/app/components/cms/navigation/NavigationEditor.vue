@@ -1,9 +1,13 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import { apiRequest } from '../../../api/index.js'
 import { navigation } from '../../../shared/siteNavigation.js'
 import { tabQueryKey } from '../../../shared/contentNavigation.js'
 import SiteNavigation from '../../site/SiteNavigation.vue'
 const pages=ref([]),menu=ref([]),revision=ref(0),baseline=ref(''),busy=ref(false),error=ref(''),notice=ref('')
+useTransportErrorSource(error)
+useNotificationSource(notice, "info")
 const canvas = ref(null)
 const pan = ref({x:0,y:0})
 const dragging = ref(false)
@@ -69,7 +73,7 @@ onMounted(()=>request())
 <template>
 <section class="navigation-editor">
 <header class="top"><div><h1>Навигация сайта</h1><p>Выберите пункт на схеме и настройте его справа.</p></div><div class="actions"><button @click="preview=!preview">Предпросмотр меню</button><button :disabled="busy||!dirty" @click="request('save')">Сохранить черновик</button><button :disabled="busy||dirty||!revision" @click="request('publish')">Опубликовать меню</button></div></header>
-<p v-if="error" role="alert" class="error">{{error}} <button v-if="!menu.length" @click="request()">Повторить</button></p><p v-if="notice" role="status">{{notice}}</p>
+<p v-if="error" role="alert" class="error cms-context-error">{{error}} <button v-if="!menu.length" @click="request()">Повторить</button></p>
 <div v-if="preview" class="menu-preview">
   <div class="preview-heading"><p>Черновик меню. Переходы отключены.</p><button type="button" aria-label="Закрыть предпросмотр" @click="preview=false"><UIcon name="i-tabler-x" :size="18" mode="svg" aria-hidden="true" /></button></div>
   <div class="site-shell menu-preview-site" @click.capture="preventPreviewLink" @auxclick.capture="preventPreviewLink">

@@ -1,9 +1,12 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import { apiRequest } from '../../../../api/index.js'
 import DirectoryPublication from './DirectoryPublication.vue'
 
 const centers = ref([]), departments = ref([]), center = ref('')
 const record = ref(null), form = ref(null), busy = ref(false), error = ref('')
+useTransportErrorSource(error)
 const dirty = computed(() => form.value && JSON.stringify(form.value) !== JSON.stringify(fields(record.value)))
 defineExpose({ hasUnsaved: () => Boolean(dirty.value || busy.value) })
 
@@ -36,13 +39,13 @@ function openDepartment(id) {
   return run(async () => select(await apiRequest('/cms/medical-departments/' + id + '/')))
 }
 function add(kind) {
-  select({ kind, title: '', summary: '', hours: '', clientId: crypto.randomUUID() })
+  select({ kind, title: '', summary: '', hours: '', clientId: createUuid() })
 }
 function save() {
   const row = record.value
   return run(async () => {
     const changes = { ...form.value, title: form.value.title.trim() }
-    const operation_id = crypto.randomUUID()
+    const operation_id = createUuid()
     const result = await apiRequest(row.id ? endpoint(row) : row.kind === 'center' ? centerPath : departmentPath(), {
       method: row.id ? 'PATCH' : 'POST',
       body: JSON.stringify(row.id ? { operation_id, expected_revision: row.draft_revision, changes } : {
@@ -70,7 +73,7 @@ onMounted(load)
   <section class="medical-directory-editor">
     <h1>Центры и отделения</h1>
     <p>Добавьте центр или отделение и заполните основные сведения. Подробное содержимое карточки редактируется на странице «Центры» после выбора записи в каталоге.</p>
-    <p v-if="error" role="alert">{{ error }} <button type="button" :disabled="busy || dirty" @click="load">Обновить список</button></p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }} <button type="button" :disabled="busy || dirty" @click="load">Обновить список</button></p>
     <section class="directory-card" aria-labelledby="directory-selection">
     <h2 id="directory-selection">Выбор записи</h2>
     <div class="directory-picker">

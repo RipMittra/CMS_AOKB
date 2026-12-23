@@ -100,10 +100,14 @@ onBeforeUnmount(() => {
 .hospital-map :deep(.maplibregl-map) { overflow:visible; }
 .hospital-map :deep(.maplibregl-canvas-container) { position:absolute; inset:0; overflow:hidden; border-radius:14px; }
 .hospital-map :deep(.maplibregl-popup) { z-index:5; }
+.hospital-map :deep(.maplibregl-popup-content) { padding: 12px; border-radius: 12px; box-shadow: 0 8px 28px #313b4833; }
+.hospital-map :deep(.maplibregl-popup-close-button) { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: #f4f5f7; color: #313b48; font: 24px/1 Arial, sans-serif; cursor: pointer; }
+.hospital-map :deep(.maplibregl-popup-close-button:hover) { background: #dbe0e8; }
+.hospital-map :deep(.maplibregl-popup-close-button:focus-visible) { outline: 2px solid #a74400; outline-offset: 2px; }
 .hospital-marker { display:grid; place-items:center; width:44px; height:44px; border:3px solid white; border-radius:50%; background:#a74400; color:white; box-shadow:0 2px 8px #313b4840; cursor:pointer; }
 .hospital-marker:focus-visible { outline:3px solid #313b48; outline-offset:3px; }
-.hospital-popup { padding:12px 8px; color:#313b48; font:14px/1.5 Montserrat,sans-serif; overflow-wrap:anywhere; }
-.hospital-popup h3 { margin:0 0 8px; font-size:18px; font-weight:700; }
+.hospital-popup { padding:12px 8px; max-height:min(55dvh, 360px); overflow:auto; color:#313b48; font:14px/1.5 Montserrat,sans-serif; overflow-wrap:anywhere; }
+.hospital-popup h3 { padding-right:32px; margin:0 0 8px; font-size:18px; font-weight:700; }
 .hospital-popup p { margin:0 0 12px; }
 .hospital-popup-label { color:#5f6b79; }
 .hospital-popup ul { list-style:none; padding:0; margin:0 0 12px; }

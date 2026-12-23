@@ -4,6 +4,23 @@ import { hospital } from '~/shared/siteNavigation.js'
 const props = defineProps({ contacts: { type: Array, required: true }, address: { type: String, required: true }, menu: { type: Array, required: true } })
 
 const contactDropdown = ref(null)
+function positionContactDropdown() {
+  const dropdown = contactDropdown.value
+  if (!dropdown?.open) return
+  const anchor = dropdown.querySelector('summary').getBoundingClientRect()
+  const viewport = window.visualViewport
+  const top = viewport?.offsetTop ?? 0
+  const bottom = top + (viewport?.height ?? window.innerHeight)
+  const above = Math.max(0, anchor.top - top - 16)
+  const below = Math.max(0, bottom - anchor.bottom - 16)
+  const upward = above >= Math.min(260, below)
+  dropdown.dataset.direction = upward ? 'up' : 'down'
+  dropdown.style.setProperty('--footer-list-height', `${Math.min(260, upward ? above : below)}px`)
+}
+function onContactToggle() {
+  positionContactDropdown()
+}
+
 function closeContactDropdown(event) {
   const dropdown = contactDropdown.value
   if (dropdown?.open && !dropdown.contains(event.target)) dropdown.open = false
@@ -16,10 +33,18 @@ function escapeContactDropdown(event) {
 onMounted(() => {
   document.addEventListener('pointerdown', closeContactDropdown)
   document.addEventListener('keydown', escapeContactDropdown)
+  window.addEventListener('resize', positionContactDropdown)
+  window.addEventListener('scroll', positionContactDropdown, { passive: true, capture: true })
+  window.visualViewport?.addEventListener('resize', positionContactDropdown)
+  window.visualViewport?.addEventListener('scroll', positionContactDropdown)
 })
 onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', closeContactDropdown)
   document.removeEventListener('keydown', escapeContactDropdown)
+  window.removeEventListener('resize', positionContactDropdown)
+  window.removeEventListener('scroll', positionContactDropdown, true)
+  window.visualViewport?.removeEventListener('resize', positionContactDropdown)
+  window.visualViewport?.removeEventListener('scroll', positionContactDropdown)
 })
 const footerLinks = computed(() => [
   ...props.menu.filter(item => item.id !== 'contacts' && item.to),
@@ -59,7 +84,7 @@ const footerLinks = computed(() => [
       <section class="footer-contact-column">
         <h2>Контакты</h2>
           <p v-if="!contacts.length">Телефоны временно недоступны</p>
-        <details v-if="contacts.length" ref="contactDropdown" class="footer-dropdown">
+        <details v-if="contacts.length" ref="contactDropdown" class="footer-dropdown" @toggle="onContactToggle">
           <summary :aria-label="`Контактные телефоны: ${contacts[0].phone}`">
             <UIcon name="i-tabler-phone" :size="18" mode="svg" aria-hidden="true" />
             <strong>{{ contacts[0].phone }}</strong>
@@ -201,16 +226,22 @@ const footerLinks = computed(() => [
   .footer-contact-column { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid #697787; }
 }
 
-/* Keep expanded contacts inside the footer's normal document flow. */
+/* Overlay above content and map popups (25), below modal dialogs and notifications. */
 .footer-dropdown:not([open]) .footer-phone-list { display:none; }
 .footer-phone-list {
-  position:static;
+  position:absolute;
+  inset-inline:0;
+  bottom:calc(100% + 8px);
+  z-index:35;
   width:100%;
   max-width:100%;
   box-sizing:border-box;
-  margin:8px 0 0;
-  overscroll-behavior:auto;
+  margin:0;
+  max-height:var(--footer-list-height, min(46vh, 260px));
+  overscroll-behavior:contain;
+  box-shadow:0 8px 24px #0004;
 }
+.footer-dropdown[data-direction="down"] .footer-phone-list { bottom:auto; top:calc(100% + 8px); }
 .footer-phone-list a > span:last-child { min-width:0; overflow-wrap:anywhere; }
 .footer-dropdown[open] .footer-phone-list { animation:none; }
 

@@ -1,4 +1,6 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import { apiRequest } from '../../../../api/index.js'
 import NewsSettings from '../../../Blocks/domain/news/NewsSettings.vue'
 import News from '../../../Blocks/domain/news/News.vue'
@@ -13,7 +15,9 @@ const items = ref([])
 const previewItems = computed(() => linkNewsPages(items.value))
 const busy = ref(false)
 const error = ref('')
+useTransportErrorSource(error)
 const notice = ref('')
+useNotificationSource(notice, "info")
 const dirty = computed(() => directory.value && JSON.stringify(items.value) !== JSON.stringify(directory.value.items))
 defineExpose({ hasUnsaved: () => Boolean(dirty.value || busy.value) })
 
@@ -53,14 +57,15 @@ onMounted(() => request())
   <section class="news-directory">
     <h1>Новости</h1>
     <p>Публикация обновляет блоки новостей, страницу «Все новости» и отдельные страницы новостей.</p>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
+
     <div v-if="directory" :inert="busy">
-      <div class="news-actions"><button class="editor-button" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
-      <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать список</button></div>
+      <div class="news-actions cms-action-bar"><button class="editor-button editor-button--primary" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
+      <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать список</button>
       <button class="editor-button" type="button" @click="preview = !preview; selectedArticle = null">
         {{ preview ? 'Вернуться к редактированию' : 'Предпросмотр архива' }}
       </button>
+      </div>
       <section v-if="preview" ref="previewSection" tabindex="-1" class="news-preview" aria-label="Предпросмотр новостей">
         <p>Предпросмотр черновика</p>
         <NewsArticle v-if="selectedArticle" :item="selectedArticle">

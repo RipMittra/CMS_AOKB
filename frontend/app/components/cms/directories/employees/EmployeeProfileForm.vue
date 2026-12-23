@@ -1,4 +1,9 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useConfirmDialog } from "~/composables/useConfirmDialog.js"
+const { ask: confirmAction } = useConfirmDialog()
+import { useNotificationSource } from "~/composables/useNotifications.js"
+import { createUuid } from '../../../../shared/cryptoCompat.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import { employeeUrl } from '../../../../shared/blocks/employees.js'
@@ -14,10 +19,12 @@ const form = ref({ name: '', position: '', department: '', imageUrl: '', descrip
 const baseline = ref(JSON.stringify(form.value))
 const busy = ref(false)
 const error = ref('')
+useTransportErrorSource(error)
 const notice = ref('')
+useNotificationSource(notice, "info")
 const pending = ref(null)
 const preview = ref(false)
-const newProfileId = crypto.randomUUID()
+const newProfileId = createUuid()
 const dirty = computed(() => JSON.stringify(form.value) !== baseline.value)
 const hasUnsaved = computed(() => dirty.value || Boolean(pending.value) || busy.value)
 defineExpose({ hasUnsaved: () => hasUnsaved.value })
@@ -34,24 +41,24 @@ async function makeSaveRequest() {
   const fields = Object.fromEntries(Object.entries(form.value).map(([key, value]) => [key, value.trim()]))
   return profile.value ? {
     endpoint: '/cms/employees/' + profile.value.id + '/', method: 'PATCH',
-    body: { operation_id: crypto.randomUUID(), expected_revision: profile.value.draft_revision, fields },
+    body: { operation_id: createUuid(), expected_revision: profile.value.draft_revision, fields },
   } : {
     endpoint: '/cms/employees/', method: 'POST',
-    body: { operation_id: crypto.randomUUID(), client_id: newProfileId, fields },
+    body: { operation_id: createUuid(), client_id: newProfileId, fields },
   }
 }
 
 async function run(action) {
   if (busy.value) return
-  if (action === 'unpublish' && !pending.value && !window.confirm('Снять профиль с сайта? Он исчезнет из общего списка и связанных карточек услуг и подразделений. Черновик и ручные карточки сохранятся.')) return
-  if (action === 'delete' && !pending.value && !window.confirm('Удалить сотрудника из справочника? Профиль исчезнет с сайта и из связанных карточек. Это действие нельзя отменить в редакторе.')) return
+  if (action === 'unpublish' && !pending.value && !await confirmAction('Снять профиль с сайта? Он исчезнет из общего списка и связанных карточек услуг и подразделений. Черновик и ручные карточки сохранятся.')) return
+  if (action === 'delete' && !pending.value && !await confirmAction('Удалить сотрудника из справочника? Профиль исчезнет с сайта и из связанных карточек. Это действие нельзя отменить в редакторе.')) return
   busy.value = true
   error.value = ''
   notice.value = ''
   try {
     if (!pending.value) pending.value = action === 'save' ? await makeSaveRequest() : {
       endpoint: '/cms/employees/' + profile.value.id + '/' + action + '/', method: 'POST',
-      body: { operation_id: crypto.randomUUID(), ...(action === 'unpublish' ? {} : { expected_revision: profile.value.draft_revision }),
+      body: { operation_id: createUuid(), ...(action === 'unpublish' ? {} : { expected_revision: profile.value.draft_revision }),
         expected_publication_version: profile.value.publication.version },
     }
     const { endpoint, method, body } = pending.value
@@ -70,8 +77,8 @@ async function run(action) {
   }
 }
 
-function close() {
-  if (!dirty.value || window.confirm('Закрыть профиль без сохранения изменений?')) emit('close')
+async function close() {
+  if (!dirty.value || await confirmAction('Закрыть профиль без сохранения изменений?')) emit('close')
 }
 
 function warnBeforeUnload(event) {
@@ -92,10 +99,19 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
 <template>
   <section class="employee-profile-form">
     <h2>{{ pageId ? 'Редактировать профиль' : 'Добавить сотрудника' }}</h2>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
+
     <form v-if="!pageId || profile" @submit.prevent="run('save')">
-      <fieldset :disabled="busy || Boolean(pending)">
+      <div class="cms-action-bar">
+        <button type="submit" class="editor-button editor-button--primary" :disabled="!dirty || busy || Boolean(pending)">Сохранить черновик</button>
+        <button v-if="profile" class="editor-button" type="button" :disabled="hasUnsaved || !profile.status.has_unpublished_changes && profile.publication.is_active" @click="run('publish')">
+        {{ profile.publication.is_active ? 'Обновить на сайте' : 'Опубликовать профиль' }}
+      </button>
+        <button v-if="profile" class="editor-button" type="button" :disabled="hasUnsaved" @click="preview = !preview">{{ preview ? 'Закрыть предпросмотр' : 'Посмотреть сохранённый профиль' }}</button>
+        <button class="editor-button" type="button" :disabled="busy || Boolean(pending)" @click="close">К списку сотрудников</button>
+      </div>
+      <div v-if="preview && profile" class="profile-preview"><PageRenderer :blocks="toEditorBlocks(profile.draft.content)" /></div>
+      <fieldset v-show="!preview" :disabled="busy || Boolean(pending)">
         <label>Имя сотрудника<input v-model="form.name" required maxlength="200" /></label>
         <label>Должность<input v-model="form.position" maxlength="500" /></label>
         <label>Отделение<input v-model="form.department" maxlength="500" /></label>
@@ -108,22 +124,20 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
         <label>Образование<textarea v-model="form.education" maxlength="30000" rows="4" /></label>
         <label>Периодическая аккредитация<textarea v-model="form.accreditation" maxlength="30000" rows="4" /></label>
         <label>Квалификационная категория<textarea v-model="form.qualification" maxlength="30000" rows="4" /></label>
-        <button type="submit" :disabled="!dirty">Сохранить черновик</button>
+
       </fieldset>
     </form>
     <button v-if="pending" type="button" :disabled="busy" @click="run(pending.endpoint.endsWith('/delete/') ? 'delete' : pending.endpoint.endsWith('/unpublish/') ? 'unpublish' : pending.endpoint.endsWith('/publish/') ? 'publish' : 'save')">Повторить запрос</button>
     <template v-if="profile">
       <p>Публикация обновит полный профиль, общий список и все связанные карточки. Состав и порядок сотрудников в услугах и подразделениях меняются при отдельной публикации этих материалов. Дополнительные блоки страницы сохраняются.</p>
-      <button type="button" :disabled="hasUnsaved" @click="preview = !preview">{{ preview ? 'Закрыть предпросмотр' : 'Посмотреть сохранённый профиль' }}</button>
-      <div v-if="preview" class="profile-preview"><PageRenderer :blocks="toEditorBlocks(profile.draft.content)" /></div>
-      <button type="button" :disabled="hasUnsaved || !profile.status.has_unpublished_changes && profile.publication.is_active" @click="run('publish')">
-        {{ profile.publication.is_active ? 'Обновить на сайте' : 'Опубликовать профиль' }}
-      </button>
+
+
+
       <a v-if="profile.publication.is_active" :href="profile.publication.path" target="_blank" rel="noopener">Открыть на сайте</a>
       <button v-if="profile.publication.is_active" type="button" :disabled="hasUnsaved" @click="run('unpublish')">Снять с сайта</button>
       <button type="button" :disabled="hasUnsaved" @click="run('delete')">Удалить сотрудника</button>
     </template>
-    <button type="button" :disabled="busy || Boolean(pending)" @click="close">К списку сотрудников</button>
+    <button v-if="pageId && !profile" type="button" :disabled="busy || Boolean(pending)" @click="close">К списку сотрудников</button>
   </section>
 </template>
 

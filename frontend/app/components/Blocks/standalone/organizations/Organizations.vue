@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
   title: {
@@ -40,6 +40,8 @@ const maxIndex = computed(() =>
   Math.max(0, props.items.length - visibleCount.value),
 )
 
+watch(maxIndex, value => { currentIndex.value = Math.min(currentIndex.value, value) })
+
 function prev() {
   currentIndex.value = Math.max(0, currentIndex.value - 1)
 }
@@ -67,7 +69,7 @@ function next() {
           :disabled="currentIndex === 0"
           @click="prev"
         >
-          ‹
+          <UIcon name="i-tabler-chevron-left" mode="svg" :size="20" aria-hidden="true" />
         </button>
 
         <button
@@ -76,7 +78,7 @@ function next() {
           :disabled="currentIndex >= maxIndex"
           @click="next"
         >
-          ›
+          <UIcon name="i-tabler-chevron-right" mode="svg" :size="20" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -153,8 +155,10 @@ function next() {
 
 .organizations__header h2 {
   margin: 0 0 8px;
-  color: #173b60;
+  color: var(--brand-graphite,#313b48);
   font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .organizations__header p {
@@ -194,6 +198,7 @@ function next() {
 }
 
 .organizations__item {
+  display:flex;
   flex-shrink: 0;
   min-width: 0;
   padding: 6px;
@@ -202,42 +207,44 @@ function next() {
 
 .organizations__card {
   box-sizing: border-box;
-  height: 180px;
+  width:100%;
+  min-height: 200px;
+  height: 100%;
   padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  justify-content: flex-start;
+  gap: 12px;
   border: 1px solid #e1e8ef;
   border-radius: 12px;
   background: #fff;
-  color: #173b60;
+  color: var(--brand-graphite,#313b48);
   text-align: center;
   text-decoration: none;
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 
 .organizations__card:hover {
-  border-color: #a9c9e3;
+  border-color: var(--brand-orange,#ff6f15);
   box-shadow: 0 5px 18px rgb(23 59 96 / 8%);
 }
 
 .organizations__card img {
   width: 100%;
-  max-width: 150px;
+  max-width: 180px;
   height: 80px;
   object-fit: contain;
 }
 
 .organizations__placeholder {
-  width: 64px;
-  height: 64px;
+  width: 80px;
+  height: 80px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #edf4fa;
-  color: #24618e;
+  background: var(--brand-gray-light,#f4f5f7);
+  color: var(--brand-graphite,#313b48);
   font-size: 28px;
   font-weight: 700;
 }
@@ -246,6 +253,7 @@ function next() {
   font-size: 14px;
   line-height: 1.4;
   font-weight: 600;
+  overflow-wrap:anywhere;
 }
 
 @media (max-width: 560px) {
@@ -254,7 +262,7 @@ function next() {
   }
 
   .organizations__card {
-    height: 165px;
+    min-height: 180px;
   }
 }
 </style>

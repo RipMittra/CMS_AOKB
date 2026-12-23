@@ -39,10 +39,15 @@ onMounted(async () => {
   catch { departmentError.value = true }
 })
 const openedEntry = ref(null)
+const newEntry = ref(null)
+const contactList = ref(null)
 const visibleEntries = computed(() => {
   const found = new Set(filterContacts(entries.value,search.value))
-  return entries.value.map((entry,index)=>({entry,index})).filter(({entry})=>found.has(entry)
+  const rows = entries.value.map((entry,index)=>({entry,index})).filter(({entry})=>found.has(entry)
     && (!props.directoryMode || (entry.scope ?? 'general') === scope.value))
+  const position = rows.findIndex(({ entry }) => entry.id && entry.id === newEntry.value)
+  if (position > 0) rows.unshift(...rows.splice(position, 1))
+  return rows
 })
 const fields = {address:'Адрес', hours:'График работы', group:'Группа контактов (необязательно)'}
 function nameWithoutAddress(entry) {
@@ -77,12 +82,24 @@ function duplicateEntry(index) {
   writeEntries(next)
 }
 
-function addEntry() {
+async function addEntry() {
   search.value = ''
   const next=identifyContacts([...entries.value, { name: '', group:'', address: '', hours: '', phone: '',email:'',methods:[{kind:'phone',label:'',value:''}], ...(props.directoryMode ? { scope: scope.value } : {}) }])
   openedEntry.value=next.at(-1).id
+  if (props.directoryMode) newEntry.value = openedEntry.value
   writeEntries(next)
+  if (props.directoryMode) {
+    await nextTick()
+    contactList.value?.querySelector('[data-new-contact] input')?.focus()
+  }
 }
+
+function finishAdding() {
+  newEntry.value = null
+  openedEntry.value = null
+}
+
+defineExpose({ finishAdding })
 
 function updateEntry(index, key, value) {
   writeEntries(entries.value.map((entry, i) =>
@@ -145,7 +162,8 @@ function suggestExtraLink(index,contact) {
       <input v-model="search" type="search" placeholder="Название, группа, адрес, телефон или почта" />
     </label>
     <p v-if="search.trim() && !visibleEntries.length" role="status">Контакты не найдены.</p>
-    <details class="contact-entry" v-for="{ entry, index } in visibleEntries" :key="entry.id || index" :open="entry.id === openedEntry" @toggle="onEntryToggle">
+    <div ref="contactList">
+    <details class="contact-entry" v-for="{ entry, index } in visibleEntries" :key="entry.id || index" :open="entry.id === openedEntry" :data-new-contact="entry.id && entry.id === newEntry ? '' : undefined" @toggle="onEntryToggle">
       <summary><span>{{ entry.name || `Новый контакт` }}</span><small>{{ contactMethods(entry).find(method=>method.value)?.value || 'Добавьте телефон или почту' }}</small></summary>
       <p v-if="!entry.name?.trim()" role="status">Укажите название, понятное посетителю.</p>
       <label>Название контакта<input maxlength="500" :value="entry.name" placeholder="Например, регистратура поликлиники" @input="updateEntry(index,'name',$event.target.value)" /></label>
@@ -195,11 +213,12 @@ function suggestExtraLink(index,contact) {
         <p v-if="entry.inHeader && (!entry.name?.trim() || !contactMethods(entry).some(method=>method.kind==='phone' && contactMethodHref(method)))" role="status">Для шапки нужны название контакта и корректный телефон.</p>
         <label><input type="checkbox" :checked="entry.inFooter !== false" @change="updateEntry(index,'inFooter',$event.target.checked)" /> Показывать телефоны в подвале сайта</label>
       </template>
-      <button type="button" :disabled="Boolean(search.trim()) || index===0" @click="moveEntry(index,-1)">Выше</button>
-      <button type="button" :disabled="Boolean(search.trim()) || index===entries.length-1" @click="moveEntry(index,1)">Ниже</button>
+      <button type="button" :disabled="entry.id === newEntry || Boolean(search.trim()) || index===0" @click="moveEntry(index,-1)">Выше</button>
+      <button type="button" :disabled="entry.id === newEntry || Boolean(search.trim()) || index===entries.length-1" @click="moveEntry(index,1)">Ниже</button>
       <button type="button" :disabled="entries.length>=100" @click="duplicateEntry(index)">Дублировать</button>
       <button type="button" @click="writeEntries(entries.filter((_, i) => i !== index))">Удалить контакт {{ index + 1 }}</button>
     </details>
+    </div>
     <p v-if="search.trim()">Для изменения порядка очистите поиск.</p>
     <p v-if="!directoryMode" class="settings-hint">Изменения попадут в черновик страницы. Чтобы показать их посетителям, сохраните и отдельно опубликуйте страницу.</p>
     <details v-if="!directoryMode" class="site-preview"><summary>Использование контактов в шапке и подвале</summary>
@@ -257,6 +276,7 @@ function suggestExtraLink(index,contact) {
 .contact-settings small {display:block;margin:4px 0 0 16px;font-size:12px;font-weight:400;color:var(--aokb-muted)}
 .contact-settings .contact-entry {padding:12px;border:1px solid var(--aokb-line);border-radius:var(--aokb-card-radius);margin:8px 0;background:white}
 .contact-settings .contact-entry[open] {border-left:3px solid var(--aokb-accent)}
+.contact-settings [data-new-contact] input {scroll-margin-top:9rem}
 .contact-settings fieldset {min-width:0;padding:10px;border:1px solid var(--aokb-line);border-radius:6px;margin:14px 0}
 .contact-settings legend {font-size:13px;font-weight:600;padding:0 4px}
 .contact-settings .optional-fields {margin:14px 0;padding:10px;background:var(--aokb-soft);border-radius:6px}

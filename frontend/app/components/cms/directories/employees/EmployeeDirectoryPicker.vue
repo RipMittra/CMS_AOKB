@@ -1,4 +1,5 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
 import { ref } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 
@@ -8,6 +9,7 @@ const query = ref(props.initialQuery)
 const results = ref(null)
 const busy = ref(false)
 const error = ref('')
+useTransportErrorSource(error)
 
 async function search() {
   busy.value = true
@@ -32,7 +34,7 @@ async function search() {
       <input v-model="query" type="search" maxlength="200" @keydown.enter.prevent="search" />
     </label>
     <button type="button" :disabled="busy" @click="search">Найти специалистов</button>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
     <p v-if="results?.length === 0" role="status">Подходящих опубликованных профилей нет.</p>
     <ul v-if="results?.length">
       <li v-for="employee in results" :key="employee.id">

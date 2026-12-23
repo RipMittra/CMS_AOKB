@@ -1,4 +1,5 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
 import { ref, onMounted, defineAsyncComponent, provide, computed } from 'vue'
 import { apiRequest } from '../../api/index.js'
 const Editor = defineAsyncComponent(() => import('../builder/PageBuilderView.vue'))
@@ -12,6 +13,7 @@ const ServiceCatalogPublisher = defineAsyncComponent(() => import('./directories
 function editPageContent(id) { window.location.assign('/builder?editPage='+encodeURIComponent(id)) }
 
 const Employees = defineAsyncComponent(() => import('./directories/employees/EmployeeDirectoryView.vue'))
+const Reviews = defineAsyncComponent(() => import('./directories/reviews/ReviewsDirectory.vue'))
 const News = defineAsyncComponent(() => import('./directories/news/NewsDirectoryView.vue'))
 const Contacts = defineAsyncComponent(() => import('./directories/contacts/ContactDirectoryView.vue'))
 const MedicalDirectory = defineAsyncComponent(() => import('./directories/medical/MedicalDirectoryView.vue'))
@@ -37,6 +39,7 @@ function openPrices(){priceLoaded.value=true;activeSection.value='prices'}
 provide('openServicesDirectory',openServiceDirectory)
 provide('canManageServices',computed(()=>['Editor','Administrator'].includes(account.value?.role)))
 const account = ref(null), ready = ref(false), error = ref(''), username = ref(''), password = ref(''), busy = ref(false)
+useTransportErrorSource(error)
 async function session() {
   const me = await apiRequest('/auth/me/')
   if (!['Author','Editor','Administrator'].includes(me.role)) throw new Error('Для пользователя не назначена роль CMS.')
@@ -94,6 +97,7 @@ async function logout() {
             <button type="button" :class="{ 'cms-nav-current': ['services','nsi'].includes(activeSection) }" :aria-current="['services','nsi'].includes(activeSection)?'page':undefined" @click="openServiceDirectory"><UIcon name="i-tabler-heart-handshake" aria-hidden="true" />Услуги</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='prices' }" :aria-current="activeSection==='prices'?'page':undefined" @click="openPrices"><UIcon name="i-tabler-receipt" aria-hidden="true" />Прейскурант</button>
 
+            <button type="button" :class="{ 'cms-nav-current': activeSection==='reviews' }" @click="activeSection='reviews'"><UIcon name="i-tabler-message" aria-hidden="true" />Отзывы</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='news' }" :aria-current="activeSection==='news'?'page':undefined" @click="newsLoaded=true;activeSection='news'"><UIcon name="i-tabler-news" aria-hidden="true" />Новости</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='contacts' }" :aria-current="activeSection==='contacts'?'page':undefined" @click="contactsLoaded=true;activeSection='contacts'"><UIcon name="i-tabler-address-book" aria-hidden="true" />Контакты</button>
           </template>
@@ -111,7 +115,7 @@ async function logout() {
         </div>
       </aside>
       <div class="cms-content">
-        <p v-if="error" class="cms-account-error" role="alert">{{ error }}</p>
+        <p v-if="error" class="cms-account-error cms-context-error" role="alert">{{ error }}</p>
     <div v-show="activeSection==='pages'" class="cms-pages-area" :class="{ 'cms-pages-area--active': activeSection === 'pages' }"><slot><Editor /></slot></div>
         <section v-if="directoryLoaded" v-show="activeSection==='services'">
           <h1>Услуги</h1><p>Добавляйте услуги вручную или из НСИ. Цена необязательна: её можно указать вручную или выбрать из Excel прейскуранта.</p>
@@ -126,6 +130,7 @@ async function logout() {
           <div v-show="servicesView==='cards'"><ServiceEditor ref="serviceEditor" @close="activeSection='pages'" /></div>
         </section>
         <Employees v-if="employeesLoaded" v-show="activeSection==='employees'" ref="employees" :can-edit="['Editor','Administrator'].includes(account.role)" />
+        <Reviews v-if="activeSection==='reviews'" />
         <News v-if="newsLoaded" v-show="activeSection==='news'" ref="news" />
         <Contacts v-if="contactsLoaded" v-show="activeSection==='contacts'" ref="contacts" />
         <section v-if="medicalDirectoryLoaded" v-show="activeSection==='medical-directory'">
@@ -146,14 +151,14 @@ async function logout() {
     <label>Логин <input v-model="username" autocomplete="username" required /></label>
     <label>Пароль <input v-model="password" type="password" autocomplete="current-password" required /></label>
     <button :disabled="busy">{{ busy ? 'Вход…' : 'Войти' }}</button>
-    <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
     <p>Используйте учётную запись сайта. Учётная запись PostgreSQL для входа не подходит.</p>
   </form>
 </template>
 <style scoped>
 .cms-shell { display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;font-family:var(--font-sans, Montserrat, Arial, sans-serif);font-size:14px;line-height:1.45;background:var(--editor-canvas);--aokb-ink:var(--editor-ink);--aokb-accent:var(--editor-accent);--aokb-line:var(--editor-border);--aokb-muted:var(--editor-ink-soft);--aokb-soft:var(--editor-canvas);--aokb-control-border:var(--editor-border);--aokb-field-radius:var(--editor-radius-sm);--aokb-card-radius:var(--editor-radius-md);--aokb-accent-soft:var(--editor-selected) }
 .cms-shell--directories .cms-content > section { min-width:0;font-size:14px;line-height:1.45 }
-.cms-shell--directories .cms-content > section > h1 { margin:20px 24px 4px;font-size:22px;line-height:1.25 }
+.cms-shell--directories .cms-content > section > h1 { margin:24px 24px 8px;font-size:26px;font-weight:700;line-height:1.25 }
 .cms-shell--directories .cms-content > section > p { max-width:76ch;margin:0 24px 12px;color:var(--editor-ink-soft) }
 .cms-shell--directories .cms-content > section > button { display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 24px;min-height:36px;font-size:14px }
 .cms-shell--directories .cms-content > section :deep(h2) { font-size:20px;line-height:1.3 }
@@ -240,4 +245,10 @@ button:hover {border-color:var(--editor-accent)}
   .cms-shell:not(.cms-shell--compact):has(.cms-pages-area--active .builder-page.is-editing) .cms-sidebar { max-height:34dvh; overflow:auto; }
 }
 
+.cms-content :deep(:is(.news-directory,.contact-directory-editor,.employee-directory,.reviews-admin) > h1),
+.cms-content :deep(.navigation-editor > .top h1),
+.cms-content :deep(.price-workspace > header h2),
+.cms-content :deep(.membership > fieldset > h2) { margin:0 0 8px;font-size:26px;font-weight:700;line-height:1.25 }
+.cms-content :deep(.cms-action-bar) { position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;margin-bottom:16px;border-bottom:1px solid var(--editor-border);background:var(--editor-surface, white) }
+.cms-content :deep(.cms-action-bar .editor-button) { margin:0 }
 </style>

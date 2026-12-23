@@ -1,4 +1,6 @@
 <script setup>
+import { useTransportErrorSource } from "~/composables/useNotifications.js"
+import { useNotificationSource } from "~/composables/useNotifications.js"
 import { apiRequest } from '../../../../api/index.js'
 import ContactSettings from '../../../Blocks/domain/contacts/ContactSettings.vue'
 import SiteContactSelection from './SiteContactSelection.vue'
@@ -7,7 +9,9 @@ const directory = ref(null)
 const settings = ref(null)
 const busy = ref(false)
 const error = ref('')
+useTransportErrorSource(error)
 const notice = ref('')
+useNotificationSource(notice, "info")
 const dirty = computed(() => JSON.stringify(settings.value) !== JSON.stringify(directory.value?.draft?.data ?? null))
 const section = ref('directory')
 defineExpose({ hasUnsaved: () => dirty.value || busy.value })
@@ -45,8 +49,8 @@ onMounted(() => request())
       <button type="button" :aria-current="section === 'directory' ? 'page' : undefined" @click="section='directory'"><UIcon name="i-tabler-address-book" aria-hidden="true" /> Общий список</button>
       <button type="button" :aria-current="section === 'site' ? 'page' : undefined" @click="section='site'"><UIcon name="i-tabler-layout" aria-hidden="true" /> Шапка и подвал</button>
     </nav>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
+    <p v-if="error" role="alert" class="cms-context-error">{{ error }}</p>
+    
     <div v-if="settings" :inert="busy">
       <button class="editor-button editor-button--primary" type="button" :disabled="!dirty && Boolean(directory.revision)" @click="request('save')"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
       <button class="editor-button" type="button" :disabled="dirty || !directory.revision || !directory.has_changes" @click="request('publish')"><UIcon name="i-tabler-world-upload" aria-hidden="true" /> Опубликовать справочник</button>

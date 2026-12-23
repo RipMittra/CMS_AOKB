@@ -4,6 +4,7 @@ import { effectiveSettings, extraStyles, gridLayoutForDevice } from '../../share
 import { getCompositeRenderer } from '../Blocks/composite/renderer.js'
 import { getCatalogRenderer } from '../Blocks/catalog/renderer.js'
 import { STYLE_KEYS } from '../../shared/pageDocument.js'
+import { safeTileUrl } from '../../shared/blocks/infoTiles.js'
 import {
   getBlockDefinition,
   getBlockProps
@@ -16,7 +17,7 @@ const props = defineProps({
   depth: { type: Number, default: 0 },
   device: { type: String, default: 'desktop' },
   editorMode: Boolean, selectedId: String,
-  siteTheme: Boolean, catalogView:Object,
+  siteTheme: Boolean, catalogView:Object, galleryImages: Array, historyPeriod: Boolean,
 })
 
 provide('siteContentTheme', computed(() => props.siteTheme || props.block.type === 'catalog'))
@@ -47,9 +48,39 @@ const children = computed(
     : []
 )
 
-const settings = computed(
-  () => props.siteTheme ? Object.fromEntries(Object.entries(props.block.settings ?? {}).filter(([key]) => !STYLE_KEYS.includes(key) && key !== 'responsive')) : effectiveSettings(props.block.settings, props.device)
-)
+function settingsFor(block) {
+  return props.siteTheme
+    ? Object.fromEntries(Object.entries(block.settings ?? {}).filter(([key]) => !STYLE_KEYS.includes(key) && key !== 'responsive'))
+    : effectiveSettings(block.settings, props.device)
+}
+
+const settings = computed(() => settingsFor(props.block))
+
+const childGalleryImages = computed(() => {
+  if (props.galleryImages) return props.galleryImages
+  if (!props.historyPeriod) return undefined
+
+  const photoBlocks = children.value.filter(child => !child.hidden).flatMap(child =>
+    child.settings?.presentation === 'gallery' ? child.children ?? [] : [child],
+  )
+
+  return photoBlocks.filter(child => !child.hidden && child.type === 'image').flatMap(child => {
+    const image = settingsFor(child)
+    if (!image.openOriginal || !safeTileUrl(image.src)) return []
+    return [{ id: child.id, src: image.src, alt: image.alt || image.caption || 'Изображение' }]
+  })
+})
+
+const componentProps = computed(() => {
+  const blockProps = getBlockProps({ ...props.block, settings: settings.value })
+  if (props.block.type !== 'image' || !props.galleryImages) return blockProps
+
+  return {
+    ...blockProps,
+    galleryImages: props.galleryImages,
+    galleryIndex: props.galleryImages.findIndex(image => image.id === props.block.id),
+  }
+})
 
 const containerStyle = computed(() => {
   const { columns, narrowColumns, gap } = gridLayoutForDevice(props.block.type, props.siteTheme ? {} : props.block.settings, props.device)
@@ -64,6 +95,7 @@ const containerStyle = computed(() => {
 function getBlockStyle(block) {
   if (props.siteTheme || block.type === 'catalog') return {}
   const s = settings.value
+  const standardHeading = block.type === 'heading' && s.customHeadingStyle !== true
 
   const hasMargin = [
     'marginTop',
@@ -73,10 +105,10 @@ function getBlockStyle(block) {
   ].some(k => s[k] !== undefined)
 
   return {
-    ...extraStyles(s),
+    ...extraStyles(standardHeading ? { ...s, width: undefined, minWidth: undefined, maxWidth: undefined, height: undefined, minHeight: undefined, maxHeight: undefined } : s),
     '--block-text-color': s.textColor || undefined,
 
-    fontSize: s.fontSize !== undefined ? `${s.fontSize}px` : undefined,
+    fontSize: !standardHeading && s.fontSize !== undefined ? `${s.fontSize}px` : undefined,
 
     backgroundColor: s.backgroundColor || undefined,
 
@@ -84,7 +116,7 @@ function getBlockStyle(block) {
       ? `${s.borderRadius}px`
       : undefined,
 
-    margin: hasMargin
+    margin: !standardHeading && hasMargin
       ? `${s.marginTop ?? 0}px ${s.marginRight ?? 0}px ${s.marginBottom ?? 0}px ${s.marginLeft ?? 0}px`
       : undefined,
   }
@@ -93,6 +125,7 @@ function getBlockStyle(block) {
 function getContentStyle(block) {
   if (props.siteTheme || block.type === 'catalog') return {}
   const s = settings.value
+  if (block.type === 'heading' && s.customHeadingStyle !== true) return {}
 
   const hasPadding = [
     'paddingTop',
@@ -117,6 +150,7 @@ function getContentStyle(block) {
     :id="sectionId"
     :data-render-block="block.id" :data-block-label="block.name || block.type"
     :data-content-presentation="block.settings?.presentation"
+    :data-block-type="block.type"
     class="content-section"
     :class="{
       'editor-node':editorMode, 'editor-selected':editorMode && selectedId === block.id,
@@ -124,7 +158,9 @@ function getContentStyle(block) {
       'hero-section': block.type === 'hero',
       'services-section': block.type === 'services',
       'news-section': block.type === 'news',
-      'nested-section': depth > 0
+      'nested-section': depth > 0,
+      'standard-heading': block.type === 'heading' && settings.customHeadingStyle !== true,
+      'employee-directory-section': block.type === 'employees' && settings.displayMode === 'directory'
     }"
     :style="getBlockStyle(block)"
   >
@@ -146,6 +182,7 @@ function getContentStyle(block) {
             :editor-mode="editorMode"
             :selected-id="selectedId"
             :site-theme="siteTheme" :catalog-view="catalogView"
+            :history-period="block.settings?.presentation === 'history'"
           />
         </template>
       </component>
@@ -167,13 +204,14 @@ function getContentStyle(block) {
           :depth="depth + 1"
           :device="device" :editor-mode="editorMode" :selected-id="selectedId"
           :site-theme="siteTheme" :catalog-view="catalogView"
+          :gallery-images="childGalleryImages"
         />
       </div>
 
       <component
         v-else-if="getBlockDefinition(block.type)"
         :is="getBlockDefinition(block.type).component"
-        v-bind="getBlockProps({ ...block, settings })"
+        v-bind="componentProps"
       />
 
       <section
@@ -263,6 +301,8 @@ function getContentStyle(block) {
 .basic-section {
   padding:12px 0;
 }
+.content-section.standard-heading, .content-section.employee-directory-section { padding: 12px 0; }
+.content-section.standard-heading.nested-section, .content-section.employee-directory-section.nested-section { padding: 0; }
 .editor-node:hover {
   outline:1px dashed var(--editor-selected-border);
   outline-offset:-1px;

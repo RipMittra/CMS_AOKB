@@ -60,7 +60,7 @@ onBeforeUnmount(() => { scrollRequest++ })
           <span v-if="method.label">{{ method.label }}: </span>
           <a v-if="contactMethodHref(method)" :href="contactMethodHref(method)">{{ method.value }}</a><span v-else>{{ method.value }}</span>
         </p>
-          <NuxtLink v-if="contactExtraLink(entry)" class="contact-extra-link" :to="contactExtraLink(entry).href" :external="/^https?:/i.test(contactExtraLink(entry).href)">{{ contactExtraLink(entry).text }} <span aria-hidden="true">→</span></NuxtLink>
+          <NuxtLink v-if="contactExtraLink(entry)" class="contact-extra-link" :to="contactExtraLink(entry).href" :external="/^https?:/i.test(contactExtraLink(entry).href)">{{ contactExtraLink(entry).text }} <span aria-hidden="true"><UIcon name="i-tabler-arrow-right" mode="svg" :size="16" aria-hidden="true" /></span></NuxtLink>
         </div>
       </li>
     </ul>

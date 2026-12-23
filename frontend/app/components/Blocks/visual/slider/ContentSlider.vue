@@ -58,7 +58,7 @@ watch(
         aria-label="Предыдущий слайд"
         @click="previousSlide"
       >
-        ‹
+        <UIcon name="i-tabler-chevron-left" mode="svg" :size="20" aria-hidden="true" />
       </button>
 
       <button
@@ -67,7 +67,7 @@ watch(
         aria-label="Следующий слайд"
         @click="nextSlide"
       >
-        ›
+        <UIcon name="i-tabler-chevron-right" mode="svg" :size="20" aria-hidden="true" />
       </button>
 
       <div

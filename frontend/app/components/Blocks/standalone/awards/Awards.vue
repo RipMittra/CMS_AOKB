@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 
+import { useImageViewer } from '../../../../composables/useImageViewer.js'
+
 const props = defineProps({
   settings: {
     type: Object,
@@ -17,8 +19,7 @@ const awards = computed(() =>
 const track = ref(null)
 const activeIndex = ref(0)
 const transitionEnabled = ref(true)
-const selectedAward = ref(null)
-let previousBodyOverflow = ''
+const { open, error } = useImageViewer()
 
 const loopAwards = computed(() => awards.value.length < 2
   ? awards.value
@@ -76,23 +77,9 @@ async function resetPosition() {
   })
 }
 
-function openAward(award) {
-  selectedAward.value = award
-  previousBodyOverflow = document.body.style.overflow
-  document.body.style.overflow = 'hidden'
-}
-
-function closeAward() {
-  selectedAward.value = null
-  document.body.style.overflow = previousBodyOverflow
-}
-
-function onKeydown(event) {
-  if (event.key === 'Escape') closeAward()
-  if (!selectedAward.value) return
-
-  if (event.key === 'ArrowRight') move(1)
-  if (event.key === 'ArrowLeft') move(-1)
+function openAward(index, event) {
+  open(awards.value.map(award => ({ src: award.image, alt: award.title || 'Награда' })),
+    index % awards.value.length, event.currentTarget)
 }
 
 watch(
@@ -107,13 +94,10 @@ watch(
 
 onMounted(() => {
   window.addEventListener('resize', updatePosition)
-  window.addEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', updatePosition)
-  window.removeEventListener('keydown', onKeydown)
-  document.body.style.overflow = previousBodyOverflow
 })
 </script>
 
@@ -135,7 +119,7 @@ onBeforeUnmount(() => {
         aria-label="Предыдущие награды"
         @click="move(-1)"
       >
-        ‹
+        <UIcon name="i-tabler-chevron-left" mode="svg" :size="20" aria-hidden="true" />
       </button>
 
       <div class="awards-viewport">
@@ -151,7 +135,7 @@ onBeforeUnmount(() => {
             type="button"
             class="award-card"
             :aria-label="`Увеличить изображение: ${award.title || 'Награда'}`"
-            @click="openAward(award)"
+            @click="openAward(index, $event)"
           >
             <div class="award-image-wrap">
               <img
@@ -177,7 +161,7 @@ onBeforeUnmount(() => {
         aria-label="Следующие награды"
         @click="move(1)"
       >
-        ›
+        <UIcon name="i-tabler-chevron-right" mode="svg" :size="20" aria-hidden="true" />
       </button>
     </div>
 
@@ -185,34 +169,7 @@ onBeforeUnmount(() => {
       Фотографии наград пока не добавлены.
     </div>
 
-    <div
-      v-if="selectedAward"
-      class="award-lightbox"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="selectedAward.title || 'Просмотр награды'"
-      @click.self="closeAward"
-    >
-      <button
-        class="lightbox-close"
-        type="button"
-        aria-label="Закрыть просмотр"
-        @click="closeAward"
-      >
-        ×
-      </button>
-
-      <figure class="lightbox-content">
-        <img
-          :src="selectedAward.image"
-          :alt="selectedAward.title || 'Награда'"
-          class="lightbox-image"
-        />
-        <figcaption v-if="selectedAward.title">
-          {{ selectedAward.title }}
-        </figcaption>
-      </figure>
-    </div>
+    <p v-if="error" role="alert">{{ error }}</p>
   </section>
 </template>
 
@@ -392,65 +349,6 @@ onBeforeUnmount(() => {
   background: #f8fafc;
   border: 1px dashed #d5e0e9;
   border-radius: 12px;
-  text-align: center;
-}
-
-.award-lightbox {
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 50px 24px 24px;
-  background: rgb(10 20 32 / 88%);
-  cursor: zoom-out;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 16px;
-  right: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  color: #fff;
-  background: rgb(255 255 255 / 14%);
-  border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: 50%;
-  font-size: 34px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.lightbox-close:hover {
-  background: rgb(255 255 255 / 25%);
-}
-
-.lightbox-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  cursor: default;
-}
-
-.lightbox-image {
-  display: block;
-  max-width: min(100%, 1100px);
-  max-height: calc(100vh - 120px);
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-.lightbox-content figcaption {
-  color: #fff;
-  font-size: 15px;
   text-align: center;
 }
 

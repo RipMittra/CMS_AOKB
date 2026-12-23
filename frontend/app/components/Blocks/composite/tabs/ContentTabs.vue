@@ -67,7 +67,7 @@ function navigate(event, index) {
 </template>
 
 <style scoped>
-.content-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.content-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border: 0; min-width: 0; }
 button { padding: 10px 14px; border: 1px solid #dbe0e8; border-radius: 6px; background: #f4f5f7; color: #313b48; }
 button[aria-selected="true"] { background: #ff6f15; border-color: #ff6f15; font-weight: 700; }
 button:focus-visible { outline: 2px solid #17679b; outline-offset: 2px; }

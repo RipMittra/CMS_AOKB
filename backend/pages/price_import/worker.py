@@ -46,7 +46,7 @@ def process_one():
             staging=stage_rows(job,rows)
             if job.rows.exists(): raise ValueError('Unexpected existing staging rows')
             PriceImportRow.objects.bulk_create(staging,batch_size=500)
-            job.diagnostics.update(pages=pages,parsed_rows=len(rows),matched_codes=sum(bool(r.candidate_nsi_id) for r in staging))
+            job.diagnostics.update(pages=pages,parsed_rows=len(rows))
             job.source_type=kind;job.status='review';job.progress=100
             job.job_token=None;job.lease_until=None;job.import_revision+=1;job.save()
     except LeaseLost:

@@ -4,7 +4,7 @@ from nsi.services.parser import OID, MAX_UPLOAD, NsiError, parse_source
 from nsi.services.importer import stage
 
 class Command(BaseCommand):
-    help = 'Validate or stage the medical nomenclature CSV/ZIP; never activates it.'
+    help = 'Validate or import the medical nomenclature CSV/ZIP.'
 
     def add_arguments(self, parser):
         parser.add_argument('file', type=Path)

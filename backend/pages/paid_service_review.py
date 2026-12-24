@@ -22,6 +22,7 @@ def workspace(request):
     expected=request.query_params.get('revision','')
     if not isinstance(expected,str) or not expected.isascii() or not expected.isdecimal() or int(expected)!=obj.revision:
         fail('Источник относится к другой ревизии. Загрузите текущий черновик.','revision_conflict',409)
+    obj.draft=obj.read_section('draft')
     return obj
 
 def item_in(draft,pk):

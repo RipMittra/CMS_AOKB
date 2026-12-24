@@ -32,7 +32,6 @@ class PdfImportTests(TestCase):
         self.base='/api/cms/price-workspace/'
         dictionary=NsiDictionary.objects.create(oid=OID,name='НСИ')
         self.version=NsiDictionaryVersion.objects.create(dictionary=dictionary,version='2.10',checksum='a'*64,source_file='test.csv',status='validated')
-        dictionary.active_version=self.version;dictionary.save()
         self.nsi=NsiMedicalService.objects.create(version=self.version,external_id=123,code='A04.10.002',
             normalized_code='A04.10.002',name='Echo',is_active=True)
         self.raw=sample_pdf()
@@ -118,7 +117,7 @@ class PdfImportTests(TestCase):
         response=self.post(f'imports/{job.pk}/pages/1/verify/',expected_revision=job.import_revision,verified=True)
         self.assertEqual(response.status_code,200,response.data);job.refresh_from_db()
         response=self.post(f'imports/{job.pk}/rows/add/',expected_revision=job.import_revision,verified=True,
-            source_page=1,source_row=3,service_type='medical',nsi_id=self.nsi.pk,title='Echo missing',amount='100.00',unit='')
+            source_page=1,source_row=3,code=self.nsi.code,title='Echo missing',amount='100.00',unit='')
         self.assertEqual(response.status_code,201,response.data);job.refresh_from_db()
         self.assertFalse(job.diagnostics['pages'][0]['reviewed'])
         self.assertEqual(job.rows.count(),3)

@@ -47,7 +47,7 @@ class Command(BaseCommand):
                 stored[kind]=dict(file=name,sha256=digest)
             obj.draft=dict(title='Прейскурант платных медицинских услуг',nsi_version=version.pk,nsi_version_name=version.version,
                 sources=stored,valid_from='',checked_on='',approval_note='',items=items,imported_at=timezone.now().isoformat())
-            obj.revision+=1;obj.save()
+            obj.revision+=1;obj.save_sections()
             o['report'].parent.mkdir(parents=True,exist_ok=True)
             fields=['id','source_row','source_page','code','title','group','amount','nsi_id','nsi_name','decision','flags','recognition_note']
             with o['report'].open('w',encoding='utf-8-sig',newline='') as f:

@@ -1,0 +1,115 @@
+/* Shared controls for CMS workspaces. Keep patient pages and canvas contents isolated. */
+.cms-shell,.cms-login {
+  --cms-control-height: 38px;
+  --cms-control-size: 14px;
+  --cms-action-text: var(--brand-graphite-dark);
+  --cms-action-hover: color-mix(in srgb,var(--editor-accent),white 16%);
+  font-family: var(--font-sans,Montserrat,Arial,sans-serif);
+  color:var(--editor-ink);
+  accent-color:var(--editor-accent);
+}
+.cms-shell :where(button, input, select, textarea):not(.site-shell *, .frame-preview *) {
+  font-family:inherit;
+}
+.cms-shell :where(button, input, select, textarea, summary, a):focus-visible {
+  outline:2px solid var(--editor-focus);
+  outline-offset:3px;
+}
+.cms-shell .cms-content :is(.editor-button,.cms-button):not(.frame-preview *, .site-shell *),
+.cms-shell .cms-content > :not(.cms-pages-area) :is(button:not([class]),button.primary,.cms-tabs button),
+.cms-login button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--editor-space-2);
+  box-sizing:border-box;
+  min-height:var(--cms-control-height);
+  min-width:0;
+  max-width:100%;
+  padding:8px 13px;
+  font-size:var(--cms-control-size);
+  font-weight:600;
+  line-height:1.35;
+  border:1px solid var(--editor-border);
+  border-radius:var(--editor-radius-sm);
+  color:var(--editor-ink);
+  background:var(--editor-surface);
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.cms-shell .cms-content :is(.editor-button,.cms-button).editor-button--compact {
+  min-height:30px;padding:5px 8px;font-size:12px;
+}
+.cms-shell .cms-content :is(.editor-button,.cms-button):not(:disabled,.editor-button--danger):hover,
+.cms-shell .cms-content > :not(.cms-pages-area) button:not([class],:disabled):hover {
+  background:var(--editor-canvas);
+  border-color:var(--editor-ink-soft);
+}
+.cms-shell .cms-content :is(button.primary,button.editor-button--primary,.cms-button--primary),
+.cms-login button[type=submit] {
+  background:var(--editor-accent);
+  border-color:var(--editor-accent);
+  color:var(--cms-action-text);
+}
+.cms-shell .cms-content :is(button.primary,button.editor-button--primary,.cms-button--primary):not(:disabled):hover,
+.cms-login button[type=submit]:hover {
+  background:var(--cms-action-hover);
+  color:var(--cms-action-text);
+  border-color:var(--editor-accent);
+}
+.cms-shell .cms-content :is(.editor-button--danger,button.danger) {
+  border-color:var(--editor-danger);color:var(--editor-danger);
+}
+.cms-shell .cms-content .cms-tabs button[aria-current=page],
+.cms-shell .cms-content > :not(.cms-pages-area) button[aria-pressed=true]:not(:disabled),
+.cms-shell .cms-content > :not(.cms-pages-area) button[aria-pressed=true]:not(:disabled):hover {
+  background:var(--editor-selected);
+  border-color:var(--editor-selected-border);
+  color:var(--editor-ink);
+  font-weight:700;
+}
+.cms-shell .cms-content :is(button,input,select,textarea):disabled {
+  opacity:.55;cursor:not-allowed;
+}
+.cms-shell .cms-content > :not(.cms-pages-area) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea),
+.cms-login input,.cms-shell .settings .service-settings :is(input[type=search],input:not([type]),select){
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  min-height:var(--cms-control-height);
+  font:400 var(--cms-control-size)/1.45 var(--font-sans,Montserrat,Arial,sans-serif);
+  padding:8px 11px;
+  border:1px solid var(--editor-border);
+  border-radius:var(--editor-radius-sm);
+  background:var(--editor-surface);
+  color:var(--editor-ink);
+}
+.cms-content > :not(.cms-pages-area) input[type=file]::file-selector-button {
+  border:0;border-radius:var(--editor-radius-sm);
+  background:var(--editor-canvas);color:var(--editor-ink);
+  padding:5px 10px;margin-right:10px;font:inherit;font-weight:600;cursor:pointer;
+}
+.cms-shell .cms-content > :not(.cms-pages-area) :is(input[type=checkbox],input[type=radio]){
+  flex:none;inline-size:17px;block-size:17px;min-height:0;
+  padding:0;accent-color:var(--editor-accent);cursor:pointer;
+}
+.cms-shell .cms-content > :not(.cms-pages-area) table {
+  font-size:var(--cms-control-size);line-height:1.5;color:var(--editor-ink);
+}
+.cms-shell .cms-content > :not(.cms-pages-area) th {
+  background:var(--editor-canvas);font-weight:600;color:var(--editor-ink);
+}
+.cms-content > :not(.cms-pages-area) tbody tr:has(input[type=checkbox]:checked) td {
+  background:var(--editor-selected);
+}
+.cms-shell .cms-content > :not(.cms-pages-area) :is(h1,h2,h3){
+  color:var(--editor-ink);font-weight:700;overflow-wrap:anywhere;
+}
+.cms-shell .cms-content > :not(.cms-pages-area) summary{cursor:pointer;font-weight:600}
+.cms-shell .cms-content > :not(.cms-pages-area) summary::marker{color:var(--editor-accent)}
+.cms-shell .cms-content .cms-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.cms-shell .cms-content .cms-tabs button{font:600 var(--cms-control-size)/1.35 var(--font-sans,Montserrat,Arial,sans-serif)}
+@media(max-width:700px){
+  .cms-shell .cms-content .cms-tabs button{flex:1 1 145px}
+  .cms-shell .cms-content .directory{padding-inline:14px}
+}

@@ -6,7 +6,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { apiRequest } from '../../../../api/index.js'
 import NsiServicePicker from '../nsi/NsiServicePicker.vue'
 
-const props=defineProps({locked:Boolean})
+const props=defineProps({locked:Boolean,reviewJob:String})
 const emit=defineEmits(['blocked','changed'])
 const api='/cms/price-workspace/'
 const revisions=ref([]), rev=ref(null), items=ref([]), total=ref(0), offset=ref(0), next=ref(null)
@@ -67,7 +67,12 @@ function openItem(item=null){
 function setMode(v){mode.value=v;nsi.value=null;form.value.service_type='medical';changed()}
 function setType(){nsi.value=null;changed()}
 function pick(v){nsi.value=v;if(v&&mode.value==='nsi')form.value.title=v.name;changed()}
-function fields(){return {...form.value,nsi_id:form.value.service_type==='medical'?nsi.value?.id||null:null,amount:String(form.value.amount).trim().replace(',','.')}}
+function fields(){
+ if(['review','missing'].includes(panel.value)){
+   const {title,code,amount,unit}=form.value
+   return {title,code,unit,amount:String(amount).trim().replace(',','.')}
+ }
+ return {...form.value,nsi_id:form.value.service_type==='medical'?nsi.value?.id||null:null,amount:String(form.value.amount).trim().replace(',','.')}}
 function enqueue(path,method,body,after){
  pending.value={path,method,body:{operation_id:createUuid(),...body},after};send()
 }
@@ -106,13 +111,14 @@ function confirmRevision(){
  enqueue('revisions/'+rev.value.id+'/confirm/','POST',{expected_revision:rev.value.draft_revision,verified:verified.value,review_fingerprint:fingerprint.value,...(replacement.value&&replaceVerified.value?{supersedes_id:replacement.value.id}:{})},async data=>{rev.value=data;await refreshRevision({})})
 }
 async function loadJobs(start=0){const data=await request('imports/?offset='+start);jobs.value=start?[...jobs.value,...data.items]:data.items;jobsNext.value=data.next_offset}
-async function loadJobRows(start=0){
+async function loadJobRows(start=0,selectedId=job.value.id){
  batchSelected.value=[];batchVerified.value=false;pageVerified.value=false
- const data=await request('imports/'+job.value.id+'/rows/?'+new URLSearchParams({state:jobFilter.value,offset:start,limit:30,...(sourcePage.value?{source_page:sourcePage.value}:{})}))
+ const data=await request('imports/'+selectedId+'/rows/?'+new URLSearchParams({state:jobFilter.value,offset:start,limit:30,...(sourcePage.value?{source_page:sourcePage.value}:{})}))
  job.value=data.job;jobRows.value=data.items;jobOffset.value=start;jobNext.value=data.next_offset
 }
 function showImports(){action(async()=>{close();job.value=null;panel.value='imports';await loadJobs()})}
-function showUpload(){action(async()=>{close();panel.value='upload';baseId.value=rev.value?.confirmed?rev.value.id:'';file.value=null;approvedDoc.value=null;dirty.value=true;await loadDocs()})}
+function showUpload(){action(async()=>{close();
+ panel.value='upload';baseId.value=rev.value?.confirmed?rev.value.id:'';file.value=null;approvedDoc.value=null;dirty.value=true;await loadDocs()})}
 async function upload(){
  await action(async()=>{
   const data=new FormData();data.append('file',file.value);if(baseId.value)data.append('base_revision_id',baseId.value);if(approvedDoc.value)data.append('document_id',approvedDoc.value)
@@ -120,7 +126,7 @@ async function upload(){
   close();sourcePage.value='';jobFilter.value='pending';await loadJobRows()
  })
 }
-function selectJob(j){action(async()=>{close();job.value=j;sourcePage.value='';jobFilter.value='pending';await loadJobRows()})}
+function selectJob(j){action(async()=>{close();job.value=null;sourcePage.value='';jobFilter.value='pending';await loadJobRows(0,j.id)})}
 async function loadPositions(start=0){
  if(!job.value.base_revision_id)return
  const data=await request('revisions/'+job.value.base_revision_id+'/items/?'+new URLSearchParams({q:positionQuery.value,offset:start,limit:20}))
@@ -128,7 +134,6 @@ async function loadPositions(start=0){
 }
 function openRow(r){
  close();row.value=r;panel.value='review';mode.value='manual';dirty.value=true
- nsi.value=r.selected_nsi||r.candidate_nsi||null
  form.value={title:r.title,code:r.code,amount:r.amount||'',unit:r.unit,service_type:r.service_type||'medical'}
  positionId.value=r.selected_position_id||'';positionQuery.value=r.code;positionOptions.value=[];positionNext.value=null
 }
@@ -168,8 +173,9 @@ function verifyBatch(){
 }
 
 let poll
+watch(()=>props.reviewJob,id=>{if(id&&!dirty.value)selectJob({id})})
 onMounted(()=>{
- action(async()=>{await loadRevisions();rev.value=revisions.value.find(r=>r.current)||revisions.value[0]||null;await loadItems()})
+ action(async()=>{await loadRevisions();if(props.reviewJob){await loadJobRows(0,props.reviewJob);return}rev.value=revisions.value.find(r=>r.current)||revisions.value[0]||null;await loadItems()})
  poll=setInterval(()=>{if(processing.value&&!disabled.value&&!dirty.value)action(()=>loadJobRows())},5000)
 })
 onUnmounted(()=>clearInterval(poll))
@@ -224,7 +230,7 @@ onUnmounted(()=>clearInterval(poll))
    <button v-if="jobsNext!==null" :disabled="disabled" @click="action(()=>loadJobs(jobsNext))">Ещё импорты</button>
   </template>
   <template v-if="job">
-   <div class="revision"><div><h3>Проверка импорта</h3><p>{{job.total-job.remaining}} из {{job.total}} обработано · {{job.diagnostics.matched_codes}} кодов найдено</p><a :href="'/api/cms/price-workspace/imports/'+job.id+'/source/'">Скачать исходный файл</a></div>
+   <div class="revision"><div><h3>Проверка импорта</h3><p>{{job.total-job.remaining}} из {{job.total}} обработано</p><a :href="'/api/cms/price-workspace/imports/'+job.id+'/source/'">Скачать исходный файл</a></div>
    <div class="actions"><button :disabled="disabled||dirty" @click="showImports">История</button><button v-if="canWrite&&job.status==='review'" :disabled="disabled||dirty||job.remaining!==0||!allPagesVerified" class="primary" @click="showCommit">Создать черновую редакцию</button></div></div>
    <div v-if="processing" class="form"><p>PDF ожидает обработки или распознаётся: {{job.progress}}%</p><progress :value="job.progress" max="100"></progress><button :disabled="disabled" @click="action(()=>loadJobRows())">Обновить статус</button><small>Если прогресс не меняется, проверьте запуск price-worker.</small></div>
    <div v-else-if="job.status==='failed'" class="form"><p role="alert" class="cms-context-error">{{job.diagnostics.processing_error||'Обработка не завершена.'}}</p><button v-if="canWrite" :disabled="disabled" @click="retryImport">Повторить обработку</button></div>
@@ -251,7 +257,7 @@ onUnmounted(()=>clearInterval(poll))
   </template>
   <section v-if="panel==='upload'" class="form">
    <h3>Загрузка прейскуранта</h3><p>Поддерживаются XLSX, UTF-8 CSV и PDF до 20 МиБ. Скан распознаётся локально; результат обязательно сверяется с оригиналом.</p>
-   <fieldset :disabled="disabled"><label>Excel или CSV<input type="file" accept=".xlsx,.csv" @change="file=$event.target.files[0]||null"></label>
+   <fieldset :disabled="disabled"><label>Excel, CSV или PDF<input type="file" accept=".xlsx,.csv,.pdf" @change="file=$event.target.files[0]||null"></label>
     <label>Предыдущая редакция для сопоставления<select v-model="baseId"><option value="">Первый импорт / без сравнения</option><option v-for="r in revisions.filter(r=>r.confirmed)" :key="r.id" :value="r.id">{{r.title}}</option></select></label>
     <button v-if="docsNext!==null" @click="action(()=>loadDocs(docsNext))">Ещё документы</button>
     <div class="actions"><button class="primary" :disabled="!file" @click="upload">Обработать</button><button @click="close">Отмена</button></div>
@@ -281,9 +287,12 @@ onUnmounted(()=>clearInterval(poll))
    <fieldset :disabled="disabled" @input="resetVerification">
     <label v-if="panel==='missing'">Номер позиции по документу (если указан)<input v-model="manualNumber" inputmode="numeric" pattern="[0-9]*"></label>
     <div v-if="panel==='add'" class="actions"><button :class="{primary:mode==='nsi'}" @click="setMode('nsi')">Из НСИ</button><button :class="{primary:mode==='manual'}" @click="setMode('manual')">Вручную</button></div>
+    <label v-if="['review','missing'].includes(panel)">Код из документа (необязательно)<input v-model="form.code" maxlength="100"></label>
+    <template v-else>
     <label v-if="mode==='manual'">Тип<select v-model="form.service_type" @change="setType"><option value="medical">Медицинская</option><option value="nonmedical">Немедицинская</option></select></label>
     <NsiServicePicker v-if="form.service_type==='medical'" :model-value="nsi" :disabled="disabled" @update:model-value="pick"/>
     <label v-else>Локальный код<input v-model="form.code" maxlength="100"></label>
+    </template>
     <label>Наименование<input v-model="form.title" maxlength="500"></label>
     <label>Стоимость, ₽<input v-model="form.amount" inputmode="decimal"></label>
     <details><summary>Дополнительно</summary><label>Единица измерения<input v-model="form.unit" maxlength="100"></label></details>
@@ -291,8 +300,8 @@ onUnmounted(()=>clearInterval(poll))
       <label>Постоянная позиция предыдущей редакции<select v-model="positionId"><option value="">Новая позиция</option><option v-if="row.candidate_position_id" :value="row.candidate_position_id">Предложенное совпадение (проверьте)</option><option v-if="row.selected_position_id&&row.selected_position_id!==row.candidate_position_id" :value="row.selected_position_id">Ранее выбранная позиция</option><option v-for="p in positionOptions" :key="p.position_id" :value="p.position_id">{{p.title}} · {{p.code}} · {{p.amount}}</option></select></label>
       <div class="actions"><input v-model="positionQuery" placeholder="Найти прежнюю позицию"><button @click="action(()=>loadPositions())">Найти</button><button v-if="positionNext!==null" @click="action(()=>loadPositions(positionNext))">Далее</button></div>
     </template>
-    <label v-if="['review','missing'].includes(panel)" class="check"><input v-model="verified" type="checkbox">Сверено с оригиналом и НСИ; выбранная связь проверена</label>
-    <div class="actions"><button class="primary" :disabled="!form.title.trim()||!form.amount||(form.service_type==='medical'&&!nsi)||(['review','missing'].includes(panel)&&!verified)" @click="panel==='missing'?addMissing():panel==='review'?reviewRow():saveItem()">{{['review','missing'].includes(panel)?'Подтвердить строку':'Сохранить'}}</button><button @click="close">Отмена</button><button v-if="panel==='edit'" @click="panel='delete'">Удалить</button></div>
+    <label v-if="['review','missing'].includes(panel)" class="check"><input v-model="verified" type="checkbox">Наименование, код и стоимость сверены с оригиналом</label>
+    <div class="actions"><button class="primary" :disabled="!form.title.trim()||!form.amount||(!['review','missing'].includes(panel)&&form.service_type==='medical'&&!nsi)||(['review','missing'].includes(panel)&&!verified)" @click="panel==='missing'?addMissing():panel==='review'?reviewRow():saveItem()">{{['review','missing'].includes(panel)?'Подтвердить строку':'Сохранить'}}</button><button @click="close">Отмена</button><button v-if="panel==='edit'" @click="panel='delete'">Удалить</button></div>
     <details v-if="panel==='review'"><summary>Исключить строку</summary><label>Причина<input v-model="reason" maxlength="2000"></label><button :disabled="!reason.trim()||!verified" @click="reviewRow(true)">Подтвердить исключение</button></details>
    </fieldset>
   </section>

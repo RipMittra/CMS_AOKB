@@ -15,10 +15,16 @@ def validate_section_fields(kind, settings):
                        or not string(item, 'title', 300) or not string(item, 'url', 2048) for item in items)):
             raise ValueError('Invalid documents block')
     if kind == 'serviceCatalog':
+        if not string(settings,'catalogTitle',300) or settings.get('catalogSelection','all') not in ('all','selected'):
+            raise ValueError('Invalid catalogue mode')
+        for name in ('catalogCategories', 'catalogGroups'):
+            ids = settings.get(name, [])
+            if not isinstance(ids, list) or len(ids) > 300 or any(type(i) is not int or not 0 < i < 2**53 for i in ids):
+                raise ValueError('Invalid service selection')
         if 'priceList' in settings and type(settings['priceList']) is not bool:
             raise ValueError('Invalid price list mode')
         if (not string(settings,'title',300) or settings.get('source','published_services') not in ('published_services','published_service_list')
-                or any(key in settings and type(settings[key]) is not bool for key in ('searchable','showCategories'))):
+                or any(key in settings and type(settings[key]) is not bool for key in ('searchable','showCategories','showHowTo'))):
             raise ValueError('Invalid service catalog settings')
     if kind == 'heading':
         if (not string(settings, 'text', 1000)

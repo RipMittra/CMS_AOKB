@@ -5,7 +5,8 @@ from django.core.files.base import ContentFile
 from .cms_api import CmsAPIView
 from .cms_service import CmsError, uuid_value
 from .medical_units_api import require_editor
-from .models import Service, ServiceExcelSource
+from .models import Service, ServiceExcelSource, ServiceExcelRow
+from django.db import transaction
 from .price_import.parser import parse, MAX_FILE, ImportError
 from nsi.services.parser import normalize_code
 
@@ -27,11 +28,12 @@ class ServiceExcelPrices(CmsAPIView):
         if service and service.nsi_id:
             code=normalize_code(service.nsi.code)
             title=title_key(service.nsi.name)
-            for row in source.rows:
+            for row in source.rows.filter(normalized_code=code).order_by('ordinal').values_list('record',flat=True).iterator():
                 if row['amount'] is not None and not row['flags'] and normalize_code(row['code'])==code and title_key(row['title'])==title:
                     matches.append({key:row[key] for key in ('ordinal','title','code','amount','source_row','source_sheet')})
-        return Response({'source':{'id':str(source.pk),'name':source.original_name,'count':len(source.rows)},'matches':matches[:100]})
+        return Response({'source':{'id':str(source.pk),'name':source.original_name,'count':source.rows.count()},'matches':matches[:100]})
 
+    @transaction.atomic
     def post(self,request):
         require_editor(request.user)
         upload=request.FILES.get('file')
@@ -40,8 +42,11 @@ class ServiceExcelPrices(CmsAPIView):
         raw=upload.read(MAX_FILE+1)
         try:kind,rows=parse(raw,upload.name)
         except ImportError as exc:raise CmsError('validation_error',str(exc)) from exc
-        source=ServiceExcelSource(original_name=upload.name[:255],uploaded_by=request.user,
-            rows=[{**row,'amount':str(row['amount']) if row['amount'] is not None else None} for row in rows])
+        source=ServiceExcelSource(original_name=upload.name[:255],uploaded_by=request.user)
         source.source_file.save(upload.name,ContentFile(raw),save=False)
         source.save()
+        ServiceExcelRow.objects.bulk_create([
+            ServiceExcelRow(source=source,ordinal=row['ordinal'],normalized_code=normalize_code(row['code']),
+                            record={**row,'amount':str(row['amount']) if row['amount'] is not None else None})
+            for row in rows],batch_size=400)
         return Response({'source':{'id':str(source.pk),'name':source.original_name,'count':len(rows)}})

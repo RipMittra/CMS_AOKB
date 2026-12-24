@@ -20,7 +20,6 @@ class ServiceWorkspaceTests(TestCase):
         self.client=APIClient(); self.client.force_authenticate(user)
         d=NsiDictionary.objects.create(oid=OID,name='НСИ')
         self.version=NsiDictionaryVersion.objects.create(dictionary=d,version='2.10',checksum='a'*64,source_file='test.csv',status='validated')
-        d.active_version=self.version; d.save()
         self.nsi=NsiMedicalService.objects.create(version=self.version,external_id=1,code='A04.10.002',normalized_code='A04.10.002',name='Эхо',is_active=True)
         self.other=NsiMedicalService.objects.create(version=self.version,external_id=2,code='A05.10.006',normalized_code='A05.10.006',name='ЭКГ',is_active=True)
         revision=PriceListRevision.objects.create(title='Тест',source_url='https://aokb28.su/',valid_from=date(2000,1,1),confirmed_at=timezone.now())

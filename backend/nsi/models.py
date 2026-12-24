@@ -9,13 +9,6 @@ from .storage import private_source_storage
 class NsiDictionary(models.Model):
     oid = models.CharField(max_length=128, unique=True)
     name = models.CharField(max_length=500)
-    active_version = models.ForeignKey('nsi.NsiDictionaryVersion', null=True, blank=True,
-                                       on_delete=models.PROTECT, related_name='+')
-
-    def clean(self):
-        super().clean()
-        if self.active_version_id and self.active_version.dictionary_id != self.pk:
-            raise ValidationError({'active_version': 'Версия принадлежит другому справочнику.'})
 
 
 class NsiDictionaryVersion(models.Model):
@@ -23,15 +16,15 @@ class NsiDictionaryVersion(models.Model):
     version = models.CharField(max_length=64)
     checksum = models.CharField(max_length=64)
     source_file = models.FileField(storage=private_source_storage, upload_to='nsi/%Y/%m/', max_length=500)
-    status = models.CharField(max_length=16, default='staged',
-                              choices=[('staged', 'На проверке'), ('validated', 'Проверена'), ('rejected', 'Отклонена')])
+    status = models.CharField(max_length=16, default='imported',
+                              choices=[('imported', 'Загружена'), ('validated', 'Проверена'), ('rejected', 'Отклонена')])
     imported_at = models.DateTimeField(auto_now_add=True)
     imported_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name='+')
 
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['dictionary', 'version'], name='nsi_dictionary_version_unique'),
-            models.CheckConstraint(condition=models.Q(status__in=['staged', 'validated', 'rejected']), name='nsi_version_status_valid'),
+            models.CheckConstraint(condition=models.Q(status__in=['imported', 'validated', 'rejected']), name='nsi_version_status_valid'),
         ]
 
 

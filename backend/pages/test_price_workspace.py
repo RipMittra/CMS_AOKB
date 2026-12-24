@@ -23,7 +23,6 @@ class PriceWorkspaceTests(TestCase):
         self.base='/api/cms/price-workspace/'
         d=NsiDictionary.objects.create(oid=OID,name='НСИ')
         self.version=NsiDictionaryVersion.objects.create(dictionary=d,version='2.10',checksum='a'*64,source_file='test.csv',status='validated')
-        d.active_version=self.version;d.save()
         self.nsi=NsiMedicalService.objects.create(version=self.version,external_id=123,code='A04.10.002',normalized_code='A04.10.002',name='Эхо',is_active=True)
     def post(self,path,**data):
         data.setdefault('operation_id',uid());return self.client.post(self.base+path,data,format='json')
@@ -83,7 +82,8 @@ class PriceWorkspaceTests(TestCase):
                 self.assertEqual(repeat.status_code,200,repeat.data);self.assertEqual(PriceImport.objects.count(),1)
                 row=PriceImportRow.objects.get(price_import_id=job['id'])
                 body=dict(expected_revision=job['import_revision'],row_revision=row.row_revision,action='verify',verified=True,
-                          service_type='medical',nsi_id=self.nsi.pk,title='Эхо',amount='1900.50')
+                          code='A04.10.002',title='Эхо',amount='1900.50')
+                self.assertIsNone(PriceImport.objects.get(pk=job['id']).pinned_nsi_version_id)
                 a=self.post('import-rows/'+str(row.pk)+'/review/',**body)
                 self.assertEqual(a.status_code,200,a.data)
                 resp=self.post('imports/'+job['id']+'/commit/',expected_revision=a.data['job']['import_revision'],

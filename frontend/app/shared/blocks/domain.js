@@ -6,7 +6,10 @@ import { DEFAULT_MAP_EMBED_URL } from '../contactLinks.js'
 const string = optionalBoundedString
 export function validServiceCatalogSettings(settings) {
   if (!validBasicSettings(settings)) return false
-  return string(settings,'title',300) && (!('source' in settings)||['published_services','published_service_list'].includes(settings.source)) && ['searchable','showCategories'].every(key=>!(key in settings)||typeof settings[key]==='boolean')
+  if (!string(settings,'catalogTitle',300)) return false
+  if ('catalogSelection' in settings && !['all','selected'].includes(settings.catalogSelection)) return false
+  if (!['catalogGroups','catalogCategories'].every(k => !(k in settings) || (Array.isArray(settings[k]) && settings[k].length <= 300 && settings[k].every(id => Number.isSafeInteger(id) && id > 0)))) return false
+  return string(settings,'title',300) && (!('source' in settings)||['published_services','published_service_list'].includes(settings.source)) && ['searchable','showCategories','showHowTo'].every(key=>!(key in settings)||typeof settings[key]==='boolean')
 }
 
 export function validEmployeesSettings(settings) {
@@ -67,7 +70,7 @@ const define = (type, title, description, createDefaults, extra = {}) => Object.
   createDefaults, validateSettings: validBasicSettings, rendererKey: type, editorKey: type, ...extra,
 })
 const simpleDefaults = (title) => () => ({ title, description: '' })
-const serviceCatalogDefaults = () => ({title:'Найти услугу',source:'published_services',searchable:true,showCategories:true})
+const serviceCatalogDefaults = () => ({title:'Найти услугу',source:'published_service_list',searchable:true,showCategories:true})
 const contactDirectoryDefaults = () => ({title:'',entries:[],siteContacts:false,searchable:true})
 const contactMapDefaults = () => ({title:'Как добраться',buttonText:'Найти адрес на карте',address:hospital.address,mapUrl:DEFAULT_MAP_EMBED_URL,routeUrl:''})
 export const DOMAIN_BLOCK_DEFINITIONS = Object.freeze({

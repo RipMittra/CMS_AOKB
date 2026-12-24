@@ -34,10 +34,10 @@ def assess(service):
     if settings.CMS_REQUIRE_CLASSIFIED_SERVICES:
         check('classification',service.service_type in ('medical','nonmedical'),'Укажите тип услуги.')
     if service.service_type:
-        from nsi.repository import resolve_current
+        from nsi.repository import resolve_record
         from nsi.services.parser import normalize_code
         from .services_api import same_classification
-        current_nsi=resolve_current(service.nsi) if service.nsi_id else None
+        current_nsi=resolve_record(service.nsi) if service.nsi_id else None
         check('nsi',service.service_type=='nonmedical' or (current_nsi and
               normalize_code(current_nsi.code)==normalize_code(service.nsi.code)),
               'Выберите действующее соответствие НСИ.')

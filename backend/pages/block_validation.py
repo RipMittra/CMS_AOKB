@@ -63,7 +63,7 @@ def validate_content(content):
             block_type = node.get('type')
             if not isinstance(block_type, str) or block_type not in ALLOWED_TYPES:
                 raise ValueError('Unknown block type')
-            if block_type == 'serviceCatalog' and node.get('settings',{}).get('priceList') is not True:
+            if block_type == 'serviceCatalog' and node.get('settings',{}).get('source') != 'published_service_list' and node.get('settings',{}).get('priceList') is not True:
                 service_catalogs += 1
                 if parent is not None or service_catalogs > 1:
                     raise ValueError('Only one service catalog at page root is allowed')

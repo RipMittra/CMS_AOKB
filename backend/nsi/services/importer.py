@@ -1,4 +1,4 @@
-"""Stage complete versions; activation is deliberately a separate operation."""
+"""Import complete, independently selectable versions."""
 from django.core.files.base import ContentFile
 from django.db import transaction
 from ..models import NsiDictionary, NsiDictionaryVersion, NsiMedicalService
@@ -14,11 +14,13 @@ def stage(data, filename, oid, version, user=None):
             dictionary = NsiDictionary.objects.select_for_update().get(pk=dictionary.pk)
             existing = dictionary.versions.filter(version=version).first()
             if existing:
+                if existing.status == 'rejected':
+                    raise NsiError('Эта редакция отклонена и недоступна для выбора.')
                 if existing.checksum != parsed.checksum:
                     raise NsiError('Такая версия уже импортирована с другим содержимым.')
                 return existing, parsed.stats, False
             v = NsiDictionaryVersion(dictionary=dictionary, version=version, checksum=parsed.checksum,
-                                     imported_by=user, status='staged')
+                                     imported_by=user, status='imported')
             suffix = '.zip' if filename.lower().endswith('.zip') else '.csv'
             v.source_file.save(f'{oid}_{version}{suffix}', ContentFile(data), save=False)
             stored = (v.source_file.storage, v.source_file.name)

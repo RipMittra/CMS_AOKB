@@ -9,6 +9,38 @@ def empty_document():
     return {'schemaVersion': 2, 'blocks': []}
 
 
+class VisitorReview(models.Model):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'На проверке'
+        PUBLISHED = 'published', 'Опубликован'
+        CLOSED = 'closed', 'Закрыт'
+
+    name = models.CharField(max_length=80)
+    text = models.TextField(max_length=3000)
+    rating = models.PositiveSmallIntegerField(null=True, blank=True)
+    contact = models.CharField(max_length=160, blank=True, default='')
+    policy_reference = models.CharField(max_length=64, blank=True, default='')
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    moderated_at = models.DateTimeField(null=True, blank=True)
+    moderated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+    )
+
+    class Meta:
+        indexes = [models.Index(fields=['status', '-id'], name='visitor_review_queue')]
+        constraints = [models.CheckConstraint(
+            condition=models.Q(rating__isnull=True) | models.Q(rating__range=(1, 5)),
+            name='visitor_review_rating_range',
+        )]
+
+
+class ReviewSettings(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    placement = models.ForeignKey('Page', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    policy = models.ForeignKey('Page', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+
+
 class PricePosition(models.Model):
     """Stable identity of a tariff across revisions; does not contain a price."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -397,9 +429,19 @@ class ServiceExcelSource(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     original_name = models.CharField(max_length=255)
     source_file = models.FileField(storage=private_source_storage, upload_to='service-excel/')
-    rows = models.JSONField(default=list)
     uploaded_at = models.DateTimeField(auto_now_add=True)
     uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+
+
+class ServiceExcelRow(models.Model):
+    source = models.ForeignKey(ServiceExcelSource, on_delete=models.CASCADE, related_name='rows')
+    ordinal = models.PositiveIntegerField()
+    normalized_code = models.CharField(max_length=100)
+    record = models.JSONField()
+
+    class Meta:
+        unique_together = [('source', 'ordinal')]
+        indexes = [models.Index(fields=['source', 'normalized_code'])]
 
 
 class ServicePublication(models.Model):
@@ -496,7 +538,8 @@ class PriceImport(models.Model):
         ('uploaded', 'processing', 'parsed', 'matched', 'review', 'verified', 'committed', 'failed', 'cancelled')])
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
     created_at = models.DateTimeField(auto_now_add=True)
-    pinned_nsi_version = models.ForeignKey('nsi.NsiDictionaryVersion', on_delete=models.PROTECT, related_name='+')
+    # Historical import metadata only. New imports are independent of NSI.
+    pinned_nsi_version = models.ForeignKey('nsi.NsiDictionaryVersion', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     base_revision = models.ForeignKey('pages.PriceListRevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     target_revision = models.OneToOneField('pages.PriceListRevision', null=True, blank=True, on_delete=models.PROTECT, related_name='+')
     import_revision = models.PositiveBigIntegerField(default=1)
@@ -555,16 +598,41 @@ class PriceImportRow(models.Model):
             models.CheckConstraint(condition=models.Q(status__in=['parsed', 'matched', 'review', 'verified', 'excluded', 'imported']), name='price_import_row_status_valid'),
             models.CheckConstraint(condition=models.Q(service_type__isnull=True) | models.Q(service_type__in=['medical', 'nonmedical']), name='price_import_row_type_valid'),
             models.CheckConstraint(condition=(~models.Q(status__in=['verified', 'imported']) |
-                (models.Q(verified_by__isnull=False, verified_at__isnull=False, amount__isnull=False, service_type__isnull=False)
-                 & ~models.Q(title='') & ~models.Q(code='')
-                 & (models.Q(service_type='medical', selected_nsi__isnull=False)
-                    | models.Q(service_type='nonmedical', selected_nsi__isnull=True)))), name='price_import_verified_row_valid'),
+                (models.Q(verified_by__isnull=False, verified_at__isnull=False, amount__isnull=False)
+                 & ~models.Q(title='')
+                 & (models.Q(service_type__isnull=True, selected_nsi__isnull=True)
+                    | (~models.Q(code='') & models.Q(service_type__isnull=False) &
+                       (models.Q(service_type='medical', selected_nsi__isnull=False)
+                        | models.Q(service_type='nonmedical', selected_nsi__isnull=True)))))), name='price_import_verified_row_valid'),
             models.CheckConstraint(condition=(~models.Q(status='excluded') | (~models.Q(exclusion_reason='') & models.Q(verified_by__isnull=False, verified_at__isnull=False))), name='price_import_exclusion_audited'),
         ]
 
 
 class PaidServiceList(models.Model):
-    """Independent frozen publication; imports only replace the draft."""
+    """Compatibility metadata for the independent signed price list."""
+
+    def read_section(self, section):
+        meta = getattr(self, section)
+        if meta is None:
+            return None
+        return {**meta, 'items': list(self.archive_rows.filter(section=section)
+                                    .order_by('ordinal').values_list('record', flat=True))}
+
+    def save_sections(self):
+        from django.db import transaction
+        with transaction.atomic():
+            sections = {}
+            for key in ('draft', 'published'):
+                doc = getattr(self, key)
+                if doc and 'items' in doc:
+                    sections[key] = doc.pop('items')
+            self.save()
+            for key, items in sections.items():
+                self.archive_rows.filter(section=key).delete()
+                PriceArchiveRow.objects.bulk_create([
+                    PriceArchiveRow(owner=self, section=key, ordinal=i, record=item)
+                    for i, item in enumerate(items)], batch_size=400)
+
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     draft = models.JSONField(default=dict)
     published = models.JSONField(null=True, blank=True)
@@ -573,3 +641,83 @@ class PaidServiceList(models.Model):
 
     class Meta:
         constraints = [models.CheckConstraint(condition=models.Q(id=1), name='paid_service_list_singleton')]
+
+ 
+class CatalogCategory(models.Model):
+    title = models.TextField()
+    original = models.ForeignKey('self', null=True, on_delete=models.PROTECT)
+
+
+class CatalogGroup(models.Model):
+    original = models.ForeignKey('self', null=True, on_delete=models.PROTECT)
+    category = models.ForeignKey(CatalogCategory, on_delete=models.PROTECT)
+    title = models.TextField()
+
+
+class CatalogEdition(models.Model):
+    categories = models.ManyToManyField(CatalogCategory)
+    groups = models.ManyToManyField(CatalogGroup)
+    source = models.ForeignKey(PriceImport, null=True, on_delete=models.PROTECT)
+    version = models.ForeignKey('nsi.NsiDictionaryVersion', null=True, on_delete=models.PROTECT)
+    created = models.DateTimeField(auto_now_add=True)
+    revision = models.PositiveBigIntegerField(default=1)
+    published_at = models.DateTimeField(null=True)
+    source_revision = models.PositiveBigIntegerField(null=True)
+
+
+class CatalogState(models.Model):
+    draft = models.ForeignKey(CatalogEdition, null=True, on_delete=models.PROTECT, related_name='+')
+    live = models.ForeignKey(CatalogEdition, null=True, on_delete=models.PROTECT, related_name='+')
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(pk=1), name='catalog_state_singleton'),
+            models.CheckConstraint(condition=~models.Q(draft=models.F('live')), name='catalog_separate_publication'),
+        ]
+
+
+class CatalogEntry(models.Model):
+    edition = models.ForeignKey(CatalogEdition, related_name='entries', on_delete=models.CASCADE)
+    ordinal = models.PositiveIntegerField()
+    origin = models.ForeignKey(PriceImportRow, null=True, on_delete=models.PROTECT)
+    nsi = models.ForeignKey('nsi.NsiMedicalService', null=True, on_delete=models.PROTECT)
+    kind = models.CharField(max_length=16)
+    code = models.TextField(blank=True)
+    title = models.TextField()
+    price = models.DecimalField(max_digits=14, decimal_places=2, null=True)
+    group = models.ForeignKey(CatalogGroup, null=True, on_delete=models.PROTECT)
+    legacy_key = models.TextField(blank=True)
+    source_code = models.TextField(blank=True)
+    manual = models.BooleanField(default=False)
+    decision_note = models.TextField(blank=True)
+    edited_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='+')
+    edited_at = models.DateTimeField(null=True)
+
+    class Meta:
+        unique_together = [('edition', 'ordinal'), ('edition', 'origin')]
+        constraints = [
+            models.CheckConstraint(name='catalog_price_nonnegative', condition=models.Q(price__isnull=True)|models.Q(price__gte=0)),
+            models.CheckConstraint(name='catalog_entry_kind', condition=(
+                models.Q(kind='legacy') |
+                (models.Q(kind='manual', manual=True) & ~models.Q(title='')) |
+                models.Q(kind__in=['excluded','deferred'], manual=True, group__isnull=True) |
+                (models.Q(kind='local',manual=True,code='',nsi__isnull=True) & ~models.Q(title='')) |
+                (models.Q(origin__isnull=False) & (
+                    (models.Q(kind='local', code='', nsi__isnull=True, price__isnull=False) & ~models.Q(title='')) |
+                    (models.Q(kind='matched', nsi__isnull=False, price__isnull=False) & ~models.Q(code='') & ~models.Q(title='')) |
+                    models.Q(kind__in=['invalid', 'missing', 'ambiguous'], nsi__isnull=True, group__isnull=True)
+                ))
+            )),
+        ]
+        indexes = [models.Index(fields=['edition', 'kind', 'ordinal']),
+                   models.Index(fields=['edition', 'group', 'ordinal'])]
+
+
+class PriceArchiveRow(models.Model):
+    owner = models.ForeignKey(PaidServiceList, on_delete=models.CASCADE, related_name='archive_rows')
+    section = models.CharField(max_length=20)
+    ordinal = models.PositiveIntegerField()
+    record = models.JSONField()
+
+    class Meta:
+        unique_together = [('owner', 'section', 'ordinal')]

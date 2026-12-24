@@ -36,12 +36,6 @@ class NsiFoundationTests(TestCase):
         with self.assertRaises(IntegrityError), transaction.atomic():
             self.make_version(self.dictionary, '1')
 
-    def test_active_version_must_belong_to_dictionary(self):
-        other = NsiDictionary.objects.create(oid='test.other', name='Other')
-        self.dictionary.active_version = self.make_version(other, '1')
-        with self.assertRaises(ValidationError):
-            self.dictionary.full_clean()
-
     def test_version_match_validates_target(self):
         old = self.record(self.version)
         v2 = self.make_version(self.dictionary, '2')

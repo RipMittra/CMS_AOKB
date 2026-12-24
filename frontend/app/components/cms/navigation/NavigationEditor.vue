@@ -72,7 +72,7 @@ onMounted(()=>request())
 </script>
 <template>
 <section class="navigation-editor">
-<header class="top"><div><h1>Навигация сайта</h1><p>Выберите пункт на схеме и настройте его справа.</p></div><div class="actions"><button @click="preview=!preview">Предпросмотр меню</button><button :disabled="busy||!dirty" @click="request('save')">Сохранить черновик</button><button :disabled="busy||dirty||!revision" @click="request('publish')">Опубликовать меню</button></div></header>
+<header class="top"><div><h1>Навигация сайта</h1><p>Выберите пункт на схеме и настройте его справа.</p></div><div class="actions"><button @click="preview=!preview">Предпросмотр меню</button><button class="editor-button editor-button--primary" :disabled="busy||!dirty" @click="request('save')">Сохранить черновик</button><button :disabled="busy||dirty||!revision" @click="request('publish')">Опубликовать меню</button></div></header>
 <p v-if="error" role="alert" class="error cms-context-error">{{error}} <button v-if="!menu.length" @click="request()">Повторить</button></p>
 <div v-if="preview" class="menu-preview">
   <div class="preview-heading"><p>Черновик меню. Переходы отключены.</p><button type="button" aria-label="Закрыть предпросмотр" @click="preview=false"><UIcon name="i-tabler-x" :size="18" mode="svg" aria-hidden="true" /></button></div>

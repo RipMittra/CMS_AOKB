@@ -1,9 +1,9 @@
 <script setup>
 import PublishedServiceList from './PublishedServiceList.vue'
 
-const props=defineProps({snapshot:{type:Object,default:null},howTo:{type:Boolean,default:true}})
+const props=defineProps({howToOnly:Boolean,settings:Object,blockId:String,snapshot:{type:Object,default:null},howTo:{type:Boolean,default:true}})
 const q=ref('')
-const {data:publication,error}=props.snapshot ? {data:computed(()=>props.snapshot),error:ref(null)} : await useFetch('/api/public/paid-services/',{key:'published-paid-services',retry:0})
+const {data:publication,error}=props.snapshot||props.howToOnly ? {data:computed(()=>props.snapshot),error:ref(null)} : await useFetch('/api/public/paid-services/',{key:'published-paid-services',retry:0})
 const {data:contacts}=props.howTo ? await useFetch('/api/public/contact-directory/',{key:'paid-services-public-contact',retry:0}) : {data:ref(null)}
 const contact=computed(()=>contacts.value?.blocks?.[0]?.data?.entries?.find(x=>x.inHeader) ?? contacts.value?.blocks?.[0]?.data?.entries?.[0])
 const term=computed(()=>q.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е'))
@@ -38,6 +38,7 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
     <p>Решение о госпитализации принимают специалисты областной консультативной поликлиники после очной или дистанционной консультации при наличии показаний. Дату госпитализации и список документов уточните в больнице.</p>
    </details>
   </aside>
+  <template v-if="!howToOnly">
   <p v-if="error" role="status">Прейскурант временно недоступен.</p>
   <template v-else-if="publication?.available || snapshot">
    <h2>{{ publication.title || 'Прейскурант платных медицинских услуг' }}</h2>
@@ -51,7 +52,8 @@ const money=value=>typeof value==='string' && /^\d+(?:\.\d{1,2})?$/.test(value) 
     </table></div>
    </details>
   </template>
-  <PublishedServiceList v-else-if="publication?.available === false" />
+  <PublishedServiceList :settings="settings" :block-id="blockId" v-else-if="publication?.available === false" />
+  </template>
  </section>
 </template>
 <style scoped>

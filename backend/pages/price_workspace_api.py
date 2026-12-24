@@ -8,9 +8,9 @@ from django.core.files.base import ContentFile
 from django.http import FileResponse, HttpResponse
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
-from nsi.models import NsiDictionary, NsiMedicalService
-from nsi.repository import represent as _nsi_data
-from nsi.services.parser import OID, normalize_code
+from nsi.models import NsiMedicalService
+from nsi.repository import available, represent as _nsi_data
+from nsi.services.parser import normalize_code
 from .models import (PriceListRevision, PriceItem, PricePosition, PriceImport, PriceImportRow,
                      MediaAsset, Service, PriceRevisionSupersession)
 from .services_api import ServiceBase, payload, replay, complete
@@ -47,10 +47,16 @@ def get(model, pk, lock=False):
     return row
 
 
-def active_version():
-    d = NsiDictionary.objects.select_for_update().filter(oid=OID).first()
-    if not d or not d.active_version_id: fail('Сначала активируйте НСИ.', 'nsi_required', 409)
-    return d.active_version_id
+def source_fields(data):
+    # The source document may have no code. Do not assign a type or an NSI record here.
+    if data.get('nsi_id') is not None:
+        fail('Сопоставление с НСИ выполняется при формировании справочника.')
+    if not isinstance(data.get('amount'), str):
+        fail('Укажите стоимость.')
+    return dict(title=text(data.get('title'),500,True).strip(),
+                code=text(data.get('code',''),100).strip(),
+                amount=amount(data['amount']), unit=text(data.get('unit',''),100).strip(),
+                service_type=None, nsi=None)
 
 
 def draft(rev, expected):
@@ -139,7 +145,10 @@ def checked_fields(data, version):
     if kind=='medical':
         pk=data.get('nsi_id')
         if type(pk) is not int: fail('Выберите запись НСИ.')
-        nsi=NsiMedicalService.objects.filter(pk=pk,version_id=version,is_active=True).exclude(normalized_code='').first()
+        choices = NsiMedicalService.objects.filter(pk=pk,version__in=available(),is_active=True).exclude(normalized_code='')
+        if version is not None:
+            choices = choices.filter(version_id=version)
+        nsi = choices.first()
         if not nsi: fail('Выбранная запись НСИ не действует в используемой версии.')
         code=nsi.code
     elif kind=='nonmedical':
@@ -204,7 +213,7 @@ class Items(PriceView):
             obj(data,{'operation_id','expected_revision','title','code','amount','unit','service_type','nsi_id'},
                 ['operation_id','expected_revision','title','amount','service_type'])
             rev=get(PriceListRevision,pk,True); draft(rev,data['expected_revision'])
-            fields=checked_fields(data,active_version() if data['service_type']=='medical' else None)
+            fields=checked_fields(data,None)
             order=(rev.items.aggregate(last=Max('order'))['last'] or 0)+1
             row=PriceItem.objects.create(revision=rev,position=PricePosition.objects.create(created_by=user),order=order,**fields)
             bump(rev)
@@ -218,7 +227,7 @@ class Item(PriceView):
             obj(data,{'operation_id','expected_revision','title','code','amount','unit','service_type','nsi_id'},
                 ['operation_id','expected_revision','title','amount','service_type'])
             row=get(PriceItem,pk,True); rev=get(PriceListRevision,row.revision_id,True); draft(rev,data['expected_revision'])
-            fields=checked_fields(data,active_version() if data['service_type']=='medical' else None)
+            fields=checked_fields(data,None)
             # Do not silently change a stable identity inherited from another edition.
             if row.position_id and PriceItem.objects.filter(position_id=row.position_id).exclude(pk=row.pk).exists():
                 if row.service_type!=fields['service_type'] or normalize_code(row.code)!=normalize_code(fields['code']) or row.title.strip().casefold()!=fields['title'].casefold() or row.unit!=fields['unit']:
@@ -289,11 +298,10 @@ class Confirm(PriceView):
             row=get(PriceListRevision,pk,True); draft(row,data['expected_revision'])
             if data['verified'] is not True: fail('Подтвердите сверку всех строк, сумм и периода с PDF.')
             if not row.valid_from or not row.items.exists(): fail('Укажите начало действия и добавьте позиции.')
-            version=active_version() if row.items.filter(service_type='medical').exists() else None
             if row.items.filter(Q(position__isnull=True)|Q(service_type__isnull=True)|Q(code='')|Q(title='')).exists():
                 fail('Уточните тип, название, код и постоянную позицию каждой строки.')
-            if row.items.filter(service_type='medical').exclude(nsi__version_id=version,nsi__is_active=True).exists():
-                fail('Обновите связи с действующим НСИ.')
+            if row.items.filter(service_type='medical').exclude(nsi__version__in=available(),nsi__is_active=True).exists():
+                fail('Проверьте записи в выбранных редакциях НСИ.')
             for item in row.items.filter(service_type='medical').select_related('nsi'):
                 if not item.nsi.normalized_code or item.code!=item.nsi.code: fail('Проверьте код НСИ.')
             previous=replacement_candidate(row)
@@ -328,12 +336,10 @@ def row_data(row):
                 source_page=row.source_page,source_bbox=row.source_bbox,raw_title=row.raw_title,raw_code=row.raw_code,raw_amount=row.raw_amount,
                 raw_group=row.raw_group,title=row.title,code=row.code,amount=format(row.amount,'.2f') if row.amount is not None else None,
                 unit=row.unit,service_type=row.service_type,flags=row.flags,status=row.status,row_revision=row.row_revision,
-                candidate_nsi=nsi_data(row.candidate_nsi) if row.candidate_nsi_id else None,
-                selected_nsi=nsi_data(row.selected_nsi) if row.selected_nsi_id else None,
                 candidate_position_id=str(row.candidate_position_id) if row.candidate_position_id else None,
                 selected_position_id=str(row.selected_position_id) if row.selected_position_id else None,
                 exclusion_reason=row.exclusion_reason,
-                batch_eligible=bool(row.price_import.source_type not in PDF_KINDS and row.status=='review' and row.candidate_nsi_id and row.title.strip() and row.amount is not None and all(f=='Сверьте с утверждённым документом' for f in row.flags)))
+                batch_eligible=bool(row.price_import.source_type not in PDF_KINDS and row.status=='review' and row.title.strip() and row.amount is not None and all(f=='Сверьте с утверждённым документом' for f in row.flags)))
 
 
 def check_job(job, expected):
@@ -342,9 +348,7 @@ def check_job(job, expected):
 
 
 def stage_rows(job, rows):
-    version=job.pinned_nsi_version_id
     base=job.base_revision
-    records={r.normalized_code:r for r in NsiMedicalService.objects.filter(version_id=version,is_active=True).exclude(normalized_code='')}
     from collections import defaultdict
     positions=defaultdict(list)
     if base:
@@ -353,13 +357,9 @@ def stage_rows(job, rows):
     staging=[]
     for data in rows:
         data=dict(data,flags=list(data['flags']))
-        candidate=records.get(normalize_code(data['code']))
         data['flags'].append('Сверьте с утверждённым документом')
-        if candidate and candidate.name.strip().casefold()!=data['title'].casefold(): data['flags'].append('Название отличается от НСИ')
-        if not candidate: data['flags'].append('Уточните классификацию')
         old=positions[(normalize_code(data['code']),data['title'].casefold(),data['unit'])]
-        staging.append(PriceImportRow(price_import=job,**data,candidate_nsi=candidate,selected_nsi=candidate,
-            service_type='medical' if candidate else None,candidate_position_id=old[0] if len(old)==1 else None,status='review'))
+        staging.append(PriceImportRow(price_import=job,**data,candidate_position_id=old[0] if len(old)==1 else None,status='review'))
     return staging
 
 
@@ -389,7 +389,6 @@ class Imports(CmsAPIView):
         try:
             with transaction.atomic():
                 _,user=lock_site(request.user);access(user,True)
-                version=active_version()
                 base_id=request.data.get('base_revision_id')
                 base=get(PriceListRevision,uuid_value(base_id,'base_revision_id')) if base_id else None
                 if base and not base.confirmed_at: fail('Выберите подтверждённую исходную редакцию.')
@@ -400,14 +399,14 @@ class Imports(CmsAPIView):
                     approved=MediaAsset.objects.filter(pk=int(approved_id),mime_type='application/pdf').first()
                     approved_hash=document_hash(approved)
                     if is_pdf and approved_hash!=checksum: fail('Загруженный PDF отличается от выбранного документа.')
-                existing=PriceImport.objects.filter(checksum=checksum,pinned_nsi_version_id=version,base_revision=base,
+                existing=PriceImport.objects.filter(checksum=checksum,base_revision=base,
                     diagnostics__approved_document_id=approved.pk if approved else None,
                     diagnostics__approved_document_sha256=approved_hash).exclude(status__in=['cancelled','failed']).first()
                 if existing: return Response(import_data(existing))
-                job=PriceImport(checksum=checksum,source_type=kind,pinned_nsi_version_id=version,base_revision=base,created_by=user,status='uploaded' if is_pdf else 'review',progress=0 if is_pdf else 100)
+                job=PriceImport(checksum=checksum,source_type=kind,base_revision=base,created_by=user,status='uploaded' if is_pdf else 'review',progress=0 if is_pdf else 100)
                 staging=stage_rows(job,rows)
                 job.diagnostics={'filename':upload.name[:255],'approved_document_id':approved.pk if approved else None,
-                                 'approved_document_sha256':approved_hash,'parsed_rows':len(rows),'matched_codes':sum(bool(r.candidate_nsi_id) for r in staging)}
+                                 'approved_document_sha256':approved_hash,'parsed_rows':len(rows)}
                 job.source_file.save(upload.name,ContentFile(raw),save=False)
                 stored=(job.source_file.storage,job.source_file.name)
                 job.save()
@@ -439,7 +438,7 @@ class ImportSource(CmsAPIView):
 class ImportRows(PriceView):
     def get(self,request,pk):
         access(request.user);job=get(PriceImport,pk)
-        qs=job.rows.select_related('candidate_nsi','selected_nsi','price_import')
+        qs=job.rows.select_related('price_import')
         state=request.query_params.get('state','pending')
         if state=='pending': qs=qs.exclude(status__in=['verified','excluded','imported'])
         elif state!='all': fail('Некорректный фильтр.')
@@ -459,15 +458,14 @@ class ReviewRow(PriceView):
             row=get(PriceImportRow,pk,True);job=get(PriceImport,row.price_import_id,True);check_job(job,data['expected_revision'])
             if type(data['row_revision']) is not int or data['row_revision']!=row.row_revision or data['verified'] is not True:
                 fail('Строка изменилась или не подтверждена.','revision_conflict',409)
-            if active_version()!=job.pinned_nsi_version_id: fail('НСИ изменился. Создайте новый импорт.','nsi_changed',409)
             if data['action']=='exclude':
                 row.exclusion_reason=text(data.get('reason'),2000,True).strip();row.status='excluded'
             elif data['action']=='verify':
-                fields=checked_fields(data,job.pinned_nsi_version_id)
+                fields=source_fields(data)
                 position_id=uuid_value(data['position_id'],'position_id') if data.get('position_id') else None
                 if position_id:
                     old=PriceItem.objects.filter(revision=job.base_revision,position_id=position_id).first()
-                    if not old or old.service_type!=fields['service_type'] or normalize_code(old.code)!=normalize_code(fields['code']):
+                    if not old or normalize_code(old.code)!=normalize_code(fields['code']):
                         fail('Выбранная постоянная позиция не соответствует исходной редакции.')
                     if job.rows.filter(selected_position_id=position_id,status='verified').exclude(pk=pk).exists(): fail('Позиция уже связана с другой строкой.')
                 row.selected_position_id=position_id
@@ -488,7 +486,6 @@ class VerifyBatch(PriceView):
                 ['operation_id','expected_revision','rows','verified'])
             job=get(PriceImport,pk,True);check_job(job,data['expected_revision'])
             if data['verified'] is not True: fail('Подтвердите сверку выбранных строк.')
-            if active_version()!=job.pinned_nsi_version_id: fail('НСИ изменился. Создайте новый импорт.','nsi_changed',409)
             if job.source_type in PDF_KINDS: fail('PDF требует индивидуальной сверки строк.')
             if job.base_revision_id: fail('При сравнении редакций проверяйте соответствия отдельно.')
             values=data['rows']
@@ -502,13 +499,12 @@ class VerifyBatch(PriceView):
             rows=list(job.rows.select_for_update().filter(pk__in=list(ids)))
             if len(rows)!=len(ids): fail('Не все строки найдены.')
             for row in rows:
-                if (row.row_revision!=ids[str(row.pk)] or row.status!='review' or not row.candidate_nsi_id
+                if (row.row_revision!=ids[str(row.pk)] or row.status!='review'
                     or not row.title.strip() or row.amount is None
                     or any(f!='Сверьте с утверждённым документом' for f in row.flags)):
                     fail('Есть строки с изменениями или замечаниями. Проверьте их отдельно.')
-                row.code=row.candidate_nsi.code
-                row.selected_nsi_id=row.candidate_nsi_id
-                row.service_type='medical';row.status='verified'
+                row.selected_nsi_id=None
+                row.service_type=None;row.status='verified'
                 row.verified_by=user;row.verified_at=timezone.now();row.row_revision+=1
             PriceImportRow.objects.bulk_update(rows,['code','selected_nsi','service_type','status','verified_by','verified_at','row_revision'])
             bump(job,'import_revision')
@@ -524,7 +520,6 @@ class CommitImport(PriceView):
             job=get(PriceImport,pk,True);check_job(job,data['expected_revision'])
             if data['verified'] is not True or job.rows.exclude(status__in=['verified','excluded']).exists():
                 fail('Проверьте все строки и полноту документа.')
-            if active_version()!=job.pinned_nsi_version_id: fail('НСИ изменился. Создайте новый импорт.','nsi_changed',409)
             if job.source_type in PDF_KINDS:
                 pages=job.diagnostics.get('pages',[])
                 if not pages or not all(p.get('reviewed') for p in pages):
@@ -624,18 +619,17 @@ class AddImportRow(PriceView):
             job=get(PriceImport,pk,True);check_job(job,data['expected_revision'])
             if job.source_type not in PDF_KINDS or data['verified'] is not True:
                 fail('Подтвердите сверку пропущенной строки с оригиналом.')
-            if active_version()!=job.pinned_nsi_version_id: fail('НСИ изменился. Создайте новый импорт.','nsi_changed',409)
             number=data['source_page']
             if type(number) is not int or not any(p['page']==number for p in job.diagnostics.get('pages',[])):
                 fail('Укажите страницу PDF.')
             source_row=data.get('source_row')
             if source_row is not None and (type(source_row) is not int or not 1<=source_row<=999999999): fail('Некорректный номер позиции.')
             if job.rows.count()>=MAX_ROWS: fail('Превышено допустимое число строк.')
-            fields=checked_fields(data,job.pinned_nsi_version_id)
+            fields=source_fields(data)
             position_id=uuid_value(data['position_id'],'position_id') if data.get('position_id') else None
             if position_id:
                 old=PriceItem.objects.filter(revision=job.base_revision,position_id=position_id).first()
-                if not old or old.service_type!=fields['service_type'] or normalize_code(old.code)!=normalize_code(fields['code']):
+                if not old or normalize_code(old.code)!=normalize_code(fields['code']):
                     fail('Выбранная постоянная позиция не соответствует исходной редакции.')
                 if job.rows.filter(selected_position_id=position_id,status='verified').exists(): fail('Позиция уже связана с другой строкой.')
             nsi=fields.pop('nsi')
@@ -657,7 +651,6 @@ class RetryImport(PriceView):
             if job.source_type not in PDF_KINDS or job.status!='failed' or job.import_revision!=data['expected_revision']:
                 fail('Повторная обработка недоступна.','revision_conflict',409)
             if job.rows.exists(): fail('В импорте уже есть строки. Повторная обработка недоступна.')
-            if active_version()!=job.pinned_nsi_version_id: fail('НСИ изменился. Создайте новый импорт.','nsi_changed',409)
             job.status='uploaded';job.attempts=0;job.progress=0;job.job_token=None;job.lease_until=None
             job.diagnostics.pop('processing_error',None)
             job.import_revision+=1;job.save()

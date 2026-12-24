@@ -31,7 +31,7 @@ export function validateBlockTree(blocks, { maxDepth = MAX_BLOCK_DEPTH, maxBlock
       if (!isBlock(node)) { errors.push(`${at}: invalid block`); continue }
       if (node.settings !== undefined && (!node.settings || typeof node.settings !== 'object' || Array.isArray(node.settings))) errors.push(`${at}: invalid settings`)
       if (!ALLOWED_TYPES.includes(node.type)) errors.push(`${at}: unknown block type`)
-      if(node.type==='serviceCatalog' && node.settings?.priceList!==true && (depth!==0 || ++serviceCatalogs>1))errors.push(`${at}: only one service catalog at page root is allowed`)
+      if(node.type==='serviceCatalog' && node.settings?.source!=='published_service_list' && node.settings?.priceList!==true && (depth!==0 || ++serviceCatalogs>1))errors.push(`${at}: only one service catalog at page root is allowed`)
       if (catalogScope && ![...CATALOG_CONTENT_TYPES,'catalogEntry','catalogDetail'].includes(node.type)) errors.push(`${at}: type not allowed inside catalog`)
       if (!validSectionFields(node.type,node.settings)) errors.push(`${at}: invalid section fields`)
       const contract = getBlockContract(node.type)

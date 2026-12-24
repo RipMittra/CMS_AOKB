@@ -5,16 +5,14 @@ import { apiRequest } from '../../api/index.js'
 const Editor = defineAsyncComponent(() => import('../builder/PageBuilderView.vue'))
 const ServiceEditor = defineAsyncComponent(() => import('./directories/services/ServiceDirectoryEditor.vue'))
 const PriceEditor = defineAsyncComponent(() => import('./directories/services/ServicePricesEditor.vue'))
-const NsiDirectory = defineAsyncComponent(() => import('./directories/nsi/NsiDirectoryEditor.vue'))
-const nsiLoaded = ref(false), nsiBusy = ref(false)
 const PageCatalogMembership = defineAsyncComponent(() => import('./directories/medical/PageCatalogMembership.vue'))
 const centerMembership=ref(null), departmentMembership=ref(null)
 const ServiceCatalogPublisher = defineAsyncComponent(() => import('./directories/services/ServiceCatalogPublisher.vue'))
 function editPageContent(id) { window.location.assign('/builder?editPage='+encodeURIComponent(id)) }
 
 const Employees = defineAsyncComponent(() => import('./directories/employees/EmployeeDirectoryView.vue'))
-const Reviews = defineAsyncComponent(() => import('./directories/reviews/ReviewsDirectory.vue'))
 const News = defineAsyncComponent(() => import('./directories/news/NewsDirectoryView.vue'))
+const Reviews = defineAsyncComponent(() => import('./directories/reviews/ReviewModeration.vue'))
 const Contacts = defineAsyncComponent(() => import('./directories/contacts/ContactDirectoryView.vue'))
 const MedicalDirectory = defineAsyncComponent(() => import('./directories/medical/MedicalDirectoryView.vue'))
 const NavigationEditor = defineAsyncComponent(() => import('./navigation/NavigationEditor.vue'))
@@ -22,8 +20,9 @@ const navigationEditor = ref(null), navigationLoaded = ref(false)
 const medicalDirectory = ref(null), medicalDirectoryLoaded = ref(false)
 const contacts = ref(null), contactsLoaded = ref(false)
 const news = ref(null), newsLoaded = ref(false)
-const serviceEditor=ref(null),directoryLoaded=ref(false),priceLoaded=ref(false)
-const servicesView=ref('catalog')
+const cardsLoaded=ref(false),serviceEditor=ref(null),directoryLoaded=ref(false),priceLoaded=ref(false)
+const servicesView=ref('nsi'), reviewJob=ref(''), reviewSession=ref(0)
+const serviceTabs=[['nsi','НСИ'],['prices','Прейскурант'],['compare','Формирование справочника'],['groups','Справочник услуг сайта'],['departments','Подразделения']]
 const activeSection=ref('pages'),priceBlocked=ref(false)
 const sidebarOpen = ref(true)
 const employees = ref(null), employeesLoaded = ref(false)
@@ -35,7 +34,10 @@ function openServiceDirectory(){
   if(!['Editor','Administrator'].includes(account.value?.role)){error.value='Справочник услуг доступен редактору и администратору.';return}
   directoryLoaded.value=true;activeSection.value='services'
 }
-function openPrices(){priceLoaded.value=true;activeSection.value='prices'}
+function openPrices(id){
+  if(!priceBlocked.value){ reviewJob.value=typeof id==='string'?id:'';reviewSession.value++ }
+  priceLoaded.value=true;activeSection.value='prices'
+}
 provide('openServicesDirectory',openServiceDirectory)
 provide('canManageServices',computed(()=>['Editor','Administrator'].includes(account.value?.role)))
 const account = ref(null), ready = ref(false), error = ref(''), username = ref(''), password = ref(''), busy = ref(false)
@@ -68,9 +70,8 @@ async function logout() {
   if (contacts.value?.hasUnsaved()) { activeSection.value='contacts'; error.value='Сначала сохраните изменения в контактах.'; return }
   if (news.value?.hasUnsaved()) { activeSection.value='news'; error.value='Сначала сохраните изменения в новостях.'; return }
   if(employees.value?.hasUnsaved()){openEmployees();error.value='Сначала сохраните или закройте профиль сотрудника.';return}
-  if(nsiBusy.value){activeSection.value='nsi';error.value='Дождитесь завершения операции НСИ.';return}
   if(priceBlocked.value){openPrices();error.value='Сначала завершите операцию с прейскурантом.';return}
-  if(serviceEditor.value?.hasUnsaved()){error.value='Сначала сохраните или явно отмените изменения в справочнике услуг.';openServiceDirectory();return}
+  if(serviceEditor.value?.hasUnsaved()){servicesView.value='groups';error.value='Сначала сохраните или явно отмените изменения в справочнике услуг.';openServiceDirectory();return}
   busy.value = true
   try {
     const { usePageBuilderStore } = await import('../../stores/pageBuilder.js')
@@ -94,11 +95,10 @@ async function logout() {
           <button type="button" :class="{ 'cms-nav-current': activeSection==='pages' }" :aria-current="activeSection==='pages'?'page':undefined" @click="activeSection='pages'"><UIcon name="i-tabler-files" aria-hidden="true" />Страницы сайта</button>
           <template v-if="['Editor','Administrator'].includes(account.role)">
             <button type="button" :aria-current="activeSection==='navigation'?'page':undefined" :class="{ 'cms-nav-current': activeSection==='navigation' }" @click="navigationLoaded=true;activeSection='navigation'"><UIcon name="i-tabler-sitemap" aria-hidden="true" />Навигация сайта</button>
-            <button type="button" :class="{ 'cms-nav-current': ['services','nsi'].includes(activeSection) }" :aria-current="['services','nsi'].includes(activeSection)?'page':undefined" @click="openServiceDirectory"><UIcon name="i-tabler-heart-handshake" aria-hidden="true" />Услуги</button>
-            <button type="button" :class="{ 'cms-nav-current': activeSection==='prices' }" :aria-current="activeSection==='prices'?'page':undefined" @click="openPrices"><UIcon name="i-tabler-receipt" aria-hidden="true" />Прейскурант</button>
+            <button type="button" :class="{ 'cms-nav-current': ['services','prices'].includes(activeSection) }" :aria-current="['services','prices'].includes(activeSection)?'page':undefined" @click="openServiceDirectory"><UIcon name="i-tabler-heart-handshake" aria-hidden="true" />Услуги</button>
 
-            <button type="button" :class="{ 'cms-nav-current': activeSection==='reviews' }" @click="activeSection='reviews'"><UIcon name="i-tabler-message" aria-hidden="true" />Отзывы</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='news' }" :aria-current="activeSection==='news'?'page':undefined" @click="newsLoaded=true;activeSection='news'"><UIcon name="i-tabler-news" aria-hidden="true" />Новости</button>
+            <button type="button" :class="{ 'cms-nav-current': activeSection==='reviews' }" :aria-current="activeSection==='reviews'?'page':undefined" @click="activeSection='reviews'"><UIcon name="i-tabler-message" aria-hidden="true" />Отзывы</button>
             <button type="button" :class="{ 'cms-nav-current': activeSection==='contacts' }" :aria-current="activeSection==='contacts'?'page':undefined" @click="contactsLoaded=true;activeSection='contacts'"><UIcon name="i-tabler-address-book" aria-hidden="true" />Контакты</button>
           </template>
           <button type="button" :class="{ 'cms-nav-current': activeSection==='employees' }" :aria-current="activeSection==='employees'?'page':undefined" @click="openEmployees"><UIcon name="i-tabler-users" aria-hidden="true" />Сотрудники</button>
@@ -118,30 +118,26 @@ async function logout() {
         <p v-if="error" class="cms-account-error cms-context-error" role="alert">{{ error }}</p>
     <div v-show="activeSection==='pages'" class="cms-pages-area" :class="{ 'cms-pages-area--active': activeSection === 'pages' }"><slot><Editor /></slot></div>
         <section v-if="directoryLoaded" v-show="activeSection==='services'">
-          <h1>Услуги</h1><p>Добавляйте услуги вручную или из НСИ. Цена необязательна: её можно указать вручную или выбрать из Excel прейскуранта.</p>
-          <div class="services-shortcuts"><button @click="nsiLoaded=true;activeSection='nsi'"><UIcon name="i-tabler-book" aria-hidden="true" /> Справочник НСИ</button><button @click="openPrices"><UIcon name="i-tabler-receipt" aria-hidden="true" /> Редакции прейскуранта</button></div>
-          <nav class="services-views" aria-label="Рабочие разделы услуг">
-            <button type="button" :aria-current="servicesView==='catalog'?'page':undefined" @click="servicesView='catalog'"><UIcon name="i-tabler-list" aria-hidden="true" /> Полный список</button>
-            <button type="button" :aria-current="servicesView==='departments'?'page':undefined" @click="servicesView='departments'"><UIcon name="i-tabler-building" aria-hidden="true" /> Подразделения</button>
-            <button type="button" :aria-current="servicesView==='cards'?'page':undefined" @click="servicesView='cards'"><UIcon name="i-tabler-cards" aria-hidden="true" /> Отдельные карточки</button>
+          <h1>Услуги</h1>
+          <nav class="services-views cms-tabs" aria-label="Рабочие разделы услуг">
+            <button v-for="tab in serviceTabs" :key="tab[0]" type="button" :aria-current="servicesView===tab[0]?'page':undefined" @click="servicesView=tab[0]">{{tab[1]}}</button>
           </nav>
-          <div v-show="servicesView==='catalog'"><ServiceCatalogPublisher /></div>
+          <ServiceCatalogPublisher v-show="!['departments','cards'].includes(servicesView)" :view="servicesView" :active="activeSection==='services'" :admin="account.role==='Administrator'" @prices="openPrices" @view="servicesView=$event" />
           <div v-show="servicesView==='departments'"><PageCatalogMembership section="services" ref="departmentMembership" @edit-page="editPageContent" /></div>
-          <div v-show="servicesView==='cards'"><ServiceEditor ref="serviceEditor" @close="activeSection='pages'" /></div>
+          <details v-show="servicesView==='groups'||servicesView==='cards'" class="shared-directory" @toggle="cardsLoaded=$event.target.open||cardsLoaded"><summary>Ранее созданные отдельные карточки</summary><p>Карточки публикуются отдельно и не входят в справочник сайта.</p><ServiceEditor v-if="cardsLoaded" ref="serviceEditor" @close="activeSection='pages'" /></details>
         </section>
         <Employees v-if="employeesLoaded" v-show="activeSection==='employees'" ref="employees" :can-edit="['Editor','Administrator'].includes(account.role)" />
-        <Reviews v-if="activeSection==='reviews'" />
         <News v-if="newsLoaded" v-show="activeSection==='news'" ref="news" />
+        <Reviews v-if="activeSection==='reviews'" />
         <Contacts v-if="contactsLoaded" v-show="activeSection==='contacts'" ref="contacts" />
         <section v-if="medicalDirectoryLoaded" v-show="activeSection==='medical-directory'">
           <PageCatalogMembership section="centers" ref="centerMembership" @edit-page="editPageContent" />
           <details class="shared-directory"><summary><UIcon name="i-tabler-building-hospital" aria-hidden="true" /> Общий справочник центров и отделений</summary><p>Общие записи существуют отдельно от списков страниц. Изменение общей записи не заменяет содержимое страницы автоматически.</p><MedicalDirectory ref="medicalDirectory" /></details>
         </section>
         <NavigationEditor v-if="navigationLoaded" v-show="activeSection==='navigation'" ref="navigationEditor" />
-        <section v-if="nsiLoaded" v-show="activeSection==='nsi'" class="cms-nsi"><button @click="openServiceDirectory"><UIcon name="i-tabler-arrow-left" aria-hidden="true" /> К сопоставлению услуг</button><NsiDirectory :can-manage="account.role==='Administrator'" @busy="nsiBusy=$event" /></section>
         <section v-if="priceLoaded" v-show="activeSection==='prices'" class="cms-prices">
-          <div class="price-intro"><p>При наличии Excel загрузите его позиции для выбора цены в услуге. Без Excel цену можно указать вручную. PDF размещается на странице «Услуги» в блоке документов.</p><button @click="openServiceDirectory"><UIcon name="i-tabler-arrow-left" aria-hidden="true" /> К услугам</button></div>
-          <PriceEditor management :model-value="[]" :variants="[]" @blocked="priceBlocked=$event" />
+          <div class="price-intro"><p>Здесь можно проверить загруженные строки и исправить результаты распознавания. Для сравнения с НСИ вернитесь в «Услуги».</p><button @click="openServiceDirectory"><UIcon name="i-tabler-arrow-left" aria-hidden="true" /> К прейскуранту</button></div>
+          <PriceEditor :key="reviewSession" :review-job="reviewJob" management :model-value="[]" :variants="[]" @blocked="priceBlocked=$event" />
         </section>
       </div>
     </div>
@@ -164,17 +160,7 @@ async function logout() {
 .cms-shell--directories .cms-content > section :deep(h2) { font-size:20px;line-height:1.3 }
 .cms-shell--directories .cms-content > section :deep(h3) { font-size:16px;line-height:1.35 }
 .cms-shell--directories .cms-content > section :deep(p) { line-height:1.45 }
-.cms-shell--directories .cms-content > section :deep(button),.cms-shell--directories .cms-content > section :deep(input),.cms-shell--directories .cms-content > section :deep(select),.cms-shell--directories .cms-content > section :deep(textarea) { font-size:14px }
-.cms-shell--directories :deep(.editor-button) { display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:8px 12px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:var(--editor-ink);font:inherit;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer }
-.cms-shell--directories :deep(.editor-button:hover:not(:disabled)) { background:var(--editor-canvas) }
-.cms-shell--directories :deep(.editor-button--primary) { background:var(--editor-accent);border-color:var(--editor-accent);color:#252d37 }
-.cms-shell--directories :deep(.editor-button--primary:hover:not(:disabled)) { background:#ff984f }
-.cms-shell--directories :deep(.editor-button:disabled) { opacity:.5;cursor:not-allowed }
-.cms-shell--directories :deep(.editor-button:focus-visible) { outline:2px solid var(--editor-focus);outline-offset:2px }
 .services-views { display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;border-bottom:1px solid var(--editor-border) }
-.services-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:0 24px 4px}.services-shortcuts button{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px}
-.services-views button { display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--editor-border);border-radius:var(--editor-radius-sm);background:var(--editor-surface);color:var(--editor-ink);font:inherit;cursor:pointer }
-.services-views button[aria-current] { background:var(--editor-selected);border-color:var(--editor-selected-border);font-weight:700 }
 .cms-shell--compact { grid-template-columns:72px minmax(0,1fr) }
 .cms-content { min-width:0;background:var(--editor-surface) }
 .cms-sidebar { position:sticky;top:0;align-self:start;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:24px;padding:24px 12px 16px;background:var(--editor-ink);color:var(--brand-white) }
@@ -211,7 +197,6 @@ button:hover {border-color:var(--editor-accent)}
 .cms-shell--compact .cms-profile {justify-content:center}
 .cms-account-error {margin:16px;padding:12px;border:1px solid var(--editor-danger);border-radius:var(--editor-radius-sm);color:var(--editor-danger)}
 .cms-prices {padding:24px;max-width:1280px;min-width:0}.price-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.price-intro p{max-width:76ch;margin:0;color:var(--editor-ink-soft)}.price-intro button{display:inline-flex;align-items:center;gap:6px;min-height:36px;flex:none}
-.cms-shell--directories .cms-content > .cms-nsi > button{margin:16px 24px 0}
 
 /* Only the page editor and navigation editor own a viewport. Directory and preview pages scroll normally. */
 :global(html:has(.cms-shell--navigation)),
@@ -236,8 +221,6 @@ button:hover {border-color:var(--editor-accent)}
   .cms-shell--compact .cms-account { display:none }
   .services-views { padding:8px 12px }
   .services-views button { flex:1 1 150px }
-  .services-shortcuts { margin:0 12px 4px }
-  .services-shortcuts button { flex:1 1 180px;justify-content:center }
   .cms-prices { padding:16px }
   .cms-shell--navigation:not(.cms-shell--compact),
   .cms-shell:not(.cms-shell--compact):has(.cms-pages-area--active .builder-page.is-editing) { grid-template-rows:auto minmax(0,1fr); }

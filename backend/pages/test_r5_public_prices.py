@@ -22,7 +22,6 @@ class PublicPriceTests(TestCase):
         dictionary=NsiDictionary.objects.create(oid=OID,name='НСИ')
         version=NsiDictionaryVersion.objects.create(dictionary=dictionary,version='2.10',
             checksum='a'*64,source_file='test.csv',status='validated')
-        dictionary.active_version=version;dictionary.save()
         self.nsi=NsiMedicalService.objects.create(version=version,external_id=123,code='A04.10.002',
             normalized_code='A04.10.002',name='Эхо',is_active=True)
         self.position=PricePosition.objects.create()

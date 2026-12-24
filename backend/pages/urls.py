@@ -18,19 +18,26 @@ from . import price_workspace_api as pw
 from .service_publication import ServicePublish, ServiceUnpublish, ServicePublishBatch
 from .service_excel_source import ServiceExcelPrices
 from .news_api import CmsNewsDirectory, PublicNewsDirectory
+from .reviews_api import CmsReviews, CmsReviewSettings, ModerateReview, PublicReviews, PublicReviewSettings
 from .navigation_api import CmsNavigation, PublicNavigation
 
-from .paid_services import PaidServiceWorkspace, PublicPaidServices, PaidServiceCatalog, PublicServiceCatalog
+from .paid_services import PaidServiceWorkspace, PublicPaidServices
+from .site_catalog import Directory, PublicServiceCatalog
 
 from .paid_service_review import PaidServiceSource, PaidServicePdf, PaidServiceNsi, PaidServiceDecisions
 
 urlpatterns = [
+    path('api/public/reviews/', PublicReviews.as_view()),
+    path('api/public/reviews/settings/', PublicReviewSettings.as_view()),
+    path('api/cms/reviews/', CmsReviews.as_view()),
+    path('api/cms/reviews/settings/', CmsReviewSettings.as_view()),
+    path('api/cms/reviews/<int:pk>/moderate/', ModerateReview.as_view()),
     path('api/cms/paid-services/rows/<str:pk>/source/', PaidServiceSource.as_view()),
     path('api/cms/paid-services/rows/<str:pk>/pdf/', PaidServicePdf.as_view()),
     path('api/cms/paid-services/nsi/', PaidServiceNsi.as_view()),
     path('api/cms/paid-services/decisions/', PaidServiceDecisions.as_view()),
     path('api/cms/paid-services/', PaidServiceWorkspace.as_view()),
-    path('api/cms/service-catalog/publish/', PaidServiceCatalog.as_view()),
+    path('api/cms/service-catalog/', Directory.as_view()),
     path('api/public/service-catalog/', PublicServiceCatalog.as_view()),
     path('api/public/paid-services/', PublicPaidServices.as_view()),
     path('api/cms/price-workspace/revisions/',pw.Revisions.as_view()),

@@ -5,7 +5,7 @@ import {ref,watch,computed,onBeforeUnmount} from 'vue'
 import {apiRequest} from '../../../../api/index.js'
 import PriceWorkspace from './PriceWorkspace.vue'
 import ServicePricePicker from './ServicePricePicker.vue'
-const props=defineProps({modelValue:{type:Array,required:true},variants:{type:Array,required:true},locked:Boolean,management:Boolean,serviceType:{type:String,default:''},nsiId:{type:Number,default:null}})
+const props=defineProps({reviewJob:String,modelValue:{type:Array,required:true},variants:{type:Array,required:true},locked:Boolean,management:Boolean,serviceType:{type:String,default:''},nsiId:{type:Number,default:null}})
 const emit=defineEmits(['update:modelValue','blocked','changed'])
 const busy=ref(false),error=ref(''),options=ref({}),showPicker=ref(false)
 useTransportErrorSource(error)
@@ -39,7 +39,7 @@ function applicability(index,id,checked){
 }
 </script>
 <template>
-  <PriceWorkspace v-if="management" :locked="locked" @blocked="emit('blocked',$event)" @changed="emit('changed')"/>
+  <PriceWorkspace v-if="management" :review-job="reviewJob" :locked="locked" @blocked="emit('blocked',$event)" @changed="emit('changed')"/>
   <section v-else class="service-prices">
     <h3>Стоимость из прейскуранта</h3>
     <p v-if="error" role="alert" class="cms-context-error">{{ error }} <button type="button" @click="load">Повторить</button></p>

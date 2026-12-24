@@ -10,7 +10,10 @@ const params=computed(()=>{
   return {conditions:['oms','paid'].includes(raw.conditions)?raw.conditions:'',q:props.settings.searchable===false?'':typeof raw.q==='string'?raw.q.slice(0,200):'',category:props.settings.showCategories===false?'':typeof raw.category==='string'?raw.category.slice(0,100):'',location:typeof raw.location==='string' && /^[0-9a-f]{32}$/.test(raw.location)?raw.location:'',offset:/^\d{1,6}$/.test(String(raw.offset??0))?Math.min(100000,Number(raw.offset||0)):0}
 })
 watch(()=>params.value.q,value=>search.value=value,{immediate:true})
-const {data,error,status,refresh}=await useFetch('/_cms-public/services',{query:params,key:'services-catalog-'+props.blockId,retry:0})
+const {data,error,status,refresh}=await useFetch('/_cms-public/services',{query:params,key:'services-catalog-'+props.blockId,retry:0,immediate:props.settings.source!=='published_service_list'&&!props.settings.priceList})
+watch(()=>[props.settings.source,props.settings.priceList],([source,priceList])=>{
+  if(source!=='published_service_list'&&!priceList&&status.value==='idle')refresh()
+})
 const categories=computed(()=>data.value?.categories??[])
 const locations=computed(()=>data.value?.locations??[])
 const activePlace=computed(()=>locations.value.find(place=>place.id===params.value.location))
@@ -24,8 +27,11 @@ function select(q,category,offset=0,location=params.value.location,conditions=pa
 }
 </script>
 <template>
-<PublishedServiceList v-if="settings.source === 'published_service_list'" />
-<PaidPriceList v-else-if="settings.priceList === true" />
+<template v-if="settings.source === 'published_service_list'">
+  <PaidPriceList v-if="settings.showHowTo" how-to-only />
+  <PublishedServiceList :settings="settings" :block-id="blockId" />
+</template>
+<PaidPriceList :settings="settings" :block-id="blockId" v-else-if="settings.priceList === true" />
 <template v-else><section class="services-catalog" :aria-busy="status==='pending'">
   <h2 v-if="settings.title">{{ settings.title }}</h2>
   <form v-if="settings.searchable!==false" class="service-search" @submit.prevent="select(search.trim(),params.category)"><label>Поиск услуги<input v-model="search" type="search" maxlength="200" placeholder="Название, сокращение или код" /></label><button type="submit">Найти</button></form>

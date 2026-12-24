@@ -10,7 +10,4 @@ urlpatterns = [
     path('check-update/', api.CheckUpdate.as_view()),
     path('download/', api.Download.as_view()),
     path('versions/<int:pk>/comparison/', api.Comparison.as_view()),
-    path('versions/<int:pk>/activate/', api.Activate.as_view()),
-    path('versions/<int:pk>/matches/', api.Matches.as_view()),
-    path('matches/<int:pk>/review/', api.MatchReview.as_view()),
 ]

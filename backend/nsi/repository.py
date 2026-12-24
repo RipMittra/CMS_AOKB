@@ -1,21 +1,37 @@
 from django.db.models import Q
-from .models import NsiDictionary, NsiMedicalService, NsiVersionMatch
-from .services.parser import OID, normalize_code
+from .models import NsiDictionary, NsiDictionaryVersion, NsiMedicalService
+from .services.parser import OID, normalize_code, NsiError
 
 
-def active_dictionary():
-    return NsiDictionary.objects.select_related('active_version').filter(oid=OID).first()
+def dictionary():
+    return NsiDictionary.objects.filter(oid=OID).first()
 
 
-_UNSET = object()
+def available():
+    return NsiDictionaryVersion.objects.filter(dictionary__oid=OID).exclude(status='rejected')
 
 
-def search(q='', status='selectable', dictionary=_UNSET):
-    if dictionary is _UNSET:
-        dictionary = active_dictionary()
-    if not dictionary or not dictionary.active_version_id:
+def selected_version(value):
+    versions = available()
+    if value in (None, ''):
+        candidates = list(versions[:2])
+        if len(candidates) == 1:
+            return candidates[0]
+        if not candidates:
+            return None
+        raise NsiError('Выберите редакцию НСИ.')
+    if not str(value).isascii() or not str(value).isdecimal() or len(str(value)) > 18:
+        raise NsiError('Некорректная редакция НСИ.')
+    version = versions.filter(pk=int(value)).first()
+    if not version:
+        raise NsiError('Редакция НСИ недоступна.')
+    return version
+
+
+def search(q='', status='selectable', version=None):
+    if not version:
         return NsiMedicalService.objects.none()
-    rows = NsiMedicalService.objects.filter(version_id=dictionary.active_version_id)
+    rows = version.medical_services.all()
     if status == 'selectable':
         rows = rows.filter(is_active=True).exclude(normalized_code='')
     elif status == 'inactive':
@@ -28,17 +44,11 @@ def search(q='', status='selectable', dictionary=_UNSET):
     return rows.order_by('normalized_code', 'external_id', 'pk')
 
 
-def resolve_current(record):
-    dictionary = active_dictionary()
-    if not dictionary or not dictionary.active_version_id:
-        return None
-    if record.version_id == dictionary.active_version_id:
-        candidate = record
-    else:
-        match = NsiVersionMatch.objects.filter(old_record=record, target_version_id=dictionary.active_version_id,
-                                               state__in=['exact', 'approved']).select_related('new_record').first()
-        candidate = match.new_record if match else None
-    return candidate if candidate and candidate.is_active and candidate.normalized_code else None
+def resolve_record(record):
+    if (record and record.is_active and record.normalized_code and
+            record.version.status != 'rejected' and record.version.dictionary.oid == OID):
+        return record
+    return None
 
 
 def represent(row):

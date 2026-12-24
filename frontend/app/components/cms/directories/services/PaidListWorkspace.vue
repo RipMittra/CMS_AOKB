@@ -29,7 +29,7 @@ const publicationIssues=computed(()=>{
  if(pending)issues.push(`Примите решение по ${pending} строкам.`)
  if(!items.value.some(row=>row.decision==='include'))issues.push('В перечне должна быть хотя бы одна включённая услуга.')
  if(items.value.some(row=>row.decision==='include'&&row.flags?.length&&!row.reviewed))issues.push('Подтвердите включённые строки с замечаниями.')
- if(!draft.value.nsi_version_validated)issues.push('Примите рабочую версию НСИ.')
+ if(!draft.value.nsi_version_available)issues.push('Проверьте доступность выбранной редакции НСИ.')
  if(!draft.value.valid_from)issues.push('Укажите подтверждённую дату действия.')
  if(!draft.value.checked_on)issues.push('Укажите дату сверки с документом.')
  if(!draft.value.approval_note?.trim())issues.push('Укажите реквизиты утверждения.')

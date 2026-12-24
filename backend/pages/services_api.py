@@ -9,7 +9,7 @@ from django.db import transaction, IntegrityError
 from django.db.models import F, Q
 from zoneinfo import ZoneInfo
 from nsi.models import NsiMedicalService
-from nsi.repository import resolve_current, represent as represent_nsi
+from nsi.repository import resolve_record, represent as represent_nsi
 from nsi.services.parser import normalize_code
 from django.utils import timezone
 from django.utils.text import slugify
@@ -32,9 +32,9 @@ def selected_nsi(pk):
     if type(pk) is not int or not 1<=pk<=9223372036854775807:
         raise CmsError('nsi_required','Выберите медицинскую запись НСИ.')
     row=NsiMedicalService.objects.filter(pk=pk).first()
-    current=resolve_current(row) if row else None
+    current=resolve_record(row) if row else None
     if not current or current.pk != row.pk:
-        raise CmsError('nsi_inactive','Выберите действующую запись текущей версии НСИ.')
+        raise CmsError('nsi_inactive','Выберите действующую запись выбранной редакции НСИ.')
     return row
 
 
@@ -61,7 +61,7 @@ def same_classification(service_nsi, kind, item):
         return item.service_type=='nonmedical' and not item.nsi_id
     if kind!='medical' or item.service_type!='medical' or not service_nsi or not item.nsi_id:
         return False
-    left,right=resolve_current(service_nsi),resolve_current(item.nsi)
+    left,right=resolve_record(service_nsi),resolve_record(item.nsi)
     return bool(left and right and left.pk==right.pk)
 
 
@@ -79,7 +79,7 @@ def source_defaults(raw, source):
         item=current_price_items().select_related('nsi','revision').filter(pk=uuid_value(source['item_id'],'item_id')).first()
         if not item or not item.position_id or item.service_type not in ('medical','nonmedical'):
             raise CmsError('price_not_found','Выберите проверенную действующую ценовую позицию.')
-        row=resolve_current(item.nsi) if item.nsi_id else None
+        row=resolve_record(item.nsi) if item.nsi_id else None
         if item.service_type=='medical' and not row:
             raise CmsError('nsi_inactive','У ценовой позиции нет действующего соответствия НСИ.')
         raw.update(service_type=item.service_type,nsi_id=row.pk if row else None)
@@ -109,7 +109,7 @@ def represent(service):
     pub=ServicePublication.objects.filter(service=service).first()
     return dict(id=str(service.id),draft_revision=service.draft_revision,draft=draft,
                 nsi=nsi_data(service.nsi) if service.nsi_id else None,
-                nsi_current=bool(service.nsi_id and resolve_current(service.nsi)),publication=None if pub is None else dict(active=pub.is_active,version=pub.publication_version,source_revision=pub.source_revision,path='/services/'+pub.slug+'/'))
+                nsi_current=bool(service.nsi_id and resolve_record(service.nsi)),publication=None if pub is None else dict(active=pub.is_active,version=pub.publication_version,source_revision=pub.source_revision,path='/services/'+pub.slug+'/'))
 
 def payload(request):
     if len(request._request.body)>1024*1024:raise CmsError('validation_error','Запрос превышает 1 MiB.')
@@ -166,7 +166,7 @@ def persist(service,draft):
         from .models import ServiceExcelSource
         from .service_excel_source import title_key
         source=ServiceExcelSource.objects.filter(pk=origin['source_id']).first()
-        item=next((row for row in source.rows if row['ordinal']==origin['ordinal']),None) if source else None
+        item=source.rows.filter(ordinal=origin['ordinal']).values_list('record',flat=True).first() if source else None
         if not (nsi and item and not item['flags'] and item['amount'] is not None
                 and normalize_code(item['code'])==normalize_code(nsi.code)
                 and title_key(item['title'])==title_key(nsi.name)
@@ -412,24 +412,17 @@ class ServicePriceOptions(ServiceBase):
         kind=request.query_params.get('service_type','')
         if kind not in ('','medical','nonmedical'): raise ValueError('Неизвестный тип.')
         qs=current_price_items().filter(position__isnull=False,service_type__in=['medical','nonmedical'])
-        from nsi.repository import active_dictionary
-        from nsi.models import NsiVersionMatch
-        dictionary=active_dictionary()
-        if dictionary and dictionary.active_version_id:
-            active_id=dictionary.active_version_id
-            valid_rows=NsiMedicalService.objects.filter(version_id=active_id,is_active=True).exclude(normalized_code='')
-            mapped=NsiVersionMatch.objects.filter(target_version_id=active_id,new_record_id__in=valid_rows.values('pk'),state__in=['exact','approved']).values('old_record_id')
-            qs=qs.filter(Q(service_type='nonmedical')|Q(service_type='medical',nsi_id__in=valid_rows.values('pk'))|Q(service_type='medical',nsi_id__in=mapped))
-        else:
-            qs=qs.filter(service_type='nonmedical')
+        from nsi.repository import available
+        valid_rows = NsiMedicalService.objects.filter(version__in=available(),is_active=True).exclude(normalized_code='')
+        qs = qs.filter(Q(service_type='nonmedical') | Q(service_type='medical',nsi__in=valid_rows))
         if kind: qs=qs.filter(service_type=kind)
         if q: qs=qs.filter(Q(title__icontains=q)|Q(code__icontains=q)|Q(nsi__normalized_code__contains=normalize_code(q)))
-        # Restrict by approved current mapping for the chosen medical record.
+        # Restrict by saved mapping for the chosen medical record.
         nsi_pk=request.query_params.get('nsi_id')
         if nsi_pk:
             if not nsi_pk.isascii() or not nsi_pk.isdecimal() or len(nsi_pk)>18: raise ValueError('Некорректный ID НСИ.')
             row=NsiMedicalService.objects.filter(pk=int(nsi_pk)).first()
-            current=resolve_current(row) if row else None
+            current=resolve_record(row) if row else None
             if current:
                 from nsi.models import NsiVersionMatch
                 matching=NsiVersionMatch.objects.filter(new_record=current,target_version_id=current.version_id,state__in=['exact','approved']).values('old_record_id')

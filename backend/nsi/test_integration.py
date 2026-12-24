@@ -5,9 +5,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework.test import APIClient
 from .services.parser import OID, NsiError
 from .services.importer import stage
-from .services.comparison import activate, preview, review_match
-from .models import NsiVersionMatch
-from .repository import search, resolve_current
+from .services.comparison import preview
+from .repository import search, resolve_record
 from .test_parser import SAMPLE, HEADER
 
 class NsiIntegrationTests(TestCase):
@@ -27,33 +26,28 @@ class NsiIntegrationTests(TestCase):
     def stage(self, version='2.10', body=SAMPLE):
         return stage(body.encode(), 'source.csv', OID, version, self.admin)[0]
 
-    def test_stage_activate_search_and_duplicate(self):
+    def test_import_search_and_duplicate(self):
         first = self.stage()
         self.assertEqual(search().count(), 0)
         self.assertEqual(self.stage().pk, first.pk)
         with self.assertRaises(NsiError):
             self.stage(body=SAMPLE.replace('Исследование','Другое'))
-        activate(first.pk, None)
-        self.assertEqual(search('A04.10.002').count(),1)
-        self.assertEqual(search(status='all').count(),3)
-        self.assertEqual(search('1').count(),1)
-        self.assertEqual(activate(first.pk, None).pk, first.pk)
+        self.assertEqual(search('A04.10.002',version=first).count(),1)
+        self.assertEqual(search(status='all',version=first).count(),3)
+        self.assertEqual(search('1',version=first).count(),1)
 
     def test_version_change_does_not_change_old_record(self):
-        old = self.stage(); activate(old.pk,None)
+        old = self.stage()
         record = old.medical_services.get(external_id=1)
         new = self.stage('2.11', SAMPLE.replace('Исследование','Новое название'))
-        self.assertEqual(preview(new)['counts']['review'],1)
-        with self.assertRaises(NsiError):
-            activate(new.pk,None)
-        activate(new.pk,old.pk)
-        self.assertIsNone(resolve_current(record))
-        match=NsiVersionMatch.objects.get(old_record=record,target_version=new)
-        self.assertEqual(match.state,'review')
-        review_match(match.pk,'approve',match.new_record_id,'Проверено',self.admin)
-        self.assertEqual(resolve_current(record).name,'Новое название')
-        record.refresh_from_db()
-        self.assertEqual(record.name,'Исследование')
+        self.assertEqual(preview(old,new)['counts']['review'],1)
+        self.assertEqual(resolve_record(record).name,'Исследование')
+        self.assertEqual(search('Новое название',version=new).count(),1)
+        self.assertEqual(search('Новое название',version=old).count(),0)
+        self.client.force_authenticate(self.editor)
+        url='/api/cms/nsi/medical-services/'
+        self.assertEqual(self.client.get(url).status_code,400)
+        self.assertEqual(self.client.get(url,{'version':old.pk}).data['dictionary_version'],'2.10')
 
     def test_api_editor_cannot_import_admin_can(self):
         self.client.force_authenticate(self.editor)
@@ -66,9 +60,7 @@ class NsiIntegrationTests(TestCase):
         response=upload()
         self.assertEqual(response.status_code,201)
         pk=response.data['id']
-        response=self.client.post(f'/api/cms/nsi/versions/{pk}/activate/',
-                     {'confirmed':True,'expected_active_version_id':None},format='json')
-        self.assertEqual(response.status_code,200)
+        self.assertEqual(self.client.post(f'/api/cms/nsi/versions/{pk}/activate/').status_code,404)
         self.client.force_authenticate(self.editor)
         response=self.client.get('/api/cms/nsi/medical-services/?limit=1&status=all')
         self.assertEqual(response.status_code,200)
@@ -77,13 +69,9 @@ class NsiIntegrationTests(TestCase):
         self.client.force_authenticate(None)
         self.assertEqual(self.client.get('/api/cms/nsi/medical-services/').status_code,401)
 
-    def test_historical_gap_needs_review(self):
-        first=self.stage(); activate(first.pk,None)
+    def test_reused_code_does_not_replace_previous_reference(self):
+        first=self.stage()
         record=first.medical_services.get(external_id=1)
         second=self.stage('2.11', HEADER+'4;A04.10.002;Другой ID;1;\n')
-        activate(second.pk,first.pk)
-        third=self.stage('2.12')
-        activate(third.pk,second.pk)
-        match=NsiVersionMatch.objects.get(old_record=record,target_version=third)
-        self.assertEqual(match.state,'review')
-        self.assertIsNone(resolve_current(record))
+        self.assertEqual(resolve_record(record).pk,record.pk)
+        self.assertNotEqual(second.medical_services.get().pk,record.pk)

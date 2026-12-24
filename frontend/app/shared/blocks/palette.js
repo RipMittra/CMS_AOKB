@@ -38,8 +38,6 @@ export function getAvailableBlocks(includeRecords = false) {
     .filter(Boolean)
 }
 
-// Legacy serviceCatalog stays valid/renderable in old documents, but is no
-// longer offered for new pages. The ordinary grouped list is in infoTiles.
 export function getInsertableBlocks(includeRecords = false) {
-  return getAvailableBlocks(includeRecords).filter(block => block.type !== 'serviceCatalog')
+  return getAvailableBlocks(includeRecords)
 }

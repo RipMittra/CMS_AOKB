@@ -1,0 +1,94 @@
+name: aokb-prod
+x-app: &app
+  build:
+    context: ./backend
+    dockerfile: Dockerfile.production
+  restart: unless-stopped
+  environment:
+    DJANGO_SETTINGS_MODULE: config.production
+    DJANGO_DEBUG: "0"
+    DJANGO_SECRET_KEY: ${PROD_SECRET_KEY:?Set a separate production secret}
+    AOKB_DOMAIN: ${AOKB_DOMAIN:?Set the HTTPS hostname}
+    GATEWAY_IP: 172.29.231.2
+    POSTGRES_HOST: ${PROD_DB_HOST:?Set PROD_DB_HOST}
+    POSTGRES_PORT: ${PROD_DB_PORT:-5432}
+    POSTGRES_DB: ${PROD_DB_NAME:?Set PROD_DB_NAME}
+    POSTGRES_USER: ${PROD_DB_USER:?Set PROD_DB_USER}
+    POSTGRES_PASSWORD: ${PROD_DB_PASSWORD:?Set PROD_DB_PASSWORD}
+    PUBLIC_CACHE: ${PUBLIC_CACHE:-1}
+    LOGIN_LIMIT: ${LOGIN_LIMIT:-5}
+    NSI_API_TOKEN: ${NSI_API_TOKEN:-}
+    CMS_REQUIRE_CLASSIFIED_SERVICES: ${CMS_REQUIRE_CLASSIFIED_SERVICES:-0}
+    MEDIA_ROOT: /app/media
+    CMS_PRIVATE_SOURCE_ROOT: /app/cms-private-sources
+  volumes:
+    - ${PROD_MEDIA:?Set PROD_MEDIA}:/app/media
+    - ${PROD_PRIVATE:?Set PROD_PRIVATE}:/app/cms-private-sources
+    - epoch:/var/lib/aokb-epoch
+  networks: [app, storage]
+  security_opt: ['no-new-privileges:true']
+
+services:
+  backend:
+    <<: *app
+    depends_on:
+      login-store: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/database-health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  price-worker:
+    <<: *app
+    command: [python, manage.py, process_price_imports, --loop]
+    depends_on:
+      backend: {condition: service_healthy}
+    mem_limit: 1g
+    cpus: 2
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    networks: [app]
+    depends_on:
+      backend: {condition: service_healthy}
+  page-cache:
+    image: redis:7.4-alpine
+    command: [redis-server, --save, "", --maxmemory, 192mb, --maxmemory-policy, allkeys-lru]
+    networks: [storage]
+    restart: unless-stopped
+    mem_limit: 320m
+  login-store:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory, 64mb, --maxmemory-policy, noeviction]
+    volumes: [login-data:/data]
+    networks: [storage]
+    restart: unless-stopped
+    mem_limit: 192m
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  gateway:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTPS_BIND:-127.0.0.1}:443:443"
+    volumes:
+      - ./deploy/aokb.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${PROD_TLS:?Set PROD_TLS}:/etc/aokb-tls:ro
+      - ${PROD_MEDIA:?Set PROD_MEDIA}:/srv/media:ro
+    networks:
+      app: {ipv4_address: 172.29.231.2}
+    depends_on:
+      backend: {condition: service_healthy}
+      frontend: {condition: service_started}
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: 172.29.231.0/24
+  storage: {internal: true}
+volumes:
+  login-data:
+  epoch:

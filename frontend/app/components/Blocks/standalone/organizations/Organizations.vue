@@ -106,14 +106,14 @@ function next() {
             <img
               v-if="item.logo"
               :src="item.logo"
-              :alt="item.name"
+              :alt="item.name?.trim() || item.url || 'Логотип организации'"
               loading="lazy"
             />
             <span v-else class="organizations__placeholder">
               {{ item.name?.charAt(0) || 'О' }}
             </span>
 
-            <span class="organizations__name">
+            <span v-if="item.name?.trim()" class="organizations__name">
               {{ item.name }}
             </span>
           </a>
@@ -122,14 +122,14 @@ function next() {
             <img
               v-if="item.logo"
               :src="item.logo"
-              :alt="item.name"
+              :alt="item.name?.trim() || item.url || 'Логотип организации'"
               loading="lazy"
             />
             <span v-else class="organizations__placeholder">
               {{ item.name?.charAt(0) || 'О' }}
             </span>
 
-            <span class="organizations__name">
+            <span v-if="item.name?.trim()" class="organizations__name">
               {{ item.name }}
             </span>
           </div>
@@ -249,6 +249,8 @@ function next() {
   font-weight: 700;
 }
 
+.organizations__card:has(img:only-child) { justify-content: center; padding: 12px; }
+.organizations__card img:only-child { max-width: 100%; height: 150px; }
 .organizations__name {
   font-size: 14px;
   line-height: 1.4;

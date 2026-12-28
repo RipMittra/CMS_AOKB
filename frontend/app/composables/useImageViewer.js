@@ -1,6 +1,12 @@
 import { onBeforeUnmount, ref } from 'vue'
 import { safeTileUrl } from '../shared/blocks/infoTiles.js'
 
+const viewerLabels = {
+  'zoom-in': 'Увеличить', 'zoom-out': 'Уменьшить', 'one-to-one': 'Исходный размер',
+  reset: 'Сбросить изменения', prev: 'Предыдущее изображение', next: 'Следующее изображение',
+  'rotate-left': 'Повернуть влево', 'rotate-right': 'Повернуть вправо', close: 'Закрыть',
+}
+
 // Import only after a browser interaction: Viewer.js requires the DOM.
 export function useImageViewer() {
   const error = ref('')
@@ -35,6 +41,17 @@ export function useImageViewer() {
       viewer = api({
         images: images.map(({ src, alt }) => ({ src, alt })),
         options: {
+          className: 'aokb-viewer',
+          ready(event) {
+            const dialog = event.target.viewer?.viewer
+            if (!dialog) return
+            for (const [action, label] of Object.entries(viewerLabels)) {
+              const control = dialog.querySelector('.viewer-' + action)
+              if (!control) continue
+              control.setAttribute('aria-label', label)
+              control.title = label
+            }
+          },
           initialViewIndex, zIndex: 10000, backdrop: true,
           keyboard: true, focus: true, button: true, movable: true,
           zoomable: true, rotatable: true, scalable: false,

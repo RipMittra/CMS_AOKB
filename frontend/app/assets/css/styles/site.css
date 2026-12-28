@@ -1,3 +1,123 @@
 /* Public shell: base rules followed by navigation and accessibility overrides. */
 @import "./site-shell-base.css";
 @import "./site-shell.css";
+
+/* Shared by content, catalog and employee tabs, including nested groups. */
+.site-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #dbe0e8;
+}
+.site-tabs > [role="tab"] {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand-graphite, #313b48);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.site-tabs > [role="tab"]:hover { background: #f4f5f7; }
+.site-tabs > [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--brand-orange, #ff6f15);
+  background: #fff0e5;
+  font-weight: 700;
+}
+.site-tabs > [role="tab"]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .site-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .site-tabs > [role="tab"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .site-tabs > [role="tab"] { font-size: 14px; padding-inline: 5px; }
+}
+@media (max-width: 360px) {
+  .site-tabs { grid-template-columns: minmax(0, 1fr); }
+}
+/* Viewer.js mounts the dialog outside the page renderer. */
+.aokb-viewer .viewer-toolbar > ul {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.aokb-viewer .viewer-toolbar > ul > li {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  background-color: #182b3de6;
+}
+.aokb-viewer .viewer-toolbar > ul > li:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+/* CMS action links, including the reviews entry point. */
+.content-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--brand-gray, #dbe0e8);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--brand-graphite, #313b48);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  text-wrap: balance;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.content-button::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline: auto 3px;
+  border: solid var(--brand-orange, #ff6f15);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+a.content-button[href^="tel:"] { background: var(--brand-orange, #ff6f15); border-color: transparent; color: #252d37; }
+a.content-button[href^="tel:"]::after { display: none; }
+a.content-button:hover { background: #fff0e5; border-color: var(--brand-orange, #ff6f15); }
+a.content-button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.nested-section[data-block-type="button"] > .container { height: 100%; }
+.nested-section .content-button { width: 100%; height: 100%; }
+@media (min-width: 701px) and (max-width: 960px) {
+  .nested-section .content-button { padding-inline: 10px; gap: 8px; font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .content-button { width: 100%; padding: 11px 12px; font-size: 15px; gap: 10px; }
+}
+
+/* One top inset for all public sections. Keep the homepage hero flush. */
+.public-site #site-content.section-page {
+  padding-block-start: 24px;
+}
+.public-site #site-content.section-page .preview-page > main > .content-section:first-child,
+.public-site #site-content.section-page > .news-article {
+  padding-block-start: 0;
+}
+.public-site #site-content.section-page > .visitor-reviews {
+  margin-block-start: 0;
+}
+@media (max-width: 700px) {
+  .public-site #site-content.section-page { padding-block-start: 16px; }
+}

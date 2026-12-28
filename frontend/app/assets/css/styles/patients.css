@@ -1,0 +1,60 @@
+/* V3 keeps the V2 heading IDs. Leave other sections and legacy publications alone. */
+.preview-page main:has(> [data-render-block^="pv2-"][data-render-block$="-title"]) {
+  --patient-ink: #253e50;
+  --patient-link: #125d83;
+  padding-bottom: 32px;
+  overflow-wrap: anywhere;
+
+  & > :is([data-render-block="v3-actions"],[data-render-block="v3-topics"]) {
+    padding-block: 6px;
+    & .nested-grid { gap: 12px; grid-auto-rows: 1fr; }
+    & .nested-section > .container { height: 100%; }
+  }
+  & > [data-block-type="tabs"] { padding-block: 14px; }
+  & > :is([data-render-block="pv2-intro"],[data-render-block="pv2-prevent"]) {
+    padding-block: 4px;
+    & p:last-child { margin-bottom: 6px; }
+  }
+  @media (max-width: 700px) {
+    & > :is([data-render-block="v3-actions"],[data-render-block="v3-topics"]) {
+      padding-block: 3px;
+      & .nested-grid { gap: 6px; grid-template-columns: minmax(0, 1fr); }
+    }
+  }
+  & .rich-text-content {
+    max-width: 82ch;
+    line-height: 1.7;
+  }
+  & .rich-text-content p { margin-block: 0 0.8em; }
+  & .rich-text-content p > strong {
+    color: var(--patient-ink);
+    font-weight: 650;
+  }
+  & .rich-text-content p:not(:first-child):has(> strong:only-child) { margin-top: 1.25em; }
+  & .content-disclosure > summary { color: var(--patient-ink); }
+  & .content-disclosure > summary span { min-width: 0; }
+  & .content-disclosure > .nested-grid { padding-inline: clamp(12px, 2vw, 24px); padding-bottom: 16px; }
+  & .content-section:has(> .container > .content-disclosure) { padding-block: 6px; }
+  & :is([data-block-type="card"],[data-block-type="section"]) .nested-grid { row-gap: 12px; }
+  & .table-scroll { overflow-x: auto; max-width: 100%; }
+  & .table-scroll :is(td,th) { min-width: 9em; overflow-wrap: normal; }
+  & .document-title { overflow-wrap: anywhere; }
+  & .custom-heading, & summary { text-wrap: pretty; }
+  @media (max-width: 600px) {
+    & h1.custom-heading { font-size: clamp(20px,6.45vw,26px); line-height: 1.25; }
+    & :is(h2.custom-heading,.documents-heading) { font-size: 20px; line-height: 1.35; }
+    & .content-disclosure > summary { font-size: 16px; padding: 13px 10px; gap: 6px; }
+    & .rich-text-content { line-height: 1.6; }
+  }
+}
+
+.preview-page main:has(> [data-render-block="v3-actions"]) {
+  & > :is([data-render-block="v3-actions"], [data-render-block="v3-topics"]) {
+    padding-block: 4px;
+    & .nested-section { padding-block: 0; }
+  }
+  & > [data-render-block="v3-patients"] {
+    padding-top: 24px;
+  }
+
+}

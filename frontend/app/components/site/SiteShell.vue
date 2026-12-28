@@ -1,9 +1,11 @@
 <script setup>
+import { displayLinks } from '~/shared/publicUrls.js'
 import SiteHeader from './SiteHeader.vue'
 import SiteNavigation from './SiteNavigation.vue'
 import SiteFooter from './SiteFooter.vue'
 import { siteContactPresentation } from '~/shared/contactDirectory.js'
 import { navigation, sectionMaterialPaths, sectionOverviewPaths } from '~/shared/siteNavigation.js'
+const route = useRoute()
 const { data: publishedPaths } = useLazyAsyncData('published-navigation-pages', async () => {
   const paths = [...Object.values(sectionOverviewPaths), ...Object.values(sectionMaterialPaths)]
   const resolved = await Promise.allSettled(paths.map(path =>
@@ -12,7 +14,7 @@ const { data: publishedPaths } = useLazyAsyncData('published-navigation-pages', 
   return resolved.flatMap(result => result.status === 'fulfilled' ? [result.value] : [])
 }, { default: () => [] })
 const { data: managedNavigation } = useFetch('/api/public/navigation/', { lazy: true, retry: 0 })
-const menu = computed(() => managedNavigation.value?.menu ?? navigation.map(item => {
+const menu = computed(() => displayLinks(managedNavigation.value?.menu) ?? navigation.map(item => {
   const path = sectionOverviewPaths[item.id]
   if (!item.groups) return item
   return {
@@ -41,7 +43,7 @@ function toggleAccessible() {
   <div class="site-shell" :class="{ 'accessible-mode': accessible }">
     <a href="#site-content" class="skip-link">Перейти к содержимому</a>
     <SiteHeader :contacts="contacts.filter(contact => contact.inHeader)" :address="address" :accessible="accessible" @toggle-accessible="toggleAccessible" /><SiteNavigation :menu="menu" />
-    <div id="site-content" tabindex="-1">
+    <div id="site-content" :class="{ 'section-page': route.path !== '/' }" tabindex="-1">
       <slot />
     </div>
     <SiteFooter :contacts="contacts.filter(contact => contact.inFooter)" :address="address" :menu="menu" />

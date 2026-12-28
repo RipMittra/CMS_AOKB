@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, useId } from 'vue'
 import { filterListItems } from '../../../../shared/blocks/utility.js'
+import DepartmentTree from './DepartmentTree.vue'
 const props = defineProps({
   settings: {
     type: Object,
@@ -9,6 +10,24 @@ const props = defineProps({
 })
 const query = ref(''), searchId = useId()
 const visible = computed(() => filterListItems(props.settings.items, props.settings.searchable ? query.value : ''))
+const hierarchy = computed(() => {
+  if (query.value.trim() || props.settings.presentation !== 'directory-list' ||
+      !visible.value.some(item => item.includes(' › '))) return null
+  const roots = []
+  const parents = []
+  for (const path of visible.value) {
+    const parts = path.split(' › ')
+    const name = parts.pop()
+    // Keep repeated department names under their own parent in source order.
+    const parent = parents[parts.length - 1]
+    const nested = parent && parent.path === parts.join(' › ')
+    const node = { name: nested ? name : path, path, children: [] }
+    ;(nested ? parent.children : roots).push(node)
+    parents.length = parts.length
+    parents.push(node)
+  }
+  return roots
+})
 </script>
 
 <template>
@@ -21,7 +40,8 @@ const visible = computed(() => filterListItems(props.settings.items, props.setti
       <button v-if="query" type="button" @click="query = ''">Сбросить поиск</button>
     </div>
     <p v-if="settings.searchable && !visible.length">Совпадений нет. Измените поисковый запрос.</p>
-    <ol v-if="settings.listType === 'number'" class="custom-list">
+    <DepartmentTree v-if="hierarchy" :nodes="hierarchy" />
+    <ol v-else-if="settings.listType === 'number'" class="custom-list">
       <li v-for="(item, index) in visible" :key="index">
         {{ item }}
       </li>

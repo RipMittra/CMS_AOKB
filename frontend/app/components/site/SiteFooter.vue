@@ -46,9 +46,37 @@ onBeforeUnmount(() => {
   window.visualViewport?.removeEventListener('resize', positionContactDropdown)
   window.visualViewport?.removeEventListener('scroll', positionContactDropdown)
 })
+const patientLinks = computed(() => {
+  const section = props.menu.find(item => item.id === 'patients')
+  const pages = new Map()
+  for (const group of section?.groups ?? []) {
+    for (const link of group.links) {
+      if (/^\/patients\/(prevention|pregnancy|rights)\/$/.test(link.to)) pages.set(link.to, link)
+    }
+  }
+  return [...pages.values()]
+})
 const footerLinks = computed(() => [
-  ...props.menu.filter(item => item.id !== 'contacts' && item.to),
-  { title: 'Документы АОКБ', to: 'http://localhost:3002/about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
+  ...props.menu.filter(item => item.id !== 'contacts' && item.to).flatMap(item => {
+    if (item.id === 'about') {
+      const links = item.groups?.flatMap(group => group.links ?? []) ?? []
+      const pages = new Map(links.map(link => [link.to?.split('?')[0], link]))
+      if (!pages.has('/about/documents/')) return [item]
+      return [item, ...[
+        ['/about/structure/', 'Руководство и структура'],
+        ['/about/documents/', 'Официальные документы'],
+        ['/about/history/', 'История больницы'],
+        ['/about/reviews/', 'Отзывы'],
+      ].filter(([to]) => pages.has(to)).map(([to, title]) => ({ to, title }))]
+    }
+    if (item.id !== 'specialists') return [item]
+    const archive = item.groups?.flatMap(group => group.links ?? [])
+      .find(link => link.to === '/for-specialists/letters/')
+    return archive ? [item, archive] : [item]
+  }),
+  ...(props.menu.some(item => item.id === 'about' && item.groups?.some(group =>
+    group.links?.some(link => link.to?.startsWith('/about/documents/')))) ? [] :
+    [{ title: 'Документы АОКБ', to: '/about/documents/?tab=licence' }]),
 ])
 </script>
 
@@ -77,6 +105,11 @@ const footerLinks = computed(() => [
         <ul class="footer-links">
           <li v-for="link in footerLinks" :key="link.to">
             <NuxtLink :to="link.to" :external="link.to.startsWith('https:')">{{ link.title }}</NuxtLink>
+          </li>
+        </ul>
+        <ul v-if="patientLinks.length" class="footer-links patient-pages" aria-label="Страницы для пациентов">
+          <li v-for="link in patientLinks" :key="link.to">
+            <NuxtLink :to="link.to">{{ link.title }}</NuxtLink>
           </li>
         </ul>
       </nav>
@@ -138,6 +171,8 @@ const footerLinks = computed(() => [
 .footer-mark img { display: block; flex: none; border-radius: 8px; }
 .footer-grid .footer-quote { margin-top: 10px; padding-inline-start: 10px; border-inline-start: 2px solid #ff6f15; color: #dbe0e8; font-size: 14px; }
 .footer-nav { min-width: 0; }
+.footer-nav .patient-pages { display: grid; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #697787; }
+.patient-pages a { white-space: normal; overflow-wrap: anywhere; }
 .footer-socials { margin-top: 12px; }
 .footer-contact-column { padding-inline-start: 16px; border-inline-start: 1px solid #697787; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; padding: 0; list-style: none; }

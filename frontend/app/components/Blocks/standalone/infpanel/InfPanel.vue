@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
 
         <div v-if="categories.length" class="honor-content">
           <div
-            class="category-tabs"
+            class="category-tabs site-tabs"
             role="tablist"
             aria-label="Категории сотрудников"
           >
@@ -745,40 +745,6 @@ onBeforeUnmount(() => {
   gap: 20px;
 }
 
-.category-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--panel-border);
-}
-
-.category-tab {
-  padding: 10px 14px;
-  color: var(--panel-text);
-  background: var(--panel-raised);
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.category-tab:hover {
-  border-color: var(--panel-accent);
-}
-
-.category-tab:focus-visible {
-  outline: 2px solid var(--panel-accent);
-  outline-offset: 2px;
-}
-
-.category-tab.active {
-  color: var(--panel-on-orange);
-  background: var(--panel-accent);
-  border-color: var(--panel-text);
-}
 
 .employee-card {
   display: grid;

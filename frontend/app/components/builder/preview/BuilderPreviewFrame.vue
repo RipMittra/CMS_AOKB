@@ -8,6 +8,7 @@ const blocks = ref([])
 const previewBlocks = useNewsPreviewBlocks(blocks)
 const selectedId = ref(null)
 const catalogView = ref(null)
+const sectionPage = ref(false)
 const cleanPreview = ref(false)
 const frameOrigin = window.location.origin
 const channel = 'aokb-builder-preview'
@@ -25,6 +26,7 @@ function onMessage(event) {
     previewEmployeeId.value = data.previewEmployeeId || ''
     selectedId.value = data.selectedId
     catalogView.value = data.catalogView ?? null
+    sectionPage.value = data.sectionPage === true
     cleanPreview.value = data.cleanPreview === true
   }
   if (data.type === 'scroll-to') {
@@ -57,7 +59,7 @@ onUnmounted(() => {  window.removeEventListener('message', onMessage)  window.
 
 <template>
   <div class="frame-preview" @click.capture="blockInteraction" @click="chooseBlock" @submit.capture.prevent>
-    <SiteShell>    <p v-if="!blocks.length" class="frame-empty">Добавьте первый блок в библиотеке или структуре страницы.</p>
+    <SiteShell :class="{ 'public-site': sectionPage }">    <p v-if="!blocks.length" class="frame-empty">Добавьте первый блок в библиотеке или структуре страницы.</p>
       <PageRenderer :blocks="previewBlocks" :editor-mode="!cleanPreview" :selected-id="selectedId" :catalog-view="catalogView" />
     </SiteShell>
   </div>

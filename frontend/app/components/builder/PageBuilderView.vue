@@ -252,10 +252,54 @@ const filteredPages = computed(() => pages.value.filter(item =>
   item.title.toLocaleLowerCase().includes(pageSearch.value.trim().toLocaleLowerCase())
 ))
 const listPage = ref(1)
-const pageCount = computed(() => Math.max(1, Math.ceil(filteredPages.value.length / 6)))
-const visiblePages = computed(() => filteredPages.value.slice((listPage.value-1)*6,listPage.value*6))
+const pageList = ref(null)
+const pageSize = ref(6)
+const pageCount = computed(() => Math.max(1, Math.ceil(filteredPages.value.length / pageSize.value)))
+const visiblePages = computed(() => filteredPages.value.slice((listPage.value-1)*pageSize.value,listPage.value*pageSize.value))
 watch(pageSearch, () => { listPage.value = 1 })
 watch(pageCount, count => { listPage.value = Math.min(listPage.value,count) })
+watch([pageList, filteredPages, loadError, storageError], ([list], _, onCleanup) => {
+  if (!list) return
+  const section = list.closest('.cms-pages')
+  const footer = section.querySelector('footer')
+  let frame = 0
+  const measure = () => {
+    frame = 0
+    const firstRow = list.firstElementChild
+    if (!firstRow || !list.getClientRects().length) return
+    const rowHeight = firstRow.getBoundingClientRect().height
+    if (!rowHeight) return
+    const listStyle = getComputedStyle(list)
+    const footerStyle = getComputedStyle(footer)
+    const sectionStyle = getComputedStyle(section)
+    const margin = (style, name) => parseFloat(style[name]) || 0
+    const footerSpace = footer.getBoundingClientRect().height
+      + Math.max(margin(listStyle, 'marginBottom'), margin(footerStyle, 'marginTop'))
+      + Math.max(margin(footerStyle, 'marginBottom'), margin(sectionStyle, 'marginBottom'))
+    const available = document.documentElement.clientHeight
+      - (firstRow.getBoundingClientRect().top + window.scrollY) - footerSpace
+    // On very small screens, allow normal scrolling instead of single-row pages.
+    const nextSize = Math.max(3, Math.floor(available / rowHeight))
+    if (nextSize === pageSize.value) return
+    const firstIndex = (listPage.value - 1) * pageSize.value
+    pageSize.value = nextSize
+    listPage.value = Math.floor(firstIndex / nextSize) + 1
+  }
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(measure)
+  }
+  const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule)
+  for (const element of [section.querySelector('header'), section.querySelector('label'), footer, section.closest('.cms-shell')?.querySelector('.cms-sidebar')]) {
+    if (element) observer?.observe(element)
+  }
+  window.addEventListener('resize', schedule)
+  schedule()
+  onCleanup(() => {
+    observer?.disconnect()
+    window.removeEventListener('resize', schedule)
+    if (frame) cancelAnimationFrame(frame)
+  })
+}, { flush: 'post' })
 const searchSettings = ref(false)
 function openPage(item) {
   selectPage(item.id)
@@ -501,7 +545,7 @@ provide('builderTextToolbar', { target: textToolbarTarget, active: activeTextFie
 const {
   scaleMode, canvasHost, previewScale, deviceMode, cleanPreview,
   previewFrame, previewUrl, previewWidth, previewHeight, sendPreviewState, scrollToSelectedBlock,
-} = useBuilderPreview({ blocks, selectedId, catalogView, previewEmployeeId, onSelectBlock: selectBlock, openBlockPalette })
+} = useBuilderPreview({ blocks, page, selectedId, catalogView, previewEmployeeId, onSelectBlock: selectBlock, openBlockPalette })
 
 function selectFromTree(id) {
   selectBlock(id)
@@ -662,7 +706,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
     <p v-if="storageError" role="alert" class="cms-context-error">{{ storageError }}</p>
     <p v-if="!listingReady" role="status">Загружаем страницы…</p>
     <p v-else-if="!filteredPages.length">Страницы не найдены.</p>
-    <ul v-else><li v-for="item in visiblePages" :key="item.id">
+    <ul v-else ref="pageList"><li v-for="item in visiblePages" :key="item.id">
       <div><strong>{{ item.title }}</strong><small>{{ item.backendStore !== 'cms-v1' ? 'Черновик на этом устройстве' : item.publication?.is_active ? 'Есть опубликованная версия' : 'Без публикации' }}</small></div>
       <button class="editor-button" :disabled="!storageReady" @click="openPage(item)">Редактировать</button>
       <button class="editor-button" :disabled="!storageReady || !!item.cmsPending || saveState.status === 'saving'" @click="openProperties(item)">Свойства</button>
@@ -1028,6 +1072,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
 .cms-pages { max-width:1100px;margin:20px auto;padding:0 clamp(12px,3vw,32px) }
 .cms-pages header,.cms-pages footer,.cms-properties footer,.cms-properties nav { display:flex;align-items:center;gap:10px;flex-wrap:wrap }
 .cms-pages header,.cms-pages footer { justify-content:space-between;margin:12px 0 }
+.cms-pages footer { min-height:38px }
 .cms-pages h1,.cms-properties h2 { font-weight:700;font-size:clamp(20px,2vw,28px);margin:0 }
 .cms-pages label,.cms-properties label { display:grid;gap:5px;font-weight:600 }
 .cms-pages input,.cms-properties :is(input,textarea,select) { width:100%;max-width:100%;font:inherit;font-weight:400;border:1px solid var(--editor-ink-soft);border-radius:6px;padding:8px;background:var(--editor-surface) }
@@ -1154,6 +1199,22 @@ select {
 }
 .navigator-sidebar { display:flex; flex-direction:column; padding:10px; overflow:hidden; }
 .navigator-content { flex:1 1 auto; min-height:0; overflow:auto; }
+.navigator-sidebar { container-type: inline-size; }
+#builder-navigator .navigator-switch .editor-button {
+  padding: 6px 3px;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #builder-navigator :deep(.compact-tree-control.editor-button) { min-height: 24px; padding: 0; }
+}
+@container (max-width: 222px) {
+  .navigator-switch :deep(svg) { display: none; }
+}
+@container (max-width: 184px) {
+  #builder-navigator .navigator-switch { grid-template-columns: 1fr; }
+}
 .navigator-switch {
   display:grid;
   grid-template-columns:1fr 1fr;

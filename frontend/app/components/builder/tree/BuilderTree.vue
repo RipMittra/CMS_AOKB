@@ -36,13 +36,4 @@ const emit = defineEmits(['select','move','duplicate','visibility','lock','remov
   overflow-wrap: break-word;
 }
 
-/* Компактные зоны вставки только внутри дерева */
-
-@media (hover: hover) and (pointer: fine) {
-  .blocks-list > :deep(
-    .insert-zone:not(.is-prominent):not(.is-open)
-  ) {
-    min-height: 6px;
-  }
-}
 </style>

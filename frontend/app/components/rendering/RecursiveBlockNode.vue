@@ -73,6 +73,7 @@ const childGalleryImages = computed(() => {
 
 const componentProps = computed(() => {
   const blockProps = getBlockProps({ ...props.block, settings: settings.value })
+  if (props.block.type === 'button') return { ...blockProps, blockId: props.block.id }
   if (props.block.type !== 'image' || !props.galleryImages) return blockProps
 
   return {
@@ -182,7 +183,7 @@ function getContentStyle(block) {
             :editor-mode="editorMode"
             :selected-id="selectedId"
             :site-theme="siteTheme" :catalog-view="catalogView"
-            :history-period="block.settings?.presentation === 'history'"
+            :history-period="block.settings?.presentation === 'history' || (block.id === 'v3-history' && panel.id === 'photos')"
           />
         </template>
       </component>
@@ -312,7 +313,7 @@ function getContentStyle(block) {
   outline:2px solid var(--editor-selected-border);
   outline-offset:-2px;
 }
-.editor-node::before {
+.editor-node:not(.standard-heading)::before {
   content:attr(data-block-label);
   position:absolute;
   z-index:20;

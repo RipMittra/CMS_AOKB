@@ -3,7 +3,7 @@ import PreviewView from '~/components/builder/preview/PreviewView.vue';
 import CmsWorkspace from '~/components/cms/CmsWorkspace.vue'
 
 definePageMeta({
-  ssr: false,
+  middleware: 'cms-preview', ssr: false,
 })
 </script>
 

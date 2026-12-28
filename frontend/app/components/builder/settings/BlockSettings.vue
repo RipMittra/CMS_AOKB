@@ -3,6 +3,7 @@ import { computed, ref, nextTick, inject } from 'vue'
 import './settingsDesignSystem.css'
 import { isNavigationCatalogType } from '../../../shared/blocks/navigationCatalog.js'
 import { getBlockEditor } from './blockEditors.js'
+import GalleryUpload from './GalleryUpload.vue'
 
 const catalogEditor = inject('catalogEditor',null)
 
@@ -68,6 +69,8 @@ function updateSetting(key, value, group) {
       <button v-if="catalogEditor?.context.value.catalog && !isNavigationCatalogType(block.type)" type="button" class="editor-button editor-button--compact" @click="catalogEditor.open((catalogEditor.context.value.detail || catalogEditor.context.value.entry).id)">Вернуться к описанию</button>
       <div id="aokb-panel-content" ref="contentPanel" class="settings-tab-panel" role="region" aria-label="Содержимое блока" tabindex="0">
 
+    <GalleryUpload v-if="block.type === 'cardGroup' && block.id === 'about-video-cards'"
+      :block="block" @change="emit('update-block', $event)" />
     <component v-if="panelComponent" :key="registeredEditor.instanceKey ?? block.id" :is="panelComponent" ref="customPanel"
         v-bind="panelProps"
       @update-setting="updateSetting" @replace-settings="replaceSettings"

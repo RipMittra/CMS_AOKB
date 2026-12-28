@@ -2,7 +2,7 @@ import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { VIEWPORTS } from '../../../shared/blockStyles.js'
 import { findBlock } from '../../../shared/blocks/tree.js'
 
-export function useBuilderPreview({ blocks, selectedId, catalogView, previewEmployeeId = ref(''), onSelectBlock, openBlockPalette }) {
+export function useBuilderPreview({ blocks, page, selectedId, catalogView, previewEmployeeId = ref(''), onSelectBlock, openBlockPalette }) {
   const scaleMode = ref('fit')
   const canvasHost = ref(null)
   const canvasWidth = ref(800)
@@ -40,6 +40,7 @@ export function useBuilderPreview({ blocks, selectedId, catalogView, previewEmpl
   const cleanPreview = ref(false)
   const previewFrame = ref(null)
   const previewUrl = '/builder-preview'
+  const sectionPage = computed(() => Boolean(page?.value?.draftPath && page.value.draftPath !== '/'))
   const visibleBlocks = computed(() => blocks.value.filter(block => !block.hidden))
   const previewWidth = computed(() => `${VIEWPORTS[deviceMode.value]}px`)
 
@@ -49,6 +50,7 @@ export function useBuilderPreview({ blocks, selectedId, catalogView, previewEmpl
     frame.postMessage({
       channel: 'aokb-builder-preview', type: 'state',
       blocks: JSON.parse(JSON.stringify(visibleBlocks.value)),
+      sectionPage: sectionPage.value,
       selectedId: selectedId.value,
       catalogView: catalogView.value ? {...catalogView.value} : null,
       cleanPreview: cleanPreview.value,
@@ -71,7 +73,7 @@ export function useBuilderPreview({ blocks, selectedId, catalogView, previewEmpl
     }, window.location.origin)
   }
 
-  watch([visibleBlocks, selectedId, cleanPreview, catalogView, previewEmployeeId], sendPreviewState, { deep: true, flush: 'post' })
+  watch([visibleBlocks, sectionPage, selectedId, cleanPreview, catalogView, previewEmployeeId], sendPreviewState, { deep: true, flush: 'post' })
   onMounted(() => window.addEventListener('message', onPreviewMessage))
   onUnmounted(() => window.removeEventListener('message', onPreviewMessage))
 

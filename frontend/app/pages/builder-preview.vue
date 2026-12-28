@@ -2,7 +2,7 @@
 import BuilderPreviewFrame from '~/components/builder/preview/BuilderPreviewFrame.vue'
 
 definePageMeta({
-  ssr: false,
+  middleware: 'cms-preview', ssr: false,
 })
 </script>
 

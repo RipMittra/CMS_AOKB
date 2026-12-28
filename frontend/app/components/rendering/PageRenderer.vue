@@ -1,5 +1,6 @@
 
 <script setup>
+import { compactQuery, displayLinks } from '~/shared/publicUrls.js'
 import RecursiveBlockNode from './RecursiveBlockNode.vue'
 import { ref, computed, onMounted, onUnmounted, provide, watch } from 'vue'
 import { deviceForWidth } from '../../shared/blockStyles.js'
@@ -18,6 +19,8 @@ const props = defineProps({
 const route = useRoute()
 const router = useRouter()
 const hash = ref('')
+const renderedBlocks = computed(() => props.editorMode ? props.blocks : displayLinks(props.blocks))
+const firstVisible = computed(() => renderedBlocks.value.find(item => !item.hidden))
 const navigationActive = computed(() => props.navigationEnabled && !props.editorMode)
 // Read native fragment navigation as well as router navigation, including Back/Forward.
 const syncHash = () => { hash.value = window.location.hash }
@@ -36,7 +39,7 @@ provide('pageBlockNavigation', {
   query:computed(() => route.query),
   selectTab(key,panelId) {
     if (!navigationActive.value) return
-    return router.push({path:route.path,query:{...route.query,...contactTabSelections(props.blocks,hash.value),[key]:panelId},hash:''})
+    return router.push({path:route.path,query:{...compactQuery(route.query),...compactQuery({...contactTabSelections(props.blocks,hash.value),[key]:panelId})},hash:''})
   },
 })
 </script>
@@ -44,12 +47,13 @@ provide('pageBlockNavigation', {
 <template>
   <div class="preview-page">
     <main>
-      <RecursiveBlockNode
-        v-for="block in blocks"
-        :key="block.id"
-        :block="block"
-        :device="device" :editor-mode="editorMode" :selected-id="selectedId" :catalog-view="catalogView"
-      />
+      <template v-for="block in renderedBlocks" :key="block.id">
+        <RecursiveBlockNode
+          :block="block"
+          :device="device" :editor-mode="editorMode" :selected-id="selectedId" :catalog-view="catalogView"
+        />
+        <slot v-if="$slots['after-first'] && block === firstVisible" name="after-first" />
+      </template>
     </main>
   </div>
 </template>

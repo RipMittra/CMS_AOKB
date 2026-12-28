@@ -86,7 +86,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
       :aria-label="group.id === 'previous' ? 'Предыдущие новости' : 'Последние новости'">
       <header v-if="group.id === 'previous'" class="carousel-header">
         <h3>Может быть интересно</h3>
-        <div class="carousel-controls">
+        <div v-show="canPrevious || canNext" class="carousel-controls">
           <button type="button" :aria-controls="carouselId" aria-label="Предыдущие карточки"
             :disabled="!canPrevious" @click="moveCarousel(-1)">
             <UIcon name="i-tabler-arrow-left" :size="20" aria-hidden="true" />
@@ -109,6 +109,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
       <article
         v-for="(item, index) in group.items"
         :key="item.id ?? index"
+        :id="isArchive && item.articleUrl ? 'news-' + item.articleUrl.split('/').filter(Boolean).pop() : undefined"
         class="news-card"
         :class="{ 'news-card-pinned': item === pinned }"
       >
@@ -122,7 +123,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
             <span v-if="item.category" class="card-category">{{ item.category }}</span>
           </div>
           <component :is="isArchive ? 'h2' : 'h3'">{{ item.title || 'Новость' }}</component>
-          <RichTextContent v-if="item.descriptionHtml || item.description" class="card-description" :html="item.descriptionHtml" :plain="item.description" />
+          <RichTextContent v-if="group.id === 'latest' && (item.descriptionHtml || item.description)" class="card-description" :html="item.descriptionHtml" :plain="item.description" />
         </div>
         <button v-if="draftPreview" type="button" class="card-link"
           :aria-label="`Подробнее: ${item.title || 'Новость'}`" @click="emit('open-article', item)">
@@ -210,7 +211,12 @@ time { color: var(--news-muted); font-size: 13px; }
   text-decoration: none;
 }
 button.card-link { border: 0; border-block-start: 1px solid var(--news-border); background: transparent; cursor: pointer; }
-.card-link:is(:hover, :focus-visible) { background: #fff0e5; text-decoration: underline; }
+.news-card { scroll-margin-top: 24px; position: relative; isolation: isolate; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 14px; cursor: pointer; }
+.card-description :deep(a) { position: relative; z-index: 2; }
+.news-card:has(.card-link):is(:hover, :focus-within) { border-color: var(--news-accent); }
+.news-card:has(.card-link:focus-visible) { outline: 3px solid var(--news-ink); }
+.news-card:hover .card-link, .card-link:focus-visible { background: #fff0e5; text-decoration: underline; }
 .carousel-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-block: 24px 12px; }
 .carousel-header h3 { margin: 0; font-size: 22px; }
 .carousel-controls { display: flex; flex: none; gap: 8px; }
@@ -230,7 +236,7 @@ button.card-link { border: 0; border-block-start: 1px solid var(--news-border); 
 .news-carousel {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 48px) / 4);
+  grid-auto-columns: calc((100% - 16px) / 2);
   gap: 16px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -238,13 +244,19 @@ button.card-link { border: 0; border-block-start: 1px solid var(--news-border); 
   padding: 4px 4px 12px;
   scroll-padding-inline: 4px;
 }
-.news-carousel > .news-card { scroll-snap-align: start; }
-.news-carousel .card-media { aspect-ratio: 16 / 9; }
-.news-carousel .card-copy { padding: 12px 14px; }
+.news-carousel > .news-card {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  border-block-start-width: 1px;
+}
+.news-carousel .card-media { grid-row: 1 / 3; aspect-ratio: auto; border-radius: 13px 0 0 13px; }
+.news-carousel .card-copy { padding: 14px 16px 4px; }
 .news-carousel .card-copy :is(h2, h3) { font-size: 18px; }
 .news-carousel .card-meta { gap: 4px 8px; margin-block-end: 8px; }
-.news-carousel .card-description { font-size: 13px; }
-.news-carousel .card-link { padding-inline: 14px; font-size: 13px; }
+.news-carousel .card-link { padding-inline: 16px; font-size: 14px; border-top: 0; }
+.carousel-header h3 { font-weight: 700; }
 .archive-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 14px; }
 .archive-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 14px; }
 .news-more summary { cursor: pointer; list-style: none; font-weight: 700; flex-wrap: wrap; }
@@ -265,11 +277,16 @@ button.card-link { border: 0; border-block-start: 1px solid var(--news-border); 
 
 @container news (max-width: 800px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .news-carousel { grid-auto-columns: calc((100% - 16px) / 2); }
+  .news-carousel { grid-auto-columns: 85%; }
 }
 
 @container news (max-width: 520px) {
   .card-grid { grid-template-columns: minmax(0, 1fr); }
-  .news-carousel { grid-auto-columns: 80%; }
+  .news-carousel { grid-auto-columns: 100%; }
+  .news-carousel > .news-card { display: flex; }
+  .news-carousel .card-media { aspect-ratio: 2 / 1; border-radius: 13px 13px 0 0; }
+  .carousel-header { gap: 8px; }
+  .carousel-header h3 { min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+  .news-header { row-gap: 8px; }
 }
 </style>

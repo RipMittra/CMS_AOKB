@@ -2,8 +2,6 @@
 .preview-page .content-section[data-content-presentation="resource-card"] {padding:16px 18px;border:1px solid #dce5eb;border-radius:8px;background:#f8fafb;height:auto}
 .preview-page [data-content-presentation="resource-card"] > .container > .nested-grid {gap:10px;align-content:start}
 .preview-page [data-content-presentation="resource-card"] h3:not(.custom-heading) {font-size:18px;line-height:1.4;margin:0 0 4px}
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="resource-card"] .content-button {display:block;padding:7px 0;background:transparent;border-radius:0;color:#17679b;font-weight:500;line-height:1.5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="resource-card"] .content-button:is(:hover,:focus-visible) {color:#a74400}
 .preview-page .content-section[data-content-presentation="disclosure"] { padding:0; }
 .preview-page [data-content-presentation="directory-list"] .custom-list { columns:3 260px; column-gap:28px; color:inherit; font-size:15px; line-height:1.5; }
 .preview-page [data-content-presentation="directory-list"] .custom-list li { break-inside:avoid; }
@@ -93,11 +91,6 @@
   font-size: 14px;
   line-height: 1.5;
   color: #4f6271;
-}
-.preview-page .content-section[data-content-presentation="overview"] .content-button {
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 6px;
 }
 .preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="history"] {
   padding-top: 14px;

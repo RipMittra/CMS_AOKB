@@ -20,5 +20,5 @@ useSeoMeta({ title: () => publication.value?.seo_title || publication.value?.tit
 
 <template>
   <PageRenderer v-if="publication" :blocks="blocks" />
-  <News v-else archive :settings="{ items }" />
+  <div v-else class="container"><News archive :settings="{ items }" /></div>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
 import CatalogEntryDialog from './CatalogEntryDialog.vue'
+import PublishedServiceList from '../../../Blocks/domain/service-catalog/PublishedServiceList.vue'
 import NsiServicePicker from '../nsi/NsiServicePicker.vue'
 import NsiDirectoryEditor from '../nsi/NsiDirectoryEditor.vue'
 import { apiRequest } from '../../../../api/index.js'
@@ -9,6 +10,15 @@ const props=defineProps({view:String,active:Boolean,admin:Boolean})
 const emit=defineEmits(['view','prices'])
 const {ask}=useConfirmDialog()
 const path='/cms/service-catalog/'
+const publishedDialog=ref(null), previewOpen=ref(false)
+function previewPublication(){
+  previewOpen.value=true
+  publishedDialog.value.showModal()
+}
+watch(()=>[props.view,props.active],()=>{
+  publishedDialog.value?.close()
+  previewOpen.value=false
+})
 const state=ref(null), busy=ref(false), loading=ref(false), error=ref(''), notice=ref('')
 const version=ref(''), source=ref(''), file=ref(null), old=ref('')
 const q=ref(''), offset=ref(0), kind=ref(''), filterGroup=ref(''), checked=ref([])
@@ -127,17 +137,25 @@ function upload(){
 async function apply(action){
   const payload={action,edition:state.value.edition,revision:state.value.revision,source:source.value,
     version:version.value,source_revision:job.value?.revision,structure:structure.value,ids:[...checked.value],
-    target:target.value,all:all.value,filters:applied.value,count:state.value.count,old:old.value,confirmed:action==='publish'}
+    target:target.value,all:all.value,filters:applied.value,count:state.value.count,old:old.value,confirmed:['publish','distribute_missing','distribute_all'].includes(action)}
   const prompts={
     assign:all.value?'Переместить все найденные услуги ('+selection.value+') в выбранную группу черновика?':'',
-    compare:'Сформировать черновик? Ручные услуги и решения сохранятся. '+(structure.value==='empty'?'Категории и группы нужно будет создать заново. ':structure.value==='tree'?'Потребуется заново распределить услуги. ':'Группы будут перенесены для совпадающих услуг. ')+'Предыдущий черновик останется в истории.',
+    distribute_missing:'Распределить по прейскуранту все услуги без группы во всём черновике? Назначенные группы сохранятся.',
+    distribute_all:'Заново распределить весь черновик по прейскуранту? Это заменит ручные назначения для строк с распознанным разделом. Услуги без раздела и самостоятельные услуги останутся на месте.',
+    compare:'Сформировать черновик? Самостоятельные услуги сохранятся. Решения без однозначной связи с новой строкой останутся в истории. '+(structure.value==='auto'?'Категории и группы будут сформированы заново по прейскуранту. ':structure.value==='empty'?'Категории и группы нужно будет создать заново. ':structure.value==='tree'?'Потребуется заново распределить услуги. ':'Группы будут перенесены для совпадающих услуг. ')+'Предыдущий черновик останется в истории.',
     restore:'Вернуть выбранный черновик для редактирования? Публикация останется прежней.',
     publish:'Опубликовать услуг: '+state.value.included+'? Вне списка останутся: '+excluded.value+'. Проверьте стоимость и распознанные строки. Все блоки сайта с этим справочником обновятся.'
   }
   if(prompts[action]&&!await ask(prompts[action]))return
   run(async()=>{
-    await apiRequest(path,{method:'POST',body:JSON.stringify(payload)})
+    const result=await apiRequest(path,{method:'POST',body:JSON.stringify(payload)})
     notice.value={compare:'Сформирован черновик. Проверьте результат и распределите услуги.',assign:'Группа сохранена в черновике.',restore:'Черновик восстановлен.',publish:'Справочник опубликован. Состав страниц и меню сохранён.'}[action]
+    if(result.archived)notice.value+=' Решений только в предыдущем черновике — '+result.archived+'. Проверьте историю перед публикацией.'
+    if(action.startsWith('distribute_')){
+      notice.value='Изменено назначений — '+result.assigned+'. Осталось без группы — '+result.remaining+'.'
+      target.value='';editing.value=null
+      if(result.remaining)notice.value+=' Проверьте услуги без раздела вручную.'
+    }
     diff.value='';diffOffset.value=0
     if(action==='restore'){source.value='';version.value='';old.value=''}
     if(action!=='assign'){kind.value='';filterGroup.value='';filterCategory.value='';q.value=''}
@@ -164,7 +182,7 @@ async function apply(action){
     </template>
     <template v-if="view==='compare'">
       <h2>Формирование справочника сайта</h2>
-      <p>Сравнение по коду. Название и стоимость берутся из прейскуранта. Строки без кода становятся локальными услугами. Повторные тарифы сохраняются отдельно.</p>
+      <p>Сравнение по коду. При совпадении код и название берутся из НСИ, стоимость — из прейскуранта. Для локальных услуг название и стоимость берутся из прейскуранта. Их можно изменить в черновике. Повторные тарифы сохраняются отдельно.</p>
     </template>
     <div v-if="['prices','compare'].includes(view)" class="line">
       <label v-if="view==='compare'">Редакция НСИ<select v-model="version" @change="load()"><option v-for="v in state.versions" :key="v.id" :value="v.id">{{v.version}}</option></select></label>
@@ -185,12 +203,14 @@ async function apply(action){
     <p v-if="view!=='nsi'&&pending">Идёт обработка PDF. Список обновится автоматически.</p>
     <p v-if="view!=='nsi'&&job?.status==='failed'">Файл не обработан. Откройте проверку строк во вкладке «Прейскурант».</p>
     <template v-if="view==='compare'">
-      <label>Структура нового черновика<select v-model="structure">
-        <option value="empty">Начать с пустой структуры</option>
+      <label>Распределение услуг<select v-model="structure">
+        <option value="auto">Автоматически по прейскуранту</option>
+        <option value="empty">Вручную с пустой структурой</option>
         <option value="tree" :disabled="!tree.length">Скопировать только категории и группы</option>
         <option value="reuse" :disabled="!tree.length">Скопировать структуру и распределение совпадающих услуг</option>
       </select></label>
-      <p>Ручные услуги и решения сохраняются вместе с указанной ценой. Если в новом файле несколько одинаковых кодов и названий, проверьте возможные повторы. Для автоматических позиций группа переносится при однозначном совпадении кода, названия и цены.</p>
+      <p v-if="structure==='auto'">Первый уровень станет категорией, остальные — названием группы. Если указана только категория, создаётся группа «Общие услуги». Проверьте распознанные названия в справочнике. Там можно переименовать разделы и добавить свои. Услуги без раздела останутся без группы.</p>
+      <p>Самостоятельные услуги сохраняются. Решения по прейскуранту переносятся при однозначном совпадении. Остальные доступны в истории. При копировании распределения учитываются исходный код и название.</p>
       <div class="line"><button class="editor-button editor-button--primary" :disabled="!ready||!version" @click="apply('compare')">Сравнить и сформировать черновик</button>
       <button @click="emit('view','groups')">Распределить по группам</button></div>
       <details v-if="state.history.length"><summary>Предыдущие черновики</summary>
@@ -204,7 +224,26 @@ async function apply(action){
       <div class="line"><button v-for="(n,k) in state.counts" :key="k" :aria-pressed="kind===k" @click="kind=kind===k?'':k;load()">{{statuses[k]}} · {{n}}</button></div>
     </template>
     <template v-if="view==='groups'&&state.changes">
-      <h2>Справочник услуг сайта</h2>
+      <div class="line publication-heading">
+        <h2>Справочник услуг сайта</h2>
+        <button type="button" class="editor-button" aria-haspopup="dialog"
+          :disabled="!state.live" @click="previewPublication">Посмотреть опубликованный справочник</button>
+      </div>
+      <Teleport to="body">
+        <dialog ref="publishedDialog" class="publication-dialog" aria-label="Опубликованный справочник услуг"
+          @close="previewOpen=false">
+          <header>
+            <strong>Опубликованный справочник услуг</strong>
+            <button type="button" class="editor-button" autofocus @click="publishedDialog.close()">Закрыть</button>
+          </header>
+          <div v-if="previewOpen" class="publication-content">
+            <Suspense>
+              <PublishedServiceList block-id="cms-published-directory" :settings="{catalogSelection:'all',searchable:true}" />
+              <template #fallback><p role="status">Загрузка услуг…</p></template>
+            </Suspense>
+          </div>
+        </dialog>
+      </Teleport>
       <div class="line">
         <button class="editor-button editor-button--primary" @click="openEntry('new')">Добавить услугу вручную</button>
         <button :disabled="!state.versions.length" @click="openEntry('nsi')">Добавить из НСИ</button>
@@ -219,6 +258,14 @@ async function apply(action){
         <div>Без группы<strong>{{state.unassigned}}</strong></div>
         <div>Вне справочника<strong>{{excluded}}</strong></div>
       </div>
+      <section v-if="state.source" class="review">
+        <h3>Распределение по прейскуранту</h3>
+        <p>{{current?.name}} · Действие применяется ко всему черновику независимо от фильтров. Недостающие категории и группы создаются автоматически.</p>
+        <div class="line">
+          <button class="editor-button editor-button--primary" :disabled="!state.unassigned||state.price_changed" @click="apply('distribute_missing')">Распределить услуги без группы ({{state.unassigned}})</button>
+          <button class="editor-button" :disabled="!state.included||state.price_changed" @click="apply('distribute_all')">Распределить заново</button>
+        </div>
+      </section>
       <details class="review">
         <summary>Сравнить с публикацией и опубликовать</summary>
         <p>Совпадают {{state.changes.unchanged}} · Добавятся {{state.changes.added}} · Уйдут {{state.changes.removed}}</p>
@@ -300,9 +347,9 @@ async function apply(action){
         <td v-if="catalogView"><input type="checkbox" v-model="checked" :disabled="all" :value="i.id" :aria-label="i.title"></td>
         <td>{{i.code||'—'}}<small v-if="i.source_code&&i.source_code!==i.code">Исходный код {{i.source_code}}</small></td><td>{{i.title}}
           <small v-if="i.manual">Ручное решение · {{i.note||'сохранено'}}</small>
-          <small v-if="i.manual&&i.origin&&String(i.original_price)!==String(i.price)" class="warn">Цена в прейскуранте · {{i.original_price??'не указана'}}. Проверьте ручную цену.</small>
+          <small v-if="i.price_differs" class="warn">Цена в прейскуранте · {{i.original_price??'не указана'}}. Проверьте ручную цену.</small>
           <small v-if="i.flags?.length">{{i.flags.join(' · ')}}</small><small v-if="i.active===false">Недействующая запись</small><small v-if="i.excluded">Исключена</small>
-        <small v-if="view==='compare'&&i.nsi">НСИ · {{i.nsi}}</small><small v-if="i.heading">Прейскурант · {{i.heading}}</small><small v-if="i.page||i.line">{{i.page?'Страница '+i.page+' ':''}}{{i.line?'Строка '+i.line:''}}</small></td>
+        <small v-if="view==='compare'&&i.original_title&&i.original_title!==i.title">В прейскуранте · {{i.original_title}}</small><small v-if="i.heading">Прейскурант · {{i.heading}}</small><small v-if="i.page||i.line">{{i.page?'Страница '+i.page+' ':''}}{{i.line?'Строка '+i.line:''}}</small></td>
         <td v-if="view!=='nsi'">{{i.price??'—'}}</td><td v-if="view==='compare'">{{statuses[i.kind]}}</td>
         <td v-if="view==='groups'">{{i.group?i.category+' / '+i.group:'Без группы'}}</td>
         <td>
@@ -323,6 +370,13 @@ async function apply(action){
 </section>
 </template>
 <style scoped>
+.publication-heading{justify-content:space-between}
+.publication-dialog{width:min(1200px,94vw);max-width:94vw;max-height:90dvh;padding:0;border:0;border-radius:14px;background:white;color:var(--brand-graphite);margin:auto}
+.publication-dialog[open]{display:flex;flex-direction:column}
+.publication-dialog::backdrop{background:rgb(24 34 48 / 55%)}
+.publication-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--brand-gray)}
+.publication-dialog header button{flex:none}
+.publication-content{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2vw,28px)}
 .decision{display:grid;gap:12px;padding:14px;background:var(--editor-canvas);border-radius:var(--editor-radius-md)}
 .directory{padding:20px 24px;min-width:0}
 fieldset{display:grid;gap:16px;border:0;padding:0;margin:0;min-width:0;grid-template-columns:minmax(0,1fr)}

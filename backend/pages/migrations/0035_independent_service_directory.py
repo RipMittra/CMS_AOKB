@@ -74,7 +74,6 @@ class Migration(migrations.Migration):
             name='pinned_nsi_version',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='+', to='nsi.nsidictionaryversion'),
         ),
-        migrations.RunPython(preserve_sources),
         migrations.AddConstraint(
             model_name='catalogentry',
             constraint=models.CheckConstraint(condition=models.Q(('price__isnull', True), ('price__gte', 0), _connector='OR'), name='catalog_price_nonnegative'),
@@ -87,4 +86,6 @@ class Migration(migrations.Migration):
             model_name='priceimportrow',
             constraint=models.CheckConstraint(condition=models.Q(models.Q(('status__in', ['verified', 'imported']), _negated=True), models.Q(('amount__isnull', False), ('verified_at__isnull', False), ('verified_by__isnull', False), models.Q(('title', ''), _negated=True), models.Q(models.Q(('selected_nsi__isnull', True), ('service_type__isnull', True)), models.Q(models.Q(('code', ''), _negated=True), ('service_type__isnull', False), models.Q(models.Q(('selected_nsi__isnull', False), ('service_type', 'medical')), models.Q(('selected_nsi__isnull', True), ('service_type', 'nonmedical')), _connector='OR')), _connector='OR')), _connector='OR'), name='price_import_verified_row_valid'),
         ),
+        # Finish schema changes before updates queue deferred PostgreSQL FK checks.
+        migrations.RunPython(preserve_sources),
     ]

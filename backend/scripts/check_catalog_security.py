@@ -77,5 +77,58 @@ assert csrf.post(url, body, format='json').status_code == 403
 assert CatalogState.objects.get(pk=1).live_id == live.pk
 public.refresh_from_db()
 assert public.group_id == group.pk and public.group.title == 'Original'
+# A fresh draft may reuse published identities, but cannot mutate the live tree
+# or inherit unrelated decisions from a different source.
+from nsi.models import NsiDictionary, NsiDictionaryVersion
+from nsi.services.parser import OID
+from pages.models import PriceImport, PriceImportRow
+
+dictionary = NsiDictionary.objects.get_or_create(oid=OID, defaults={'name':'Test'})[0]
+version = NsiDictionaryVersion.objects.create(dictionary=dictionary, version='9.99', checksum='a'*64)
+def source(title, checksum):
+    job = PriceImport.objects.create(source_type='excel', status='review', created_by=user,
+                                     checksum=checksum*64, source_file='test.xlsx')
+    PriceImportRow.objects.create(price_import=job, ordinal=1, title=title, amount=100,
+                                  raw_group='Shared / Original', status='review')
+    return job
+
+def change(action, **kwargs):
+    current = CatalogState.objects.get(pk=1).draft
+    result = client.post(url, dict(action=action, edition=current.pk, revision=current.revision,
+                                   **kwargs), format='json')
+    assert result.status_code == 200, result.data
+    return result.data
+
+job = source('First', 'b')
+change('compare', source=str(job.pk), source_revision=job.import_revision,
+       version=version.pk, structure='empty')
+assert change('distribute_missing', confirmed=True)['assigned'] == 1
+assert change('distribute_all', confirmed=True)['assigned'] == 0
+row = CatalogState.objects.get(pk=1).draft.entries.get()
+assert row.group_id == group.pk
+change('save_entry', key=row.pk, title='PRIVATE override', price='100', target=group.pk)
+change('save_entry', title='PRIVATE standalone', price='50')
+other = source('Second', 'c')
+assert change('compare', source=str(other.pk), source_revision=other.import_revision,
+              version=version.pk, structure='auto')['archived'] == 1
+state = CatalogState.objects.get(pk=1)
+assert set(state.draft.entries.values_list('title', flat=True)) == {'Second','PRIVATE standalone'}
+assert state.draft.entries.get(title='Second').group_id == group.pk
+assert state.live_id == live.pk and state.live.entries.get().title == 'Visible'
+third = source('Third', 'd')
+third.rows.update(code='UNKNOWN')
+change('compare', source=str(third.pk), source_revision=third.import_revision,
+       version=version.pk, structure='auto')
+rows = CatalogState.objects.get(pk=1).draft.entries
+unknown = rows.get(kind='missing')
+change('decide', decision='local', view='compare', ids=[unknown.pk])
+change('decide', decision='excluded', view='compare', ids=[rows.get(origin=None).pk])
+assert change('distribute_missing', confirmed=True)['remaining'] == 0
+assert rows.get(pk=unknown.pk).group_id == group.pk
+change('publish', confirmed=True)
+for query in ({'categories':str(category.pk)}, {'groups':str(group.pk)}):
+    data = client.get('/api/public/service-catalog/', query).data
+    assert data['count'] == 1 and data['items'][0]['title'] == 'Third'
+assert live.entries.get().title == 'Visible'
 print('Catalogue isolation and permissions OK')
 

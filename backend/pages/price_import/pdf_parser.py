@@ -207,5 +207,8 @@ def parse_pdf(raw, progress=lambda *_:None):
             if len(rows)>MAX_ROWS: raise ImportError('Превышено допустимое число строк PDF.')
             progress(index+1,len(doc))
     finally: doc.close()
-    for i,row in enumerate(rows,1): row['ordinal']=i
+    from .headings import pdf_paths
+    for i,(row,path) in enumerate(zip(rows,pdf_paths(rows)),1):
+        row['ordinal']=i
+        row['raw_group']=path
     return ('scanned_pdf' if scanned else 'pdf'),rows,pages

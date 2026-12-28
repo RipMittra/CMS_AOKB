@@ -83,7 +83,7 @@ def structure(edition):
     return list(cats.values())
 
 
-def edit_structure(draft, data):
+def edit_structure(draft, data, live=None):
     name = data.get('name')
     check(isinstance(name,str) and 0 < len(name.strip()) <= 300 and '\x00' not in name, 'Укажите название.')
     name = name.strip()
@@ -102,6 +102,16 @@ def edit_structure(draft, data):
     if is_group:
         others = others.filter(category=cat)
     check(not others.filter(title__iexact=name).exists(), 'Такое название уже есть.')
+    # Recreating an existing public path must preserve its block selection.
+    if live and not old:
+        nodes = live.groups.select_related('category') if is_group else live.categories.all()
+        matches = [node for node in nodes if node.title.casefold() == name.casefold()
+                   and (not is_group or (node.category.original_id or node.category_id)
+                        == (cat.original_id or cat.pk))]
+        if len(matches) == 1:
+            root = matches[0].original_id or matches[0].pk
+            if not manager.filter(Q(pk=root) | Q(original_id=root)).exists():
+                attrs['original_id'] = root
     new = manager.model.objects.create(**attrs)
     manager.add(new)
     if not old:
@@ -191,35 +201,118 @@ def classify(item, records):
     return ('ambiguous' if ids else 'missing'),None
 
 
-def compare(data):
+def price_paths(job, items):
+    paths = {}
+    if job.source_type in ('pdf','scanned_pdf'):
+        from .price_import.headings import pdf_paths
+        paths = dict(zip((i.pk for i in items), pdf_paths(vars(i) for i in items)))
+    paths.update({i.pk:i.raw_group for i in items if i.raw_group})
+    return paths
+
+
+def automatic_groups(edition, old, rows, paths, live):
+    # Reuse the published identities even when the previous draft had no tree.
+    categories, groups = {}, {}
+    for tree in (live, old):
+        if not tree:
+            continue
+        for cat in tree.categories.select_related('original'):
+            if cat.original_id:
+                categories[cat.original.title.casefold()] = cat
+            categories[cat.title.casefold()] = cat
+        for node in tree.groups.select_related('category','original'):
+            parent = node.category.original_id or node.category_id
+            if node.original_id:
+                groups[parent,node.original.title.casefold()] = node
+            groups[parent,node.title.casefold()] = node
+    changed = []
+    used_categories, used_groups = set(), set()
+    for row in rows:
+        path = paths.get(row.origin_id, '')
+        if not path or row.kind not in INCLUDED:
+            continue
+        category, _, group = path.partition(' / ')
+        category, group = category.strip(), group.strip() or 'Общие услуги'
+        if not category or max(len(category),len(group)) > 300:
+            continue
+        key = category.casefold()
+        if key not in categories:
+            categories[key] = CatalogCategory.objects.create(title=category)
+        parent = categories[key]
+        key = (parent.original_id or parent.pk,group.casefold())
+        if key not in groups:
+            groups[key] = CatalogGroup.objects.create(category=parent,title=group)
+        node = groups[key]
+        if node.category_id != parent.pk:
+            node = CatalogGroup.objects.create(category=parent,title=node.title,
+                                               original_id=node.original_id or node.pk)
+            groups[key] = node
+        if row.group_id != node.pk:
+            row.group = node
+            changed.append(row)
+        used_categories.add(parent.pk)
+        used_groups.add(row.group_id)
+    if used_categories:
+        edition.categories.add(*used_categories)
+        edition.groups.add(*used_groups)
+    return changed
+
+
+def distribute(draft, live, rows, data):
+    check(data.get('confirmed') is True, 'Подтвердите распределение.')
+    job = PriceImport.objects.select_for_update().filter(
+        pk=draft.source_id, import_revision=draft.source_revision).first()
+    check(job, 'Прейскурант изменён или отсутствует. Повторите сравнение.')
+    items = list(job.rows.order_by('ordinal').only('source_row','raw_amount','raw_code','raw_title','raw_group'))
+    paths = price_paths(job, items)
+    candidates = rows.filter(origin__price_import=job).exclude(origin__status='excluded')
+    if data['action'] == 'distribute_missing':
+        candidates = candidates.filter(group=None)
+    changed = automatic_groups(draft, draft, candidates, paths, live)
+    if changed:
+        CatalogEntry.objects.bulk_update(changed, ['group'], batch_size=400)
+    return dict(assigned=len(changed), remaining=rows.filter(group=None).count())
+
+
+def compare(data, live):
     job = PriceImport.objects.select_for_update().filter(pk=source_id(data.get('source'))).first()
     check(job and job.status in ('review','verified','committed') and
           job.import_revision == data.get('source_revision'), 'Обновите список. Нужен обработанный прейскурант.')
     version = available().select_for_update().filter(pk=number(data.get('version'))).first()
     check(version, 'Выберите доступную редакцию НСИ.')
     mode = data.get('structure','reuse' if data.get('reuse') is True else 'empty')
-    check(mode in ('empty','tree','reuse'))
+    check(mode in ('empty','tree','reuse','auto'))
     records = defaultdict(list)
-    for code, pk in version.medical_services.filter(is_active=True).exclude(normalized_code='').values_list('normalized_code','pk').iterator():
-        records[code].append(pk)
+    for code, pk, official_code, name in version.medical_services.filter(is_active=True).exclude(normalized_code='').values_list('normalized_code','pk','code','name').iterator():
+        records[code].append((pk,official_code,name))
     edition = CatalogEdition.objects.create(source=job, version=version, source_revision=job.import_revision)
     old = CatalogEdition.objects.filter(pk=data.get('edition')).first()
     overrides, by_key, previous = {}, defaultdict(list), {}
+    old_counts = Counter()
+    assigned_by_origin = {}
     if old:
-        if mode!='empty':
+        if mode in ('tree','reuse'):
             edition.categories.set(old.categories.all())
             edition.groups.set(old.groups.all())
         for row in old.entries.select_related('origin').iterator():
+            if row.origin_id:
+                old_counts[normalize_code(row.origin.code),row.origin.title] += 1
             if row.manual:
                 overrides[row.pk] = row
                 if row.origin_id:
                     by_key[(normalize_code(row.origin.code),row.origin.title)].append(row.pk)
             if mode=='reuse' and row.group_id and row.kind in INCLUDED:
-                key = (normalize_code(row.code),row.title,row.price)
+                if not row.origin_id:
+                    continue
+                assigned_by_origin[row.origin_id] = row.group_id
+                key = (normalize_code(row.origin.code),row.origin.title)
                 if previous.setdefault(key,row.group_id)!=row.group_id:
                     previous[key]=None
     by_origin = {r.origin_id:r.pk for r in overrides.values() if r.origin_id}
-    sources = list(job.rows.exclude(status='excluded').only('ordinal','code','raw_code','title','amount','status'))
+    items = list(job.rows.order_by('ordinal').only(
+        'ordinal','code','raw_code','title','amount','status','source_row',
+        'raw_amount','raw_title','raw_group'))
+    sources = [i for i in items if i.status != 'excluded']
     check(sources, 'Нет строк для сравнения.')
     occurrences = Counter((normalize_code(i.code),i.title) for i in sources)
     rows = []
@@ -232,6 +325,13 @@ def compare(data):
         if mode!='reuse':
             row.group_id = None
         if item:
+            if row.origin_id != item.pk and row.kind in INCLUDED:
+                # Carry a decision about identity, not an obsolete source tariff.
+                if row.price == row.origin.amount:
+                    row.price = item.amount
+                if item.amount is None or row.price != item.amount:
+                    row.kind = 'deferred'
+                    row.group_id = None
             row.origin = item
             row.source_code = item.code or item.raw_code
         rows.append(row)
@@ -239,21 +339,28 @@ def compare(data):
     for item in sources:
         key = (normalize_code(item.code),item.title)
         original = by_origin.get(item.pk)
-        if not original and occurrences[key]==1 and len(by_key[key])==1:
+        if not original and occurrences[key]==old_counts[key]==1 and len(by_key[key])==1:
             candidate = overrides.get(by_key[key][0])
             if candidate and candidate.origin.price_import_id!=job.pk:
                 original = candidate.pk
         if original in overrides:
             carry(overrides.pop(original),item)
             continue
-        kind,nsi = classify(item, records)
+        kind,match = classify(item, records)
+        nsi,code,title = match or (None,item.code,item.title)
         rows.append(CatalogEntry(edition=edition,ordinal=len(rows)+1,origin=item,kind=kind,nsi_id=nsi,
-            source_code=item.code or item.raw_code,code=item.code,title=item.title,price=item.amount,
-            group_id=previous.get((*key,item.amount)) if kind in INCLUDED else None))
+            source_code=item.code or item.raw_code,code=code,title=title,price=item.amount,
+            group_id=assigned_by_origin.get(item.pk, previous.get(key)) if kind in INCLUDED else None))
+    archived = 0
     for row in overrides.values():
-        carry(row)
+        if row.origin_id:
+            archived += 1
+        else:
+            carry(row)
+    if mode == 'auto':
+        automatic_groups(edition,old,rows,price_paths(job,items),live)
     CatalogEntry.objects.bulk_create(rows,batch_size=400)
-    return edition
+    return edition, archived
 
 
 def selection(rows,data):
@@ -292,7 +399,7 @@ def decide(draft,data,user):
             check(chosen.exclude(code='').exists() and not chosen.filter(code='').exists()
                   and chosen.order_by().values('code').distinct().count()==1,
                   'Для группового сопоставления выберите строки с одним исходным кодом.')
-            chosen.update(kind='manual',nsi=record,code=record.code,**common)
+            chosen.update(kind='manual',nsi=record,code=record.code,title=record.name,**common)
     else:
         chosen.update(kind=decision,group=None,**common)
 
@@ -397,7 +504,8 @@ class Directory(CmsAPIView):
                           target=r.group_id,manual=r.manual,origin=str(r.origin_id) if r.origin_id else None,
                           source_code=r.source_code, note=r.decision_note,
                           original_title=r.origin.title if r.origin_id else '',
-                          original_price=r.origin.amount if r.origin_id else None,
+                          original_price=str(r.origin.amount) if r.origin_id and r.origin.amount is not None else None,
+                          price_differs=bool(r.manual and r.origin_id and r.origin.amount != r.price),
                           heading=r.origin.raw_group if r.origin_id else '', page=r.origin.source_page if r.origin_id else None,
                           line=r.origin.source_row if r.origin_id else None) for r in rows]
         return Response(dict(**result, items=items, count=count))
@@ -422,17 +530,20 @@ class Directory(CmsAPIView):
             state.save(update_fields=['draft'])
             return Response({'edition':old.pk})
         if action == 'compare':
-            state.draft = compare(data)
+            state.draft, archived = compare(data, state.live)
             state.save(update_fields=['draft'])
-            return Response({'edition':state.draft_id})
+            return Response({'edition':state.draft_id, 'archived':archived})
         if not draft and action in ('save_entry','structure'):
             draft=CatalogEdition.objects.create()
             state.draft=draft
             state.save(update_fields=['draft'])
         check(draft and draft.pk != state.live_id, 'Сначала сравните источники.')
         rows = draft.entries.filter(kind__in=INCLUDED)
-        if action == 'structure':
-            edit_structure(draft,data)
+        result = {}
+        if action in ('distribute_missing','distribute_all'):
+            result = distribute(draft, state.live, rows, data)
+        elif action == 'structure':
+            edit_structure(draft,data,state.live)
         elif action == 'assign':
             target = draft.groups.filter(pk=number(data.get('target'))).first()
             check(target, 'Выберите группу черновика.')
@@ -465,7 +576,7 @@ class Directory(CmsAPIView):
             raise CmsError('validation_error', 'Неизвестное действие.')
         draft.revision += 1
         draft.save(update_fields=['revision'])
-        return Response({'revision': draft.revision})
+        return Response({'revision': draft.revision, **result})
 
 
 class PublicServiceCatalog(APIView):

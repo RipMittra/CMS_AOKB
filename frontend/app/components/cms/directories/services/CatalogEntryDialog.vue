@@ -22,7 +22,7 @@ const fromPrice=computed(()=>!!row.origin||!!picked.value)
 const priceList=computed(()=>mode==='price'&&!picked.value)
 function chooseNsi(v){
   record.value=v
-  if(v&&!title.value.trim())title.value=v.name
+  if(v&&(fromPrice.value||!title.value.trim()))title.value=v.name
 }
 async function load(start=0){
   page.value=null

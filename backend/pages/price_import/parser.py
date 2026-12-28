@@ -39,6 +39,7 @@ ALIASES = {
     'amount': {'цена, руб.','цена','стоимость','стоимость, руб.','amount','price'},
     'unit': {'единица','единица измерения','unit'},
     'page': {'стр. pdf','страница pdf'},
+    'category': {'категория','категория услуг'},
     'group': {'группа / организация','группа'},
     'section': {'раздел'},
     'subsection': {'подраздел'},
@@ -62,6 +63,8 @@ def rows_from_table(table, sheet=''):
     if not {'title','amount'} <= mapping.keys():
         raise ImportError('Нужны столбцы наименования и цены.')
     result = []
+    from .headings import Headings
+    headings = Headings()
     for line, values in enumerate(table,2):
         if line > MAX_ROWS+1 or len(values)>MAX_COLUMNS:
             raise ImportError('Превышен размер таблицы.')
@@ -71,6 +74,24 @@ def rows_from_table(table, sheet=''):
             i = mapping.get(key)
             return string(values[i]) if i is not None and i<len(values) else ''
         title, code, raw_amount, unit = (get(k) for k in ('title','code','amount','unit'))
+        category,group = get('category').strip(),get('group').strip()
+        section,sub = get('section').strip(),get('subsection').strip()
+        if category and category != headings.category:
+            headings.category,headings.group = category,''
+        if category or 'category' in mapping:
+            if group or section or sub:
+                headings.group=' / '.join(filter(None,(group,section,sub)))
+        elif group or section or sub:
+            parent = group or (section if 'group' not in mapping else '')
+            if parent and parent != headings.category:
+                headings.category,headings.group=parent,''
+            child = ' / '.join(filter(None,(section if 'group' in mapping else '',sub)))
+            if child:
+                headings.group=child
+        if not code.strip() and not raw_amount.strip():
+            if not title.strip() and any((category,group,section,sub)):
+                continue
+            headings.read(title)
         flags = [f.strip() for f in get('flags').split(';') if f.strip() and f.strip().casefold() not in ('ok','успешно','нет')]
         if not title.strip() or len(title.strip())>500: flags.append('Проверьте название')
         if len(code.strip())>100 or len(unit.strip())>100: flags.append('Проверьте код или единицу')
@@ -80,7 +101,7 @@ def rows_from_table(table, sheet=''):
         result.append(dict(ordinal=len(result)+1,source_sheet=sheet,source_row=line,
             source_page=int(page) if page.isascii() and page.isdecimal() and 0<int(page)<=100000 else None,
             raw_code=code,raw_title=title,raw_amount=raw_amount,raw_unit=unit,
-            raw_group=' / '.join(filter(None,[get('group'),get('section'),get('subsection')])),
+            raw_group=headings.path(),
             title=title.strip() if len(title.strip())<=500 else '',
             code=code.strip() if len(code.strip())<=100 else '',amount=price,
             unit=unit.strip() if len(unit.strip())<=100 else '',flags=flags))

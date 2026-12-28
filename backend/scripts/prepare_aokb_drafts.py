@@ -40,7 +40,7 @@ def source_content(row):
 def record(row,kind):
     return block(kind,row['url'],dict(title=(row.get('label') or row.get('title') or row['url'])[:300]),source_content(row))
 def norm(s):return re.sub(r'[^а-яa-z0-9]','',s.lower().replace('ё','е'))
-def tabkey(key):return 'tab_'+'-'.join(format(ord(c),'x') for c in key)
+from pages.public_urls import public_id, tab_key as tabkey
 available=[r for r in sources if r['status']=='extracted_pending_review']
 centers=[r for r in available if urlsplit(r['url']).path.startswith('/hospital/centers/') and len(urlsplit(r['url']).path.strip('/').split('/'))==3]
 departments=[r for r in available if urlsplit(r['url']).path.startswith(('/hospital/stationar/','/hospital/regional/','/hospital/str-podr/'))]
@@ -76,16 +76,16 @@ with transaction.atomic():
     assigned=set()
     for root in sorted(branch_roots,key=lambda r:-len(r['url'])):
         entry=record(root,'catalogEntry')
-        rows.append(dict(source=root['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+ident('units-section')+'&catalog-'+ident('units-catalog')+'='+entry['id'],status='draft_pending_review',title=root.get('title') or root.get('label')))
+        rows.append(dict(source=root['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+public_id(ident('units-section'))+'&unit='+public_id(entry['id']),status='draft_pending_review',title=root.get('title') or root.get('label')))
         for row in departments:
             if row['url']!=root['url'] and row['url'].startswith(root['url']) and row['url'] not in assigned and row not in branch_roots:
                 detail=record(row,'catalogDetail');entry['children'].append(detail);assigned.add(row['url'])
-                rows.append(dict(source=row['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+ident('units-section')+'&catalog-'+ident('units-catalog')+'='+entry['id']+'&catalog-'+ident('units-catalog')+'-detail='+detail['id'],status='draft_pending_review',title=row.get('title') or row.get('label')))
+                rows.append(dict(source=row['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+public_id(ident('units-section'))+'&unit='+public_id(entry['id'])+'&unit-detail='+public_id(detail['id']),status='draft_pending_review',title=row.get('title') or row.get('label')))
         entries.append(entry);assigned.add(root['url'])
     for row in departments:
         if row['url'] not in assigned:
             entry=record(row,'catalogEntry');entries.append(entry)
-            rows.append(dict(source=row['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+ident('units-section')+'&catalog-'+ident('units-catalog')+'='+entry['id'],status='draft_pending_review',title=row.get('title') or row.get('label')))
+            rows.append(dict(source=row['url'],target='/services/?'+tabkey(ident('services-tabs'))+'='+public_id(ident('units-section'))+'&unit='+public_id(entry['id']),status='draft_pending_review',title=row.get('title') or row.get('label')))
     unit_catalog=block('catalog','units-catalog',dict(title='Подразделения',preset='departments',source='inline',formatVersion=1,searchable=True,descriptionLabel='Информация',collectionLabel='Отделения'),entries)
     service_rows=json.loads((base/'patient-service-list.json').read_text(encoding='utf-8'))
     assert len(service_rows)<=2000,'Service list exceeds validated limit'

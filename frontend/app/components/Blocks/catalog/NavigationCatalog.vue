@@ -1,23 +1,43 @@
 <script setup>
+import { catalogKeys, compactQuery, publicId } from '~/shared/publicUrls.js'
 import { computed, ref, watch, nextTick, provide } from 'vue'
 import { catalogEntries, catalogDetails, catalogContent, resolveCatalogSelection, catalogQueryKeys } from '../../../shared/blocks/navigationCatalog.js'
 import { findBlock } from '../../../shared/blocks/tree.js'
 const props = defineProps({ block:{type:Object,required:true}, selectedId:String, editorMode:Boolean, editorView:Object })
 const route = useRoute()
 const router = useRouter()
-const keys = computed(() => catalogQueryKeys(props.block.id))
+const keys = computed(() => catalogKeys(props.block.id))
+const legacy = computed(() => catalogQueryKeys(props.block.id))
+function selected(kind, rows) {
+  const value = route.query[keys.value[kind]]
+  if (value === undefined) return route.query[legacy.value[kind]]
+  return rows.find(row => publicId(row.id) === value)?.id
+}
 const local = ref(null)
 const search = ref('')
 const heading = ref(null)
 const detailHeading = ref(null)
 const menu = ref(null)
+// Only the two medical directories use this presentation.
+const medicalDirectory = computed(() =>
+  ['perinatal-import-2', 'transfer-e9b6de478b4a843666d4'].includes(props.block.id))
+const showDirectory = ref(false)
+const readingUnit = computed(() => medicalDirectory.value && !props.editorMode &&
+  (selection.value.detail || selected('entry', entries.value)) && !showDirectory.value)
+provide('medicalDirectory', medicalDirectory)
 const detailSearch = ref('')
 const entries = computed(() => catalogEntries(props.block))
 const normalizeSearch = value => String(value ?? '').toLocaleLowerCase('ru').replaceAll('ё','е').trim()
 const filtered = computed(() => entries.value.filter(row => normalizeSearch([row.settings?.title,row.name,...catalogDetails(row).map(child=>child.settings?.title)].join(' ')).includes(normalizeSearch(search.value))))
-const selection = computed(() => resolveCatalogSelection(props.block, local.value ?? {
-  entry:route.query[keys.value.entry], tab:route.query[keys.value.tab], detail:route.query[keys.value.detail],
-}))
+const selection = computed(() => {
+  if (local.value) return resolveCatalogSelection(props.block,local.value)
+  const entry = selected('entry',entries.value)
+  const row = entries.value.find(item => item.id === entry) ?? entries.value[0]
+  return resolveCatalogSelection(props.block,{
+    entry, tab:route.query[keys.value.tab] ?? route.query[legacy.value.tab],
+    detail:selected('detail',catalogDetails(row)),
+  })
+})
 const entry = computed(() => selection.value.entry)
 provide('catalogHeadingLevel', computed(() => selection.value.detail ? 4 : 3))
 provide('catalogDepartmentTitle', computed(() => selection.value.detail?.settings?.title || ''))
@@ -29,20 +49,22 @@ const collectionLabel = computed(() => props.block.settings?.collectionLabel || 
 const title = row => row?.settings?.title || row?.name || 'Без названия'
 watch(() => entry.value?.id, () => { detailSearch.value = '' })
 async function returnToEntries() {
+  showDirectory.value = true
   search.value = ''
   await nextTick()
   menu.value?.focus({preventScroll:true})
   if (!props.editorMode) menu.value?.scrollIntoView({block:'nearest',behavior:'auto'})
 }
 async function select(entryId, tab = 'description', detailId, focusContent = true) {
+  showDirectory.value = false
   const next = {entry:entryId,tab,detail:detailId}
   if (props.editorMode) local.value = next
   else {
-    const query = {...route.query}
+    const query = compactQuery(route.query)
     for (const key of Object.values(keys.value)) delete query[key]
-    if (entryId) query[keys.value.entry] = entryId
+    if (entryId) query[keys.value.entry] = publicId(entryId)
     if (tab === 'items') query[keys.value.tab] = tab
-    if (detailId) query[keys.value.detail] = detailId
+    if (detailId) query[keys.value.detail] = publicId(detailId)
     await router.push({query,hash:route.hash})
   }
   await nextTick()
@@ -75,7 +97,10 @@ function switchTab(event) {
 </script>
 
 <template>
-  <div class="navigation-catalog">
+  <div class="navigation-catalog" :class="{
+    'medical-directory': medicalDirectory,
+    'reading-unit': readingUnit,
+  }">
     <nav aria-label="Навигация каталога" class="catalog-crumbs">
       <button type="button" @click="returnToEntries">{{ block.settings?.title || 'Каталог' }}</button>
       <template v-if="entry"><span aria-hidden="true">/</span><button type="button" @click="select(entry.id)">{{ title(entry) }}</button></template>
@@ -93,7 +118,7 @@ function switchTab(event) {
       <div v-if="entry" class="catalog-main" :data-render-block="entry.id" :data-block-label="title(entry)">
         <button type="button" class="catalog-back catalog-mobile-back" @click="returnToEntries">← К списку: {{ block.settings?.title || 'Каталог' }}</button>
         <h2 ref="heading" tabindex="-1">{{ title(entry) }}</h2>
-        <div v-if="details.length" class="catalog-tabs" role="tablist" aria-label="Информация" @keydown="switchTab">
+        <div v-if="details.length" class="catalog-tabs site-tabs" role="tablist" aria-label="Информация" @keydown="switchTab">
           <button v-for="tab in ['description','items']" :id="`${block.id}-${tab}`" :key="tab" type="button" role="tab" :data-tab="tab" :aria-label="tab === 'items' ? `${collectionLabel}: ${details.length}` : descriptionLabel" :aria-selected="selection.tab === tab" :tabindex="selection.tab === tab ? 0 : -1" :aria-controls="`${block.id}-panel`" @click="select(entry.id,tab,undefined,false)">{{ tab === 'description' ? descriptionLabel : collectionLabel }}<span v-if="tab === 'items'" class="catalog-count" aria-hidden="true">{{ details.length }}</span></button>
         </div>
         <div :id="`${block.id}-panel`" role="tabpanel" :aria-labelledby="`${block.id}-${selection.tab}`">
@@ -149,9 +174,6 @@ function switchTab(event) {
 .catalog-body :deep(.text-block+.text-block) {margin-top:1.5rem}
 h2 { margin:0 0 1rem; font-size:1.75rem; font-weight:650; line-height:1.3; }
 h3 { margin:1rem 0; font-size:1.4rem; font-weight:650; }
-.catalog-tabs { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:1.5rem; }
-.catalog-tabs button { padding:.75rem 1.25rem; border:1px solid var(--border-color,#e1e4e9); border-top:3px solid transparent; border-radius:4px; }
-.catalog-tabs button[aria-selected=true] { color:var(--catalog-accent); border-top-color:var(--catalog-accent); background:var(--brand-gray-light,#f4f5f7); }
 .catalog-details {display:grid;gap:.75rem;margin-bottom:1rem}
 .catalog-details li {border:1px solid var(--border-color,#e1e4e9);border-radius:10px;background:#fff}
 .catalog-details button {border-radius:10px;min-height:56px}
@@ -170,4 +192,61 @@ h2,h3,.catalog-menu {scroll-margin-block:1.5rem;overflow-wrap:anywhere}
 .catalog-menu p { padding:1rem; }
 @container(max-width:760px) { .catalog-layout { grid-template-columns:1fr; gap:1.25rem; } .catalog-menu {position:static;max-height:none} .catalog-menu ul { max-height:14rem; overflow:auto; } .catalog-mobile-back {display:inline-block} }
 @media(max-width:760px) { .catalog-layout { grid-template-columns:1fr; gap:1.25rem; } .catalog-menu {position:static;max-height:none} .catalog-menu ul { max-height:14rem; overflow:auto; } .catalog-mobile-back {display:inline-block} }
+.medical-directory .catalog-body {
+  --unit-ink: var(--brand-graphite, #313b48);
+  --unit-label: #ff6f15;
+  line-height: 1.65;
+}
+.medical-directory .catalog-body :deep(.text-block) {
+  max-width: 72ch;
+  margin-block: 0 1.5rem;
+}
+.medical-directory .catalog-body :deep(.text-block-title),
+.medical-directory .catalog-body :deep(.rich-text :is(h3,h4)),
+.medical-directory .catalog-body :deep(.employees-heading),
+.medical-directory .catalog-body :deep(h2) {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--unit-ink);
+  margin: 1.6rem 0 .65rem;
+  text-wrap: pretty;
+}
+.medical-directory .catalog-body :deep(.rich-text :is(h3,h4):first-child),
+.medical-directory .catalog-body :deep(.text-block-title:first-child) { margin-top: 0; }
+.medical-directory .catalog-body :deep(.rich-text p) {
+  margin: 0 0 .85rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.medical-directory .catalog-body :deep(.rich-text strong) {
+  color: var(--unit-label);
+  font-weight: 650;
+}
+.medical-directory .catalog-body :deep(.rich-text :is(ul,ol)) {
+  padding-inline-start: 1.4rem;
+  margin: .5rem 0 1.25rem;
+}
+.medical-directory .catalog-body :deep(.rich-text li + li) { margin-top: .5rem; }
+.medical-directory .catalog-body :deep(.rich-text li::marker) { color: var(--unit-label); }
+@container (max-width:760px) {
+  .reading-unit .catalog-menu, .reading-unit .catalog-crumbs { display:none; }
+  .medical-directory .catalog-tabs { gap:.375rem; margin-bottom:.625rem; }
+  .medical-directory .catalog-tabs button {
+    flex:1 1 7.5rem;
+    padding:.5rem .25rem;
+    min-height:44px;
+    font-size:.9375rem;
+    overflow-wrap:anywhere;
+  }
+  .medical-directory .catalog-count { margin-left:.25rem; padding:.1rem .25rem; }
+  .medical-directory .catalog-main h2 { margin-bottom:.625rem; }
+  .medical-directory .catalog-main h3 { margin-top:.5rem; }
+  .medical-directory .catalog-main h2 { font-size: 1.35rem; }
+  .medical-directory .catalog-main h3 { font-size: 1.25rem; }
+  .medical-directory .catalog-body :deep(.rich-text :is(h3,h4)),
+  .medical-directory .catalog-body :deep(.employees-heading),
+  .medical-directory .catalog-body :deep(.text-block-title),
+  .medical-directory .catalog-body :deep(h2) { font-size: 1.125rem; }
+}
 </style>

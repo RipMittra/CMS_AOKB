@@ -1,3 +1,4 @@
+import { publicId, contactId } from './publicUrls.js'
 import { contactAnchor } from './contactDirectory.js'
 
 // Encode arbitrary historic IDs without placing them in selectors or object paths.
@@ -7,7 +8,7 @@ export function tabQueryKey(blockId) {
 
 export function contactFromHash(blockId, entries, hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#contact-')) return null
-  return (entries ?? []).find(entry => contactAnchor(blockId,entry.id) === hash.slice(1)) ?? null
+  return (entries ?? []).find(entry => entry.id && blockId && (contactAnchor(blockId,entry.id) === hash.slice(1) || contactId(blockId,entry.id) === hash.slice(1))) ?? null
 }
 
 export function panelForContact(panels, hash) {
@@ -25,7 +26,7 @@ export function panelForContact(panels, hash) {
 export function resolveContentPanel(panels, value, hash) {
   const visible = (panels ?? []).filter(panel => !panel.hidden)
   return panelForContact(visible,hash)
-    ?? (typeof value === 'string' ? visible.find(panel => panel.id === value) : null)
+    ?? (typeof value === 'string' ? visible.find(panel => panel.id === value) ?? visible.find(panel => publicId(panel.id) === value) : null)
     ?? visible[0]
 }
 

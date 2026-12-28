@@ -1,3 +1,4 @@
+from .public_urls import tab_key, public_id
 from urllib.parse import urlsplit, urlencode
 
 from django.db import transaction
@@ -10,13 +11,19 @@ from .models import Page, PagePublication, SiteConfiguration
 
 def topics(document):
     result = []
-    def walk(blocks):
+    def walk(blocks, parents=()):
         for block in blocks:
             if block.get('hidden'):
                 continue
             if block.get('type') == 'tabs':
-                result.extend(dict(id=panel['id'], title=panel.get('data', {}).get('title') or panel.get('name', 'Тема'), tabId=block['id']) for panel in block.get('children', []) if not panel.get('hidden'))
-            walk(block.get('children', []))
+                for panel in block.get('children', []):
+                    if panel.get('hidden'):
+                        continue
+                    result.append(dict(id=panel['id'], title=panel.get('data', {}).get('title') or panel.get('name', 'Тема'),
+                                       tabId=block['id'], parents=parents))
+                    walk(panel.get('children', []), parents + ((block['id'], panel['id']),))
+            else:
+                walk(block.get('children', []), parents)
     walk((document or {}).get('blocks', []))
     return result
 
@@ -32,8 +39,11 @@ def destination(target, publications):
     topic = next((t for t in topics(pub.content) if t['id'] == target['topicId']), None)
     if topic is None:
         return None
-    key = 'tab_' + '-'.join(format(ord(char), 'x') for char in topic['tabId'])
-    return pub.path + '?' + urlencode({key: topic['id']})
+    chain = (*topic['parents'], (topic['tabId'], topic['id']))
+    return pub.path + '?' + urlencode([
+        (tab_key(tab), public_id(panel))
+        for tab, panel in chain
+    ])
 
 
 SECTIONS = (
@@ -56,6 +66,9 @@ def valid_target(target):
         return
     require(set(target) == {'url'})
     url = target['url']
+    # The moderated reviews page is a dedicated route without a CMS page ID.
+    if url == '/about/reviews/':
+        return
     require(isinstance(url, str) and 0 < len(url) <= 2048 and not any(c.isspace() or c == '\\' or ord(c) < 32 for c in url))
     try:
         parsed = urlsplit(url)

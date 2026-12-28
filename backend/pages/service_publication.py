@@ -153,9 +153,10 @@ def public_service(slug):
     if missing:
         content['blocks'].append({'id':'price-needs-review','type':'text','data':{'title':'Стоимость','description':'Стоимость требует уточнения. Обратитесь в контактную службу.'},'style':{},'responsive':{}})
     # Contact removal does not rewrite the snapshot, but obsolete links are not served.
-    from .contact_link_helpers import contact_fragment
+    from .contact_link_helpers import contact_fragment, legacy_contact_fragment
     contacts=visible_contacts(PagePublication.objects.filter(path='/contacts/',is_active=True).first())
-    targets={'/contacts/#'+contact_fragment(row['reference']['block_id'],row['reference']['entry_id']) for row in contacts}
+    targets = {'/contacts/#' + fragment(row['reference']['block_id'], row['reference']['entry_id'])
+               for row in contacts for fragment in (contact_fragment, legacy_contact_fragment)}
     content['blocks']=[node for node in content['blocks'] if not (node['type']=='button' and node['data'].get('url','').startswith('/contacts/#') and node['data']['url'] not in targets)]
     if not ServicePublication.objects.filter(pk=pub.pk,is_active=True,publication_version=pub.publication_version).exists():
         raise CmsError('publication_changed','Публикация изменена. Повторите запрос.',503)

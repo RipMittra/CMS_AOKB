@@ -43,7 +43,7 @@ export const navigation = [
       { title: 'Начало истории областной больницы', to: sectionMaterialPaths.history, publishedOnly: true },
     ] },
     { title: 'Документы', links: [
-      { title: 'Документы АОКБ', to: '/about/?tab_74-6f-70-69-63-73-2d-61-62-6f-75-74=about-documents' },
+      { title: 'Документы АОКБ', to: '/about/documents/?tab=licence' },
     ] },
   ] },
   { id: 'services', title: 'Услуги', to: '/services' },

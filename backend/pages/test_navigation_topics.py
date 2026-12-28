@@ -1,3 +1,4 @@
+from .public_urls import tab_key
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 from django.test import SimpleTestCase
@@ -6,6 +7,20 @@ from .cms_service import CmsError
 
 
 class NavigationTopicTests(SimpleTestCase):
+    def test_nested_target_opens_visible_parent_and_child(self):
+        doc = self.document()
+        parent = doc['blocks'][0]['children'][0]
+        parent['children'] = [{'type': 'tabs', 'id': 'care', 'children': [
+            {'type': 'section', 'id': 'palliative', 'data': {'title': 'Паллиативная помощь'}}
+        ]}]
+        target = {'pageId': 7, 'topicId': 'palliative'}
+        pages = {7: SimpleNamespace(path='/patients/rights/', content=doc)}
+        url = urlsplit(destination(target, pages))
+        self.assertEqual(list(parse_qs(url.query).values()), [['admission'], ['palliative']])
+        self.assertEqual(parse_qs(url.query)[tab_key('care')], ['palliative'])
+        parent['hidden'] = True
+        self.assertIsNone(destination(target, pages))
+
     def document(self):
         return {'blocks': [{'id': 'topics-patients', 'type': 'tabs', 'children': [
             {'id': 'admission', 'type': 'section', 'data': {'title': 'Приём'}},
@@ -19,7 +34,7 @@ class NavigationTopicTests(SimpleTestCase):
         self.assertIsNone(destination(target, {}))
         pub = SimpleNamespace(path='/patients/', content=self.document())
         query = parse_qs(urlsplit(destination(target, {7: pub})).query)
-        key = 'tab_' + '-'.join(format(ord(c), 'x') for c in 'topics-patients')
+        key = tab_key('topics-patients')
         self.assertEqual(query, {key: ['admission']})
         self.assertIsNone(destination({'pageId': 7, 'topicId': 'hidden'}, {7: pub}))
         self.assertIsNone(destination(target, {7: SimpleNamespace(path='/patients/', content={'blocks': []})}))

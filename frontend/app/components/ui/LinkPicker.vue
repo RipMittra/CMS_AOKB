@@ -2,6 +2,7 @@
 import { computed, ref, onMounted, watch } from 'vue'
 import { apiRequest } from '../../api/index.js'
 import { toEditorBlocks } from '../../shared/pageDocument.js'
+import { compactUrl } from '../../shared/publicUrls.js'
 import { contactLinkOptions } from '../../shared/contactLinkOptions.js'
 const props=withDefaults(defineProps<{label?:string}>(),{label:'Ссылка'})
 const url=defineModel<string>({required:true})
@@ -28,7 +29,7 @@ async function loadContacts(){
 onMounted(()=>{loadPages();if(mode.value==='contact')loadContacts()})
 watch(mode,value=>{if(value==='contact'&&!loaded.value)loadContacts()})
 const internalPage=computed(()=>pages.value.some(page=>page.path===url.value)?url.value:'')
-const chosen=computed(()=>contacts.value.find(contact=>contact.url===url.value))
+const chosen=computed(()=>contacts.value.find(contact=>contact.url===compactUrl(url.value)))
 const filtered=computed(()=>contacts.value.filter(contact=>(contact.label+' '+contact.context).toLocaleLowerCase('ru').includes(search.value.trim().toLocaleLowerCase('ru'))))
 function selectContact(event:Event){
   const contact=contacts.value.find(row=>row.url===(event.target as HTMLSelectElement).value)

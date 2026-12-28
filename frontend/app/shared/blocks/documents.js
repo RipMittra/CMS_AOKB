@@ -31,7 +31,8 @@ export function visibleDocuments(settings = {}) {
   return (Array.isArray(settings.items) ? settings.items : [])
     .map(item => {
       const url = safeTileUrl(item?.url)
-      return { title: item?.title, url, format: /\.pdf(?:[?#]|$)/i.test(url) ? 'PDF' : 'Документ', canDownload: url.startsWith('/media/') }
+      const format = url.match(/\.(pdf|docx|rtf)(?:[?#]|$)/i)?.[1]?.toUpperCase() || 'Документ'
+      return { title: item?.title, url, format, canDownload: url.startsWith('/media/') }
     })
     .filter(item => item.title && item.url)
 }

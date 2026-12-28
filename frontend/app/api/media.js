@@ -14,6 +14,11 @@ export function uploadDocument(file) {
   return request({ method: 'POST', body }, '/api/documents/')
 }
 export const listMedia = () => request()
+export function uploadVideo(file) {
+  const body = new FormData()
+  body.append('file', file)
+  return request({ method: 'POST', body }, '/api/videos/')
+}
 export function uploadImage(file, alt = '', caption = '') {
   const body = new FormData()
   body.append('file', file)

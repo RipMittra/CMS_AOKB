@@ -145,3 +145,50 @@ class DocumentListCreate(MediaListCreate):
     queryset = MediaAsset.objects.filter(mime_type='application/pdf').order_by('-created_at')
     serializer_class = DocumentSerializer
     permission_classes = [CanEditMedia]
+
+
+class VideoSerializer(MediaSerializer):
+    def validate_file(self, upload):
+        if upload.size > 512 * 1024 * 1024:
+            raise serializers.ValidationError('Максимальный размер видео — 512 МБ.')
+        # Inspect MP4 box headers without loading the movie into memory.
+        offset = 0
+        boxes = set()
+        try:
+            for _ in range(10000):
+                if offset == upload.size:
+                    break
+                upload.seek(offset)
+                header = upload.read(16)
+                if len(header) < 8:
+                    break
+                size = int.from_bytes(header[:4], 'big')
+                kind = header[4:8]
+                if not offset and (kind != b'ftyp' or size < 16 or header[8:12] not in
+                                   (b'isom', b'iso2', b'iso5', b'iso6', b'mp41', b'mp42', b'avc1', b'M4V ')):
+                    break
+                if size == 1:
+                    size = int.from_bytes(header[8:16], 'big')
+                    if size < 16:
+                        break
+                elif size == 0:
+                    size = upload.size - offset
+                if size < 8 or offset + size > upload.size:
+                    break
+                boxes.add(kind)
+                offset += size
+        finally:
+            upload.seek(0)
+        if offset != upload.size or not {b'ftyp', b'moov', b'mdat'} <= boxes:
+            raise serializers.ValidationError('Выберите целый файл MP4.')
+        return upload
+
+    def create(self, validated_data):
+        return self.store(validated_data, validated_data['file'].name, 'mp4', 'video/mp4', 0, 0)
+
+
+class VideoUpload(generics.CreateAPIView):
+    serializer_class = VideoSerializer
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [CanEditMedia]
+    parser_classes = [MultiPartParser]

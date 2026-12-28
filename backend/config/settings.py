@@ -165,3 +165,7 @@ MIDDLEWARE.insert(0, 'pages.middleware.CmsSchemaMaintenance')
 
 # R7: enable after the one-off reset in the isolated test environment.
 CMS_REQUIRE_CLASSIFIED_SERVICES = os.environ.get("CMS_REQUIRE_CLASSIFIED_SERVICES", "0") == "1"
+
+# Shared by config.settings and config.production.
+CMS_IDLE_SECONDS = 8 * 60 * 60
+MIDDLEWARE.insert(0, 'pages.cms_access.RequireCmsPolicy')

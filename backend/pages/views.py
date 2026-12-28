@@ -1,3 +1,5 @@
+from .cms_access import cms_role, error_body, touch_session
+from .cms_service import CmsError
 from django.shortcuts import render
 from django.http import JsonResponse
 
@@ -73,7 +75,12 @@ def auth_login(request):
             status=status.HTTP_403_FORBIDDEN
         )
 
+    try:
+        cms_role(user)
+    except CmsError:
+        return Response({'detail': 'Доступ к CMS не назначен.'}, status=403)
     login(request, user)
+    touch_session(request)
 
     return Response({
         'detail': 'Вход выполнен успешно.'
@@ -95,14 +102,11 @@ def auth_logout(request):
 def auth_me(request):
     user = request.user
 
-    if is_administrator(user):
-        role = 'Administrator'
-    elif user.groups.filter(name='Editor').exists():
-        role = 'Editor'
-    elif user.groups.filter(name='Author').exists():
-        role = 'Author'
-    else:
-        role = None
+    try:
+        role = cms_role(user)
+    except CmsError as error:
+        return Response(error_body(error), status=error.status)
+    touch_session(request)
 
     return Response({
         'id': user.id,

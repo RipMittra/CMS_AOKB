@@ -1,0 +1,155 @@
+{
+  "slug": "tests",
+  "title": "Подготовка к исследованиям",
+  "schemaVersion": 2,
+  "blocks": [
+    {
+      "id": "pv2-tests-title",
+      "type": "heading",
+      "name": "Подготовка к исследованиям",
+      "data": {
+        "text": "Подготовка к исследованиям",
+        "level": "h1"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "pv2-tests-intro",
+      "type": "text",
+      "name": "Пояснение",
+      "data": {
+        "descriptionHtml": "<p>Выберите вид исследования, указанный в направлении. Инструкцию можно открыть или скачать.</p>"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "pt-prevention-link-3-material-files",
+      "type": "documents",
+      "name": "documents",
+      "data": {
+        "items": [
+          {
+            "url": "/media/services-transfer/42fbd91d87b21f2b99397bfa2b99d4491ec3fc7c026c119537ebafb55fc2c63e.pdf",
+            "title": "Клинико-диагностическая лаборатория"
+          },
+          {
+            "url": "/media/services-transfer/2e8d5f43026b12fcebac374a976fca8fcd56756f4b3b6343a91e241e594956d5.pdf",
+            "title": "Функциональная диагностика"
+          },
+          {
+            "url": "/media/services-transfer/0708537a98203ad27c4dcbc9fffd67115d2946f3371c5b2c7123793f64060aac.pdf",
+            "title": "Ультразвуковые исследования"
+          },
+          {
+            "url": "/media/services-transfer/2f8086a730345058df6a412284eb65d973ab33b7ebd33874df269e0288164756.pdf",
+            "title": "Эндоскопические исследования"
+          },
+          {
+            "url": "/media/services-transfer/31a04e25570d50a3209503803f45fef2391ce9779ac2ca387da040369fbf9197.pdf",
+            "title": "Лучевая диагностика (рентген)"
+          },
+          {
+            "url": "/media/services-transfer/0fcf168a83c142010da065f9c59bcbc3ee53ed61b525dde536839cd54f0cfec9.pdf",
+            "title": "Компьютерная и магнитно-резонансная томография"
+          }
+        ],
+        "title": "Документы и памятки"
+      },
+      "style": {},
+      "responsive": {}
+    },
+    {
+      "id": "pv2-test-images",
+      "type": "section",
+      "name": "Иллюстрации к исследованиям",
+      "data": {
+        "title": "Иллюстрации к исследованиям",
+        "collapsible": true,
+        "presentation": "disclosure"
+      },
+      "style": {},
+      "responsive": {},
+      "children": [
+        {
+          "id": "pt-prevention-link-3-material-media-1",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/74c5e4f6be7e9a0c831b5fda597a7a3769b56ee582ab284fe197cf3bf26579ae.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "pt-prevention-link-3-material-media-2",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/510b5d71e0df2e6f5f2d7aae5fc88e346d2a01239964a169a35a3921b160ec70.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "pt-prevention-link-3-material-media-3",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/35bf7e5b2cec472592a836b9c8d37933b68b0bfb5955d6ac3158a31375a034e3.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "pt-prevention-link-3-material-media-4",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/7a4ca6a74628a43ba874553744e3268faf17a92369e2dd7f4c6800ae509086df.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "pt-prevention-link-3-material-media-5",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/55d729922073060eefd2e64facf24e215d15338dd2f50bcf7b95e9bb359af5db.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        },
+        {
+          "id": "pt-prevention-link-3-material-media-6",
+          "type": "image",
+          "name": "image",
+          "data": {
+            "alt": "Подготовка к диагностическим исследованиям",
+            "src": "/media/patients-transfer/cc13d96af46bf0340b119c8108a539d846a85ff5dde7f2a69250007f8713fb9d.jpg"
+          },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    },
+    {
+      "id": "pv2-back-tests",
+      "type": "button",
+      "name": "Все темы для пациентов",
+      "data": {
+        "text": "Все темы для пациентов",
+        "url": "/patients/"
+      },
+      "style": {},
+      "responsive": {}
+    }
+  ]
+}

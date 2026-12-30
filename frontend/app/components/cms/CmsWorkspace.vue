@@ -157,9 +157,9 @@ async function logout() {
 .cms-shell--directories .cms-content > section > h1 { margin:24px 24px 8px;font-size:26px;font-weight:700;line-height:1.25 }
 .cms-shell--directories .cms-content > section > p { max-width:76ch;margin:0 24px 12px;color:var(--editor-ink-soft) }
 .cms-shell--directories .cms-content > section > button { display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 24px;min-height:36px;font-size:14px }
-.cms-shell--directories .cms-content > section :deep(h2) { font-size:20px;line-height:1.3 }
-.cms-shell--directories .cms-content > section :deep(h3) { font-size:16px;line-height:1.35 }
-.cms-shell--directories .cms-content > section :deep(p) { line-height:1.45 }
+.cms-shell--directories .cms-content > section :deep(h2:not(:where(.rich-text-editor *, .rich-text-content *))) { font-size:20px;line-height:1.3 }
+.cms-shell--directories .cms-content > section :deep(h3:not(:where(.rich-text-editor *, .rich-text-content *))) { font-size:16px;line-height:1.35 }
+.cms-shell--directories .cms-content > section :deep(p:not(:where(.rich-text-editor *, .rich-text-content *))) { line-height:1.45 }
 .services-views { display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;border-bottom:1px solid var(--editor-border) }
 .cms-shell--compact { grid-template-columns:72px minmax(0,1fr) }
 .cms-content { min-width:0;background:var(--editor-surface) }

@@ -105,7 +105,7 @@ function uploadHeroMedia(index, event) {
           />
 
           <div :id="`hero-description-${index}`">Описание</div>
-          <RichTextEditor v-if="open"
+          <RichTextEditor v-if="open" data-typography="contrast"
             :aria-labelledby="`hero-description-${index}`" compact
             min-height="6rem" placeholder="Описание слайда"
             :model-value="slide.descriptionHtml ?? resolveRichText(undefined, slide.description)"

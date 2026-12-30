@@ -63,12 +63,7 @@ const content = computed(() => props.settings.descriptionHtml ?? resolveRichText
 .settings-text-editor :deep([contenteditable="true"]) {
   box-sizing: border-box;
   padding: 12px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
 }
-.settings-text-editor :deep([contenteditable="true"] p) { line-height: 1.6; }
-.settings-text-editor :deep([contenteditable="true"] > *) { margin-block: 0 12px; }
-.settings-text-editor :deep([contenteditable="true"] > :last-child) { margin-bottom: 0; }
 .settings-input {
   box-sizing: border-box;
   width: 100%;

@@ -11,7 +11,7 @@ export function directoryRecord(record,createId = () => crypto.randomUUID()) {
   const center = record?.kind === 'center'
   validate(record,center ? 'center' : 'department')
   const block = {id:createId(),type:center ? 'catalogEntry' : 'catalogDetail',name:center ? 'Центр' : 'Отделение',
-    settings:{title:record.title,directoryId:record.id,directoryRevision:record.draft_revision,unitSummary:record.summary || '',...(center ? {} : {unitHours:record.hours || ''})},
+    settings:{title:record.title,directoryId:record.id,directoryRevision:record.draft_revision,unitSummary:record.summary || '',unitHours:record.hours || ''},
     children:cloneContent(record.content,createId)}
   if (!validDirectoryLink(block.settings)) throw new Error('Некорректные поля справочника.')
   if (center) {
@@ -32,7 +32,7 @@ export function directoryChanges(block) {
 export function localUnitChanges(block) {
   if (!['catalogEntry','catalogDetail'].includes(block.type)) throw new Error('Выберите центр или отделение.')
   const changes = {title:block.settings.title,summary:block.settings.unitSummary || '',content:writeDocument((block.children ?? []).filter(child => child.type !== 'catalogDetail'))}
-  if (block.type === 'catalogDetail') changes.hours = block.settings.unitHours || ''
+  changes.hours = block.settings.unitHours || ''
   return changes
 }
 export function sameUnitContent(left,right) {

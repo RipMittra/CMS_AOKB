@@ -1,6 +1,5 @@
 <script setup>
 import PaidPriceList from './PaidPriceList.vue'
-import PublishedServiceList from './PublishedServiceList.vue'
 const props=defineProps({settings:{type:Object,required:true},blockId:String})
 const route=useRoute(),router=useRouter(),navigation=inject('pageBlockNavigation',null)
 const local=ref({q:'',category:'',location:'',conditions:'',offset:0}),search=ref(''),showPlace=ref(false)
@@ -27,10 +26,7 @@ function select(q,category,offset=0,location=params.value.location,conditions=pa
 }
 </script>
 <template>
-<template v-if="settings.source === 'published_service_list'">
-  <PaidPriceList v-if="settings.showHowTo" how-to-only />
-  <PublishedServiceList :settings="settings" :block-id="blockId" />
-</template>
+<PaidPriceList v-if="settings.source === 'published_service_list'" published-only :how-to="!!settings.showHowTo" :settings="settings" :block-id="blockId" />
 <PaidPriceList :settings="settings" :block-id="blockId" v-else-if="settings.priceList === true" />
 <template v-else><section class="services-catalog" :aria-busy="status==='pending'">
   <h2 v-if="settings.title">{{ settings.title }}</h2>

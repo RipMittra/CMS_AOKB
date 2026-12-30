@@ -25,6 +25,7 @@ export function validEmployeesSettings(settings) {
 
 export function validContactDirectorySettings(settings) {
   if (!validBasicSettings(settings)) return false
+    if ('contactLayout' in settings && !['auto', 'tiles', 'list'].includes(settings.contactLayout)) return false
     if (!['local', 'selected'].includes(Object.hasOwn(settings, 'contactMode') ? settings.contactMode : 'local')) return false
     const selected = Object.hasOwn(settings, 'selectedContactIds') ? settings.selectedContactIds : []
     if (!Array.isArray(selected) || selected.length > 100 || selected.some(id => !boundedString(id, 200) || !id) || new Set(selected).size !== selected.length) return false

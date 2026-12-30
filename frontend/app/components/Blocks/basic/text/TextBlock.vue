@@ -44,22 +44,12 @@ const headingLevel = computed(() => catalogHeadingLevel?.value === 4 ? 4 : catal
 }
 .text-block--accent .rich-text { color: #4f6271; }
 @media (max-width: 700px) { .text-block--accent { padding: 16px 18px; } }
-.text-block-title {
-  margin: 0 0 10px;
-  color: inherit;
-  font-size: 30px;
-  font-weight: 650;
-  line-height: 1.3;
+.rich-text:has(p:is([data-text-align="justify"], [style*="justify"])) {
+  container-type: inline-size;
 }
-.rich-text { overflow-wrap: anywhere; line-height: 1.6; }
-.rich-text :deep(p) { margin: 0 0 0.7em; }
-.rich-text :deep(p:last-child) { margin-bottom: 0; }
-.rich-text :deep(h1) { font-size: 1.8em; font-weight: 700; margin: 0.8em 0 0.4em; }
-.rich-text :deep(h2) { font-size: 1.45em; font-weight: 700; margin: 0.8em 0 0.4em; }
-.rich-text :deep(h3) { font-size: 1.2em; font-weight: 700; margin: 0.8em 0 0.4em; }
-.rich-text :deep(h4) { font-size: 1.1em; font-weight: 700; margin: 0.8em 0 0.4em; }
-.rich-text :deep(ul) { list-style: disc; padding-left: 1.5em; }
-.rich-text :deep(ol) { list-style: decimal; padding-left: 1.5em; }
-.rich-text :deep(blockquote) { border-left: 3px solid #8aa8bc; padding-left: 12px; }
-.rich-text :deep(a) { color: #17679b; text-decoration: underline; }
+@container (max-width: 40rem) {
+  .rich-text :deep(p:is([data-text-align="justify"], [style*="justify"])) {
+    text-align: left !important;
+  }
+}
 </style>

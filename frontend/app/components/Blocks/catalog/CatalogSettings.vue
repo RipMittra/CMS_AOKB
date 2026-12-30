@@ -12,6 +12,7 @@ const labels = computed(() => catalogLabels(context.value?.catalog))
 const isCenters = computed(() => labels.value.entry === 'центр')
 const isCatalog = computed(() => props.block.type === 'catalog')
 const isEntry = computed(() => props.block.type === 'catalogEntry')
+const hoursKey = computed(() => props.block.settings.pageHours && !props.block.settings.unitHours ? 'pageHours' : 'unitHours')
 const tab = computed(() => editor?.view.value?.entry === props.block.id && editor.view.value.tab === 'items' ? 'items' : 'description')
 const records = computed(() => (props.block.children ?? []).filter(row => row.type === (isCatalog.value ? 'catalogEntry' : 'catalogDetail')))
 const content = computed(() => (props.block.children ?? []).filter(row => row.type !== 'catalogDetail'))
@@ -51,7 +52,13 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
           <p>Заполняйте части существующими блоками ниже. Незаполненные разделы добавлять не требуется. Для сотрудников используйте выбор конкретных работников в блоке «Сотрудники» после приёмки общего справочника.</p>
         </aside>
         <label>Краткое описание<input :value="block.settings.unitSummary || ''" maxlength="1000" @input="emit('update-setting','unitSummary',$event.target.value)" /></label>
-        <label v-if="!isEntry">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
+        <label v-if="isCenters && block.settings.unitSummary"><input type="checkbox" :checked="block.settings.hideUnitSummary !== true" @change="emit('update-setting','hideUnitSummary',!$event.target.checked)" /> Показывать краткое описание на этой странице</label>
+        <label v-if="isCenters">Режим работы
+          <textarea rows="3" :value="block.settings[hoursKey] || ''" maxlength="500" @input="emit('update-setting',hoursKey,$event.target.value)"></textarea>
+          <span v-if="block.settings.directoryId && hoursKey === 'unitHours'">График связан со справочником. Перед публикацией сверьте часы с записью подразделения.</span>
+          <span v-if="hoursKey === 'pageHours'">В справочнике график не указан. Эти часы появятся только на этой странице после публикации.</span>
+        </label>
+        <label v-else-if="!isEntry">Режим работы<input :value="block.settings.unitHours || ''" maxlength="500" @input="emit('update-setting','unitHours',$event.target.value)" /></label>
         <div v-if="isEntry" class="catalog-tabs" role="group" aria-label="Содержимое записи">
           <button type="button" class="editor-button" :aria-pressed="tab === 'description'" @click="editor.open(block.id,'description')">Описание</button>
           <button type="button" class="editor-button" :aria-pressed="tab === 'items'" @click="editor.open(block.id,'items')">{{ labels.details }}</button>
@@ -80,6 +87,6 @@ const labelOf = row => row.settings?.title || row.settings?.text || row.name || 
 .catalog-actions,.catalog-tabs { display:flex; gap:6px; flex-wrap:wrap; }
 .catalog-tabs button[aria-pressed=true] { border-color:var(--editor-accent); background:var(--editor-selected); }
 label,h3 { font-size:13px; font-weight:600; }
-input:not([type=checkbox]),select { box-sizing:border-box; width:100%; min-width:0; padding:8px; border:1px solid var(--editor-border); border-radius:var(--editor-radius-sm); font:inherit; background:var(--editor-surface); }
+input:not([type=checkbox]),select,textarea { box-sizing:border-box; width:100%; min-width:0; padding:8px; border:1px solid var(--editor-border); border-radius:var(--editor-radius-sm); font:inherit; background:var(--editor-surface); }
 .content-row { justify-content:flex-start; text-align:left; overflow-wrap:anywhere; }
 </style>

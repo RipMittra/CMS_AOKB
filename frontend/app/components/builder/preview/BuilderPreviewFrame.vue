@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, onMounted, onUnmounted, ref, watch, provide } from 'vue'
-import PageRenderer from '~/components/rendering/PageRenderer.vue'import SiteShell from '~/components/site/SiteShell.vue'
+import PageRenderer from '~/components/rendering/PageRenderer.vue'
+import SiteShell from '~/components/site/SiteShell.vue'
 
 const previewEmployeeId = ref('')
 provide('previewEmployeeId', previewEmployeeId)
@@ -8,6 +9,8 @@ const blocks = ref([])
 const previewBlocks = useNewsPreviewBlocks(blocks)
 const selectedId = ref(null)
 const catalogView = ref(null)
+const contactsPage = ref(false)
+provide('isContactsPage', contactsPage)
 const sectionPage = ref(false)
 const cleanPreview = ref(false)
 const frameOrigin = window.location.origin
@@ -26,6 +29,7 @@ function onMessage(event) {
     previewEmployeeId.value = data.previewEmployeeId || ''
     selectedId.value = data.selectedId
     catalogView.value = data.catalogView ?? null
+    contactsPage.value = data.contactsPage === true
     sectionPage.value = data.sectionPage === true
     cleanPreview.value = data.cleanPreview === true
   }
@@ -50,16 +54,29 @@ function blockInteraction(event) {
     event.preventDefault()
   }
 }
-function openParentPalette(event) {  if (cleanPreview.value || event.defaultPrevented || event.key !== '/' || event.ctrlKey    || event.metaKey || event.altKey || event.isComposing || window.parent === window) return  if (event.target?.closest?.('input, textarea, select, [contenteditable]')) return  event.preventDefault()  send('open-palette')}onMounted(() => {
-  window.addEventListener('message', onMessage)  window.addEventListener('keydown', openParentPalette)
+function openParentPalette(event) {
+  if (cleanPreview.value || event.defaultPrevented || event.key !== '/' || event.ctrlKey
+    || event.metaKey || event.altKey || event.isComposing || window.parent === window) return
+  if (event.target?.closest?.('input, textarea, select, [contenteditable]')) return
+  event.preventDefault()
+  send('open-palette')
+}
+
+onMounted(() => {
+  window.addEventListener('message', onMessage)
+  window.addEventListener('keydown', openParentPalette)
   send('ready')
 })
-onUnmounted(() => {  window.removeEventListener('message', onMessage)  window.removeEventListener('keydown', openParentPalette)})
+onUnmounted(() => {
+  window.removeEventListener('message', onMessage)
+  window.removeEventListener('keydown', openParentPalette)
+})
 </script>
 
 <template>
   <div class="frame-preview" @click.capture="blockInteraction" @click="chooseBlock" @submit.capture.prevent>
-    <SiteShell :class="{ 'public-site': sectionPage }">    <p v-if="!blocks.length" class="frame-empty">Добавьте первый блок в библиотеке или структуре страницы.</p>
+    <SiteShell :class="{ 'public-site': sectionPage }">
+    <p v-if="!blocks.length" class="frame-empty">Добавьте первый блок в библиотеке или структуре страницы.</p>
       <PageRenderer :blocks="previewBlocks" :editor-mode="!cleanPreview" :selected-id="selectedId" :catalog-view="catalogView" />
     </SiteShell>
   </div>

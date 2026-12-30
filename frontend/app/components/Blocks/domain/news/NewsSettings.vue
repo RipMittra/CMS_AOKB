@@ -101,7 +101,7 @@ function pinNewsItem(index, checked) {
             <div :id="`news-card-description-${index}`">Краткий анонс</div>
             <RichTextEditor
               v-if="open"
-              :aria-labelledby="`news-card-description-${index}`"
+              data-typography="compact" :aria-labelledby="`news-card-description-${index}`"
               min-height="7rem"
               :model-value="item.descriptionHtml ?? resolveRichText(undefined, item.description)"
               @edit="(value, group) => updateNewsItem(index, 'descriptionHtml', value, group)"

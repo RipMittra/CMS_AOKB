@@ -102,7 +102,7 @@
 .cms-content > :not(.cms-pages-area) tbody tr:has(input[type=checkbox]:checked) td {
   background:var(--editor-selected);
 }
-.cms-shell .cms-content > :not(.cms-pages-area) :is(h1,h2,h3){
+.cms-shell .cms-content > :not(.cms-pages-area) :is(h1,h2,h3):not(:where(.rich-text-editor *, .rich-text-content *)){
   color:var(--editor-ink);font-weight:700;overflow-wrap:anywhere;
 }
 .cms-shell .cms-content > :not(.cms-pages-area) summary{cursor:pointer;font-weight:600}

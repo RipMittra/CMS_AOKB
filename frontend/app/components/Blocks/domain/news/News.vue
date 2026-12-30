@@ -1,4 +1,5 @@
 <script setup>
+import NewsMeta from './NewsMeta.vue'
 import { computed, ref, useId, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { NuxtLink } from '#components'
 import SafeImage from '../../../ui/SafeImage.vue'
@@ -111,19 +112,20 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
         :key="item.id ?? index"
         :id="isArchive && item.articleUrl ? 'news-' + item.articleUrl.split('/').filter(Boolean).pop() : undefined"
         class="news-card"
-        :class="{ 'news-card-pinned': item === pinned }"
+        :class="{ 'news-card-pinned': item === pinned, 'featured-news': !isArchive && group.id === 'latest' }"
       >
-        <div class="card-media" :class="{ 'card-media-cover': item.imageFit === 'cover' }">
-          <SafeImage v-if="item.image" :src="item.image" alt="" />
-          <UIcon v-else name="i-tabler-news" :size="36" aria-hidden="true" />
-        </div>
         <div class="card-copy">
-          <div v-if="item.dateLabel || item.category" class="card-meta">
+          <div v-if="group.id === 'previous' && (item.dateLabel || item.category)" class="card-meta">
             <time v-if="item.dateLabel" :datetime="item.datetime">{{ item.dateLabel }}</time>
             <span v-if="item.category" class="card-category">{{ item.category }}</span>
           </div>
+          <NewsMeta v-else-if="group.id === 'latest'" :category="item.category" :date-label="item.dateLabel" :datetime="item.datetime" />
           <component :is="isArchive ? 'h2' : 'h3'">{{ item.title || 'Новость' }}</component>
-          <RichTextContent v-if="group.id === 'latest' && (item.descriptionHtml || item.description)" class="card-description" :html="item.descriptionHtml" :plain="item.description" />
+          <RichTextContent v-if="group.id === 'latest' && (item.descriptionHtml || item.description)" class="card-description" data-typography="compact" :html="item.descriptionHtml" :plain="item.description" />
+        </div>
+        <div v-if="item.image || !isArchive" class="card-media" :class="{ 'card-media-cover': !isArchive || item.imageFit === 'cover' }">
+          <SafeImage v-if="item.image" :src="item.image" alt="" />
+          <UIcon v-else name="i-tabler-news" :size="36" aria-hidden="true" />
         </div>
         <button v-if="draftPreview" type="button" class="card-link"
           :aria-label="`Подробнее: ${item.title || 'Новость'}`" @click="emit('open-article', item)">
@@ -171,16 +173,19 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-end: 10px; }
 time { color: var(--news-muted); font-size: 13px; }
 .card-category { padding: 3px 8px; border-radius: 5px; background: #fff0e5; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
-.card-description { color: var(--news-muted); font-size: 14px; overflow-wrap: anywhere; }
-.card-description :deep(p:first-child) { margin-top: 0; }
-.card-description :deep(p:last-child) { margin-bottom: 0; }
+.featured-news .card-media {
+  order: -1;
+  margin: 0;
+  border-radius: 10px 10px 0 0;
+}
+.card-description { color: var(--news-muted); }
 .card-media {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 10px 10px 0 0;
+  margin: 0 18px 18px; border-radius: 10px;
   background: #f4f5f7;
   color: var(--news-muted);
 }
@@ -251,7 +256,7 @@ button.card-link { border: 0; border-block-start: 1px solid var(--news-border); 
   grid-template-rows: 1fr auto;
   border-block-start-width: 1px;
 }
-.news-carousel .card-media { grid-row: 1 / 3; aspect-ratio: auto; border-radius: 13px 0 0 13px; }
+.news-carousel .card-media { grid-area: 1 / 1 / 3 / 2; margin: 0; aspect-ratio: auto; border-radius: 13px 0 0 13px; }
 .news-carousel .card-copy { padding: 14px 16px 4px; }
 .news-carousel .card-copy :is(h2, h3) { font-size: 18px; }
 .news-carousel .card-meta { gap: 4px 8px; margin-block-end: 8px; }
@@ -284,7 +289,7 @@ button.card-link { border: 0; border-block-start: 1px solid var(--news-border); 
   .card-grid { grid-template-columns: minmax(0, 1fr); }
   .news-carousel { grid-auto-columns: 100%; }
   .news-carousel > .news-card { display: flex; }
-  .news-carousel .card-media { aspect-ratio: 2 / 1; border-radius: 13px 13px 0 0; }
+  .news-carousel .card-media { order: -1; aspect-ratio: 2 / 1; border-radius: 13px 13px 0 0; }
   .carousel-header { gap: 8px; }
   .carousel-header h3 { min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
   .news-header { row-gap: 8px; }

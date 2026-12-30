@@ -7,6 +7,7 @@ import TextBlock from '../basic/text/TextBlock.vue'
 import EmployeeSelectedProfile from './EmployeeSelectedProfile.vue'
 const catalogHeadingLevel = inject('catalogHeadingLevel', null)
 const catalogDepartmentTitle = inject('catalogDepartmentTitle', null)
+const catalogOrigin = inject('employeeCatalogOrigin', null)
 const headingLevel = computed(() => catalogHeadingLevel?.value === 4 ? 4 : catalogHeadingLevel?.value === 3 ? 3 : 2)
 const props = defineProps({
   publicItems: Boolean,
@@ -22,7 +23,9 @@ const storedItems = computed(() => Array.isArray(props.settings.items) ? props.s
 watch(() => storedItems.value[0]?.imageUrl, () => { photoFailed.value = false })
 const referenceId = item => (Number.isInteger(item.employeeId) && item.employeeId > 0 ? String(item.employeeId) : /^profile-([1-9][0-9]{0,9})$/.exec(item.id || '')?.[1])
 const referenceIds = computed(() => props.settings.displayMode === 'profile' || props.publicItems ? '' : [...new Set(storedItems.value.map(referenceId).filter(Boolean))].join(','))
-const { data: references, error: referenceError, status: referenceStatus } = useFetch('/api/public/employees/resolve/', {
+const preview = inject('previewEmployeeId', null) !== null
+const { data: references, error: referenceError, status: referenceStatus } = useFetch(preview ? '/api/cms/employees/resolve/' : '/api/public/employees/resolve/', {
+  server: !preview,
   query: computed(() => ({ ids: referenceIds.value })), immediate: Boolean(referenceIds.value),
   watch: [referenceIds], retry: 0,
 })
@@ -32,14 +35,22 @@ const items = computed(() => storedItems.value.flatMap(item => {
   return live && !referenceError.value ? [live] : /^profile-([1-9][0-9]{0,9})$/.test(item.id || '') ? [] : [item]
 }))
 const normalizedTitle = value => String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('ru')
-function showDepartment(department) {
-  return department && normalizedTitle(department) !== normalizedTitle(catalogDepartmentTitle?.value)
+function otherDepartments(department) {
+  return [...new Set((department || '').split('; ').filter(title =>
+    normalizedTitle(title) !== normalizedTitle(catalogDepartmentTitle?.value)))].join('; ')
+}
+function profileLink(item) {
+  if (preview && referenceId(item)) return '/employee-preview?id=' + referenceId(item)
+  const url = employeeUrl(item.linkUrl)
+  if (!catalogOrigin?.value || !/^\/employee\/?\?id=[1-9]\d{0,9}$/.test(url)) return url
+  return url + '&' + new URLSearchParams(catalogOrigin.value).toString()
 }
 function officialProfile(url) {
   const safe = employeeUrl(url)
   if (!safe) return false
   try { return ['aokb28.su', 'www.aokb28.su'].includes(new URL(safe).hostname) } catch { return false }
 }
+const leader = computed(() => props.settings.title === 'Руководитель' && storedItems.value.length === 1)
 const allProfilesOfficial = computed(() => {
   const linked = items.value.filter(item => employeeUrl(item.linkUrl))
   return linked.length > 0 && linked.every(item => officialProfile(item.linkUrl))
@@ -72,7 +83,7 @@ const initials = name => (typeof name === 'string' ? name.trim().split(/\s+/).sl
   </section>
   <section v-else class="employees-block" :class="{'employee-compact': settings.presentation === 'people'}">
     <component :is="`h${headingLevel}`" v-if="settings.title" class="employees-heading">{{ settings.title }}</component>
-    <p v-if="settings.description" class="section-description">{{ settings.description }}</p>
+    <p v-if="settings.description && !leader" class="section-description">{{ settings.description }}</p>
     <p v-if="allProfilesOfficial" class="employee-source-note">Подробные сведения о сотрудниках — на официальном сайте АОКБ.</p>
 
     <p v-if="referenceError && referenceIds" role="status">Не удалось загрузить связанные профили сотрудников.</p>
@@ -100,12 +111,13 @@ const initials = name => (typeof name === 'string' ? name.trim().split(/\s+/).sl
 
         <div class="employee-card-content">
           <component :is="`h${headingLevel + 1}`" class="employee-name">{{ item.name }}</component>
-          <p v-if="item.position" class="employee-position">{{ item.position }}</p>
-          <p v-if="showDepartment(item.department)" class="employee-department">{{ item.department }}</p>
+          <p v-if="leader && settings.description" class="employee-position">{{ settings.description }}</p>
+          <p v-else-if="item.position" class="employee-position">{{ item.position }}</p>
+          <p v-if="otherDepartments(item.department)" class="employee-department">{{ otherDepartments(item.department) }}</p>
           <p v-if="!referenceId(item) && item.experience" class="employee-experience">Стаж: {{ item.experience }}</p>
           <p v-if="!referenceId(item) && item.description">{{ item.description }}</p>
           <p v-if="item.phone" class="employee-phone"><span v-if="item.phoneLabel">{{ item.phoneLabel }}: </span><a v-if="phoneHref(item.phone)" :href="phoneHref(item.phone)">{{ item.phone }}</a><span v-else>{{ item.phone }}</span></p>
-          <a v-if="employeeUrl(item.linkUrl)" class="employee-link" :href="employeeUrl(item.linkUrl)" :aria-label="`${item.name ? `Подробнее: ${item.name}` : 'Подробнее о сотруднике'}${officialProfile(item.linkUrl) ? ' — официальный сайт АОКБ' : ''}`">Подробнее<span v-if="!allProfilesOfficial && officialProfile(item.linkUrl)" class="employee-link-note">На сайте АОКБ</span></a>
+          <a v-if="employeeUrl(item.linkUrl)" class="employee-link" :href="profileLink(item)" :aria-label="`${item.name ? `Подробнее: ${item.name}` : 'Подробнее о сотруднике'}${officialProfile(item.linkUrl) ? ' — официальный сайт АОКБ' : ''}`">Подробнее<span v-if="!allProfilesOfficial && officialProfile(item.linkUrl)" class="employee-link-note">На сайте АОКБ</span></a>
         </div>
       </article>
     </div>

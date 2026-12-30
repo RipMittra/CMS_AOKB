@@ -30,7 +30,12 @@ function enlarge(event) {
   >
     <button v-if="settings.src && settings.openOriginal && safeTileUrl(settings.src)" type="button" class="image-enlarge" @click="enlarge" :aria-label="'Увеличить изображение: ' + (settings.alt || 'изображение')">
       <SafeImage :src="settings.src" :alt="settings.alt || ''" />
-      <span class="enlarge-hint">Увеличить</span>
+      <span class="gallery-zoom" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15l6 6M7 10h6M10 7v6" />
+        </svg>
+      </span>
     </button>
     <SafeImage
       v-else-if="settings.src"
@@ -50,9 +55,36 @@ function enlarge(event) {
 <style scoped>
 .custom-image { margin: 0; }
 .custom-image :deep(img) { display: inline-block; max-width:100%; height:auto; object-fit:contain; }
-.image-enlarge {position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;color:inherit}
+.image-enlarge {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  color: inherit;
+}
+.image-enlarge :deep(img) { display: block; }
+.image-half .image-enlarge { width: 50%; }
+.image-full .image-enlarge, .image-half .image-enlarge :deep(img) { width: 100%; }
 .image-enlarge:focus-visible {outline:2px solid #17679b;outline-offset:4px}
-.enlarge-hint {position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:4px;background:#fff;color:#313b48;font-size:12px;box-shadow:0 1px 5px #0002}
+.gallery-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  background: rgb(25 35 46 / 72%);
+  pointer-events: none;
+}
+.image-enlarge:is(:hover, :focus-visible) .gallery-zoom { background: var(--brand-orange-dark, #a74400); }
 .image-half :deep(img) { width: 50%; max-height: none; }
 .image-full :deep(img) { width: 100%; max-height: none; }
 .custom-image figcaption {

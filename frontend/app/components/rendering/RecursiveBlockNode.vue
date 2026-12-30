@@ -1,5 +1,6 @@
 
 <script setup>
+import { historyGalleryRows } from '../../shared/historyGallery.js'
 import { effectiveSettings, extraStyles, gridLayoutForDevice } from '../../shared/blockStyles.js'
 import { getCompositeRenderer } from '../Blocks/composite/renderer.js'
 import { getCatalogRenderer } from '../Blocks/catalog/renderer.js'
@@ -42,11 +43,10 @@ const isContainer = computed(
   () => layoutRenderer.value?.mode === 'grid'
 )
 
-const children = computed(
-  () => Array.isArray(props.block.children)
-    ? props.block.children
-    : []
-)
+const children = computed(() => {
+  const rows = Array.isArray(props.block.children) ? props.block.children : []
+  return props.historyPeriod ? historyGalleryRows(rows, props.editorMode) : rows
+})
 
 function settingsFor(block) {
   return props.siteTheme
@@ -57,8 +57,10 @@ function settingsFor(block) {
 const settings = computed(() => settingsFor(props.block))
 
 const childGalleryImages = computed(() => {
+  // A historical period can span several rows. Otherwise each explicit
+  // photo group owns its viewer, including groups inside disclosures.
   if (props.galleryImages) return props.galleryImages
-  if (!props.historyPeriod) return undefined
+  if (!props.historyPeriod && settings.value.presentation !== 'gallery') return undefined
 
   const photoBlocks = children.value.filter(child => !child.hidden).flatMap(child =>
     child.settings?.presentation === 'gallery' ? child.children ?? [] : [child],
@@ -292,13 +294,6 @@ function getContentStyle(block) {
   min-width: 0;
 }
 
- .content-section :deep(h1),
- .content-section :deep(h2),
- .content-section :deep(h3),
- .content-section :deep(p),
- .content-section :deep(li) { 
-  color:var(--block-text-color,inherit); 
-}
 .basic-section {
   padding:12px 0;
 }

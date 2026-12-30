@@ -39,10 +39,31 @@ const selection = computed(() => {
   })
 })
 const entry = computed(() => selection.value.entry)
+provide('employeeCatalogOrigin', computed(() => {
+  if (!medicalDirectory.value || props.editorMode || !entry.value) return null
+  const { entry: key, detail } = keys.value
+  return {
+    [key]: publicId(entry.value.id),
+    ...(selection.value.detail ? { [detail]: publicId(selection.value.detail.id) } : {}),
+  }
+}))
 provide('catalogHeadingLevel', computed(() => selection.value.detail ? 4 : 3))
 provide('catalogDepartmentTitle', computed(() => selection.value.detail?.settings?.title || ''))
 const details = computed(() => catalogDetails(entry.value))
-const filteredDetails = computed(() => details.value.filter(row => `${title(row)} ${row.settings?.unitSummary || ''}`.toLocaleLowerCase('ru').includes(detailSearch.value.trim().toLocaleLowerCase('ru'))))
+const centers = computed(() => props.block.settings?.preset === 'centers' || props.block.id === 'perinatal-import-2')
+function summary(row) {
+  return row.settings?.hideUnitSummary === true ? '' : row.settings?.unitSummary
+}
+// A linked department may have a schedule only on this page.
+function hours(row) {
+  const raw = row.settings?.unitHours || ''
+  if (!centers.value) return raw
+  const schedule = raw || row.settings?.pageHours
+  if (typeof schedule !== 'string') return ''
+  return schedule.trim().replace(/^Пн\s*[-–—]\s*пт\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})$/i, 'По будням с $1 до $2')
+    .replace(/^Круглосуточно\.$/, 'Круглосуточно')
+}
+const filteredDetails = computed(() => details.value.filter(row => `${title(row)} ${summary(row) || ''}`.toLocaleLowerCase('ru').includes(detailSearch.value.trim().toLocaleLowerCase('ru'))))
 const nestedMatches = row => normalizeSearch(search.value) ? catalogDetails(row).filter(child => normalizeSearch(child.settings?.title || child.name).includes(normalizeSearch(search.value))) : []
 const descriptionLabel = computed(() => props.block.settings?.descriptionLabel || 'Описание')
 const collectionLabel = computed(() => props.block.settings?.collectionLabel || 'Записи')
@@ -50,7 +71,6 @@ const title = row => row?.settings?.title || row?.name || 'Без названи
 watch(() => entry.value?.id, () => { detailSearch.value = '' })
 async function returnToEntries() {
   showDirectory.value = true
-  search.value = ''
   await nextTick()
   menu.value?.focus({preventScroll:true})
   if (!props.editorMode) menu.value?.scrollIntoView({block:'nearest',behavior:'auto'})
@@ -101,12 +121,6 @@ function switchTab(event) {
     'medical-directory': medicalDirectory,
     'reading-unit': readingUnit,
   }">
-    <nav aria-label="Навигация каталога" class="catalog-crumbs">
-      <button type="button" @click="returnToEntries">{{ block.settings?.title || 'Каталог' }}</button>
-      <template v-if="entry"><span aria-hidden="true">/</span><button type="button" @click="select(entry.id)">{{ title(entry) }}</button></template>
-      <template v-if="entry && selection.tab === 'items'"><span aria-hidden="true">/</span><button type="button" :aria-current="!selection.detail ? 'page' : undefined" @click="select(entry.id,'items')">{{ collectionLabel }}</button></template>
-      <template v-if="selection.detail"><span aria-hidden="true">/</span><span aria-current="page">{{ title(selection.detail) }}</span></template>
-    </nav>
     <div class="catalog-layout">
       <nav ref="menu" tabindex="-1" class="catalog-menu" :aria-label="block.settings?.title || 'Каталог'">
         <div class="catalog-menu-title">{{ block.settings?.title || 'Каталог' }} <span>{{ entries.length }}</span></div>
@@ -123,21 +137,22 @@ function switchTab(event) {
         </div>
         <div :id="`${block.id}-panel`" role="tabpanel" :aria-labelledby="`${block.id}-${selection.tab}`">
           <template v-if="selection.tab === 'description'">
-            <p v-if="entry.settings?.unitSummary" class="catalog-summary">{{ entry.settings.unitSummary }}</p>
+            <p v-if="summary(entry)" class="catalog-summary">{{ summary(entry) }}</p>
+            <dl v-if="centers && hours(entry)" class="catalog-facts"><div><dt>Режим работы</dt><dd>{{ hours(entry) }}</dd></div></dl>
             <div class="catalog-body"><slot :blocks="catalogContent(entry)" /></div>
 
           </template>
           <div v-else-if="selection.detail" :data-render-block="selection.detail.id" :data-block-label="title(selection.detail)">
             <button type="button" class="catalog-back" @click="select(entry.id,'items')">← {{ collectionLabel }}: к списку</button>
             <h3 ref="detailHeading" tabindex="-1">{{ title(selection.detail) }}</h3>
-            <p v-if="selection.detail.settings?.unitSummary" class="catalog-summary">{{ selection.detail.settings.unitSummary }}</p>
-            <dl v-if="selection.detail.settings?.unitHours" class="catalog-facts"><div><dt>Режим работы</dt><dd>{{ selection.detail.settings.unitHours }}</dd></div></dl>
+            <p v-if="summary(selection.detail)" class="catalog-summary">{{ summary(selection.detail) }}</p>
+            <dl v-if="hours(selection.detail)" class="catalog-facts"><div><dt>Режим работы</dt><dd>{{ hours(selection.detail) }}</dd></div></dl>
             <div class="catalog-body"><slot :blocks="catalogContent(selection.detail)" /></div>
 
           </div>
           <template v-else>
             <label v-if="details.length > 5" class="catalog-search catalog-detail-search">Найти в этом списке<input v-model="detailSearch" type="search" placeholder="Название или краткое описание" /></label>
-            <ul class="catalog-details"><li v-for="detail in filteredDetails" :key="detail.id"><button type="button" @click="select(entry.id,'items',detail.id)"><span class="catalog-detail-title">{{ title(detail) }}<span aria-hidden="true"><UIcon name="i-tabler-arrow-right" mode="svg" :size="16" aria-hidden="true" /></span></span><span v-if="detail.settings?.unitSummary" class="catalog-detail-summary">{{ detail.settings.unitSummary }}</span><span v-if="detail.settings?.unitHours" class="catalog-detail-hours">Режим работы: {{ detail.settings.unitHours }}</span></button></li></ul>
+            <ul class="catalog-details"><li v-for="detail in filteredDetails" :key="detail.id"><button type="button" @click="select(entry.id,'items',detail.id)"><span class="catalog-detail-title">{{ title(detail) }}<span aria-hidden="true"><UIcon name="i-tabler-arrow-right" mode="svg" :size="16" aria-hidden="true" /></span></span><span v-if="summary(detail)" class="catalog-detail-summary">{{ summary(detail) }}</span><span v-if="hours(detail)" class="catalog-detail-hours">Режим работы: {{ hours(detail) }}</span></button></li></ul>
             <p v-if="details.length && !filteredDetails.length" role="status">По вашему запросу ничего не найдено.</p>
             <button v-if="detailSearch" type="button" class="catalog-back" @click="detailSearch = ''">Показать весь список</button>
             <p v-if="!details.length">{{ collectionLabel }} пока не добавлены.</p>
@@ -151,8 +166,7 @@ function switchTab(event) {
 
 <style scoped>
 .navigation-catalog { --catalog-accent:var(--brand-orange-dark,#a74400); color:var(--brand-graphite,#313b48); font-size:1rem; line-height:1.6; container-type:inline-size; }
-.catalog-crumbs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; font-size:.875rem; }
-.catalog-crumbs button,.catalog-back { color:var(--catalog-accent); text-decoration:underline; text-underline-offset:3px; }
+.catalog-back { color:var(--catalog-accent); text-decoration:underline; text-underline-offset:3px; }
 .catalog-layout { display:grid; grid-template-columns:minmax(220px,28%) minmax(0,1fr); gap:2rem; align-items:start; }
 .catalog-menu { border:1px solid var(--border-color,#e1e4e9); border-radius:12px; overflow:hidden; position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow-y:auto; background:#fff; }
 .catalog-menu-title {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1rem 0;font-weight:650;overflow-wrap:anywhere}
@@ -170,7 +184,6 @@ function switchTab(event) {
 .catalog-facts dt {font-size:.875rem;font-weight:650}.catalog-facts dd {margin:.25rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .catalog-body {display:flow-root;overflow-wrap:anywhere}
 .catalog-body :deep(.text-block) {max-width:75ch}
-.catalog-body :deep(.text-block>.text-block-title) {font-size:1.4rem;margin-bottom:.75rem}
 .catalog-body :deep(.text-block+.text-block) {margin-top:1.5rem}
 h2 { margin:0 0 1rem; font-size:1.75rem; font-weight:650; line-height:1.3; }
 h3 { margin:1rem 0; font-size:1.4rem; font-weight:650; }
@@ -180,7 +193,7 @@ h3 { margin:1rem 0; font-size:1.4rem; font-weight:650; }
 .catalog-detail-title {display:flex;justify-content:space-between;gap:1rem;font-weight:650}
 .catalog-detail-title>span {color:var(--catalog-accent);flex:none}
 .catalog-detail-summary,.catalog-detail-hours {display:block;margin-top:.5rem;font-size:.9rem;line-height:1.5}
-.catalog-detail-hours {font-weight:550}
+.catalog-detail-hours {font-weight:550;white-space:pre-line}
 .catalog-detail-search {padding:0 0 1rem;max-width:36rem}
 .catalog-back {display:inline-block;min-height:44px;padding:.5rem 0;text-align:left}
 .catalog-mobile-back {display:none}
@@ -194,17 +207,13 @@ h2,h3,.catalog-menu {scroll-margin-block:1.5rem;overflow-wrap:anywhere}
 @media(max-width:760px) { .catalog-layout { grid-template-columns:1fr; gap:1.25rem; } .catalog-menu {position:static;max-height:none} .catalog-menu ul { max-height:14rem; overflow:auto; } .catalog-mobile-back {display:inline-block} }
 .medical-directory .catalog-body {
   --unit-ink: var(--brand-graphite, #313b48);
-  --unit-label: #ff6f15;
   line-height: 1.65;
 }
 .medical-directory .catalog-body :deep(.text-block) {
   max-width: 72ch;
   margin-block: 0 1.5rem;
 }
-.medical-directory .catalog-body :deep(.text-block-title),
-.medical-directory .catalog-body :deep(.rich-text :is(h3,h4)),
-.medical-directory .catalog-body :deep(.employees-heading),
-.medical-directory .catalog-body :deep(h2) {
+.medical-directory .catalog-body :deep(.employees-heading) {
   font-size: 1.25rem;
   line-height: 1.35;
   font-weight: 650;
@@ -212,25 +221,8 @@ h2,h3,.catalog-menu {scroll-margin-block:1.5rem;overflow-wrap:anywhere}
   margin: 1.6rem 0 .65rem;
   text-wrap: pretty;
 }
-.medical-directory .catalog-body :deep(.rich-text :is(h3,h4):first-child),
-.medical-directory .catalog-body :deep(.text-block-title:first-child) { margin-top: 0; }
-.medical-directory .catalog-body :deep(.rich-text p) {
-  margin: 0 0 .85rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-.medical-directory .catalog-body :deep(.rich-text strong) {
-  color: var(--unit-label);
-  font-weight: 650;
-}
-.medical-directory .catalog-body :deep(.rich-text :is(ul,ol)) {
-  padding-inline-start: 1.4rem;
-  margin: .5rem 0 1.25rem;
-}
-.medical-directory .catalog-body :deep(.rich-text li + li) { margin-top: .5rem; }
-.medical-directory .catalog-body :deep(.rich-text li::marker) { color: var(--unit-label); }
 @container (max-width:760px) {
-  .reading-unit .catalog-menu, .reading-unit .catalog-crumbs { display:none; }
+  .reading-unit .catalog-menu { display:none; }
   .medical-directory .catalog-tabs { gap:.375rem; margin-bottom:.625rem; }
   .medical-directory .catalog-tabs button {
     flex:1 1 7.5rem;
@@ -244,9 +236,6 @@ h2,h3,.catalog-menu {scroll-margin-block:1.5rem;overflow-wrap:anywhere}
   .medical-directory .catalog-main h3 { margin-top:.5rem; }
   .medical-directory .catalog-main h2 { font-size: 1.35rem; }
   .medical-directory .catalog-main h3 { font-size: 1.25rem; }
-  .medical-directory .catalog-body :deep(.rich-text :is(h3,h4)),
-  .medical-directory .catalog-body :deep(.employees-heading),
-  .medical-directory .catalog-body :deep(.text-block-title),
-  .medical-directory .catalog-body :deep(h2) { font-size: 1.125rem; }
+  .medical-directory .catalog-body :deep(.employees-heading) { font-size: 1.125rem; }
 }
 </style>

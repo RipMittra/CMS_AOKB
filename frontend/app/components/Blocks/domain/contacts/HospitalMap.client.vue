@@ -3,10 +3,21 @@ import { MglMap, MglMarker, MglPopup, MglNavigationControl } from '@indoorequal/
 import { setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { hospitalMapPlaces } from '~/shared/hospitalMap.js'
+import { hospitalMapPlaces, perinatalPlace } from '~/shared/hospitalMap.js'
 import { siteContactPresentation } from '~/shared/contactDirectory.js'
 
 setWorkerUrl(workerUrl)
+const props = defineProps({ opc: Boolean, places: { type: Array, required: true } })
+// Frame the hospital buildings independently of the markers available on the map.
+const [hospital, osp] = hospitalMapPlaces
+const campusBounds = props.opc ? [
+  [perinatalPlace.coordinates[0] - 0.0016, hospital.coordinates[1]],
+  [osp.coordinates[0], perinatalPlace.coordinates[1] + 0.0003],
+] : [
+  [hospital.coordinates[0] - 0.00042, hospital.coordinates[1]],
+  [osp.coordinates[0], osp.coordinates[1] + 0.00008],
+]
+const fitOptions = { padding: 45, maxZoom: 16, duration: 0 }
 const config = useRuntimeConfig()
 const published = usePublishedContacts()
 const contacts = computed(() => siteContactPresentation(published.data.value).contacts)
@@ -49,7 +60,7 @@ function ready(event) {
   observer = new ResizeObserver(() => {
     if (!surface.value?.clientWidth || !surface.value?.clientHeight) return
     map.resize()
-    if (!selected.value) map.fitBounds([hospitalMapPlaces[0].coordinates, hospitalMapPlaces[1].coordinates], { padding: 55, maxZoom: 17, duration: 0 })
+    if (!selected.value) map.fitBounds(campusBounds, fitOptions)
   })
   observer.observe(surface.value)
 }
@@ -61,12 +72,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="surface" class="hospital-map" aria-label="Карта расположения АОКБ и ОСП" @keydown.esc="selected = null">
-    <MglMap :map-style="style" :bounds="[hospitalMapPlaces[0].coordinates, hospitalMapPlaces[1].coordinates]"
-      :fit-bounds-options="{ padding: 55, maxZoom: 17 }" :scroll-zoom="false" :drag-rotate="false" :attribution-control="{ compact: false }"
+  <div ref="surface" class="hospital-map" :aria-label="`Карта проезда – ${places.map(item => item.name).join(', ')}`" @keydown.esc="selected = null">
+    <MglMap :map-style="style" :bounds="campusBounds"
+      :fit-bounds-options="fitOptions" :scroll-zoom="false" :drag-rotate="false" :attribution-control="{ compact: false }"
       @map:load="ready" @map:error="failed = true" @map:movestart="selected = null">
       <MglNavigationControl position="top-left" :show-compass="false" />
-      <MglMarker v-for="place in hospitalMapPlaces" :key="place.id" :coordinates="place.coordinates">
+      <MglMarker v-for="place in places" :key="place.id" :coordinates="place.coordinates">
         <template #marker>
           <button class="hospital-marker" type="button" :aria-label="`${place.name}: ${place.address}. Показать контакты`"
             :aria-expanded="selected?.id === place.id" @click.stop="selected = place">
@@ -74,7 +85,7 @@ onBeforeUnmount(() => {
           </button>
         </template>
       </MglMarker>
-      <template v-for="place in hospitalMapPlaces" :key="`popup-${place.id}`">
+      <template v-for="place in places" :key="`popup-${place.id}`">
       <MglPopup v-if="selected?.id === place.id" :coordinates="place.coordinates" :offset="24" max-width="300px" @close="selected?.id === place.id && (selected = null)">
         <div class="hospital-popup">
           <h3>{{ place.name }}</h3>

@@ -129,7 +129,6 @@ async function submit() {
 <template>
   <section id="reviews" class="container visitor-reviews" aria-labelledby="visitor-reviews-title">
     <component :is="embedded ? 'h2' : 'h1'" id="visitor-reviews-title">Отзывы</component>
-    <NuxtLink v-if="!embedded" class="review-back" to="/about/">← О больнице</NuxtLink>
     <p>Отзывы появляются на сайте после проверки сотрудником больницы.</p>
     <button class="review-primary" type="button" aria-controls="visitor-review-form" :aria-expanded="formOpen" :disabled="sending || !policy" @click="toggleForm">
       {{ formOpen ? 'Свернуть форму' : 'Оставить отзыв' }}
@@ -201,7 +200,6 @@ async function submit() {
 
 <style scoped>
 .visitor-reviews { margin-block: 2rem 3rem; overflow-wrap: anywhere; }
-.review-back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 .visitor-reviews h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; }
 .visitor-reviews h2 { font-size: 1.25rem; font-weight: 650; }
 .review, .review-form { padding: clamp(1rem, 3vw, 1.75rem); margin: 1.25rem 0; border: 1px solid var(--border-color, #e1e4e9); border-radius: 12px; }

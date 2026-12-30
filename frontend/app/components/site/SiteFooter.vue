@@ -94,8 +94,10 @@ const footerLinks = computed(() => [
             <a href="https://vk.com/gauz_ao_aokb" aria-label="АОКБ ВКонтакте" target="_blank" rel="noopener noreferrer">
               <UIcon name="i-tabler-brand-vk" :size="20" mode="svg" aria-hidden="true" />
             </a>
-            <a href="https://t.me/gauz_ao_aokb" aria-label="АОКБ в Telegram" target="_blank" rel="noopener noreferrer">
-              <UIcon name="i-tabler-brand-telegram" :size="20" mode="svg" aria-hidden="true" />
+            <a href="https://max.ru/id2801020845_gos" aria-label="АОКБ в MAX" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path fill-rule="evenodd" d="M12.1 1C5.85 1 1 5.75 1 11.92c0 2.26.66 3.86 1.02 5.64.3 1.45.12 2.75.64 3.72.6 1.14 2.41 1.07 4.38-.12A11.1 11.1 0 0 0 12.1 23C18.17 23 23 18.09 23 12S18.17 1 12.1 1Zm.08 5.38a5.63 5.63 0 1 1-3.1 10.33c-.65.48-1.42.83-2.15.94.16-.9.15-1.88-.1-2.7a8.6 8.6 0 0 1-.34-2.83 5.69 5.69 0 0 1 5.69-5.74Z" />
+              </svg>
             </a>
           </div>
         </nav>

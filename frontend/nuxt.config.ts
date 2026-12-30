@@ -1,6 +1,11 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  app: {
+    head: {
+      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=1' }]
+    }
+  },
   runtimeConfig: { djangoApiOrigin: process.env.DJANGO_API_ORIGIN || 'http://127.0.0.1:8000', public: { mapTileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' } },
   modules: [
     '@pinia/nuxt',
@@ -57,7 +62,6 @@ export default defineNuxtConfig({
         'tabler:book',
         'tabler:books',
         'tabler:box',
-        'tabler:brand-telegram',
         'tabler:brand-vk',
         'tabler:building',
         'tabler:building-hospital',
@@ -168,6 +172,7 @@ export default defineNuxtConfig({
     '~/assets/css/styles/global.css',
     '~/assets/css/styles/site.css',
     '~/assets/css/styles/site-theme.css',
+    '~/assets/css/styles/typography.css',
     '~/assets/css/styles/editorial.css',
     '~/assets/css/styles/patients.css',
     '~/assets/css/styles/editor-brand.css',

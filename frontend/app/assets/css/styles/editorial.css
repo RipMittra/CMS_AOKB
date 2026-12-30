@@ -1,7 +1,7 @@
 /* Compact editorial layout, shared by preview and public rendering. */
 .preview-page .content-section[data-content-presentation="resource-card"] {padding:16px 18px;border:1px solid #dce5eb;border-radius:8px;background:#f8fafb;height:auto}
 .preview-page [data-content-presentation="resource-card"] > .container > .nested-grid {gap:10px;align-content:start}
-.preview-page [data-content-presentation="resource-card"] h3:not(.custom-heading) {font-size:18px;line-height:1.4;margin:0 0 4px}
+.preview-page [data-content-presentation="resource-card"] h3:not(.custom-heading, .text-block-title, .rich-text-content *) {font-size:18px;line-height:1.4;margin:0 0 4px}
 .preview-page .content-section[data-content-presentation="disclosure"] { padding:0; }
 .preview-page [data-content-presentation="directory-list"] .custom-list { columns:3 260px; column-gap:28px; color:inherit; font-size:15px; line-height:1.5; }
 .preview-page [data-content-presentation="directory-list"] .custom-list li { break-inside:avoid; }
@@ -13,19 +13,11 @@
 .preview-page .content-section[data-content-presentation="overview"] .nested-section.basic-section {padding:0}
 .preview-page [data-content-presentation="review-card"] {max-width:900px;padding:16px 18px;border:1px solid #dce5eb;border-radius:8px}
 .preview-page [data-content-presentation="review-card"] > .container > .nested-grid {gap:12px}
-.preview-page [data-content-presentation="review-card"] .rich-text-content {font-size:15px}
 .preview-page .content-section[data-content-presentation="article"] { border:0; border-top:1px solid #dce5eb; border-radius:0; padding:20px 0; background:#fff; min-width:0; }
 .preview-page .content-section[data-content-presentation="overview"] .content-section[data-content-presentation="article"] > .container > .nested-grid { gap:10px; }
 .preview-page .content-section[data-content-presentation="overview"] .content-section[data-content-presentation="article"] { padding:20px 0; }
-.preview-page [data-content-presentation="article"] .rich-text-content :is(b,strong) { color:inherit; font-weight:650; }
-.preview-page [data-content-presentation="article"] .rich-text-content :is(h3,h4) { font-size:18px; line-height:1.4; margin:0 0 8px; color:inherit; }
-.preview-page [data-content-presentation="article"] .rich-text-content { text-align:left; overflow-wrap:anywhere; }
-.preview-page [data-content-presentation="article"] .rich-text-content :is(ul,ol) { margin:8px 0; padding-left:22px; }
-.preview-page [data-content-presentation="article"] .rich-text-content li { margin-bottom:6px; }
 .preview-page [data-content-presentation="contacts"] > .container > .nested-grid { gap:16px; align-items:start; }
 .preview-page .content-section[data-content-presentation="contact"] { padding:16px; background:#f6f8fa; border-radius:8px; min-width:0; }
-.preview-page [data-content-presentation="contact"] .rich-text-content { font-size:15px; line-height:1.6; }
-.preview-page [data-content-presentation="source"] .rich-text-content { font-size:13px; color:#617382; }
 .preview-page [data-content-presentation="directory-list"] ul { columns:3 260px; column-gap:28px; }
 .preview-page [data-content-presentation="directory-list"] li { break-inside:avoid; }
 .preview-page .content-section[data-content-presentation="review"] { border-left:3px solid #dce5eb; padding:12px 18px; max-width:900px; }
@@ -36,22 +28,6 @@
 }
 .preview-page .content-section[data-content-presentation="overview"] > .container > .nested-grid {
   gap: 18px;
-}
-.preview-page .content-section[data-content-presentation="overview"] h2:not(.custom-heading),
-.preview-page .content-section[data-content-presentation="overview"] .text-block-title {
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 0 0 10px;
-}
-.preview-page .content-section[data-content-presentation="overview"] .rich-text-content {
-  font-size: 16px;
-  line-height: 1.6;
-}
-.preview-page .content-section[data-content-presentation="overview"] .rich-text-content p {
-  margin: 0 0 8px;
-}
-.preview-page .content-section[data-content-presentation="overview"] .rich-text-content p:last-child {
-  margin-bottom: 0;
 }
 .preview-page .content-section[data-content-presentation="overview"] .rich-text-content p:empty {
   display: none;
@@ -73,21 +49,21 @@
   gap: 8px;
   align-content: start;
 }
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="fact"] h3:not(.custom-heading) {
+.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="fact"] h3:not(.custom-heading, .text-block-title, .rich-text-content *) {
   font-size: 30px;
   line-height: 1.1;
   font-weight: 700;
   color: #163f58;
   margin: 0;
 }
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="shortcut"] h3:not(.custom-heading) {
+.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="shortcut"] h3:not(.custom-heading, .text-block-title, .rich-text-content *) {
   font-size: 18px;
   font-weight: 650;
   line-height: 1.3;
   margin: 0;
 }
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="fact"] p,
-.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="shortcut"] p {
+.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="fact"] p:not(.rich-text-content *),
+.preview-page .content-section[data-content-presentation="overview"] [data-content-presentation="shortcut"] p:not(.rich-text-content *) {
   font-size: 14px;
   line-height: 1.5;
   color: #4f6271;
@@ -98,26 +74,57 @@
 }
 .preview-page .content-section[data-content-presentation="history"] .rich-text-content {
   max-width: 850px;
-  font-size: 15px;
-  line-height: 1.6;
 }
-.preview-page .content-section[data-content-presentation="history"] .rich-text-content strong,
-.preview-page .content-section[data-content-presentation="history"] .rich-text-content b {
-  color: inherit;
-  font-weight: 650;
+/* Keep empty tracks so short rows line up with the first full row. */
+.preview-page .content-section[data-content-presentation="gallery"] > .container {
+  container: photo-gallery / inline-size;
 }
-/* Gallery is an explicit group of standard image blocks, never inferred
-   from the DOM or from neighbouring blocks. Ordinary images are unchanged. */
 .preview-page .content-section[data-content-presentation="gallery"] > .container > .nested-grid {
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: start;
+  max-width: 1032px;
+  margin-inline: auto;
 }
-.preview-page .content-section[data-content-presentation="gallery"] .content-section { padding: 0; }
-.preview-page .content-section[data-content-presentation="gallery"] figure.custom-image { margin: 0; }
-.preview-page .content-section[data-content-presentation="gallery"] figure.custom-image img {
-  display: block; width: 100%; height: 220px; max-height: 220px;
-  object-fit: contain; border-radius: 8px; background: #f3f5f7;
+.preview-page [data-content-presentation="gallery"] > .container > .nested-grid > .content-section {
+  min-width: 0;
+  padding: 0;
+}
+@container photo-gallery (width <= 800px) {
+  .preview-page .content-section[data-content-presentation="gallery"] > .container > .nested-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 684px;
+  }
+}
+@container photo-gallery (width <= 520px) {
+  .preview-page .content-section[data-content-presentation="gallery"] > .container > .nested-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 336px;
+  }
+}
+.preview-page [data-content-presentation="gallery"] figure.custom-image { margin: 0; }
+.preview-page [data-content-presentation="gallery"] figure.custom-image .image-enlarge {
+  display: block;
+  width: 100%;
+}
+.preview-page [data-content-presentation="gallery"] figure.custom-image .safe-media {
+  aspect-ratio: 7 / 5;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.preview-page [data-content-presentation="gallery"] figure.custom-image :is(img, .media-fallback) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 0;
 }
 .preview-page .content-section[data-content-presentation="history"] .nested-grid { row-gap: 12px; }
 @media (max-width: 700px) {

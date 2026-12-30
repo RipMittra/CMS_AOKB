@@ -52,7 +52,12 @@ function connect(index, employee) {
 
 <template>
 <div class="employee-settings">
-<p class="settings-description">Выбранные профили показывают актуальные опубликованные сведения. Ручные карточки сохраняют собственный текст. Состав и порядок подборки меняются после публикации этой страницы.</p>
+  <details v-if="settings.title === 'Руководитель' && employeeItems.length === 1">
+    <summary>Сменить руководителя · {{ employeeItems[0].name }}</summary>
+    <p>Проверьте описание после замены. Сохранение изменит только черновик страницы.</p>
+    <EmployeeDirectoryPicker :items="employeeItems" @select="employee => connect(0, employee)" />
+  </details>
+<p class="settings-description">В предпросмотре редактора видны черновики сотрудников. На сайте отображаются опубликованные профили. Ручные карточки сохраняют собственный текст. Состав и порядок подборки меняются после публикации этой страницы.</p>
 <details v-if="employeeItems.length && settings.displayMode !== 'directory' && settings.displayMode !== 'selected'" class="employee-review">
   <summary>Проверить подборку сотрудников · {{ manualCount }} ручных из {{ employeeItems.length }}</summary>
   <ol><li v-for="(item, index) in employeeItems" :key="item.id">

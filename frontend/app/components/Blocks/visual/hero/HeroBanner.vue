@@ -161,7 +161,7 @@ onUnmounted(stopAutoplay)
         </h1>
 
         <RichTextContent v-if="typeof currentSlide.descriptionHtml === 'string'"
-          class="hero-description" :html="currentSlide.descriptionHtml" />
+          class="hero-description" data-typography="contrast" :html="currentSlide.descriptionHtml" />
         <p v-else-if="currentSlide.description">
           {{ currentSlide.description }}
         </p>
@@ -279,7 +279,7 @@ onUnmounted(stopAutoplay)
   overflow-wrap: anywhere;
 }
 
-.hero-content p, .hero-description :deep(p) {
+.hero-content p {
   max-width: 650px;
   margin: 0 0 28px;
   color: rgb(255 255 255 / 94%);
@@ -411,7 +411,7 @@ onUnmounted(stopAutoplay)
   .hero-slide, .hero-content { min-height: 320px; }
   .hero-content { width: 100%; max-width: 100%; box-sizing: border-box; padding: 52px 44px 58px; }
   .hero-content h1, .hero-content h2 { font-size: clamp(22px, 6vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
-  .hero-content p, .hero-description :deep(p) { font-size: 14px; overflow-wrap: anywhere; }
+  .hero-content p { font-size: 14px; overflow-wrap: anywhere; }
   .hero-arrow { width: 30px; height: 38px; }
 }
 </style>
@@ -420,7 +420,7 @@ onUnmounted(stopAutoplay)
 .hero-slide .hero-placeholder {background:radial-gradient(ellipse at 85% 20%,#ff6f1540,transparent 55%),linear-gradient(120deg,#26313e,#465669);}
 /* .hero-slide .hero-overlay {background:linear-gradient(90deg,#19232dcc,#19232d33);z-index:-1;} */
 .hero-slide .hero-content h1,.hero-slide .hero-content p,.hero-description {color:var(--block-text-color,#fff);}
-.hero-description :deep(a) {color:inherit;}
+.hero-description { max-width: 650px; margin-bottom: 28px; }
 .hero-slide .hero-content h1 {font-size:clamp(28px,4vw,52px);line-height:1.15;letter-spacing:-.035em;}
 .hero-slide .hero-button {background:#ff6f15;color:#202a35;border-radius:8px;}
 </style>

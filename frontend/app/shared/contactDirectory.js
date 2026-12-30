@@ -1,6 +1,14 @@
 import { phoneHref } from './contactLinks.js'
 import { safeTileUrl } from './blocks/infoTiles.js'
 
+export function isContactsPage(page) {
+  return page?.draftPath ? /^\/contacts\/?$/.test(page.draftPath) : page?.slug === 'contacts' && !page.parent
+}
+
+export function contactLayout(settings, contactsPage) {
+  return settings.contactLayout ?? (contactsPage ? 'tiles' : 'auto')
+}
+
 export function contactExtraLink(entry) {
   if(entry.showLink!==true || typeof entry.linkText!=='string' || !entry.linkText.trim())return null
   const href=safeTileUrl(entry.linkUrl)

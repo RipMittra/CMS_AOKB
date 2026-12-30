@@ -16,7 +16,14 @@ const props = defineProps({ pageId: Number })
 const emit = defineEmits(['close', 'saved'])
 const profile = ref(null)
 const form = ref({ name: '', position: '', department: '', imageUrl: '', description: '', biographyHtml: '', experience: '', education: '', accreditation: '', qualification: '' })
-const baseline = ref(JSON.stringify(form.value))
+const units = ref({})
+const unitIds = ref([])
+const snapshot = () => JSON.stringify([form.value, unitIds.value])
+const baseline = ref(snapshot())
+function selectUnits(ids) {
+  unitIds.value = ids
+  if (ids.length) form.value.department = ids.map(id => units.value[id]).join('; ')
+}
 const busy = ref(false)
 const error = ref('')
 useTransportErrorSource(error)
@@ -25,14 +32,15 @@ useNotificationSource(notice, "info")
 const pending = ref(null)
 const preview = ref(false)
 const newProfileId = createUuid()
-const dirty = computed(() => JSON.stringify(form.value) !== baseline.value)
+const dirty = computed(() => snapshot() !== baseline.value)
 const hasUnsaved = computed(() => dirty.value || Boolean(pending.value) || busy.value)
 defineExpose({ hasUnsaved: () => hasUnsaved.value })
 
 function applyProfile(data) {
   profile.value = data
   for (const key of Object.keys(form.value)) form.value[key] = data.fields[key] || ''
-  baseline.value = JSON.stringify(form.value)
+  unitIds.value = data.unitIds || []
+  baseline.value = snapshot()
 }
 
 async function makeSaveRequest() {
@@ -41,10 +49,10 @@ async function makeSaveRequest() {
   const fields = Object.fromEntries(Object.entries(form.value).map(([key, value]) => [key, value.trim()]))
   return profile.value ? {
     endpoint: '/cms/employees/' + profile.value.id + '/', method: 'PATCH',
-    body: { operation_id: createUuid(), expected_revision: profile.value.draft_revision, fields },
+    body: { operation_id: createUuid(), expected_revision: profile.value.draft_revision, fields, unitIds: unitIds.value },
   } : {
     endpoint: '/cms/employees/', method: 'POST',
-    body: { operation_id: createUuid(), client_id: newProfileId, fields },
+    body: { operation_id: createUuid(), client_id: newProfileId, fields, unitIds: unitIds.value },
   }
 }
 
@@ -87,9 +95,11 @@ function warnBeforeUnload(event) {
 
 onMounted(async () => {
   window.addEventListener('beforeunload', warnBeforeUnload)
-  if (!props.pageId) return
   busy.value = true
-  try { applyProfile(await apiRequest('/cms/employees/' + props.pageId + '/')) }
+  try {
+    if (props.pageId) applyProfile(await apiRequest('/cms/employees/' + props.pageId + '/'))
+    units.value = (await apiRequest('/cms/employee-directory/?management=true')).units || {}
+  }
   catch (failure) { error.value = failure.message }
   finally { busy.value = false }
 })
@@ -114,7 +124,17 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
       <fieldset v-show="!preview" :disabled="busy || Boolean(pending)">
         <label>Имя сотрудника<input v-model="form.name" required maxlength="200" /></label>
         <label>Должность<input v-model="form.position" maxlength="500" /></label>
-        <label>Отделение<input v-model="form.department" maxlength="500" /></label>
+        <label>Подразделение<input v-model="form.department" :readonly="!!unitIds.length" maxlength="500" /></label>
+        <details v-if="Object.keys(units).length || unitIds.length">
+          <summary>Выбрать подразделения из справочника ({{ unitIds.length }})</summary>
+          <p>Можно выбрать несколько подразделений. Если снять все отметки, название можно будет изменить вручную.</p>
+          <label v-for="(title, id) in units" :key="id" class="unit-option">
+            <input type="checkbox" :checked="unitIds.includes(id)"
+              @change="selectUnits($event.target.checked ? [...unitIds, id] : unitIds.filter(item => item !== id))" />
+            {{ title }}
+          </label>
+          <button v-if="unitIds.length" type="button" @click="selectUnits([])">Снять все отметки</button>
+        </details>
         <label>Ссылка на фотографию<input v-model="form.imageUrl" maxlength="2048" /></label>
         <MediaPicker :source="form.imageUrl" :alt="form.name" @select="form.imageUrl = $event.url" />
         <button v-if="form.imageUrl" type="button" @click="form.imageUrl = ''">Убрать фотографию из профиля</button>
@@ -144,6 +164,8 @@ onUnmounted(() => window.removeEventListener('beforeunload', warnBeforeUnload))
 <style scoped>
 .employee-profile-form{margin:20px 0;max-width:680px}
 fieldset,label{display:grid;gap:6px}fieldset{gap:12px;border:0;padding:0}
+.unit-option{display:flex;align-items:center;margin:6px 0}
+.unit-option input{width:auto}
 input,textarea,button{padding:9px 12px;border:1px solid var(--editor-border,#dbe0e8);border-radius:6px;background:white;color:inherit;font:inherit}
 button,a{margin:8px 12px 0 0}fieldset button{justify-self:start}
 button:disabled{opacity:.55}

@@ -1,4 +1,5 @@
 <script setup>
+import { employeeListQuery } from '~/shared/breadcrumbs.js'
 import Employees from './Employees.vue'
 
 const props = defineProps({ settings: { type: Object, default: () => ({}) } })
@@ -12,17 +13,18 @@ const router = useRouter()
 const activeQuery = computed(() => navigation?.enabled.value ? route.query : local.value)
 const value = key => typeof activeQuery.value[key] === 'string' ? activeQuery.value[key] : ''
 const query = ref(value('q'))
-const parameters = computed(() => ({ q: value('q'), offset: value('offset') || '0', ...(draftPreview.value ? { management: 'true' } : {}) }))
+const parameters = computed(() => ({ q: value('q'), department: value('department'), offset: value('offset') || '0', ...(draftPreview.value ? { management: 'true' } : {}) }))
 const endpoint = computed(() => draftPreview.value ? '/api/cms/employee-directory/' : '/api/public/employees/')
 const { data, error, status, refresh } = await useFetch(endpoint, {
   query: parameters, retry: 0,
 })
 watch(activeQuery, () => { query.value = value('q') })
 const settings = computed(() => ({ items: (data.value?.items || []).map(item => ({
-  ...item, linkUrl: draftPreview.value ? '/employee-preview?id=' + item.employeeId : '/employee/?' + new URLSearchParams({ id: String(item.employeeId), q: parameters.value.q, offset: parameters.value.offset }).toString(),
+  ...item, linkUrl: draftPreview.value ? '/employee-preview?id=' + item.employeeId : '/employee/?' + new URLSearchParams({ id: String(item.employeeId), ...employeeListQuery(parameters.value) }).toString(),
 })) }))
 function search(reset = false) {
   const next = reset ? {} : {
+    ...(value('department') ? { department: value('department') } : {}),
     ...(query.value.trim() ? { q: query.value.trim() } : {}),
   }
   select(next)
@@ -32,7 +34,9 @@ function select(next) {
   const { q, department, offset, ...rest } = route.query
   router.push({ path: route.path, query: { ...rest, ...next } })
 }
-function changePage(offset) { select({ ...(value('q') ? { q: value('q') } : {}), offset: String(offset) }) }
+function changePage(offset) {
+  select(employeeListQuery({ ...parameters.value, offset: String(offset) }))
+}
 </script>
 
 <template>
@@ -55,7 +59,7 @@ function changePage(offset) { select({ ...(value('q') ? { q: value('q') } : {}),
     </div>
     <template v-else>
       <Employees v-if="data?.items?.length" :settings="settings" public-items />
-      <p v-else role="status">{{ value('q') || value('offset') ? 'Специалисты не найдены. Измените условия поиска.' : 'Профили специалистов пока не опубликованы.' }}</p>
+      <p v-else role="status">{{ value('q') || value('department') || value('offset') ? 'Специалисты не найдены. Измените условия поиска.' : 'Профили специалистов пока не опубликованы.' }}</p>
       <nav class="specialists-pagination" aria-label="Страницы списка специалистов">
         <button v-if="Number(parameters.offset) > 0" type="button" @click="changePage(Math.max(0, Number(parameters.offset) - 50))">Предыдущая страница</button>
         <button v-if="data?.next_offset != null" type="button" @click="changePage(data.next_offset)">Следующая страница</button>

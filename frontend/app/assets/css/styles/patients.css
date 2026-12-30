@@ -13,7 +13,6 @@
   & > [data-block-type="tabs"] { padding-block: 14px; }
   & > :is([data-render-block="pv2-intro"],[data-render-block="pv2-prevent"]) {
     padding-block: 4px;
-    & p:last-child { margin-bottom: 6px; }
   }
   @media (max-width: 700px) {
     & > :is([data-render-block="v3-actions"],[data-render-block="v3-topics"]) {
@@ -21,16 +20,7 @@
       & .nested-grid { gap: 6px; grid-template-columns: minmax(0, 1fr); }
     }
   }
-  & .rich-text-content {
-    max-width: 82ch;
-    line-height: 1.7;
-  }
-  & .rich-text-content p { margin-block: 0 0.8em; }
-  & .rich-text-content p > strong {
-    color: var(--patient-ink);
-    font-weight: 650;
-  }
-  & .rich-text-content p:not(:first-child):has(> strong:only-child) { margin-top: 1.25em; }
+  & .rich-text-content { max-width: 82ch; }
   & .content-disclosure > summary { color: var(--patient-ink); }
   & .content-disclosure > summary span { min-width: 0; }
   & .content-disclosure > .nested-grid { padding-inline: clamp(12px, 2vw, 24px); padding-bottom: 16px; }
@@ -44,7 +34,6 @@
     & h1.custom-heading { font-size: clamp(20px,6.45vw,26px); line-height: 1.25; }
     & :is(h2.custom-heading,.documents-heading) { font-size: 20px; line-height: 1.35; }
     & .content-disclosure > summary { font-size: 16px; padding: 13px 10px; gap: 6px; }
-    & .rich-text-content { line-height: 1.6; }
   }
 }
 

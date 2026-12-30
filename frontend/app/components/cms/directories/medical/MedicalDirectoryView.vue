@@ -14,7 +14,7 @@ const centerPath = '/cms/medical-centers/'
 const endpoint = row => `/cms/medical-${row.kind === 'center' ? 'centers' : 'departments'}/${row.id}/`
 const departmentPath = () => `${centerPath}${center.value}/departments/`
 function fields(row) {
-  return { title: row.title, summary: row.summary, ...(row.kind === 'department' ? { hours: row.hours } : {}) }
+  return { title: row.title, summary: row.summary, hours: row.hours || '' }
 }
 function select(row) {
   record.value = row
@@ -100,7 +100,7 @@ onMounted(load)
       <fieldset :disabled="busy">
         <label>Название <input v-model="form.title" maxlength="300" required /></label>
         <label>Краткое описание <textarea v-model="form.summary" maxlength="1000" /></label>
-        <label v-if="record.kind === 'department'">График работы <input v-model="form.hours" maxlength="500" /></label>
+        <label>График работы <input v-model="form.hours" maxlength="500" /></label>
         <button class="editor-button editor-button--primary" type="submit" :disabled="!form.title.trim() || (!dirty && Boolean(record.id))"><UIcon name="i-tabler-device-floppy" aria-hidden="true" /> Сохранить черновик</button>
         <button v-if="dirty || !record.id" class="editor-button" type="button" @click="record.id ? select(record) : (form = null, record = null)">Отменить правки</button>
       </fieldset>

@@ -1,3 +1,4 @@
+import { isContactsPage } from '../../../shared/contactDirectory.js'
 import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { VIEWPORTS } from '../../../shared/blockStyles.js'
 import { findBlock } from '../../../shared/blocks/tree.js'
@@ -40,6 +41,7 @@ export function useBuilderPreview({ blocks, page, selectedId, catalogView, previ
   const cleanPreview = ref(false)
   const previewFrame = ref(null)
   const previewUrl = '/builder-preview'
+  const contactsPage = computed(() => isContactsPage(page?.value))
   const sectionPage = computed(() => Boolean(page?.value?.draftPath && page.value.draftPath !== '/'))
   const visibleBlocks = computed(() => blocks.value.filter(block => !block.hidden))
   const previewWidth = computed(() => `${VIEWPORTS[deviceMode.value]}px`)
@@ -50,6 +52,7 @@ export function useBuilderPreview({ blocks, page, selectedId, catalogView, previ
     frame.postMessage({
       channel: 'aokb-builder-preview', type: 'state',
       blocks: JSON.parse(JSON.stringify(visibleBlocks.value)),
+      contactsPage: contactsPage.value,
       sectionPage: sectionPage.value,
       selectedId: selectedId.value,
       catalogView: catalogView.value ? {...catalogView.value} : null,
@@ -73,7 +76,7 @@ export function useBuilderPreview({ blocks, page, selectedId, catalogView, previ
     }, window.location.origin)
   }
 
-  watch([visibleBlocks, sectionPage, selectedId, cleanPreview, catalogView, previewEmployeeId], sendPreviewState, { deep: true, flush: 'post' })
+  watch([visibleBlocks, contactsPage, sectionPage, selectedId, cleanPreview, catalogView, previewEmployeeId], sendPreviewState, { deep: true, flush: 'post' })
   onMounted(() => window.addEventListener('message', onPreviewMessage))
   onUnmounted(() => window.removeEventListener('message', onPreviewMessage))
 

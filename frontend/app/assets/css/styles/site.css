@@ -112,10 +112,10 @@ a.content-button:focus-visible { outline: 3px solid currentColor; outline-offset
   padding-block-start: 24px;
 }
 .public-site #site-content.section-page .preview-page > main > .content-section:first-child,
-.public-site #site-content.section-page > .news-article {
+.public-site #site-content.section-page > .section-body > .news-article {
   padding-block-start: 0;
 }
-.public-site #site-content.section-page > .visitor-reviews {
+.public-site #site-content.section-page > .section-body > .visitor-reviews {
   margin-block-start: 0;
 }
 @media (max-width: 700px) {

@@ -1,5 +1,7 @@
 <script setup>
 import { inject } from 'vue'
+import SettingsField from '../../../ui/SettingsField.vue'
+import { contactLayout, isContactsPage } from '~/shared/contactDirectory.js'
 import LinkPicker from '../../../ui/LinkPicker.vue'
 import { apiRequest } from '../../../../api/index.js'
 import { contactExtraLink, publishedContactSource } from '~/shared/contactDirectory.js'
@@ -9,6 +11,8 @@ import { filterContacts, identifyContacts, siteContactPresentation, contactSourc
 const props = defineProps({ type: String, blockId: String, directoryMode: Boolean, settings: { type: Object, required: true } })
 const emit = defineEmits(['update-setting', 'replace-settings'])
 const siteEditor = inject('siteContactsEditor', null)
+const layoutId = 'contact-layout-' + props.blockId
+const layout = computed(() => contactLayout(props.settings, isContactsPage(siteEditor?.page.value)))
 const placement = computed(() => contactSourcePlacement(siteEditor?.blocks.value ?? [], props.blockId))
 const sitePreview = computed(() => siteContactPresentation(siteEditor?.blocks.value ?? []))
 const isMainPage = computed(() => siteEditor?.page.value?.slug === 'contacts' && !siteEditor.page.value.parent)
@@ -17,7 +21,9 @@ function setMain(value) {
   emit('update-setting','siteContacts',value)
 }
 const entries = computed(() => props.settings.entries ?? [])
-const published = !props.directoryMode && props.type === 'contactDirectory' ? usePublishedContacts() : null
+const draftContacts = siteEditor?.page.value?.slug === 'centers'
+const published = !props.directoryMode && props.type === 'contactDirectory'
+  ? (draftContacts ? useContactDraft() : usePublishedContacts()) : null
 const availableContacts = computed(() => (publishedContactSource(published?.data.value)?.entries ?? []).filter(entry => entry.id && entry.name?.trim()))
 const selectedIds = computed(() => props.settings.selectedContactIds ?? [])
 function selectContact(id, checked) {
@@ -135,6 +141,16 @@ function suggestExtraLink(index,contact) {
     <p>Без ссылки на маршрут посетитель увидит кнопку «Найти адрес на карте».</p>
   </template>
   <template v-else>
+    <SettingsField v-if="!directoryMode" :for="layoutId" label="Отображение контактов"
+      hint="Автоматически – до трёх контактов плитками, от четырёх списком.">
+      <select :id="layoutId" :value="layout" @change="emit('update-setting', 'contactLayout', $event.target.value)">
+        <option value="auto">Автоматически</option>
+        <option value="tiles">Плитки</option>
+        <option value="list">Список</option>
+      </select>
+    </SettingsField>
+    <label><input type="checkbox" :checked="settings.searchable !== false" @change="emit('update-setting','searchable',$event.target.checked)" /> Поиск для посетителей</label>
+    <p class="settings-hint">Поиск на сайте появляется, когда в справочнике больше трёх контактов.</p>
     <label v-if="!directoryMode && !settings.siteContacts">Источник контактов
       <select :value="settings.contactMode ?? 'local'" @change="emit('update-setting', 'contactMode', $event.target.value)">
         <option value="local">Добавить вручную</option>
@@ -142,7 +158,8 @@ function suggestExtraLink(index,contact) {
       </select>
     </label>
     <template v-if="!directoryMode && !settings.siteContacts && settings.contactMode === 'selected'">
-      <p v-if="!availableContacts.length">Контакты появятся здесь после публикации общего справочника.</p>
+      <p v-if="draftContacts">Показан черновик контактов. Перед публикацией страницы опубликуйте выбранные записи в общем справочнике.</p>
+      <p v-else-if="!availableContacts.length">Контакты появятся здесь после публикации общего справочника.</p>
       <label v-for="entry in availableContacts" :key="entry.id">
         <input type="checkbox" :checked="selectedIds.includes(entry.id)" @change="selectContact(entry.id, $event.target.checked)" />
         {{ entry.name }}
@@ -155,8 +172,6 @@ function suggestExtraLink(index,contact) {
         <option value="department">Контакты подразделений</option>
       </select>
     </label>
-    <label><input type="checkbox" :checked="settings.searchable !== false" @change="emit('update-setting','searchable',$event.target.checked)" /> Поиск для посетителей</label>
-    <p class="settings-hint">Поиск на сайте появляется, когда в справочнике больше трёх контактов.</p>
     <div class="contacts-toolbar"><strong>Контакты · {{ directoryMode ? visibleEntries.length : entries.length }}</strong><button type="button" class="contact-add" :disabled="entries.length>=100" @click="addEntry">Добавить контакт</button></div>
     <label v-if="entries.length>3 || search">Найти запись
       <input v-model="search" type="search" placeholder="Название, группа, адрес, телефон или почта" />

@@ -188,6 +188,7 @@ const DEFAULT_TOOLBAR: EditorToolbarItem[][] = [
     },
   ],
   [
+    { slot: 'text-highlight', icon: 'i-lucide-highlighter', tooltip: { text: 'Выделить маркером' }, size: 'xs' },
     { kind: 'blockquote', icon: 'i-lucide-text-quote', tooltip: { text: 'Цитата' }, size: 'xs' },
     { kind: 'link', slot: 'link-picker', icon: 'i-lucide-link', tooltip: { text: 'Ссылка' }, size: 'xs' },
     { kind: 'horizontalRule', icon: 'i-lucide-separator-horizontal', tooltip: { text: 'Разделитель' }, size: 'xs' },
@@ -242,7 +243,7 @@ const fixedToolbarClasses = computed(() => [
       :extensions="extensions"
       :placeholder="placeholder"
       :ui="{ base: 'min-h-0' }"
-      class="w-full prose prose-sm max-w-none text-sm"
+      class="w-full max-w-none"
     >
       <Teleport v-if="toolbarVisible" :to="toolbarTarget" :disabled="!toolbarTarget">
         <div data-text-toolbar role="group" aria-label="Форматирование активного текста"
@@ -259,6 +260,13 @@ const fixedToolbarClasses = computed(() => [
                 aria-label="Ссылка" title="Ссылка" :aria-expanded="linkOpen"
                 :aria-pressed="isActive(item)" :disabled="isDisabled(item)"
                 @mousedown.prevent @click="openLink(editor)" />
+            </template>
+            <template #text-highlight>
+              <UButton type="button" icon="i-lucide-highlighter" size="xs" color="neutral"
+                :variant="editor.isActive('highlight') ? 'soft' : 'ghost'"
+                aria-label="Выделить маркером" title="Выделить маркером"
+                :aria-pressed="editor.isActive('highlight')"
+                @mousedown.prevent @click="editor.chain().focus().toggleMark('highlight').run()" />
             </template>
             <template #paste-plain>
               <UButton type="button" icon="i-lucide-clipboard-paste" size="xs" color="neutral" variant="ghost"
@@ -290,7 +298,6 @@ const fixedToolbarClasses = computed(() => [
 
 <style scoped>
 .rich-text-editor :deep([contenteditable="true"]) { min-height: var(--rich-text-min-height, 12rem); }
-.rich-text-editor :deep([contenteditable="true"] :is(strong, b)) { color:var(--brand-orange, #ff6f15); }
 .text-appearance { margin: 0 0 8px; padding: 6px 8px; border: 1px solid #dbe0e8; border-radius: 6px; }
 .text-appearance summary { cursor: pointer; font-size: 12px; font-weight: 600; }
 .text-appearance summary + * { margin-top: 6px; }

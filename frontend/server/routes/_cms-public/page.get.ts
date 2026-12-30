@@ -12,6 +12,7 @@ export default defineEventHandler(async event => {
     })
     if (page?.path !== path || typeof page.title !== 'string' || page.content?.schemaVersion !== 2 || !Array.isArray(page.content.blocks)) throw new Error('Invalid publication')
     return {id:page.id,title:page.title,path:page.path,content:page.content,
+      breadcrumbs:page.breadcrumbs,
       seo_title:page.seo_title || '',seo_description:page.seo_description || '',
       publication_version:page.publication_version,published_at:page.published_at}
   } catch(error:any) {

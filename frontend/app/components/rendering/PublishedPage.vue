@@ -1,4 +1,6 @@
 <script setup>
+import SiteBreadcrumbs from '../site/SiteBreadcrumbs.vue'
+import { employeeOrigin, employeeParents, pageBreadcrumbs } from '../../shared/breadcrumbs.js'
 import { tabKey, publicId } from '~/shared/publicUrls.js'
 import PageRenderer from './PageRenderer.vue'
 import VisitorReviews from '../site/VisitorReviews.vue'
@@ -6,8 +8,6 @@ import { hasNews, homeNewsItems, withNews } from '../../shared/newsBlocks.js'
 import { toEditorBlocks } from '../../shared/pageDocument.js'
 import { tabQueryKey } from '../../shared/contentNavigation.js'
 const route = useRoute()
-const employeeBack = computed(() => ({path:'/specialists/',query:Object.fromEntries(['q','department','offset'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
-const serviceBack = computed(() => ({path:'/services/',query:Object.fromEntries(['service_q','service_category','service_location','service_offset','service_conditions'].filter(key=>typeof route.query[key]==='string').map(key=>[key,route.query[key]]))}))
 const path = computed(() => route.path)
 const isAbout = computed(() => /^\/about\/?$/.test(route.path))
 const { data: reviewSettings } = await useFetch('/api/public/reviews/settings/', { key: 'public-review-settings', retry: 0 })
@@ -16,6 +16,7 @@ const {data:publication,error} = await useFetch('/_cms-public/page',{
 })
 if (error.value) throw createError({statusCode:error.value.statusCode || 503,
   statusMessage:error.value.statusCode===404 ? 'Страница не найдена' : 'Страница временно недоступна'})
+provide('isContactsPage', computed(() => publication.value?.path === '/contacts/'))
 const pageBlocks = computed(() => toEditorBlocks(publication.value.content))
 // Keep old bookmarks working only after the V3 root has replaced the legacy page.
 const legacyKey = tabQueryKey('topics-patients')
@@ -60,6 +61,38 @@ watch([() => route.query[legacyKey], () => route.query[oldAboutKey]], resolveBoo
 if (/^\/employee\/?$/.test(route.path) && !publication.value.content.blocks.some(block => block.type === 'employees' && block.data?.displayMode === 'selected')) {
   throw createError({statusCode:503,statusMessage:'Общая страница сотрудника ожидает публикации обновлённого шаблона'})
 }
+// Share the public profile with the page block so the name needs no second request.
+const profileId = computed(() => typeof route.query.id === 'string' && /^[1-9][0-9]{0,9}$/.test(route.query.id) ? route.query.id : '')
+const profile = publication.value.path === '/employee/'
+  ? useFetch(() => '/api/public/employees/' + (profileId.value || '0') + '/', {
+      immediate: Boolean(profileId.value), watch: false, retry: 0,
+    })
+  : null
+if (profile) {
+  if (profileId.value) await profile
+  provide('publicEmployeeProfile', profile)
+  watch(profileId, id => {
+    if (id) profile.execute({ dedupe: 'cancel' })
+    else profile.clear()
+  })
+}
+const origin = computed(() => profileId.value && employeeOrigin(route.query))
+const parents = profile ? await useAsyncData(
+  () => 'employee-parents:' + JSON.stringify([profileId.value, origin.value]),
+  async () => {
+    const source = origin.value
+    const id = profileId.value
+    if (!source) return []
+    const page = await $fetch('/_cms-public/page', { query: { path: source.path }, retry: 0 })
+    return employeeParents(page, toEditorBlocks(page.content), source, id)
+  },
+) : null
+const breadcrumbs = computed(() => {
+  const person = profile?.data.value
+  const items = pageBreadcrumbs(publication.value, pageBlocks.value, route.query,
+    person && String(person.id) === profileId.value ? person.name : '')
+  return parents?.data.value?.length ? [...parents.data.value, items.at(-1)] : items
+})
 const { data: news } = hasNews(pageBlocks.value)
   ? await useFetch('/api/public/news/', { key: 'public-news-directory', retry: 0 })
   : { data: ref(null) }
@@ -71,11 +104,10 @@ useSeoMeta({title:()=>publication.value?.seo_title || publication.value?.title,
 useHead(()=>({link:[{rel:'canonical',href:publication.value?.path || route.path}]}))
 </script>
 <template>
-  <article v-if="publication" class="published-page" :class="{ 'about-overview': isAbout, 'employee-profile-page': /^\/specialists\/[^/]+\/?$/.test(route.path) }" :data-publication-version="publication.publication_version">
+  <article v-if="publication" class="published-page" :class="{ 'about-overview': isAbout, 'about-prose': isAbout || /^\/about\/history\/?$/.test(route.path), 'employee-profile-page': /^\/specialists\/[^/]+\/?$/.test(route.path) }" :data-publication-version="publication.publication_version">
+    <SiteBreadcrumbs :items="breadcrumbs" />
     <PageRenderer :blocks="blocks">
       <template #after-first>
-        <NuxtLink v-if="/^\/services\/[^/]+\/?$/.test(route.path)" :to="serviceBack" class="container service-back">К списку услуг</NuxtLink>
-        <NuxtLink v-if="/^\/specialists\/[^/]+\/?$/.test(route.path)" :to="employeeBack" class="container service-back">Все специалисты</NuxtLink>
         <div v-if="isAbout" class="container review-entry">
           <NuxtLink v-if="reviewSettings?.placement !== publication.path" :to="reviewSettings?.placement || '/about/reviews/'" class="content-button">Читать и оставлять отзывы</NuxtLink>
           <a v-else href="#reviews" class="content-button">Читать и оставлять отзывы</a>
@@ -86,7 +118,14 @@ useHead(()=>({link:[{rel:'canonical',href:publication.value?.path || route.path}
   </article>
 </template>
 <style scoped>
-.service-back {display:block;margin-bottom:16px;color:var(--brand-orange-dark,#a74400);text-decoration:underline}
 .published-page { min-width: 0; }
+.about-prose :deep(.rich-text-content p:is([data-text-align="justify"], [style*="justify"])) {
+  hyphens: auto;
+}
+@media (max-width: 1023px) {
+  .about-prose :deep(.rich-text-content p:is([data-text-align="justify"], [style*="justify"])) {
+    text-align: left !important;
+  }
+}
 .review-entry { padding-block: 8px; }
 </style>

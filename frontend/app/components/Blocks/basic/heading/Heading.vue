@@ -34,20 +34,3 @@ const headingAlign = computed(() => ['left', 'center', 'right', 'justify'].inclu
     {{ headingText }}
   </component>
 </template>
-
-<style scoped>
-.custom-heading {
-  margin: 0;
-  color: inherit;
-  line-height: 1.2;
-  font-weight:700;
-  letter-spacing:-.025em;
-  overflow-wrap: anywhere;
-}
-.custom-heading:is(h1) { font-size: clamp(26px, 3vw, 32px); }
-.custom-heading:is(h2) { font-size: clamp(22px, 2.5vw, 26px); }
-.custom-heading:is(h3) { font-size: clamp(19px, 2vw, 22px); font-weight: 600; }
-.custom-heading:is(h4) { font-size: 18px; font-weight: 600; }
-.custom-heading:is(h5) { font-size: 16px; }
-.custom-heading:is(h6) { font-size: 14px; }
-</style>

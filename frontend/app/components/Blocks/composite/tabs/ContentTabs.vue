@@ -1,5 +1,5 @@
 <script setup>
-import { tabKey } from '~/shared/publicUrls.js'
+import { publicId, tabKey } from '~/shared/publicUrls.js'
 import { findBlock } from '~/shared/blocks/tree.js'
 import Documents from '../../documents/Documents.vue'
 import { visibleDocuments } from '~/shared/blocks/documents.js'
@@ -42,6 +42,10 @@ const active = computed(() => urlEnabled.value
   ? resolveContentPanel(props.panels,navigation.query.value[tabKey(props.blockId)] ?? navigation.query.value[tabQueryKey(props.blockId)],navigation.hash.value)
   : visiblePanels.value.find(panel => panel.id === activeId.value) ?? visiblePanels.value[0])
 
+if (props.blockId && tabKey(props.blockId) === 'place') {
+  provide('contactMapOpc', computed(() => !!active.value && publicId(active.value.id) === 'opc'))
+}
+
 function selectPanel(panel) {
   if (!panel || panel.hidden) return
   if (urlEnabled.value) return navigation.selectTab(tabQueryKey(props.blockId),panel.id)
@@ -66,7 +70,7 @@ function navigate(event, index) {
 </script>
 
 <template>
-  <div v-if="active" :class="{ 'letters-archive': archive, 'document-library': documentLibrary, 'specialist-topics': ['topics-specialists','v3-about','v3-history','v3-structure'].includes(blockId) }">
+  <div v-if="active" :class="{ 'letters-archive': archive, 'document-library': documentLibrary, 'specialist-topics': ['topics-specialists','v3-about','v3-history','v3-structure','v3-rights','v3-care'].includes(blockId) }">
     <div v-if="archive" class="archive-search">
       <label :for="prefix + '-search'">{{ documentLibrary ? 'Поиск по всем категориям документов' : 'Поиск по всем годам' }}</label>
       <input :id="prefix + '-search'" v-model="search" type="search" :placeholder="documentLibrary ? 'Название, номер или год' : 'Название, автор или год'" @keydown.esc="search = ''">

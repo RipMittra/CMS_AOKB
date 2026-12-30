@@ -1,5 +1,6 @@
 <script setup>
-import { computed, nextTick } from 'vue'
+import { isContactsPage } from '~/shared/contactDirectory.js'
+import { computed, nextTick, provide } from 'vue'
 import { RouterLink } from 'vue-router'
 import { usePageBuilder } from '~/composables/usePageBuilder'
 import PageRenderer from '~/components/rendering/PageRenderer.vue'
@@ -25,7 +26,8 @@ const selectedPageId = computed(
   () => props.pageId ?? requestedPage.value?.id ?? currentPageId.value,
 )
 
-const { blocks } = usePageBuilder(selectedPageId)
+const { blocks, page } = usePageBuilder(selectedPageId)
+provide('isContactsPage', computed(() => isContactsPage(page.value)))
 const previewBlocks = useNewsPreviewBlocks(blocks)
 
 // Draft navigation is confined to the authenticated editor preview. Stored links

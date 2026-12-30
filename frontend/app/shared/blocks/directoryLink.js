@@ -12,5 +12,6 @@ export function validDirectoryLink(settings = {}) {
   if ('directoryId' in settings || 'directoryRevision' in settings) {
     if (typeof settings.directoryId !== 'string' || !uuid.test(settings.directoryId) || !Number.isSafeInteger(settings.directoryRevision) || settings.directoryRevision < 1) return false
   }
-  return ['unitSummary','unitHours'].every(key => !(key in settings) || boundedString(settings[key], key === 'unitHours' ? 500 : 1000))
+  if ('hideUnitSummary' in settings && typeof settings.hideUnitSummary !== 'boolean') return false
+  return ['unitSummary','unitHours','pageHours'].every(key => !(key in settings) || boundedString(settings[key], key === 'unitSummary' ? 1000 : 500))
 }

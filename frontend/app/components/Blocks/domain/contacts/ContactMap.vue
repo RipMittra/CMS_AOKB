@@ -1,17 +1,25 @@
 <script setup>
 import HospitalMap from './HospitalMap.client.vue'
-import { hospitalMapPlaces, hospitalMapUrl } from '~/shared/hospitalMap.js'
+import { hospitalMapPlaces, hospitalMapUrl, perinatalPlace } from '~/shared/hospitalMap.js'
 import { safeTileUrl } from '~/shared/blocks/infoTiles.js'
 const props = defineProps({ settings: { type: Object, required: true } })
 const titleId = useId()
-const routeUrl = computed(() => safeTileUrl(props.settings.routeUrl || hospitalMapUrl))
+const opc = inject('contactMapOpc', ref(false))
+const places = [...hospitalMapPlaces, perinatalPlace]
+const routeUrl = computed(() => {
+  const custom = props.settings.routeUrl?.trim()
+  if (custom && custom !== hospitalMapUrl) return safeTileUrl(custom)
+  if (!opc.value) return hospitalMapUrl
+  const [lon, lat] = perinatalPlace.coordinates
+  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`
+})
 </script>
 <template>
   <section class="map-block" :aria-labelledby="titleId">
     <div class="contact-map with-map">
       <div class="map-copy">
         <h2 :id="titleId">{{ settings.title ?? 'Как добраться' }}</h2>
-        <p v-for="place in hospitalMapPlaces" :key="place.id" class="map-address">
+        <p v-for="place in (opc ? [perinatalPlace] : hospitalMapPlaces)" :key="place.id" class="map-address">
           <span class="map-pin" aria-hidden="true"><UIcon name="i-tabler-map-pin" :size="20" mode="svg" /></span>
           <span>{{ place.name }}: {{ place.address }}</span>
         </p>
@@ -21,7 +29,7 @@ const routeUrl = computed(() => safeTileUrl(props.settings.routeUrl || hospitalM
       </div>
       <div class="map-surface">
         <div class="map-canvas">
-          <ClientOnly><HospitalMap /><template #fallback><div class="map-placeholder">Загрузка карты…</div></template></ClientOnly>
+          <ClientOnly><HospitalMap :key="opc ? 'opc' : 'hospital'" :places="places" :opc="opc" /><template #fallback><div class="map-placeholder">Загрузка карты…</div></template></ClientOnly>
         </div>
       </div>
     </div>

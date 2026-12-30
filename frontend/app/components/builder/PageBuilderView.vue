@@ -771,6 +771,7 @@ function toggleLock(id) { runCommand(() => toggleDocumentLock(id)) }
     <template v-if="reviewed">
 
       <h3>{{ reviewed.draft.title }}</h3>
+      <a :href="'/preview?saved=' + reviewed.id" target="_blank" rel="noopener">Открыть сохранённый черновик в новой вкладке</a>
 
       <p v-if="isDirty">
         На этом устройстве есть дополнительные

@@ -25,7 +25,8 @@ def represent_unit(obj):
         source_url=obj.source_url,source_checked_at=obj.source_checked_at.isoformat() if obj.source_checked_at else None,
         source_note=obj.source_note)
     if isinstance(obj,MedicalDepartment):
-        result.update(center_id=str(obj.center_id),hours=obj.hours)
+        result.update(center_id=str(obj.center_id))
+    result['hours'] = obj.hours
     return result
 
 
@@ -47,7 +48,7 @@ def update_unit(user, model, pk, payload):
     if type(revision) is not int or revision < 1:
         raise CmsError('validation_error','Некорректная ревизия.')
     changes = payload['changes']
-    permitted = {'title','summary','content'} | ({'hours'} if model is MedicalDepartment else set())
+    permitted = {'title','summary','content'} | {'hours'}
     if not isinstance(changes,dict) or not changes or set(changes)-permitted:
         raise CmsError('validation_error','Недопустимые поля записи.')
     if any(key in changes and (not isinstance(changes[key],str) or len(changes[key]) > maximum)
@@ -112,7 +113,7 @@ class MedicalCenters(CmsAPIView):
 @transaction.atomic
 def create_unit(user, model, payload, center_id=None):
     require_editor(user)
-    allowed = {'operation_id','client_id','title','summary','content'} | ({'hours'} if model is MedicalDepartment else set())
+    allowed = {'operation_id','client_id','title','summary','content'} | {'hours'}
     if not isinstance(payload,dict) or set(payload)-allowed or not {'operation_id','client_id','title','content'} <= set(payload):
         raise CmsError('validation_error','Некорректные поля новой записи.')
     ident = uuid_value(payload['client_id'],'client_id')
@@ -139,7 +140,7 @@ def create_unit(user, model, payload, center_id=None):
         raise CmsError('client_id_conflict','Идентификатор уже занят. Существующая запись не изменена.',409)
     obj = model(id=ident,title=payload['title'].strip(),slug=('department-' if center else 'center-')+ident,
         summary=payload.get('summary',''),content=payload['content'],source_note='Создано сотрудником CMS из содержимого страницы.',
-        **({'center':center,'hours':payload.get('hours','')} if center else {}))
+        hours=payload.get('hours',''), **({'center':center} if center else {}))
     try:
         obj.save(force_insert=True)
     except (ValidationError,ValueError,TypeError,RecursionError) as error:

@@ -56,7 +56,7 @@ def directory_readiness(document, lock=False):
                 else:
                     local = dict(title=data.get('title'), summary=data.get('unitSummary', ''),
                         content={'schemaVersion': 2, 'blocks': [b for b in node.get('children', []) if b['type'] != 'catalogDetail']})
-                    if kind == 'catalogDetail':
+                    if kind == 'catalogDetail' or 'hours' in obj.published_snapshot or data.get('unitHours'):
                         local['hours'] = data.get('unitHours', '')
                     if data.get('keepPageDescription') is True:
                         local.pop('content')
@@ -75,3 +75,66 @@ def check_directory_publication(document):
     for row in directory_readiness(document, lock=True):
         if row['blocking']:
             raise CmsError(row['code'], row['message'], 409)
+    for block in document['blocks']:
+        if block['type'] == 'catalog' and block.get('data', {}).get('preset') == 'centers':
+            check_center_contacts(block)
+            check_center_employees(block)
+
+
+def check_center_employees(catalog):
+    import re
+    from .cms_service import CmsError
+    from .employee_directory import VISIBLE
+    from .models import EmployeeRecord
+
+    def references(node):
+        if node.get('hidden'):
+            return
+        if node['type'] == 'employees':
+            for item in node.get('data', {}).get('items', []):
+                key = item.get('employeeId')
+                if type(key) is int and key > 0:
+                    yield key
+                elif match := re.fullmatch(r'profile-([1-9][0-9]{0,9})', str(item.get('id', ''))):
+                    yield int(match[1])
+        for child in node.get('children', []):
+            yield from references(child)
+
+    ids = set(references(catalog))
+    if not ids:
+        return
+    active = EmployeeRecord.objects.select_for_update().filter(
+        VISIBLE, pk__in=ids, is_active=True, published__isnull=False)
+    missing = ids - set(active.values_list('pk', flat=True))
+    if missing:
+        raise CmsError('employees_not_ready',
+                       f'Сначала проверьте и опубликуйте связанные профили сотрудников. Недоступно профилей — {len(missing)}.', 409)
+
+
+def check_center_contacts(catalog):
+    from .cms_service import CmsError
+    from .models import ContactDirectory
+
+    def selected(node):
+        if node.get('hidden'):
+            return
+        data = node.get('data', {})
+        if node['type'] == 'contactDirectory' and data.get('contactMode') == 'selected':
+            yield from data.get('selectedContactIds', [])
+        for child in node.get('children', []):
+            yield from selected(child)
+
+    ids = set(selected(catalog))
+    if not ids:
+        return
+    directory = ContactDirectory.objects.select_for_update().filter(pk=1).first()
+
+    def contacts(block):
+        return {entry['id']: entry for entry in (block or {}).get('data', {}).get('entries', []) if entry.get('id')}
+
+    if directory:
+        published = contacts(directory.published_block)
+        draft = contacts(directory.draft_block)
+        if all(key in published and published[key] == draft.get(key) for key in ids):
+            return
+    raise CmsError('contacts_not_ready', 'Сверьте выбранные контакты центров и опубликуйте их в общем справочнике.', 409)

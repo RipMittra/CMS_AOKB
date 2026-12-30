@@ -12,7 +12,7 @@ from .medical_units_api import MedicalDirectoryReadiness
 from .services_api import Services, ServiceDetail, ServiceCategories, ServicePriceOptions
 from .public_services_api import PublicServices
 from .service_readiness import ServiceReadiness, ServiceLinkOptions
-from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences
+from .employee_directory import EmployeeDirectory, PublicEmployeeDirectory, PublicEmployeeReferences, EmployeeDraftReferences
 from .employee_directory import EmployeeRecords, EmployeeDetail, EmployeePublish, EmployeeUnpublish, EmployeeDelete, EmployeeBulkPublish, PublicEmployee
 from .prices_api import PriceRevisions, PriceConfirm, PriceRevisionDetail
 from . import price_workspace_api as pw
@@ -59,6 +59,7 @@ urlpatterns = [
     cms_path('api/cms/price-workspace/imports/<uuid:pk>/commit/',pw.CommitImport),
 
     path('api/public/contact-directory/', PublicContactDirectory.as_view()),
+    cms_path('api/cms/employees/resolve/', EmployeeDraftReferences, name='cms-employee-drafts'),
     cms_path('api/cms/employees/', EmployeeRecords, name='cms-employees'),
     cms_path('api/cms/employees/bulk-publish/', EmployeeBulkPublish, name='cms-employees-bulk-publish'),
     cms_path('api/cms/employees/<int:pk>/', EmployeeDetail, name='cms-employee'),

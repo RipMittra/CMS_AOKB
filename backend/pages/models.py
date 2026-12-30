@@ -317,6 +317,8 @@ class MedicalUnitDraft(models.Model):
 
 
 class MedicalCenter(MedicalUnitDraft):
+    hours = models.CharField('Режим работы', max_length=500, blank=True)
+
     class Meta(MedicalUnitDraft.Meta):
         abstract = False
         verbose_name = 'Медицинский центр'

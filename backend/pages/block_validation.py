@@ -93,7 +93,9 @@ def validate_content(content):
                                 raise ValueError()
                         except (ValueError,AttributeError):
                             raise ValueError('Invalid directory reference')
-                    for key,limit in [('unitSummary',1000),('unitHours',500)]:
+                    if 'hideUnitSummary' in settings and not isinstance(settings['hideUnitSummary'], bool):
+                        raise ValueError('Invalid summary visibility')
+                    for key,limit in [('unitSummary',1000),('unitHours',500),('pageHours',500)]:
                         if key in settings and (not isinstance(settings[key],str) or len(settings[key])>limit):
                             raise ValueError('Invalid unit information')
                     if 'directoryPublishedRevision' in settings and (not settings.get('directoryId') or not valid_directory_revision(settings['directoryPublishedRevision'])):
@@ -103,6 +105,8 @@ def validate_content(content):
                         or 'searchable' in settings and type(settings['searchable']) is not bool):
                     raise ValueError('Invalid catalog settings')
             if block_type == 'contactDirectory':
+                if settings.get('contactLayout', 'auto') not in ('auto', 'tiles', 'list'):
+                    raise ValueError('Invalid contact layout')
                 if settings.get('contactMode', 'local') not in ('local', 'selected'):
                     raise ValueError('Invalid contact source')
                 selected = settings.get('selectedContactIds', [])

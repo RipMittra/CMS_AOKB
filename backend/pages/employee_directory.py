@@ -2,6 +2,8 @@
 import copy
 import hashlib
 import json
+import re
+from datetime import date
 from datetime import timedelta
 from django.db import transaction, DatabaseError
 from django.db.models import Q, F
@@ -10,7 +12,7 @@ from rest_framework.response import Response
 from .cms_api import CmsAPIView
 from .cms_service import CmsError, roles, lock_site, uuid_value
 from .medical_units_api import require_editor
-from .models import EmployeeRecord, CmsOperation
+from .models import EmployeeRecord, CmsOperation, MedicalCenter, MedicalDepartment
 from .section_fields import validate_section_fields
 
 FIELDS = {'name', 'position', 'department', 'imageUrl', 'description', 'biographyHtml', 'sourceUrl', 'experience', 'education', 'accreditation', 'qualification'}
@@ -38,8 +40,47 @@ def profile_document(data):
     ]}
 
 
+def employee_units():
+    return {str(pk): snapshot['title'] for model in (MedicalCenter, MedicalDepartment)
+            for pk, snapshot in model.objects.filter(published_revision__gt=0).values_list('pk', 'published_snapshot')
+            if snapshot.get('title')}
+
+
+def employee_draft(payload, previous):
+    fields = validate_fields(payload['fields'])
+    old = previous.get('fields', {})
+    ids = payload.get('unitIds', previous.get('unitIds', []))
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or len(set(ids)) != len(ids):
+        raise CmsError('validation_error', 'Проверьте выбранные подразделения.')
+    if ids:
+        units = employee_units()
+        if any(i not in units for i in ids) or fields.get('department') != '; '.join(units[i] for i in ids):
+            raise CmsError('validation_error', 'Названия подразделений изменились. Выберите их заново.')
+    for key in ('department', 'education', 'accreditation', 'qualification'):
+        value = fields.get(key, '')
+        if value == old.get(key, ''):
+            continue
+        if key == 'department' and re.search(r'\bобразование\b|свидетельство об аккредитации', value, re.I):
+            raise CmsError('validation_error', 'Перенесите сведения об образовании или аккредитации в соответствующее поле.')
+        if key in ('education', 'accreditation') and re.search(r'квалификационная категория', value, re.I):
+            raise CmsError('validation_error', 'Укажите категорию в поле квалификационной категории.')
+        if key in ('education', 'qualification') and re.search(r'свидетельство об аккредитации', value, re.I):
+            raise CmsError('validation_error', 'Перенесите свидетельство в поле аккредитации.')
+        if key in ('qualification', 'accreditation'):
+            for day, month, year in re.findall(r'(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{4})(?!\d)', value):
+                try:
+                    date(int(year), int(month), int(day))
+                except ValueError:
+                    raise CmsError('validation_error', 'Проверьте дату аккредитации или категории.')
+    result = {**previous, 'fields': fields}
+    if ids or 'unitIds' in previous:
+        result['unitIds'] = ids
+    return result
+
+
 def represent(obj):
     return {'id': obj.pk, 'fields': obj.draft.get('fields', {}),
+            'unitIds': obj.draft.get('unitIds', []),
             'draft': {'content': profile_document(obj.draft)}, 'draft_revision': obj.draft_revision,
             'publication': {'version': obj.publication_version, 'is_active': obj.is_active,
                             'path': '/employee/?id=' + str(obj.pk)},
@@ -72,9 +113,9 @@ def directory(request, management=False):
         data = obj.draft if management else obj.published
         fields = data.get('fields', {})
         unit = fields.get('department', '')
-        if unit:
-            departments.add(unit)
-        if department and department != unit:
+        titles = unit.split('; ') if data.get('unitIds') else [unit]
+        departments.update(filter(None, titles))
+        if department and department not in titles:
             continue
         if q.strip().casefold() not in ' '.join(fields.get(key, '') for key in ('name', 'position', 'department')).casefold():
             continue
@@ -87,7 +128,8 @@ def directory(request, management=False):
     items.sort(key=lambda item: (item['name'].casefold(), item['employeeId']))
     start = int(offset)
     page_size = 20 if management else 50
-    return {'items': items[start:start + page_size], 'total': len(items), 'offset': start, 'departments': sorted(departments),
+    return {**({'units': employee_units()} if management else {}),
+            'items': items[start:start + page_size], 'total': len(items), 'offset': start, 'departments': sorted(departments),
             'next_offset': start + page_size if len(items) > start + page_size else None}
 
 
@@ -154,15 +196,27 @@ class PublicEmployeeDirectory(CmsAPIView):
         return Response(directory(request))
 
 
-class PublicEmployeeReferences(CmsAPIView):
-    authentication_classes = []
+class EmployeeDraftReferences(CmsAPIView):
+    preview = True
     def get(self, request):
+        if self.preview:
+            require_editor(request.user)
         raw = request.query_params.get('ids', '')
         ids = raw.split(',') if raw else []
         if len(ids) > 1000 or any(not value.isascii() or not value.isdecimal() or len(value) > 10 or int(value) < 1 for value in ids):
             raise CmsError('validation_error', 'Некорректный список сотрудников.')
-        rows = EmployeeRecord.objects.filter(VISIBLE, pk__in=[int(value) for value in ids], is_active=True, published__isnull=False)
+        filters = {} if self.preview else {'is_active': True, 'published__isnull': False}
+        rows = EmployeeRecord.objects.filter(VISIBLE, pk__in=[int(value) for value in ids], **filters)
+        if self.preview:
+            response = Response({'items': [public_card(obj, obj.draft) for obj in rows]})
+            response['Cache-Control'] = 'private, no-store'
+            return response
         return Response({'items': [public_card(obj, obj.published) for obj in rows.iterator(chunk_size=100)]})
+
+
+class PublicEmployeeReferences(EmployeeDraftReferences):
+    authentication_classes = []
+    preview = False
 
 
 class PublicEmployee(CmsAPIView):
@@ -197,6 +251,8 @@ def mutate(user, payload, action, pk=None):
     required = {'operation_id'} | ({'client_id', 'fields'} if action == 'create' else
                {'expected_revision', 'fields'} if action == 'save' else
                {'expected_revision', 'expected_publication_version'} if action in ('publish', 'delete') else {'expected_publication_version'})
+    if action in ('create', 'save') and 'unitIds' in payload:
+        required.add('unitIds')
     if set(payload) != required:
         raise CmsError('validation_error', 'Некорректные параметры операции.')
     operation = uuid_value(payload['operation_id'], 'operation_id')
@@ -213,7 +269,7 @@ def mutate(user, payload, action, pk=None):
         client = uuid_value(payload['client_id'], 'client_id')
         if EmployeeRecord.objects.filter(client_id=client).exists():
             raise CmsError('employee_exists', 'Запись уже создана. Обновите список.', 409)
-        obj = EmployeeRecord.objects.create(client_id=client, draft={'fields': validate_fields(payload['fields']), 'extraBlocks': []})
+        obj = EmployeeRecord.objects.create(client_id=client, draft=employee_draft(payload, {'extraBlocks': []}))
     else:
         obj = get_employee(pk, lock=True)
         if 'expected_revision' in payload and (type(payload['expected_revision']) is not int or payload['expected_revision'] != obj.draft_revision):
@@ -221,9 +277,9 @@ def mutate(user, payload, action, pk=None):
         if 'expected_publication_version' in payload and (type(payload['expected_publication_version']) is not int or payload['expected_publication_version'] != obj.publication_version):
             raise CmsError('publication_version_conflict', 'Публикация изменена. Откройте запись заново.', 409)
         if action == 'save':
-            fields = validate_fields(payload['fields'])
-            if fields != obj.draft.get('fields', {}):
-                obj.draft = {**obj.draft, 'fields': fields}
+            draft = employee_draft(payload, obj.draft)
+            if draft != obj.draft:
+                obj.draft = draft
                 obj.draft_revision += 1
         elif action == 'publish':
             validate_fields(obj.draft.get('fields', {}))

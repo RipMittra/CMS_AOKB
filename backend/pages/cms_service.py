@@ -423,6 +423,25 @@ def public_data(pub):
                 publication_version=pub.publication_version,published_at=pub.published_at.isoformat())
 
 
+def with_breadcrumbs(data):
+    # Derive ancestors from published paths only. Draft moves must stay private.
+    path = data['path']
+    if path in ('/', '/for-patients/'):
+        return {**data, 'breadcrumbs': []}
+    parts = path.strip('/').split('/')
+    parents = ['/' + '/'.join(parts[:i]) + '/' for i in range(1, len(parts))]
+    if path == '/employee/':
+        parents = ['/specialists/']
+    parents = [url for url in parents if url != '/for-patients/']
+    titles = dict(PagePublication.objects.filter(
+        is_active=True, path__in=parents, page__employee_record__isnull=True,
+    ).values_list('path', 'title'))
+    crumbs = [{'title': 'Главная', 'path': '/'}]
+    crumbs.extend({'title': titles[url], 'path': url} for url in parents if url in titles)
+    crumbs.append({'title': data['title'], 'path': path})
+    return {**data, 'breadcrumbs': crumbs}
+
+
 def resolve_public_page(raw_path):
     if not isinstance(raw_path,str) or not raw_path.startswith('/'):
         raise CmsError('validation_error','Необходим полный путь страницы.')
@@ -436,9 +455,9 @@ def resolve_public_page(raw_path):
         service_path=re.fullmatch(r'/services/([a-z0-9]+(?:-[a-z0-9]+)*)/',path)
         if service_path:
             from .service_publication import public_service
-            return public_service(service_path[1])
+            return with_breadcrumbs(public_service(service_path[1]))
         raise CmsError('page_not_found','Страница не найдена.',404)
-    return public_data(pub)
+    return with_breadcrumbs(public_data(pub))
 
 
 @transaction.atomic
